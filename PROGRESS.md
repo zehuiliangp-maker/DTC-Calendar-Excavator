@@ -1,6 +1,6 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-23**　[Skill](skills/marketing-calendar/SKILL.md) 按 [Wayback 取证指南](skills/marketing-calendar/references/wayback-guide.md) 自主取证。采集脚本已恢复为最初的占位文件，使用 Skill 无需运行它。自动校验与报告生成仍待实现。
+**更新于 2026-12-23**　[Skill](skills/marketing-calendar/SKILL.md) 按 [Wayback 取证指南](skills/marketing-calendar/references/wayback-guide.md) 自主取证。已移除 Wayback 和 Milled 的采集脚本占位文件。官网日历仍按 Q43 排除邮件补录。自动校验与报告生成待实现。
 
 ## 下次从这里继续
 
@@ -47,7 +47,7 @@
 | 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 规则文档已完成 | Q17–Q43 均有对应判断案例，功能验证另计 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | `0.4.0-draft` 已验证 | Draft 2020-12 约束字段类型、必填项和空值，接受有效示例并拒绝错误结构 |
 | 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 指南已保留，独立取证待验收 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按 [Q43](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
-| 05 | [校验与渲染](skills/marketing-calendar/scripts/) | 待实现 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
+| 05 | [JSON 校验](skills/marketing-calendar/scripts/validate.py)与[报告渲染](skills/marketing-calendar/scripts/render.py) | 两个脚本与 [HTML 模板](skills/marketing-calendar/assets/report-template.html) 均为占位文件 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md) 与 [端到端测试](tests/) | 待集成 | 从需求确认跑到两份交付物，提供可复核的[示例](examples/)及测试结果 |
 
 ## 待定问题
@@ -63,6 +63,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-23 | 删除 `wayback.py` 和 `milled.py` 两个占位文件，保留取证指南与邮件边界规则 | 检查仓库引用和文档链接。未改校验、渲染脚本及 HTML，尚无可运行的校验与渲染测试 | 04 · 按指南复核 EcoFlow 样本 |
 | 2026-12-23 | 取消固定采集脚本依赖，按[首次加入版本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/3650f3257cf059638e5159b208437c6e2700a63a/skills/marketing-calendar/scripts/wayback.py)恢复占位文件。移除专用依赖和测试，保留历史对照样本 | 核对占位文件与初版一致，检查入口、命令引用和文档链接。未重跑在线调研 | 04 · 按指南复核 EcoFlow 样本 |
 | 2026-12-23 | 按 Q80–Q85 实现 [wayback.py](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/10486e7e41bd4957f93c185e8f2dad0774b74819/skills/marketing-calendar/scripts/wayback.py) V0.1–V0.3，加入依赖、命令、精简样本和[实测记录](tests/ecoflow-us-2026-01.md) | 19 项离线测试通过。EcoFlow 美国站 1 月 125 条有效首页回放覆盖 26 天。10 个候选页，6 个对照全命中。目录与站点地图仍有缺口，未改 HTML | 04 · V0.4 取证并复查目录缺口 |
 | 2026-12-23 | 将 Q68–Q79 写入[取证指南](skills/marketing-calendar/references/wayback-guide.md)，更新 Schema 和[示例](examples/result.json)，增加可选补充布局 | 本地 Test-Json 通过 17 个正例并拒绝 54 个反例。示例另通过 340 项检查，8 个错误变体均检出。未实测官网采集，未改 HTML | 04 · 实现并验证 wayback.py |

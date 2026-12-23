@@ -5,7 +5,7 @@ description: 品牌独立站营销日历调研 Skill 的目录骨架。当前仅
 
 # 品牌营销日历调研
 
-**开发状态**　仅有目录与文件占位，暂不可生成真实调研结果。
+**开发状态**　已记录业务规则，采集、校验与报告生成尚未实现。
 
 ## 待定义的三项输入
 
@@ -15,7 +15,7 @@ description: 品牌独立站营销日历调研 Skill 的目录骨架。当前仅
 
 ## 待完善的调研环节
 
-- 取证渠道见 [Wayback Machine](references/wayback-guide.md) 和 [Milled](references/milled-guide.md)。
+- 从 [Wayback Machine](references/wayback-guide.md) 的品牌官网快照取证。不得用邮件补充官网日历。
 - 活动归并见 [活动识别规则](references/campaign-rules.md)。
-- 日期与优惠取舍见 [证据采纳规则](references/decision-rules.md)。
+- 逐字段遵循 [证据采纳规则](references/decision-rules.md)。商品价格只摘录活动页明示值，不逐个 SKU 核价或推算到手价。
 - 输出结构见 [JSON Schema](schemas/result.schema.json)，报告样式见 [HTML 模板](assets/report-template.html)。

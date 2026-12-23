@@ -1,22 +1,24 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-23**　当前阶段为规则设计。仓库骨架和[开发约定](AGENTS.md)已建立，尚不能运行完整调研。
+**更新于 2026-12-23**　当前处于规则设计阶段。[活动识别规则](skills/marketing-calendar/references/campaign-rules.md) 已记录 9 项决定及双时间轴设计。采集、校验与报告生成尚未实现。
 
 ## 下次从这里继续
 
-**优先任务 01 · 定义一场营销活动的边界。** 先看 [活动识别规则](skills/marketing-calendar/references/campaign-rules.md) 和 [判断案例](tests/decision-cases.md)。
+**优先任务 01 · 明确主促内部的 L2 与 L3 分界。** 先读 [活动识别规则](skills/marketing-calendar/references/campaign-rules.md) 与 [判断案例](tests/decision-cases.md)。条款明确列出的营销阶段已经确定各算一场 L1，无需重新讨论。
 
-- [ ] 明确同一场促销在官网与邮件中出现时，按什么条件合并。
-- [ ] 区分主促、独立闪购、赠券和邮件专属优惠，写清哪些需要单列。
-- [ ] 用三个场景检验规则，分别覆盖跨渠道重复、主促与券有效期不同、同品牌多场活动并行。
+- [x] 明确官网取证顺序、邮件排除范围、活动分期、重叠及延期划分。
+- [x] 明确新品独立记录、多产品关联和配套促销进入双时间轴的规则。
+- [x] 写出跨渠道重复、奖励券有效期、并行促销等 17 个人工验收案例。
+- [ ] 确认未被条款列为营销阶段的限时闪购、签到和赠券，什么情况下单列为 L2，什么情况下只记为 L3。
 
-**验收标准**　每个场景都写明输入证据、预期活动条数、活动关系及判断理由。另一位维护者只读规则也能得出相同结论。仍有争议的情形列入待定问题。
+**下一项验收标准**　相同的主促条款下，分别给出独立闪购、附赠权益和限时签到的输入、预期层级、活动条数及理由。根据已确认的规则复核结果，无法确定的情形保留为待定。
 
 ## 已确定的设计方向
 
 - 启动时通过三个问题明确品牌与市场、时间范围、调研深度。
-- 从 Wayback Machine 获取品牌官网历史快照，从 Milled 获取品牌邮件证据。
-- 先识别活动，再按字段选择证据并记录理由。区分快照时间、邮件发送时间和实际活动日期。
+- 活动划分优先查官网活动条款，缺失时依次查官网 Banner、官网历史快照。Milled 邮件不参与活动划分。保留可追溯的证据，不建 L4 营销触点。
+- Campaign Timeline 允许活动重叠，按 L1 主活动、L2 子活动、L3 营销玩法整理。明确延期另立场次，仅修改截止日期则保留同一场及其版本。
+- New Release Timeline 独立记录新品发布和已知节点。配套促销也进入 Campaign Timeline，关联两条记录，各用自己的档期。
 - 用 `result.json` 向其他 Agent 交付数据。用同一份数据生成可离线浏览的单文件 `report.html`。
 
 ## 开发清单
@@ -24,10 +26,10 @@
 | 顺序 | 工作与入口 | 当前状态 | 完成条件 |
 | --- | --- | --- | --- |
 | 00 | [仓库骨架](README.md) | 已完成 | 20 个初始文件已逐一核对，含目录占位文件 |
-| 01 | [活动识别](skills/marketing-calendar/references/campaign-rules.md) | 待定义，建议先做 | 用上方三个场景验证合并与拆分规则 |
-| 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 待定义 | 明确各字段的优先级，用预热、延期、冲突和缺证案例验证 |
+| 01 | [活动识别](skills/marketing-calendar/references/campaign-rules.md) | 已记录 9 项决定，待补充 | 确认 L2 与 L3 分界并补足对应案例 |
+| 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 已明确划分活动的证据顺序 | 补充字段冲突、起止均缺、截止日推断规则及案例 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | 已列出五组字段 | 定义类型、必填项和空值，能接受有效样例并拒绝错误样例 |
-| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) 与 [邮件](skills/marketing-calendar/references/milled-guide.md) | 待实现 | 两个渠道都保留可追溯的证据，并区分未查到与访问失败 |
+| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) 与 [邮件](skills/marketing-calendar/references/milled-guide.md) | 待实现 | 官网取证可追溯，区分未查到与访问失败。邮件用途另定，不参与活动划分 |
 | 05 | [校验与渲染](skills/marketing-calendar/scripts/) | 待实现 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md) 与 [端到端测试](tests/) | 待集成 | 从需求确认跑到两份交付物，提供可复核的[示例](examples/)及测试结果 |
 
@@ -35,9 +37,11 @@
 
 | 关联任务 | 需要决定的事 |
 | --- | --- |
-| 01 | 有独立时段的闪购如何归类？邮件专属优惠是否进入主日历？ |
-| 02 | 只有相邻快照时，怎样区分可推定日期与未知日期？ |
+| 01 | 未被条款列作营销阶段的闪购、签到和赠券，如何区分子活动与玩法？ |
+| 02 | 缺少结束日时如何推定？起止均缺时是否沿用首次上线快照推定开始日？ |
 | 03 | 哪些字段必须记录采纳理由？证据冲突时如何保留候选值？ |
+| 04 | 邮件是否保留用于活动划分以外的分析？ |
+| 05 | 新品只有节点、没有明确发布周期时，如何显示？ |
 | 05–06 | 生成端能否依赖 Python？用户已给出信息时是否跳过相应提问？ |
 | 发布前 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
 
@@ -47,6 +51,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-23 | 确认 Q1–Q9，更新[活动识别规则](skills/marketing-calendar/references/campaign-rules.md)和[判断案例](tests/decision-cases.md) | 已检查 17 个案例对 9 项决定的覆盖，交叉复核 5 个场景。两端均缺时保留观察日期，推定方法待定。本轮未运行功能测试 | 01 · L2 与 L3 分界 |
 | 2026-12-23 | 新增 [AGENTS.md](AGENTS.md)，约定每轮开发前读取本页、结束时同步更新并一同提交 | 已核对读写、提交、需求确认与验收规则及双向链接。本轮仅修改文档 | 01 · 活动识别 |
 | 2026-12-23 | 建立开发进度记录，核对 [初始目录提交](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/commit/3650f3257cf059638e5159b208437c6e2700a63a) | 目录结构已核对。规则和脚本仍是占位内容，尚无功能测试结果 | 01 · 活动识别 |
 

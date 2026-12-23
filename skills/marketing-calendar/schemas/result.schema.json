@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DTC Calendar Excavator result (draft)",
+  "description": "结构占位。字段类型、必填项与关联约束尚未定义，暂不用于校验。",
+  "type": "object",
+  "properties": {
+    "metadata": {},
+    "campaigns": {},
+    "evidence": {},
+    "decisions": {},
+    "coverage": {}
+  }
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DTC Calendar Excavator · result.json",
-  "description": "Q44–Q67。每份结果对应一个品牌和市场。两条时间轴独立，日期按市场时区记录，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
+  "description": "Q44–Q79。每份结果对应一个品牌和市场。两条时间轴独立，日期按市场时区记录，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
   "type": "object",
   "additionalProperties": false,
   "required": ["metadata", "campaigns", "new_releases", "evidence", "decisions", "coverage"],
@@ -41,7 +41,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "rules_revision", "is_example", "brand", "market", "currency", "timezone", "period"],
       "properties": {
-        "schema_version": { "const": "0.3.0-draft" },
+        "schema_version": { "const": "0.4.0-draft" },
         "rules_revision": { "$ref": "#/$defs/text" },
         "is_example": { "type": "boolean" },
         "brand": { "$ref": "#/$defs/text" },
@@ -132,10 +132,27 @@
             { "type": "null" }
           ]
         },
-        "layout_evidence_id": { "description": "Q60。选择一份最完整的活动页快照决定所有板块与商品顺序。", "$ref": "#/$defs/id" },
+        "layout_evidence_id": { "description": "Q60、Q74。单份最完整的活动页快照决定主布局 sections。其他快照不能改变主布局的商品及顺序。", "$ref": "#/$defs/id" },
         "sections": {
           "type": "array",
           "items": { "$ref": "#/$defs/section" }
+        },
+        "supplemental_layouts": {
+          "description": "Q74、Q77–Q79。按来源快照分组，仅保留主布局缺少的商品和采纳价格所需的展示位置。无补充时可省略。",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layout_evidence_id", "sections"],
+            "properties": {
+              "layout_evidence_id": { "description": "指向该补充快照的证据，使用实际归档时间。", "$ref": "#/$defs/id" },
+              "sections": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/section" }
+              }
+            }
+          }
         },
         "offers": {
           "type": "array",
@@ -225,7 +242,7 @@
       "minProperties": 1
     },
     "section": {
-      "description": "Q53、Q58、Q60。按页面顺序从 1 编号。标题缺失时 name 为 null。仅 Banner 保留截图引用，无法获取时 screenshot 为 null。",
+      "description": "Q53、Q58、Q60、Q79。section_id 在主布局与补充布局间唯一。保留来源快照的板块名和从 1 开始的原始位置，补充板块允许跳号。无标题时 name 为 null。仅 Banner 保留截图引用，未取得时填 null。",
       "type": "object",
       "additionalProperties": false,
       "required": ["section_id", "position", "type", "name", "products"],
@@ -266,7 +283,7 @@
       }
     },
     "placement": {
-      "description": "按 Section 中原顺序保留每次展示。无价商品只写 name，以数组顺序保留位置。相同销售组合跨板块复用 item_id，单机与套装分开。",
+      "description": "主布局保留所有展示位置。补充布局中有价商品保留来源位置，可跳号。同一销售组合跨快照和板块复用 item_id，单机与套装分开。无价商品只写 name，按原相对顺序排列，补充时取首次观察。",
       "type": "object",
       "additionalProperties": false,
       "required": ["name"],
@@ -281,7 +298,7 @@
       }
     },
     "offer": {
-      "description": "Q55–Q62。仅收录官网活动页明示价。regular_min 指同场同组合最低非秒杀价，flash 按场次单列。section_id 指向该价格出现的板块，可复用父页面。起价标记 is_from。排除划线价和售罄状态。",
+      "description": "Q55–Q62、Q76–Q78。regular_min 为同场同组合跨快照的最低非秒杀页面价，flash 分轮记录。section_id 指向实际取价的主板块或补充板块，可引用父活动页面。evidence_id 指向对应的价格证据。起价标记 is_from，不记划线价和售罄状态。",
       "type": "object",
       "additionalProperties": false,
       "required": ["item_id", "section_id", "product", "bundle_items", "price_type", "sale_price", "is_from", "evidence_id"],
@@ -632,7 +649,7 @@
       }
     },
     "coverage": {
-      "description": "Q52。仅说明覆盖情况和缺证时段，不生成统计汇总。整段调研缺证时可省略 campaign_id。",
+      "description": "记录覆盖程度和未解决的证据缺口。区分查无快照、查询失败、回放失败和内容缺失。无对应活动时可省略 campaign_id。不生成统计汇总。",
       "type": "object",
       "additionalProperties": false,
       "required": ["status", "gaps"],

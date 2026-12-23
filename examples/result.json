@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "schema_version": "0.3.0-draft",
-    "rules_revision": "Q1-Q67-discussion",
+    "schema_version": "0.4.0-draft",
+    "rules_revision": "Q1-Q79",
     "is_example": true,
     "brand": "Example Power",
     "market": "US",
@@ -74,10 +74,63 @@
           ]
         }
       ],
+      "supplemental_layouts": [
+        {
+          "layout_evidence_id": "E13",
+          "sections": [
+            {
+              "section_id": "S06",
+              "position": 3,
+              "type": "product_list",
+              "name": "Clearance Sale",
+              "products": [
+                { "name": "Cable Organizer" }
+              ]
+            }
+          ]
+        },
+        {
+          "layout_evidence_id": "E04",
+          "sections": [
+            {
+              "section_id": "S07",
+              "position": 3,
+              "type": "product_list",
+              "name": "Home Backup",
+              "products": [
+                { "item_id": "P01", "position": 2, "name": "Atlas 1000" }
+              ]
+            },
+            {
+              "section_id": "S08",
+              "position": 4,
+              "type": "product_list",
+              "name": "Clearance Sale",
+              "products": [
+                { "item_id": "P06", "position": 2, "name": "Atlas 2000" }
+              ]
+            }
+          ]
+        },
+        {
+          "layout_evidence_id": "E09",
+          "sections": [
+            {
+              "section_id": "S09",
+              "position": 2,
+              "type": "product_list",
+              "name": "Flash Sale",
+              "products": [
+                { "item_id": "P01", "position": 1, "name": "Atlas 1000" }
+              ]
+            }
+          ]
+        }
+      ],
       "offers": [
         {
           "item_id": "P01",
-          "section_id": "S04",
+          "section_id": "S07",
           "product": "Atlas 1000",
           "bundle_items": [],
           "price_type": "regular_min",
@@ -93,7 +146,7 @@
           "price_type": "regular_min",
           "sale_price": 999,
           "is_from": false,
-          "evidence_id": "E04"
+          "evidence_id": "E08"
         },
         {
           "item_id": "P03",
@@ -103,7 +156,7 @@
           "price_type": "regular_min",
           "sale_price": 1099,
           "is_from": true,
-          "evidence_id": "E04"
+          "evidence_id": "E08"
         },
         {
           "item_id": "P04",
@@ -112,6 +165,16 @@
           "bundle_items": [],
           "price_type": "regular_min",
           "sale_price": 199,
+          "is_from": false,
+          "evidence_id": "E08"
+        },
+        {
+          "item_id": "P06",
+          "section_id": "S08",
+          "product": "Atlas 2000",
+          "bundle_items": [],
+          "price_type": "regular_min",
+          "sale_price": 1199,
           "is_from": false,
           "evidence_id": "E04"
         }
@@ -172,7 +235,7 @@
       "offers": [
         {
           "item_id": "P01",
-          "section_id": "S02",
+          "section_id": "S09",
           "product": "Atlas 1000",
           "bundle_items": [],
           "price_type": "flash",
@@ -181,6 +244,39 @@
           "evidence_id": "E09"
         }
       ],
+      "mechanics": [],
+      "new_release_ids": []
+    },
+    {
+      "id": "C04",
+      "level": "L1",
+      "parent_id": null,
+      "name": "Members Weekend",
+      "name_source": "official_title",
+      "name_evidence_id": "E14",
+      "start": { "date": "2026-01-24", "basis": "explicit", "evidence_id": "E14" },
+      "end": { "date": "2026-01-26", "basis": "explicit", "evidence_id": "E14" },
+      "max_discount": {
+        "percent": { "value": 20, "evidence_id": "E14" }
+      },
+      "sections": [],
+      "offers": [],
+      "mechanics": [],
+      "new_release_ids": [],
+      "conditions": ["Open to all US customers who join for free."]
+    },
+    {
+      "id": "C05",
+      "level": "L1",
+      "parent_id": null,
+      "name": "Adventure Days",
+      "name_source": "official_title",
+      "name_evidence_id": "E15",
+      "start": { "date": "2026-01-27", "basis": "explicit", "evidence_id": "E15" },
+      "end": { "date": "2026-01-29", "basis": "explicit", "evidence_id": "E15" },
+      "max_discount": null,
+      "sections": [],
+      "offers": [],
       "mechanics": [],
       "new_release_ids": []
     }
@@ -316,11 +412,11 @@
     },
     {
       "id": "E04",
-      "type": "campaign_product_card",
+      "type": "campaign_page",
       "url": "https://power.example/winter",
       "snapshot_url": "https://archive.example/20260106180000/power.example/winter",
       "captured_at": "2026-01-06T10:00:00-08:00",
-      "excerpt": "Best Sellers | Atlas 1500 from $1,099 | Atlas 1000 + Solar Panel 200W $999.\nHome Backup | Atlas 1000 $799.\nSolar Panel 200W $199 | Carrying Case."
+      "excerpt": "Winter Power Sale | Best Sellers: Atlas 1500 | Home Backup: Atlas 1500, Atlas 1000 $799 | Clearance Sale: Cable Organizer, Atlas 2000 $1,199."
     },
     {
       "id": "E05",
@@ -352,7 +448,7 @@
       "url": "https://power.example/winter",
       "snapshot_url": "https://archive.example/20260107180000/power.example/winter",
       "captured_at": "2026-01-07T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Flash Sale: Atlas 1000 | Best Sellers: Atlas 1000 Portable Power Station, Atlas 1500, Atlas 1000 + Solar Panel 200W | Home Backup: Atlas 1000 + Solar Panel 200W, Atlas 1000 | Solar Panel 200W, Carrying Case."
+      "excerpt": "Winter Power Sale | Flash Sale: Atlas 1000 | Best Sellers: Atlas 1000 Portable Power Station, Atlas 1500 from $1,099, Atlas 1000 + Solar Panel 200W $999 | Home Backup: Atlas 1000 + Solar Panel 200W, Atlas 1000 | Solar Panel 200W $199, Carrying Case."
     },
     {
       "id": "E09",
@@ -385,6 +481,30 @@
       "snapshot_url": "https://archive.example/20260102180000/power.example/launch/breeze-500/terms",
       "captured_at": "2026-01-02T10:00:00-08:00",
       "excerpt": "Breeze 500 launch event period: January 2–10, 2026. Pre-order: January 3–8, 2026. Official Launch: Breeze 500 goes on sale January 9, 2026."
+    },
+    {
+      "id": "E13",
+      "type": "campaign_page",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260105180000/power.example/winter",
+      "captured_at": "2026-01-05T10:00:00-08:00",
+      "excerpt": "Winter Power Sale | Best Sellers: Atlas 1000 | Clearance Sale: Cable Organizer, Atlas 2000."
+    },
+    {
+      "id": "E14",
+      "type": "homepage_banner",
+      "url": "https://power.example/",
+      "snapshot_url": "https://archive.example/20260124180000/power.example/",
+      "captured_at": "2026-01-24T10:00:00-08:00",
+      "excerpt": "Members Weekend | January 24–26, 2026 | Up to 20% off. Open to all US customers who join for free."
+    },
+    {
+      "id": "E15",
+      "type": "campaign_terms",
+      "url": "https://power.example/pages/adventure-days/terms",
+      "snapshot_url": "https://archive.example/20260131180000/power.example/pages/adventure-days/terms",
+      "captured_at": "2026-01-31T10:00:00-08:00",
+      "excerpt": "Adventure Days | Sale ended. Promotional terms: valid in the United States from January 27 through January 29, 2026."
     }
   ],
   "decisions": [
@@ -409,19 +529,19 @@
     {
       "target_id": "C01",
       "field": "layout_evidence_id",
-      "rule_ids": ["Q60"],
+      "rule_ids": ["Q60", "Q74"],
       "selected_evidence_ids": ["E08"],
       "alternatives": [],
-      "reason": "1 月 7 日的活动页快照最完整。所有 Section 和商品顺序均取自该快照，其他日期的快照只用于核实价格和活动信息。"
+      "reason": "1 月 7 日的 E08 最完整，决定主布局。其他日期的商品和取价位置另存，不改变主布局的板块和商品顺序。"
     },
     {
       "target_id": "C01",
       "field": "offers",
       "item_id": "P01",
-      "rule_ids": ["Q36", "Q56", "Q57"],
+      "rule_ids": ["Q36", "Q56", "Q57", "Q77"],
       "selected_evidence_ids": ["E04", "E05", "E08", "E09"],
       "alternatives": [],
-      "reason": "Atlas 1000 单机在三个 Section 均有展示。Best Sellers 与 Home Backup 使用同一商品链接，非秒杀价只保留 Home Backup 的最低价。Flash Sale 的两轮价格分别记在 C02 和 C03。含太阳能板的套装单独记为 P02。"
+      "reason": "Atlas 1000 单机在主快照中出现三次。最低非秒杀价取自 1 月 6 日 Home Backup 的第二张卡片 S07，套装单独记为 P02。两轮秒杀分别引用 1 月 7 日的 S02 和 1 月 11 日的 S09。"
     },
     {
       "target_id": "R01",
@@ -454,6 +574,30 @@
       "selected_evidence_ids": ["E05", "E11"],
       "alternatives": [],
       "reason": "Atlas 1000 的早鸟优惠与 C02 是同一项限时优惠。新品阶段引用 C02，活动页价格只保存在 C02 的 offers 中。"
+    },
+    {
+      "target_id": "C01",
+      "field": "supplemental_layouts",
+      "rule_ids": ["Q74", "Q78", "Q79"],
+      "selected_evidence_ids": ["E13", "E04", "E08"],
+      "alternatives": [],
+      "reason": "主快照没有 Clearance Sale。1 月 5 日和 6 日都展示了 Cable Organizer 与 Atlas 2000。前者无标价，只保留首次观察到的 S06。后者只保留最低非秒杀价所在的 S08，商品原序号为 2。"
+    },
+    {
+      "target_id": "C04",
+      "field": "name",
+      "rule_ids": ["Q73", "Q75"],
+      "selected_evidence_ids": ["E14"],
+      "alternatives": [],
+      "reason": "美国站首页明示活动名称、日期、最高折扣及公开注册资格。详情页回放失败，未补录商品与玩法。"
+    },
+    {
+      "target_id": "C05",
+      "field": "end.date",
+      "rule_ids": ["Q70", "Q71"],
+      "selected_evidence_ids": ["E15"],
+      "alternatives": [],
+      "reason": "通过独立条款页确认该场活动。1 月 31 日快照已显示结束，依照同场条款记录 1 月 27–29 日，不把观察日计为活动日。"
     }
   ],
   "coverage": [
@@ -465,7 +609,21 @@
           "start": "2026-01-12",
           "end": "2026-01-22",
           "reason": "no_capture",
-          "note": "1 月 11 日和 23 日都能确认主活动有效。中间没有可用快照，无法确认优惠是否每天持续。"
+          "note": "https://power.example/winter 在 1 月 11 日和 23 日均可确认优惠有效，中间未查到快照，无法逐日确认。"
+        },
+        {
+          "campaign_id": "C04",
+          "start": "2026-01-24",
+          "end": "2026-01-26",
+          "reason": "replay_error",
+          "note": "首页可读。https://power.example/pages/members-weekend 有索引记录，回放超时，无法核实活动页商品、价格和玩法。"
+        },
+        {
+          "campaign_id": "C05",
+          "start": "2026-01-27",
+          "end": "2026-01-29",
+          "reason": "partial_content",
+          "note": "https://power.example/pages/adventure-days 仅存可读的历史条款，活动期间商品模块无法核实。"
         }
       ]
     }

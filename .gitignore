@@ -1,0 +1,19 @@
+# Local research runs and downloaded material
+/runs/
+/.cache/
+/outputs/
+/tmp/
+
+# Python environments and tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Local settings
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

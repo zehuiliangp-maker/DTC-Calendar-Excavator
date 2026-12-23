@@ -1,13 +1,661 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "DTC Calendar Excavator result (draft)",
-  "description": "结构占位。字段类型、必填项与关联约束尚未定义，暂不用于校验。",
+  "title": "DTC Calendar Excavator · result.json",
+  "description": "Q44–Q67。每份结果对应一个品牌和市场。两条时间轴独立，日期按市场时区记录，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
   "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "campaigns", "new_releases", "evidence", "decisions", "coverage"],
   "properties": {
-    "metadata": {},
-    "campaigns": {},
-    "evidence": {},
-    "decisions": {},
-    "coverage": {}
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "campaigns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/campaign" }
+    },
+    "new_releases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/release" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/decision" }
+    },
+    "coverage": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/coverage" },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "id": { "description": "同一结果内稳定的标识。引用须指向对应类型的记录。", "$ref": "#/$defs/text" },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+    "money": { "type": "number", "minimum": 0 },
+    "url": { "type": "string", "format": "uri", "pattern": "^https?://[^\\s/]+(?:[/?#][^\\s]*)?$" },
+    "metadata": {
+      "description": "Q44、Q45。多品牌或多市场分文件交付。period 为查询范围，不截断跨月活动。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "rules_revision", "is_example", "brand", "market", "currency", "timezone", "period"],
+      "properties": {
+        "schema_version": { "const": "0.3.0-draft" },
+        "rules_revision": { "$ref": "#/$defs/text" },
+        "is_example": { "type": "boolean" },
+        "brand": { "$ref": "#/$defs/text" },
+        "market": { "$ref": "#/$defs/text" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "timezone": { "$ref": "#/$defs/text" },
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "$ref": "#/$defs/date" },
+            "end": { "$ref": "#/$defs/date" }
+          }
+        }
+      }
+    },
+    "datePoint": {
+      "description": "Q54。逐端记录日期依据。已知日期引用原文或计算、推定使用的关键证据。未知日期和未解决的冲突均无采纳值，冲突候选保存在 decisions。",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "basis", "evidence_id"],
+          "properties": {
+            "date": { "$ref": "#/$defs/date" },
+            "basis": {
+              "enum": ["explicit", "calculated", "inferred"]
+            },
+            "evidence_id": { "$ref": "#/$defs/id" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "basis", "evidence_id"],
+          "properties": {
+            "date": { "type": "null" },
+            "basis": {
+              "enum": ["unknown", "conflict"]
+            },
+            "evidence_id": { "type": "null" }
+          }
+        }
+      ]
+    },
+    "campaign": {
+      "description": "Q46–Q48。L1、L2 平铺，L2 通过 parent_id 引用 L1。type 只标明限时商品促销。L3 嵌入 mechanics，不另设活动 ID。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level",
+        "parent_id",
+        "name",
+        "name_source",
+        "name_evidence_id",
+        "start",
+        "end",
+        "max_discount",
+        "sections",
+        "offers",
+        "mechanics",
+        "new_release_ids"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "level": {
+          "enum": ["L1", "L2"]
+        },
+        "parent_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/id" },
+            { "type": "null" }
+          ]
+        },
+        "type": { "const": "flash_sale" },
+        "name": { "description": "品牌官方英文活动名或口号。", "$ref": "#/$defs/text" },
+        "name_source": {
+          "enum": ["official_title", "official_slogan"]
+        },
+        "name_evidence_id": { "$ref": "#/$defs/id" },
+        "start": { "$ref": "#/$defs/datePoint" },
+        "end": { "$ref": "#/$defs/datePoint" },
+        "max_discount": {
+          "anyOf": [
+            { "$ref": "#/$defs/discount" },
+            { "type": "null" }
+          ]
+        },
+        "layout_evidence_id": { "description": "Q60。选择一份最完整的活动页快照决定所有板块与商品顺序。", "$ref": "#/$defs/id" },
+        "sections": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/section" }
+        },
+        "offers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/offer" },
+          "uniqueItems": true
+        },
+        "mechanics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mechanic" }
+        },
+        "new_release_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "extension_of": { "description": "明确延期的独立主活动引用原活动。", "$ref": "#/$defs/id" },
+        "conditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        }
+      },
+      "if": {
+        "properties": {
+          "level": { "const": "L1" }
+        },
+        "required": ["level"]
+      },
+      "then": {
+        "properties": {
+          "parent_id": { "type": "null" },
+          "type": false
+        }
+      },
+      "else": {
+        "required": ["type"],
+        "properties": {
+          "parent_id": { "$ref": "#/$defs/id" },
+          "extension_of": false,
+          "offers": {
+            "items": {
+              "properties": {
+                "price_type": { "const": "flash" }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sections": { "minItems": 1 }
+            }
+          },
+          "then": {
+            "required": ["layout_evidence_id"]
+          }
+        }
+      ]
+    },
+    "discount": {
+      "description": "Q49。百分比和金额分别取最高宣传值，可以同时存在。没有宣传值时 max_discount 为 null。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "percent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "evidence_id"],
+          "properties": {
+            "value": { "type": "number", "minimum": 0, "maximum": 100 },
+            "evidence_id": { "$ref": "#/$defs/id" },
+            "scope": { "$ref": "#/$defs/text" }
+          }
+        },
+        "amount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "evidence_id"],
+          "properties": {
+            "value": { "$ref": "#/$defs/money" },
+            "evidence_id": { "$ref": "#/$defs/id" },
+            "scope": { "$ref": "#/$defs/text" }
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "section": {
+      "description": "Q53、Q58、Q60。按页面顺序从 1 编号。标题缺失时 name 为 null。仅 Banner 保留截图引用，无法获取时 screenshot 为 null。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section_id", "position", "type", "name", "products"],
+      "properties": {
+        "section_id": { "$ref": "#/$defs/id" },
+        "position": { "type": "integer", "minimum": 1 },
+        "type": {
+          "enum": ["banner", "product_list"]
+        },
+        "name": {
+          "anyOf": [
+            { "$ref": "#/$defs/text" },
+            { "type": "null" }
+          ]
+        },
+        "screenshot": {
+          "anyOf": [
+            { "$ref": "#/$defs/text" },
+            { "type": "null" }
+          ]
+        },
+        "products": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/placement" }
+        }
+      },
+      "if": {
+        "properties": {
+          "type": { "const": "banner" }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["screenshot"]
+      },
+      "else": {
+        "properties": { "screenshot": false }
+      }
+    },
+    "placement": {
+      "description": "按 Section 中原顺序保留每次展示。无价商品只写 name，以数组顺序保留位置。相同销售组合跨板块复用 item_id，单机与套装分开。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "item_id": { "$ref": "#/$defs/id" },
+        "position": { "type": "integer", "minimum": 1 }
+      },
+      "dependentRequired": {
+        "item_id": ["position"],
+        "position": ["item_id"]
+      }
+    },
+    "offer": {
+      "description": "Q55–Q62。仅收录官网活动页明示价。regular_min 指同场同组合最低非秒杀价，flash 按场次单列。section_id 指向该价格出现的板块，可复用父页面。起价标记 is_from。排除划线价和售罄状态。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "section_id", "product", "bundle_items", "price_type", "sale_price", "is_from", "evidence_id"],
+      "properties": {
+        "item_id": { "$ref": "#/$defs/id" },
+        "section_id": { "$ref": "#/$defs/id" },
+        "product": { "$ref": "#/$defs/text" },
+        "bundle_items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "price_type": {
+          "enum": ["regular_min", "flash"]
+        },
+        "sale_price": { "$ref": "#/$defs/money" },
+        "is_from": { "type": "boolean" },
+        "evidence_id": { "$ref": "#/$defs/id" },
+        "conditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "mechanic": {
+      "description": "Q47、Q50。类别优惠只记录适用范围。阶梯满赠按一项玩法记录。每日轮换价按日保存，仍属 L3。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "evidence_id"],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/text",
+          "not": { "const": "flash_sale" }
+        },
+        "scope": { "$ref": "#/$defs/text" },
+        "conditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "reward": { "$ref": "#/$defs/text" },
+        "tiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tier" },
+          "minItems": 1
+        },
+        "start": { "$ref": "#/$defs/datePoint" },
+        "end": { "$ref": "#/$defs/datePoint" },
+        "evidence_id": { "$ref": "#/$defs/id" },
+        "daily_offers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "offers"],
+            "properties": {
+              "date": { "$ref": "#/$defs/date" },
+              "offers": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/offer" },
+                "minItems": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": { "const": "tiered_gift" }
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["tiers"]
+          },
+          "else": {
+            "properties": { "tiers": false }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": { "const": "category_discount" }
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["scope"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": { "const": "daily_flash_sale" }
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["daily_offers"]
+          },
+          "else": {
+            "properties": { "daily_offers": false }
+          }
+        }
+      ]
+    },
+    "tier": {
+      "description": "gt 为严格超过，gte 为达到或超过。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "threshold", "reward"],
+      "properties": {
+        "op": {
+          "enum": ["gt", "gte"]
+        },
+        "threshold": { "$ref": "#/$defs/money" },
+        "reward": { "$ref": "#/$defs/text" },
+        "conditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "releaseDate": {
+      "description": "Q66。起止独立优先使用新品活动页条款，缺失端按阶段最早开始日或最晚已知结束日计算。没有可用日期则为 unknown。",
+      "allOf": [
+        { "$ref": "#/$defs/datePoint" },
+        {
+          "properties": {
+            "basis": {
+              "enum": ["explicit", "calculated", "unknown"]
+            }
+          }
+        }
+      ]
+    },
+    "release": {
+      "description": "Q63、Q64。不同系列拆分。同一次发布的同系列型号共用一条记录，可分批预售、开售。保留官方标题，生成名称采用「型号 New Release」或「系列 Series New Release」。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "name_source", "series", "products", "start", "end", "stages", "campaign_ids", "evidence_id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "name_source": {
+          "enum": ["official_title", "generated"]
+        },
+        "series": {
+          "anyOf": [
+            { "$ref": "#/$defs/text" },
+            { "type": "null" }
+          ]
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "name": { "$ref": "#/$defs/text" }
+            }
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "start": { "$ref": "#/$defs/releaseDate" },
+        "end": { "$ref": "#/$defs/releaseDate" },
+        "stages": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stage" },
+          "minItems": 1
+        },
+        "campaign_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "evidence_id": { "$ref": "#/$defs/id" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "products": { "minItems": 2 }
+            }
+          },
+          "then": {
+            "properties": {
+              "series": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name_source": { "const": "generated" }
+            },
+            "required": ["name_source"]
+          },
+          "then": {
+            "if": {
+              "properties": {
+                "products": { "minItems": 2 }
+              }
+            },
+            "then": {
+              "properties": {
+                "name": { "pattern": "^.+ Series New Release$" }
+              }
+            },
+            "else": {
+              "properties": {
+                "name": { "pattern": "^.+ New Release$" }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stages": {
+                "contains": {
+                  "properties": {
+                    "type": { "const": "early_bird" }
+                  },
+                  "required": ["type"]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "campaign_ids": { "minItems": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "stage": {
+      "description": "Q64、Q65、Q67。按 product_ids 标明适用型号，阶段允许重叠。只知开售日时 end.date 和 end.evidence_id 为 null，end.basis 为 unknown。早鸟阶段引用独立促销，不复制价格。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name", "start", "end", "product_ids"],
+      "properties": {
+        "type": {
+          "enum": ["teaser", "announcement", "pre_order", "official_launch", "early_bird"]
+        },
+        "name": {
+          "anyOf": [
+            { "$ref": "#/$defs/text" },
+            { "type": "null" }
+          ]
+        },
+        "start": { "$ref": "#/$defs/datePoint" },
+        "end": { "$ref": "#/$defs/datePoint" },
+        "product_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "campaign_id": { "$ref": "#/$defs/id" }
+      },
+      "if": {
+        "properties": {
+          "type": { "const": "early_bird" }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["campaign_id"]
+      }
+    },
+    "evidence": {
+      "description": "官网原文与观察时间。快照按原页面内容分类。没有存档链接时 snapshot_url 为 null，不用邮件补齐。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "url", "snapshot_url", "captured_at", "excerpt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": {
+          "enum": [
+            "campaign_terms",
+            "campaign_banner",
+            "homepage_banner",
+            "campaign_module",
+            "campaign_product_card",
+            "campaign_page",
+            "homepage",
+            "countdown",
+            "official_announcement",
+            "product_page",
+            "release_announcement",
+            "release_terms",
+            "release_banner",
+            "release_page"
+          ]
+        },
+        "url": { "$ref": "#/$defs/url" },
+        "snapshot_url": {
+          "anyOf": [
+            { "$ref": "#/$defs/url" },
+            { "type": "null" }
+          ]
+        },
+        "captured_at": { "type": "string", "format": "date-time", "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$" },
+        "excerpt": { "$ref": "#/$defs/text" }
+      }
+    },
+    "decision": {
+      "description": "Q51。仅记录冲突、推定、计算和特殊取舍。target_id 指向活动或新品，field 为字段路径。无冲突候选时 alternatives 为空数组。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_id", "field", "rule_ids", "selected_evidence_ids", "alternatives", "reason"],
+      "properties": {
+        "target_id": { "$ref": "#/$defs/id" },
+        "field": { "$ref": "#/$defs/text" },
+        "item_id": { "$ref": "#/$defs/id" },
+        "rule_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "selected_evidence_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "evidence_id"],
+            "properties": {
+              "value": {
+                "type": ["number", "string", "boolean", "null"]
+              },
+              "evidence_id": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        "reason": { "$ref": "#/$defs/text" }
+      }
+    },
+    "coverage": {
+      "description": "Q52。仅说明覆盖情况和缺证时段，不生成统计汇总。整段调研缺证时可省略 campaign_id。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "gaps"],
+      "properties": {
+        "status": {
+          "enum": ["complete", "partial", "unavailable"]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start", "end", "reason", "note"],
+            "properties": {
+              "campaign_id": { "$ref": "#/$defs/id" },
+              "start": { "$ref": "#/$defs/date" },
+              "end": { "$ref": "#/$defs/date" },
+              "reason": { "$ref": "#/$defs/text" },
+              "note": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    }
   }
 }

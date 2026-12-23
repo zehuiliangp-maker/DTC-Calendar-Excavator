@@ -1,7 +1,473 @@
 {
-  "metadata": {},
-  "campaigns": [],
-  "evidence": [],
-  "decisions": [],
-  "coverage": []
+  "metadata": {
+    "schema_version": "0.3.0-draft",
+    "rules_revision": "Q1-Q67-discussion",
+    "is_example": true,
+    "brand": "Example Power",
+    "market": "US",
+    "currency": "USD",
+    "timezone": "America/Los_Angeles",
+    "period": { "start": "2026-01-01", "end": "2026-01-31" }
+  },
+  "campaigns": [
+    {
+      "id": "C01",
+      "level": "L1",
+      "parent_id": null,
+      "name": "Winter Power Sale",
+      "name_source": "official_title",
+      "name_evidence_id": "E02",
+      "start": { "date": "2026-01-04", "basis": "explicit", "evidence_id": "E01" },
+      "end": { "date": "2026-01-23", "basis": "inferred", "evidence_id": "E06" },
+      "max_discount": {
+        "percent": { "value": 60, "evidence_id": "E03" },
+        "amount": { "value": 1200, "evidence_id": "E03" }
+      },
+      "layout_evidence_id": "E08",
+      "sections": [
+        {
+          "section_id": "S01",
+          "position": 1,
+          "type": "banner",
+          "name": "Winter Power Sale",
+          "screenshot": null,
+          "products": []
+        },
+        {
+          "section_id": "S02",
+          "position": 2,
+          "type": "product_list",
+          "name": "Flash Sale",
+          "products": [
+            { "item_id": "P01", "position": 1, "name": "Atlas 1000" }
+          ]
+        },
+        {
+          "section_id": "S03",
+          "position": 3,
+          "type": "product_list",
+          "name": "Best Sellers",
+          "products": [
+            { "item_id": "P01", "position": 1, "name": "Atlas 1000 Portable Power Station" },
+            { "item_id": "P03", "position": 2, "name": "Atlas 1500" },
+            { "item_id": "P02", "position": 3, "name": "Atlas 1000 + Solar Panel 200W" }
+          ]
+        },
+        {
+          "section_id": "S04",
+          "position": 4,
+          "type": "product_list",
+          "name": "Home Backup",
+          "products": [
+            { "item_id": "P02", "position": 1, "name": "Atlas 1000 + Solar Panel 200W" },
+            { "item_id": "P01", "position": 2, "name": "Atlas 1000" }
+          ]
+        },
+        {
+          "section_id": "S05",
+          "position": 5,
+          "type": "product_list",
+          "name": null,
+          "products": [
+            { "item_id": "P04", "position": 1, "name": "Solar Panel 200W" },
+            { "name": "Carrying Case" }
+          ]
+        }
+      ],
+      "offers": [
+        {
+          "item_id": "P01",
+          "section_id": "S04",
+          "product": "Atlas 1000",
+          "bundle_items": [],
+          "price_type": "regular_min",
+          "sale_price": 799,
+          "is_from": false,
+          "evidence_id": "E04"
+        },
+        {
+          "item_id": "P02",
+          "section_id": "S03",
+          "product": "Atlas 1000",
+          "bundle_items": ["Solar Panel 200W"],
+          "price_type": "regular_min",
+          "sale_price": 999,
+          "is_from": false,
+          "evidence_id": "E04"
+        },
+        {
+          "item_id": "P03",
+          "section_id": "S03",
+          "product": "Atlas 1500",
+          "bundle_items": [],
+          "price_type": "regular_min",
+          "sale_price": 1099,
+          "is_from": true,
+          "evidence_id": "E04"
+        },
+        {
+          "item_id": "P04",
+          "section_id": "S05",
+          "product": "Solar Panel 200W",
+          "bundle_items": [],
+          "price_type": "regular_min",
+          "sale_price": 199,
+          "is_from": false,
+          "evidence_id": "E04"
+        }
+      ],
+      "mechanics": [
+        { "type": "category_discount", "scope": "Accessories", "evidence_id": "E02" },
+        {
+          "type": "tiered_gift",
+          "tiers": [
+            { "op": "gte", "threshold": 1000, "reward": "Carrying Case" },
+            { "op": "gt", "threshold": 2500, "reward": "Solar Panel 200W" }
+          ],
+          "evidence_id": "E01",
+          "conditions": ["One gift per order. Only the highest qualifying tier applies."]
+        }
+      ],
+      "new_release_ids": []
+    },
+    {
+      "id": "C02",
+      "level": "L2",
+      "parent_id": "C01",
+      "type": "flash_sale",
+      "name": "48-Hour Flash Sale",
+      "name_source": "official_title",
+      "name_evidence_id": "E05",
+      "start": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E05" },
+      "end": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E05" },
+      "max_discount": null,
+      "sections": [],
+      "offers": [
+        {
+          "item_id": "P01",
+          "section_id": "S02",
+          "product": "Atlas 1000",
+          "bundle_items": [],
+          "price_type": "flash",
+          "sale_price": 699,
+          "is_from": false,
+          "evidence_id": "E05"
+        }
+      ],
+      "mechanics": [],
+      "new_release_ids": ["R01"]
+    },
+    {
+      "id": "C03",
+      "level": "L2",
+      "parent_id": "C01",
+      "type": "flash_sale",
+      "name": "Weekend Flash Sale",
+      "name_source": "official_title",
+      "name_evidence_id": "E09",
+      "start": { "date": "2026-01-10", "basis": "explicit", "evidence_id": "E09" },
+      "end": { "date": "2026-01-11", "basis": "explicit", "evidence_id": "E09" },
+      "max_discount": null,
+      "sections": [],
+      "offers": [
+        {
+          "item_id": "P01",
+          "section_id": "S02",
+          "product": "Atlas 1000",
+          "bundle_items": [],
+          "price_type": "flash",
+          "sale_price": 649,
+          "is_from": false,
+          "evidence_id": "E09"
+        }
+      ],
+      "mechanics": [],
+      "new_release_ids": []
+    }
+  ],
+  "new_releases": [
+    {
+      "id": "R01",
+      "name": "Atlas Series New Release",
+      "name_source": "generated",
+      "series": "Atlas",
+      "products": [
+        { "id": "P01", "name": "Atlas 1000" },
+        { "id": "P03", "name": "Atlas 1500" }
+      ],
+      "start": { "date": "2026-01-01", "basis": "calculated", "evidence_id": "E10" },
+      "end": { "date": "2026-01-08", "basis": "calculated", "evidence_id": "E05" },
+      "stages": [
+        {
+          "type": "teaser",
+          "name": "Coming Soon",
+          "start": { "date": "2026-01-01", "basis": "explicit", "evidence_id": "E10" },
+          "end": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E10" },
+          "product_ids": ["P01", "P03"]
+        },
+        {
+          "type": "announcement",
+          "name": "Product Reveal",
+          "start": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
+          "end": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
+          "product_ids": ["P01", "P03"]
+        },
+        {
+          "type": "pre_order",
+          "name": "Pre-order",
+          "start": { "date": "2026-01-03", "basis": "explicit", "evidence_id": "E11" },
+          "end": { "date": "2026-01-06", "basis": "explicit", "evidence_id": "E11" },
+          "product_ids": ["P01"]
+        },
+        {
+          "type": "pre_order",
+          "name": "Pre-order",
+          "start": { "date": "2026-01-03", "basis": "explicit", "evidence_id": "E11" },
+          "end": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E11" },
+          "product_ids": ["P03"]
+        },
+        {
+          "type": "official_launch",
+          "name": "Official Launch",
+          "start": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E11" },
+          "end": { "date": null, "basis": "unknown", "evidence_id": null },
+          "product_ids": ["P01"]
+        },
+        {
+          "type": "early_bird",
+          "name": "Atlas 1000 Early Bird Offer",
+          "start": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E05" },
+          "end": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E05" },
+          "product_ids": ["P01"],
+          "campaign_id": "C02"
+        },
+        {
+          "type": "official_launch",
+          "name": "Official Launch",
+          "start": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E11" },
+          "end": { "date": null, "basis": "unknown", "evidence_id": null },
+          "product_ids": ["P03"]
+        }
+      ],
+      "campaign_ids": ["C02"],
+      "evidence_id": "E07"
+    },
+    {
+      "id": "R02",
+      "name": "Breeze 500 New Release",
+      "name_source": "generated",
+      "series": "Breeze",
+      "products": [
+        { "id": "P05", "name": "Breeze 500" }
+      ],
+      "start": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E12" },
+      "end": { "date": "2026-01-10", "basis": "explicit", "evidence_id": "E12" },
+      "stages": [
+        {
+          "type": "announcement",
+          "name": "Product Reveal",
+          "start": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
+          "end": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
+          "product_ids": ["P05"]
+        },
+        {
+          "type": "pre_order",
+          "name": "Pre-order",
+          "start": { "date": "2026-01-03", "basis": "explicit", "evidence_id": "E12" },
+          "end": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E12" },
+          "product_ids": ["P05"]
+        },
+        {
+          "type": "official_launch",
+          "name": "Official Launch",
+          "start": { "date": "2026-01-09", "basis": "explicit", "evidence_id": "E12" },
+          "end": { "date": null, "basis": "unknown", "evidence_id": null },
+          "product_ids": ["P05"]
+        }
+      ],
+      "campaign_ids": [],
+      "evidence_id": "E07"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "type": "campaign_terms",
+      "url": "https://power.example/winter/terms",
+      "snapshot_url": "https://archive.example/20260104180000/power.example/winter/terms",
+      "captured_at": "2026-01-04T10:00:00-08:00",
+      "excerpt": "Winter Power Sale starts January 4, 2026. Gifts by order value — $1,000 or more earns a Carrying Case. Over $2,500 earns a Solar Panel 200W. One gift per order. Only the highest qualifying tier applies."
+    },
+    {
+      "id": "E02",
+      "type": "campaign_banner",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260104180000/power.example/winter",
+      "captured_at": "2026-01-04T10:00:00-08:00",
+      "excerpt": "Winter Power Sale | Up to 70% off. Special discounts on accessories."
+    },
+    {
+      "id": "E03",
+      "type": "homepage_banner",
+      "url": "https://power.example/",
+      "snapshot_url": "https://archive.example/20260104180000/power.example/",
+      "captured_at": "2026-01-04T10:00:00-08:00",
+      "excerpt": "Winter Power Sale | Up to 60% off. Save up to $1,200."
+    },
+    {
+      "id": "E04",
+      "type": "campaign_product_card",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260106180000/power.example/winter",
+      "captured_at": "2026-01-06T10:00:00-08:00",
+      "excerpt": "Best Sellers | Atlas 1500 from $1,099 | Atlas 1000 + Solar Panel 200W $999.\nHome Backup | Atlas 1000 $799.\nSolar Panel 200W $199 | Carrying Case."
+    },
+    {
+      "id": "E05",
+      "type": "campaign_module",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260107180000/power.example/winter",
+      "captured_at": "2026-01-07T10:00:00-08:00",
+      "excerpt": "Winter Power Sale | Flash Sale | 48-Hour Flash Sale | Atlas 1000 Early Bird Offer | January 7–8, 2026 | Atlas 1000 $699."
+    },
+    {
+      "id": "E06",
+      "type": "campaign_banner",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260123180000/power.example/winter",
+      "captured_at": "2026-01-23T10:00:00-08:00",
+      "excerpt": "Winter Power Sale is live. Shop deals now."
+    },
+    {
+      "id": "E07",
+      "type": "release_announcement",
+      "url": "https://power.example/news/january-product-reveal",
+      "snapshot_url": "https://archive.example/20260102180000/power.example/news/january-product-reveal",
+      "captured_at": "2026-01-02T10:00:00-08:00",
+      "excerpt": "Product Reveal | January 2, 2026 only. Introducing two new product lines together today: the Atlas series (Atlas 1000 and Atlas 1500) and the Breeze series (Breeze 500)."
+    },
+    {
+      "id": "E08",
+      "type": "campaign_page",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260107180000/power.example/winter",
+      "captured_at": "2026-01-07T10:00:00-08:00",
+      "excerpt": "Winter Power Sale | Flash Sale: Atlas 1000 | Best Sellers: Atlas 1000 Portable Power Station, Atlas 1500, Atlas 1000 + Solar Panel 200W | Home Backup: Atlas 1000 + Solar Panel 200W, Atlas 1000 | Solar Panel 200W, Carrying Case."
+    },
+    {
+      "id": "E09",
+      "type": "campaign_module",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260111180000/power.example/winter",
+      "captured_at": "2026-01-11T10:00:00-08:00",
+      "excerpt": "Winter Power Sale | Flash Sale | Weekend Flash Sale | January 10–11, 2026. Atlas 1000 $649."
+    },
+    {
+      "id": "E10",
+      "type": "release_banner",
+      "url": "https://power.example/launch/atlas",
+      "snapshot_url": "https://archive.example/20260101180000/power.example/launch/atlas",
+      "captured_at": "2026-01-01T10:00:00-08:00",
+      "excerpt": "Coming Soon | Atlas 1000 and Atlas 1500 | Preview available January 1–2, 2026."
+    },
+    {
+      "id": "E11",
+      "type": "release_terms",
+      "url": "https://power.example/launch/atlas/terms",
+      "snapshot_url": "https://archive.example/20260102180000/power.example/launch/atlas/terms",
+      "captured_at": "2026-01-02T10:00:00-08:00",
+      "excerpt": "Atlas series | January 2026. Pre-order: Atlas 1000, January 3–6. Atlas 1500, January 3–7. Official Launch: Atlas 1000 on January 7 and Atlas 1500 on January 8. Atlas 1000 Early Bird Offer: January 7–8, as part of the 48-Hour Flash Sale on the Winter Power Sale page."
+    },
+    {
+      "id": "E12",
+      "type": "release_terms",
+      "url": "https://power.example/launch/breeze-500/terms",
+      "snapshot_url": "https://archive.example/20260102180000/power.example/launch/breeze-500/terms",
+      "captured_at": "2026-01-02T10:00:00-08:00",
+      "excerpt": "Breeze 500 launch event period: January 2–10, 2026. Pre-order: January 3–8, 2026. Official Launch: Breeze 500 goes on sale January 9, 2026."
+    }
+  ],
+  "decisions": [
+    {
+      "target_id": "C01",
+      "field": "max_discount.percent.value",
+      "rule_ids": ["Q28"],
+      "selected_evidence_ids": ["E03"],
+      "alternatives": [
+        { "value": 70, "evidence_id": "E02" }
+      ],
+      "reason": "同场同期宣传冲突，按首页 Banner 采纳，活动页的数值仅作为冲突证据。"
+    },
+    {
+      "target_id": "C01",
+      "field": "end.date",
+      "rule_ids": ["Q19", "Q21"],
+      "selected_evidence_ids": ["E06"],
+      "alternatives": [],
+      "reason": "条款、横幅和可靠倒计时均未给出截止日。用最后一次确认优惠有效的快照日期推定结束日。"
+    },
+    {
+      "target_id": "C01",
+      "field": "layout_evidence_id",
+      "rule_ids": ["Q60"],
+      "selected_evidence_ids": ["E08"],
+      "alternatives": [],
+      "reason": "1 月 7 日的活动页快照最完整。所有 Section 和商品顺序均取自该快照，其他日期的快照只用于核实价格和活动信息。"
+    },
+    {
+      "target_id": "C01",
+      "field": "offers",
+      "item_id": "P01",
+      "rule_ids": ["Q36", "Q56", "Q57"],
+      "selected_evidence_ids": ["E04", "E05", "E08", "E09"],
+      "alternatives": [],
+      "reason": "Atlas 1000 单机在三个 Section 均有展示。Best Sellers 与 Home Backup 使用同一商品链接，非秒杀价只保留 Home Backup 的最低价。Flash Sale 的两轮价格分别记在 C02 和 C03。含太阳能板的套装单独记为 P02。"
+    },
+    {
+      "target_id": "R01",
+      "field": "products",
+      "rule_ids": ["Q63", "Q64"],
+      "selected_evidence_ids": ["E07", "E11"],
+      "alternatives": [],
+      "reason": "同一公告发布 Atlas 和 Breeze 两个系列，分别记为 R01 和 R02。Atlas 1000 与 Atlas 1500 属于同一系列、同一次发布，按型号分别记录预售和开售日期。"
+    },
+    {
+      "target_id": "R01",
+      "field": "start.date",
+      "rule_ids": ["Q66"],
+      "selected_evidence_ids": ["E10", "E11"],
+      "alternatives": [],
+      "reason": "新品活动页条款没有写明 Atlas 系列的整体开始日。取全部阶段中最早的开始日，即 1 月 1 日的预热开始日。"
+    },
+    {
+      "target_id": "R01",
+      "field": "end.date",
+      "rule_ids": ["Q65", "Q66"],
+      "selected_evidence_ids": ["E05", "E11"],
+      "alternatives": [],
+      "reason": "条款没有写明 Atlas 系列的整体结束日。两款新品的开售阶段均没有截止日，计算时跳过空值。已知阶段中最晚结束的是 1 月 8 日的早鸟优惠。"
+    },
+    {
+      "target_id": "R01",
+      "field": "campaign_ids",
+      "rule_ids": ["Q67"],
+      "selected_evidence_ids": ["E05", "E11"],
+      "alternatives": [],
+      "reason": "Atlas 1000 的早鸟优惠与 C02 是同一项限时优惠。新品阶段引用 C02，活动页价格只保存在 C02 的 offers 中。"
+    }
+  ],
+  "coverage": [
+    {
+      "status": "partial",
+      "gaps": [
+        {
+          "campaign_id": "C01",
+          "start": "2026-01-12",
+          "end": "2026-01-22",
+          "reason": "no_capture",
+          "note": "1 月 11 日和 23 日都能确认主活动有效。中间没有可用快照，无法确认优惠是否每天持续。"
+        }
+      ]
+    }
+  ]
 }

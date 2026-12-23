@@ -1,28 +1,34 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-23**　[活动识别](skills/marketing-calendar/references/campaign-rules.md) 与 [证据采纳](skills/marketing-calendar/references/decision-rules.md) 已记录 Q1–Q43。下一步设计 JSON Schema。采集、校验与报告生成尚未实现。
+**更新于 2026-12-23**　[结果规范](skills/marketing-calendar/schemas/result.schema.json)与[示例](examples/result.json)已覆盖 Q44–Q67，版本为 `0.3.0-draft`。示例使用虚构品牌和模拟证据。官网采集、仓库内的自动校验及报告生成尚未实现。
 
 ## 下次从这里继续
 
-**优先任务 03 · 设计 [结果数据规范](skills/marketing-calendar/schemas/result.schema.json)。** 先读活动识别、证据采纳和[判断案例](tests/decision-cases.md)，再讨论字段和约束。现有 Schema 仅为占位。
+**优先任务 04 · [官网历史快照](skills/marketing-calendar/references/wayback-guide.md)**　先明确快照筛选、回放和取证步骤。用同一品牌、同一市场的小样本，分别测试有效快照、没有存档、回放失败和页面内容缺失。
 
 - [x] Q1–Q16 规定活动场次、两条时间轴、主促内部 L2 与 L3 的划分。
 - [x] Q17–Q24 规定日期确认、推定、证据缺口和条款版本冲突的处理方式。
-- [x] Q25–Q43 规定官方英文名称、最高宣传折扣、活动页价格、玩法与门槛。共 61 个人工验收案例，F01–F22 覆盖本轮取舍。
-- [ ] 讨论 JSON 的字段、类型、必填项目、缺失值表示、证据关联与版本。先用正反样例约束结果，再实现采集和渲染。
+- [x] Q25–Q43 规定官方英文名称、最高宣传折扣、活动页价格、玩法与门槛。共 61 个人工验收案例，F01–F22 覆盖非日期字段。
+- [x] Q44–Q54 定义六组输出、两条时间轴、活动分层、证据、冲突候选、截图及日期依据。
+- [x] Q55–Q62 定义板块和商品顺序、最低非秒杀价、分轮秒杀价及起价标识。
+- [x] Q63–Q67 定义按系列划分的发布活动、分型号阶段、日期优先级和早鸟促销关联。
 
-**下一项验收标准**　能在同一份样例中区分主活动、秒杀、类别优惠和新品发布，正确表达普通最低页面价与秒杀价、折扣冲突、未知字段和证据缺口。检查不应采纳的数据没有进入结果。
+**下一项验收标准**　每条采纳的官网证据都能追溯到原始网址、快照、观察时间和原文。区分确实没有存档与回放失败，缺证时写入 `coverage`。不从邮件补录官网字段。
 
 ## 已确定的设计方向
 
 - 启动时通过三个问题明确品牌与市场、时间范围、调研深度。
 - 活动划分优先查官网活动条款，缺失时依次查官网 Banner、官网历史快照。保留可追溯的证据，不建 L4 营销触点。邮件可能含社群专属权益，不参与官网日历的划分或字段补充。
-- 只保留品牌官方英文活动名，冲突时优先活动页主 Banner，仅有口号时保留官方口号。同期宣传折扣冲突则优先首页 Banner 并保留冲突，全期只记采纳后的最高宣传折扣。类别优惠归 L3。
+- 促销只保留品牌官方英文活动名，冲突时优先活动页主 Banner，仅有口号时保留官方口号。同期宣传折扣冲突则优先首页 Banner 并保留冲突，全期只记采纳后的最高宣传折扣。类别优惠归 L3。
 - 只取官网活动页写明的价格。单机与套装分开，同一组合的非秒杀价取最低，秒杀价单列。不逐个 SKU 核价，不计算折后价或核查优惠叠加。
 - Campaign Timeline 允许活动重叠，按 L1 主活动、L2 子活动、L3 营销玩法整理。官网明确延期另立场次，未明确延期则按同场最新有效条款更新并保留旧版。
 - 结束日优先取条款、Banner 和可靠倒计时。仍缺结束日时用最后有效快照推定。两端都缺时展示首次到最后一次确认有效的推定区间，单独标注长间隔缺证，不因新活动上线截断旧活动。
-- New Release Timeline 独立记录新品发布和已知节点。配套促销也进入 Campaign Timeline，关联两条记录，各用自己的档期。
-- 用 `result.json` 向其他 Agent 交付数据。用同一份数据生成可离线浏览的单文件 `report.html`。
+- 每份 `result.json` 只含一个品牌和市场。顶层为 `metadata`、`campaigns`、`new_releases`、`evidence`、`decisions`、`coverage`。不附统计汇总。L1、L2 通过 `parent_id` 关联，L3 只进入 `mechanics`。
+- 百分比和金额分别保存最高宣传值。阶梯满赠在同一玩法下分档保存门槛、比较符和奖励。直接采纳的字段引用证据。冲突、推定、计算或特殊取舍写入 `decisions`，保留候选值与证据。
+- 从单份最完整的活动页快照提取 `sections`，保留所有商品及顺序。无标题或缺 Banner 截图填 `null`，无价商品只写名称。同一组合复用 `item_id`，在 `offers` 中引用实际价格所在板块。非秒杀仅记最低价，秒杀分轮记录，起价标记 `is_from`。不记录划线价和售罄状态。
+- Q63–Q64 补充 Q8。一次发布涉及不同系列时拆分，同系列型号分批开售仍记一场，按 `stages[].product_ids` 区分。保留官方标题，缺少标题时用型号或系列生成英文发布名。[判断案例](tests/decision-cases.md) N03、N05 按同系列理解，后续同步 Q8 的表述。
+- 新品整体起止逐端优先采用活动页条款，再取最早阶段开始日或最晚已知结束日。未知端的 `date` 与 `evidence_id` 均为 `null`，`basis` 为 `unknown`。仅知开售日时不补结束日。早鸟阶段通过 `campaign_id` 指向促销，两条时间轴双向关联，价格只在促销侧保存。
+- Schema 校验单条记录和字段组合。任务 05 需另查 ID 唯一性、引用目标、双向关联、时间先后及推算、板块顺序、价格去重。用同一份 JSON 生成可离线浏览的单文件 `report.html`。
 
 ## 开发清单
 
@@ -31,7 +37,7 @@
 | 00 | [仓库骨架](README.md) | 已完成 | 20 个初始文件已逐一核对，含目录占位文件 |
 | 01 | [活动识别](skills/marketing-calendar/references/campaign-rules.md) | 规则文档已完成 | Q1–Q16 均有对应判断案例，功能验证另计 |
 | 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 规则文档已完成 | Q17–Q43 均有对应判断案例，功能验证另计 |
-| 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | 已列出五组字段 | 定义类型、必填项和空值，能接受有效样例并拒绝错误样例 |
+| 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | 结构与示例已验证 | Draft 2020-12 约束字段类型、必填项和空值，接受有效示例并拒绝错误结构 |
 | 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 待实现 | 官网取证可追溯，区分未查到与访问失败。按 [Q43](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
 | 05 | [校验与渲染](skills/marketing-calendar/scripts/) | 待实现 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md) 与 [端到端测试](tests/) | 待集成 | 从需求确认跑到两份交付物，提供可复核的[示例](examples/)及测试结果 |
@@ -40,8 +46,6 @@
 
 | 关联任务 | 需要决定的事 |
 | --- | --- |
-| 03 | 哪些字段必须记录采纳理由？证据冲突时如何保留候选值？ |
-| 05 | 新品只有节点、没有明确发布周期时，如何显示？ |
 | 05–06 | 生成端能否依赖 Python？用户已给出信息时是否跳过相应提问？ |
 | 发布前 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
 
@@ -51,6 +55,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-23 | 用 Q44–Q67 更新[结果规范](skills/marketing-calendar/schemas/result.schema.json)与[示例](examples/result.json)，两条时间轴共用证据索引 | 本地 Test-Json 通过 12 个正例并拒绝 42 个反例。另对示例做了 241 项检查。仓库校验脚本仍待实现，未改 HTML | 04 · 官网历史快照取证 |
 | 2026-12-23 | 记录 Q25–Q43 的[字段采纳规则](skills/marketing-calendar/references/decision-rules.md)，同步官网取证范围，更新 S08，新增 F01–F22 | 核对 19 项决定及 22 个新增案例，共 61 例。仅更新文档，未运行功能测试 | 03 · JSON Schema |
 | 2026-12-23 | 将 Q17–Q24 写入[证据采纳规则](skills/marketing-calendar/references/decision-rules.md)，同步活动规则、C03 及 D01–D10 | 核对日期推定、缺证标记、版本与延期案例，共 39 个文档案例。未运行功能测试 | 02 · 非日期字段的采纳优先级 |
 | 2026-12-23 | 将 Q10–Q16 写入[活动识别规则](skills/marketing-calendar/references/campaign-rules.md)，增加 [S04–S12](tests/decision-cases.md) | 核对 9 个新增案例的层级和计数，保留原有 20 例。仅更新文档，未运行功能测试 | 02 · 证据采纳 |

@@ -1,0 +1,38 @@
+{
+  "market_root": "https://us.ecoflow.com/",
+  "timezone": "America/Los_Angeles",
+  "from": "2026-01-01",
+  "to": "2026-01-31",
+  "expected_homepage_links": [
+    {
+      "path": "/pages/power-solution-deals",
+      "homepage_snapshot": "https://web.archive.org/web/20260101215412/https://us.ecoflow.com/",
+      "landing_snapshot": "https://web.archive.org/web/20260102131204/https://us.ecoflow.com/pages/power-solution-deals"
+    },
+    {
+      "path": "/pages/new-year-sale-2026",
+      "homepage_snapshot": "https://web.archive.org/web/20260104130121/https://us.ecoflow.com/",
+      "landing_snapshot": "https://web.archive.org/web/20260104094134/https://us.ecoflow.com/pages/new-year-sale-2026"
+    },
+    {
+      "path": "/pages/installation-subsidy",
+      "homepage_snapshot": "https://web.archive.org/web/20260110182831/https://us.ecoflow.com/",
+      "landing_snapshot": "https://web.archive.org/web/20260119153136/https://us.ecoflow.com/pages/installation-subsidy"
+    },
+    {
+      "path": "/collections/power-bank",
+      "homepage_snapshot": "https://web.archive.org/web/20260112203003/https://us.ecoflow.com/",
+      "landing_snapshot": "https://web.archive.org/web/20260129000508/https://us.ecoflow.com/collections/power-bank"
+    },
+    {
+      "path": "/pages/home-backup-sale",
+      "homepage_snapshot": "https://web.archive.org/web/20260116201311/https://us.ecoflow.com/",
+      "landing_snapshot": "https://web.archive.org/web/20260117040636/https://us.ecoflow.com/pages/home-backup-sale"
+    },
+    {
+      "path": "/pages/ecocredits-monthly-madness",
+      "homepage_snapshot": "https://web.archive.org/web/20260129202433/https://us.ecoflow.com/",
+      "landing_snapshot": "https://web.archive.org/web/20260201193920/https://us.ecoflow.com/pages/ecocredits-monthly-madness"
+    }
+  ]
+}

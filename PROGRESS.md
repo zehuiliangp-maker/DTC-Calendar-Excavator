@@ -1,10 +1,10 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-23**　[Wayback 取证指南](skills/marketing-calendar/references/wayback-guide.md)已记录 Q68–Q79。[结果规范](skills/marketing-calendar/schemas/result.schema.json)与[示例](examples/result.json)已更新为 `0.4.0-draft`。示例使用虚构品牌和模拟证据。采集脚本、仓库内的自动校验及报告生成尚未实现。
+**更新于 2026-12-23**　[wayback.py](skills/marketing-calendar/scripts/wayback.py) 已实现 V0.1–V0.3。可查询索引、回放并发现候选页。见 [EcoFlow 美国站实测](tests/ecoflow-us-2026-01.md)。字段采集、日历生成、结果校验和报告生成尚待实现。[Schema](skills/marketing-calendar/schemas/result.schema.json) 与[示例](examples/result.json)仍为 `0.4.0-draft`。
 
 ## 下次从这里继续
 
-**优先任务 04 · 实现并验证 [Wayback 采集脚本](skills/marketing-calendar/scripts/wayback.py)**　先读[取证指南](skills/marketing-calendar/references/wayback-guide.md)。用同一品牌和市场的小样本测试索引分页、快照回放、活动页发现和缺口记录，再核对主布局与跨快照取价。
+**任务 04 · V0.4 页面证据提取**　先读[取证指南](skills/marketing-calendar/references/wayback-guide.md)与[实测记录](tests/ecoflow-us-2026-01.md)。从已核实的落地页回放开始，保留条款原文、Banner、板块和商品顺序。把已发现但未回放的 URL 留作补查，不以首页文案补商品价格。
 
 - [x] Q1–Q16 规定活动场次、两条时间轴、主促内部 L2 与 L3 的划分。
 - [x] Q17–Q24 规定日期确认、推定、证据缺口和条款版本冲突的处理方式。
@@ -14,11 +14,15 @@
 - [x] Q63–Q67 定义按系列划分的发布活动、分型号阶段、日期优先级和早鸟促销关联。
 - [x] Q68–Q73、Q75–Q76 明确检索窗口、调研深度、活动收录范围、异日资源及可见商品的取证口径。
 - [x] Q74、Q77–Q79 明确补充布局、跨快照取价、无价商品及消失板块的保留方式。
+- [x] Q80–Q85 确定轻量 Python 依赖、缓存、采集深度、错误处理、测试样本和 Agent 分工。V0.1–V0.3 已完成首轮实测。
+- [ ] V0.4 提取字段证据。V0.5 联调 Agent 与 Schema。任务 04 在完整取证验收前保持进行中。
 
-**下一项验收标准**　能追溯原网址、实际快照、归档时间及原文，区分无存档、查询失败、回放失败和内容缺失。用异日 Banner、已结束条款页及补充商品核对取证结果。脚本未通过真实样本验证前，任务 04 保持未完成。
+**下一项验收标准**　从实际回放追溯原网址、归档时间和原文。核对主促与券有效期、已结束条款、异日 Banner、跨版本商品布局、秒杀和非秒杀价格。检查不可恢复的页面是否留下明确缺口。
 
 ## 已确定的设计方向
 
+- Q80、Q81、Q84 允许轻量 Python 依赖。原始页面和索引缓存放到本地 `runs/`，仓库只收精简样本、快照网址、预期、测试代码及实测记录。
+- Q82、Q83、Q85 常规模式默认检查每日首尾和变化版本，深度模式检查全部相关版本。保留已取得的证据和缺口。Python 负责采集，Agent 按规则判定活动并生成最终 JSON。
 - 启动时通过三个问题明确品牌与市场、时间范围、调研深度。
 - 活动划分优先查官网活动条款，缺失时依次查官网 Banner、官网历史快照。保留可追溯的证据，不建 L4 营销触点。邮件可能含社群专属权益，不参与官网日历的划分或字段补充。
 - 按市场当地日期在调研期前后各扩 7 天，跨界活动继续定向查证。按深度筛选快照，深度调研读取相关页面的全部不同版本。收录可核实的独立官网活动和公开注册会员活动，排除员工、达人及私域社群专属活动。
@@ -42,7 +46,7 @@
 | 01 | [活动识别](skills/marketing-calendar/references/campaign-rules.md) | 规则文档已完成 | Q1–Q16 均有对应判断案例，功能验证另计 |
 | 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 规则文档已完成 | Q17–Q43 均有对应判断案例，功能验证另计 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | `0.4.0-draft` 已验证 | Draft 2020-12 约束字段类型、必填项和空值，接受有效示例并拒绝错误结构 |
-| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 指南已完成，采集待实现 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按 [Q43](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
+| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 进行中，V0.1–V0.3 已实测 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按 [Q43](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
 | 05 | [校验与渲染](skills/marketing-calendar/scripts/) | 待实现 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md) 与 [端到端测试](tests/) | 待集成 | 从需求确认跑到两份交付物，提供可复核的[示例](examples/)及测试结果 |
 
@@ -50,7 +54,7 @@
 
 | 关联任务 | 需要决定的事 |
 | --- | --- |
-| 05–06 | 生成端能否依赖 Python？用户已给出信息时是否跳过相应提问？ |
+| 05–06 | Q80 已确认采集脚本可使用 Python。报告生成端能否依赖 Python？用户已给出信息时是否跳过相应提问？ |
 | 发布前 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
 
 ## 工作记录
@@ -59,6 +63,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-23 | 按 Q80–Q85 实现 [wayback.py](skills/marketing-calendar/scripts/wayback.py) V0.1–V0.3，加入依赖、命令、精简样本和[实测记录](tests/ecoflow-us-2026-01.md) | 19 项离线测试通过。EcoFlow 美国站 1 月 125 条有效首页回放覆盖 26 天。10 个候选页，6 个对照全命中。目录与站点地图仍有缺口，未改 HTML | 04 · V0.4 取证并复查目录缺口 |
 | 2026-12-23 | 将 Q68–Q79 写入[取证指南](skills/marketing-calendar/references/wayback-guide.md)，更新 Schema 和[示例](examples/result.json)，增加可选补充布局 | 本地 Test-Json 通过 17 个正例并拒绝 54 个反例。示例另通过 340 项检查，8 个错误变体均检出。未实测官网采集，未改 HTML | 04 · 实现并验证 wayback.py |
 | 2026-12-23 | 用 Q44–Q67 更新[结果规范](skills/marketing-calendar/schemas/result.schema.json)与[示例](examples/result.json)，两条时间轴共用证据索引 | 本地 Test-Json 通过 12 个正例并拒绝 42 个反例。另对示例做了 241 项检查。仓库校验脚本仍待实现，未改 HTML | 04 · 官网历史快照取证 |
 | 2026-12-23 | 记录 Q25–Q43 的[字段采纳规则](skills/marketing-calendar/references/decision-rules.md)，同步官网取证范围，更新 S08，新增 F01–F22 | 核对 19 项决定及 22 个新增案例，共 61 例。仅更新文档，未运行功能测试 | 03 · JSON Schema |

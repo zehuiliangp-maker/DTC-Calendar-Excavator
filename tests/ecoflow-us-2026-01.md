@@ -1,5 +1,7 @@
 # EcoFlow 美国站 2026 年 1 月 · Wayback V0.3 实测
 
+本页保留 [V0.3 历史实现及运行方法](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/10486e7e41bd4957f93c185e8f2dad0774b74819/tests/ecoflow-us-2026-01.md) 的测试结果，供后续调研对照。当前 Skill 按[取证指南](../skills/marketing-calendar/references/wayback-guide.md)执行。
+
 2026-12-23 执行。发现阶段只给 `https://us.ecoflow.com/`、市场时区和日期，未输入任何活动网址。报告统计不同页面地址，去除追踪参数，保留影响页面内容的查询参数。页面被链接的日期不代表优惠生效日期。
 
 ## 实测结果
@@ -13,7 +15,7 @@
 
 ## 六个独立对照页
 
-采集结束后运行 [check_ecoflow.py](check_ecoflow.py)，读取[对照样本](fixtures/ecoflow-us-2026-01.json)。每个对照地址都要求在美国当地 1 月的首页回放中找到。只在目录索引、相邻月份或关联页出现的地址不算命中。下表链接来自人工核对过的历史页面，采集器可命中同一网址的其他时间版本。日期备注仅供核对，脚本尚未判定活动档期。
+当时在采集结束后比对了[对照样本](fixtures/ecoflow-us-2026-01.json)。每个对照地址都要求在美国当地 1 月的首页回放中找到。只在目录索引、相邻月份或关联页出现的地址不算命中。下表链接来自人工核对过的历史页面，采集器可命中同一网址的其他时间版本。日期备注仅供核对，脚本尚未判定活动档期。
 
 | 页面及落地页回放 | 对照首页 | 目标路径 | 人工核对 |
 | --- | --- | --- | --- |
@@ -35,15 +37,6 @@
 
 ## 如何复核
 
-在仓库根目录执行。实测先按深度模式缓存索引、回放及候选页，复用缓存补查失败请求。补查使用 6 秒超时、单轮不再重试，独立查询最多 10 个候选地址。日常运行可使用 [README](../README.md) 中的默认重试设置。
-
-```sh
-python -m pip install -r skills/marketing-calendar/scripts/requirements.txt
-python skills/marketing-calendar/scripts/wayback.py discover --url https://us.ecoflow.com/ --from 2026-01-01 --to 2026-01-31 --timezone America/Los_Angeles --out runs/ecoflow-us-2026-01 --depth deep --follow 10 --nearby
-python tests/check_ecoflow.py runs/ecoflow-us-2026-01
-python -m unittest discover -s tests
-```
-
-- 核对 `coverage.json` 的原调研期和扩展窗口。打开 `discovered-pages.json` 中的 `sources.homepage.period_example` 检查实际命中。用 `links.jsonl` 复查同一页面上其他入口及文本。
-- 对照脚本只验收六个已知网址，额外命中不自动当作误报。网络情况和索引可能变化。已有完整或部分缓存时可给采集命令加 `--offline` 复算，未保存的响应会标记为 `cache_miss`。离线重跑会覆盖该目录下的汇总，需保留原始网络错误时先另存汇总。
-- [取证指南](../skills/marketing-calendar/references/wayback-guide.md) 中的活动分层、受众、条款、价格与跨版本布局需在后续阶段验证。未采集邮件，未使用模拟的日历 JSON。
+1. 仅提供 EcoFlow 美国站首页、2026 年 1 月和市场时区 `America/Los_Angeles`。先独立记录找到的候选页及其首页快照，再查看对照样本。
+2. 逐条核对上表中的目标路径及来源日期。报告已命中、未命中和额外发现的页面。将无法回放或无法查询的区间单独列出。
+3. 这六个页面用于检查发现能力。另按活动规则核实条款、时间、受众和商品信息。历史快照可用性可能变化。

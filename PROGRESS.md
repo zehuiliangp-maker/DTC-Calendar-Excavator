@@ -4,6 +4,8 @@
 
 ## 下次从这里继续
 
+**P05–P06 · 跨月时间轴待确认。** 下载[独立 HTML 示意](prototypes/campaign-timeline/index.html)后在浏览器打开。六场活动及日期取自用户截图，调研期设为 2026 年 1 月 1 日至 2 月 5 日。先确认切月、拖动和灰色区域，再同步修改正式模板与 `render.py`。示意页仅展示 Campaign Timeline，点击活动可对照活动原始日期与调研期内的日期。
+
 **P08 · 补测真实邮件和新品。** [EcoFlow 首测](tests/ecoflow-us-2026-01-p08.md)独立命中 6/6 个已知页面，官网仍为部分覆盖。7 场主促、6 场子促销、40 项玩法、288 条报价。原警告保留两组轮次未明的报价及一组待确认代际的商品。未确认新品阶段，Milled 档案受限，发送量未知。取得可用档案后从 07–08 继续，再重做 09–12。另用含新品的真实样本核对发布阶段，随后开展 Jackery、BLUETTI 和跨行业测试。
 
 **复现报告**　在仓库根目录按 [README](README.md) 配置校验依赖。先运行 `python3 skills/marketing-calendar/scripts/validate.py examples/result.json --depth standard`，按[验收指南](skills/marketing-calendar/references/delivery-guide.md)复核来源及警告，再运行 `python3 skills/marketing-calendar/scripts/render.py examples/result.json`。使用 `python3 -m unittest discover -s tests -p 'test_*.py'` 复核。仅渲染时只用标准库。
@@ -37,7 +39,7 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 | P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已核对文档案例，真实邮件待验 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
 | P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 邮件结构已完成，已在 `0.6.0-draft` 回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。EcoFlow 样本通过结构核对。邮件非空时的检查见历史校验案例，真实邮件待验。 |
 | P04 | [跨记录校验](skills/marketing-calendar/references/validation-rules.md)及[校验脚本](skills/marketing-calendar/scripts/validate.py) | 确定性规则已自动化 | 完整 Schema、ID、证据引用、时间、层级、商品、邮件和覆盖检查，人工复核原文和语义。V01–V35 按预期通过、警告或拦截 |
-| P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 已定稿 | 双时间轴与右侧卡片、品牌标识、页脚和商品链接符合展示要求，缺口与取舍留在 JSON 中 |
+| P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 已定稿，另有[跨月示意](prototypes/campaign-timeline/index.html)待确认 | 双时间轴与右侧卡片、品牌标识、页脚和商品链接符合展示要求，缺口与取舍留在 JSON 中 |
 | P06 | [render.py](skills/marketing-calendar/scripts/render.py) 与[测试](tests/test_render.py) | 已完成 | 同一份已验收的 JSON 生成离线报告，重复渲染结果一致 |
 | P07 | [SKILL.md](skills/marketing-calendar/SKILL.md) 与执行指南 | 已整合 | 新调研、断点恢复和已有 JSON 三种入口，12 阶段调度、缓存、工具选择、故障恢复、校验和交付 |
 | P08 | [真实数据端到端测试](tests/ecoflow-us-2026-01-p08.md) | 首轮官网、JSON、HTML 和 ZIP 已验收 | 待补真实邮件和新品，完成第二、三轮。记录准确率、覆盖、上下文消耗、执行时间及两份交付物质量 |
@@ -110,6 +112,7 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 
 | 关联步骤 | 需确认的内容 |
 | --- | --- |
+| P05–P06 · 跨月时间轴 | 示意按起止月份不同显示月份选择器，允许拖动停在两个月之间。2 月 6–28 日整列置灰，活动条止于 5 日，文字保留完整档期。待用户确认后再接入正式报告。 |
 | P07 · 历史依据 | 已查仓库中的历史进度及相关提交，Q86–Q94 仅见范围引用。取得原始决定后再核对适用性，不据此补写规则。 |
 | P09 · 发布 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
 
@@ -119,6 +122,7 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-24 | P05–P06 · 按截图制作[跨月时间轴示意](prototypes/campaign-timeline/index.html)，正式模板、渲染脚本与实测样本未改动 | Chromium 核对 20 种宽度下的标签、拖动与点击区分、触控滑动、键盘切月、23 列灰色日期与跨月活动边界。14 项现有渲染测试通过 | 等用户确认示意，再修改正式模板与渲染器并补充回归测试 |
 | 2026-12-24 | P05–P07 · Q319–Q320。将 12 阶段指南、确定性校验、正式模板与渲染器整合。用 [EcoFlow 实测 JSON](examples/result.json) 核对 18 个历史布局，补入 368 个官网链接并生成[报告](examples/report.html) | 43 项离线测试及 V01–V35 符合预期。实测数据自动检查 0 错误、2 个 Q209 警告，人工保留 Q179 警告。桌面、手机核对 317 行报价和链接，ZIP 解压一致。未补采受限邮件或虚构新品 | P08 补验真实邮件、新品，再验证其他品牌与行业 |
 | 2026-12-24 | Q318 选 B。将 [EcoFlow 实测数据](examples/result.json) 设为唯一报告样本，更新取证和验收示例，历史案例固定到原提交 | 与已验收 JSON 一致，结构与引用复核通过，保留 Q179、Q209 共 3 项警告。未加入模拟新品或邮件，未改脚本或模板 | Q319 讨论报告首屏，真实新品及邮件待补验 |
 | 2026-12-24 | P08 · Q317 选 A。[EcoFlow 美国站 2026 年 1 月首测](tests/ecoflow-us-2026-01-p08.md)独立命中 6/6，核对 381 条证据、288 条报价。仅新增测试记录并更新进度 | JSON 校验 0 错误、3 警告，部分 ZIP 试解压一致。未确认新品发布。Milled 要求注册，邮件数量和关联准确率未知。未生成 HTML | Q318 确认邮件补测与模板设计的先后 |

@@ -1,6 +1,8 @@
 # 跨记录校验人工验收案例
 
-每行从一份全新的 [0.6.0-draft 虚构示例](../examples/result.json) 开始。先用 [Schema](../skills/marketing-calendar/schemas/result.schema.json) 检查结构，再按[跨记录规则](../skills/marketing-calendar/references/validation-rules.md)检查语义。日期简写均指 2026 年洛杉矶当地日期。模拟官网变更时，同步调整对应虚构证据中的内容，保持未提及的条件不变。
+V01–V35 使用当时的虚构编号。复现时，每行从[历史输入文件的独立副本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/03fc27e952eca47c2d98fe5d2ad7ee0b11abbdce/examples/result.json)开始。当前的 [EcoFlow 实测样本](../examples/result.json)使用另一套编号，验收结果见[首测记录](ecoflow-us-2026-01-p08.md)。
+
+先用 [Schema](../skills/marketing-calendar/schemas/result.schema.json) 检查结构，再按[跨记录规则](../skills/marketing-calendar/references/validation-rules.md)检查语义。日期简写均指 2026 年洛杉矶当地日期。模拟官网变更时，同步调整对应虚构证据中的内容，保持未提及的条件不变。
 
 预期列说明该行要核对的结果。Error 阻止交付，Warning 提醒复核，跳过只针对证据不足的比较。记录问题所在的 ID、字段、规则编号及实际与预期的差异，校验前后对照输入，确认没有自动改写。
 

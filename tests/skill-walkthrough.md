@@ -7,7 +7,7 @@
 | 范围 | 核对结果 |
 | --- | --- |
 | Q1–Q43 | [场次和阶段](../skills/marketing-calendar/references/campaign-rules.md)与[证据采纳](../skills/marketing-calendar/references/decision-rules.md)分别维护，Q43、Q126 均禁止邮件补写官网字段 |
-| Q44–Q79 | 对照[结果规范](../skills/marketing-calendar/schemas/result.schema.json)、[虚构样例](../examples/result.json)及[官网取证](../skills/marketing-calendar/references/wayback-guide.md)。Q52 的官网缺口由 `coverage.wayback` 承载。Q59、Q61 在既有规范中按 Q55–Q62 成组说明，未推定单题原文 |
+| Q44–Q79 | 对照[结果规范](../skills/marketing-calendar/schemas/result.schema.json)、[本轮演练使用的历史输入](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/03fc27e952eca47c2d98fe5d2ad7ee0b11abbdce/examples/result.json)及[官网取证](../skills/marketing-calendar/references/wayback-guide.md)。Q52 的官网缺口由 `coverage.wayback` 承载。Q59、Q61 在既有规范中按 Q55–Q62 成组说明，未推定单题原文 |
 | Q80–Q94 | Q80–Q85 的有效方法已转入[工具策略](../skills/marketing-calendar/references/tool-strategy.md)。Q86–Q94 仅见开发计划中的范围引用，缺逐项依据。本段无法宣称全部核实 |
 | Q95–Q225 | [邮件](../skills/marketing-calendar/references/milled-guide.md)与[跨记录校验](../skills/marketing-calendar/references/validation-rules.md)对齐。Q152 覆盖 Q116，不生成摘要。已澄清邮件数据写入 JSON 与整体双文件交付的区别，共享访问重试额度 |
 | Q226–Q316 | 91 个编号均能在四份执行指南和[变更记录](../skills/marketing-calendar/references/changelog.md)定位。核对入口版本、分阶段必读文档、相对链接、状态枚举、依赖条件及五段工作 JSON，不改变正式 Schema |
@@ -30,4 +30,4 @@
 | S09 部分任务失败 | 假设报告生成和传输能力就绪，9 项中 7 项通过、2 项失败 | 按任务给出 7 组 JSON、HTML 和 ZIP 入口。9 项总览均有状态，失败项保留恢复点，未知数量不填零，不泄露内部资料 |
 | S10 报告不可用 | 假设 JSON 校验无错误或警告且已交付，模板仍占位，暂无其他可执行工作 | `task_status=blocked`、`validation_status=passed`、`delivery_status=partial`。说明缺 HTML 与完整包。后续确认同一已验收版本，补做 11、12，检查离线可读、相对路径、内容一致、试解压和交付入口后才可结案 |
 
-**结论**　10 项模拟的判定符合已确认规则。号码追溯缺口独立保留。真实数据的命中率、邮件关联准确率、时间与上下文开销，以及实际离线报告可用性仍待后续验收。
+**结论**　10 项模拟的判定符合已确认规则。号码追溯缺口独立保留。后续真实数据的命中、耗时和未验收范围见 [EcoFlow 首测记录](ecoflow-us-2026-01-p08.md)。

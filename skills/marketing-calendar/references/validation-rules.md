@@ -1,6 +1,6 @@
 # 营销日历跨记录校验指南
 
-适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[完整示例](../../../examples/result.json)和[校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)、[官网取证](wayback-guide.md)和[邮件采集](milled-guide.md)规则核实。
+适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[EcoFlow 实测样本](../../../examples/result.json)和[历史校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)、[官网取证](wayback-guide.md)和[邮件采集](milled-guide.md)规则核实。
 
 ## 如何判定
 
@@ -23,7 +23,7 @@
 | Q180、Q182 | `new_releases[].products[].id` 在全部新品发布中唯一。阶段的每个 `product_ids[]` 必须出现在本次发布的产品列表中 |
 | Q211 | L1 的 `parent_id` 为 `null`。L2 直接引用一个存在的 L1。延期的 `extension_of` 只能由 L1 指向已确认的另一场 L1。拒绝自引、断链和循环。不因时间重叠就建立父子或延期关系 |
 
-板块、发布型号、销售组合分别核对。示例中型号 `P01` 与商品 `P01` 字面相同也不代表自动关联。主记录的唯一性不要求强制更换活动、新品或证据的编号前缀。
+板块、发布型号、销售组合分别核对。即使型号和商品都使用 `P01`，也要分别核实引用。主记录的唯一性不要求强制更换活动、新品或证据的编号前缀。
 
 ## 2. 新品、促销与阶段
 
@@ -95,4 +95,4 @@
 
 `0.6.0-draft` 只接受新版结构。迁移旧结果时先查来源，再把 L3 原有的独立日期成对移入 `periods`，不要保留玩法顶层的 `start`、`end`。无独立日期写空数组，已知日期但用途不明用 `unknown`。只有一端有值时按 Q196 补齐未知端。为所有秒杀报价补齐轮次字段，缺证用 `null`。将 `metadata.schema_version` 更新为 `0.6.0-draft`，按实际使用的规则更新 `rules_revision`，再从结构到跨记录完整复核。
 
-[示例中的 1 月 8 日](../../../examples/result.json)可以用来检验价格规则。C01 每日轮换的 P03 在 F01 为 999 美元，F02 为 949 美元，两个价格可以并存。若把 F02 改成 F01，就会触发 Q209。JSON 结构仍合法，跨记录校验必须阻止通过。
+[EcoFlow 实测样本](../../../examples/result.json)的 C04 中，P004 有 1,699 和 1,599 美元两条报价，P071 有 4,099 和 3,999 美元两条报价。原文无法确认轮次，四条报价的 `round_id` 都是 `null`。按 Q209 分别报告两项 Warning，保留原价与依据。若有证据确认同轮同条件异价且冲突仍未解决，应判 Error 并暂停交付。

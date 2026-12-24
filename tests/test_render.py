@@ -2,6 +2,7 @@
 
 from base64 import b64encode
 from collections import Counter
+from contextlib import contextmanager
 import importlib.util
 import json
 from pathlib import Path
@@ -21,6 +22,10 @@ REPORT = ROOT / "examples/report.html"
 spec = importlib.util.spec_from_file_location("render", SCRIPT)
 render = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(render)
+browser_test = unittest.skipUnless(
+    importlib.util.find_spec("playwright") and shutil.which("chromium"),
+    "optional browser check requires Playwright and Chromium",
+)
 
 
 def embedded_result(html):
@@ -110,11 +115,145 @@ class RenderTests(unittest.TestCase):
         for previous in ("All emails", "Related emails", "data.emails", "mail-switch"):
             self.assertNotIn(previous, self.template)
 
-    @unittest.skipUnless(importlib.util.find_spec("playwright") and shutil.which("chromium"),
-                         "optional browser check requires Playwright and Chromium")
-    def test_milled_links_use_market_and_full_record_dates_offline(self):
+    @contextmanager
+    def offline_page(self, width=1280):
         from playwright.sync_api import sync_playwright
 
+        with sync_playwright() as runner:
+            browser = runner.chromium.launch(executable_path=shutil.which("chromium"))
+            page = browser.new_page(reduced_motion="reduce", offline=True,
+                                    viewport={"width": width, "height": 800})
+            page.set_default_timeout(4000)
+            requests, errors = [], []
+            page.on("request", lambda request: requests.append(request.url))
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.set_content(render.render_html(json.dumps(self.data), self.template))
+            yield page
+            browser.close()
+            self.assertFalse(errors)
+            self.assertFalse(requests)
+
+    def card_fixture(self, version="0.7.0-draft"):
+        campaign = dict(id="C1", name="January", level="L1", start={"date": "2026-01-01"},
+                        end={"date": "2026-01-31"}, mechanics=[], sections=[], offers=[])
+        self.data = dict(
+            metadata=dict(schema_version=version, brand="Sample", market="US", currency="USD",
+                          timezone="America/New_York", period=dict(start="2026-01-01", end="2026-01-31")),
+            campaigns=[campaign], new_releases=[], emails=[], decisions=[], evidence=[],
+            coverage=dict(wayback={}, milled={}),
+        )
+        return campaign
+
+    @browser_test
+    def test_grouped_benefits_and_separate_coupon_terms(self):
+        campaign = self.card_fixture()
+
+        def period(label, end):
+            return dict(period_type="redemption", label=label, start={"date": None}, end={"date": end})
+
+        def benefit(group, title, **fields):
+            return dict(group=group, title=title, type="coupon", evidence_ids=["E1"],
+                        conditions=["One per order."], **fields)
+
+        campaign["mechanics"] = [
+            benefit("services", "Free shipping", periods=[]),
+            benefit("membership", "8% off for members", periods=[]),
+            benefit("referral_subscription", "Referral code", periods=[]),
+            benefit("membership", "A second member offer", periods=[]),
+            benefit("highlights", "Win <rewards> & more", reward="Two prize types.",
+                    eligibility="Adults only.", scope="Select items.", action="Sign in.",
+                    periods=[period("Vouchers", "2026-02-28"), period("Gift cards", "2027-01-01")]),
+            benefit("purchase", "Save $10", periods=[]),
+        ]
+        campaign["coupon_terms"] = dict(conditions=["Cannot be combined."], evidence_ids=["E2"],
+                                        periods=[period("Codes", "2026-01-31")])
+        with self.offline_page(width=320) as page:
+            page.locator(".campaign").click()
+            self.assertEqual(page.locator(".benefits h4").all_text_contents(), [
+                "Campaign Highlights", "Purchase Benefits", "Member Benefits",
+                "Referral & Subscription", "Service Benefits",
+            ])
+            items = page.locator(".benefits .mechanic")
+            self.assertEqual(items.locator("summary").all_text_contents(), [
+                "Win <rewards> & more", "Save $10", "8% off for members", "A second member offer",
+                "Referral code", "Free shipping",
+            ])
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
+            items.first.locator("summary").click()
+            self.assertEqual(items.first.locator("p").all_text_contents(), [
+                "Two prize types.", "Eligibility Adults only.", "Applies to Select items.",
+                "How it works Sign in.", "Vouchers · Redeem Until Feb 28",
+                "Gift cards · Redeem Until Jan 1, 2027", "One per order.",
+            ])
+            coupon = page.locator("#record > .coupon-terms")
+            self.assertEqual(coupon.locator("summary").inner_text(), "Coupon Terms")
+            coupon.locator("summary").click()
+            self.assertEqual(coupon.locator("p").all_text_contents(),
+                             ["Codes · Redeem Until Jan 31", "Cannot be combined."])
+            self.assertTrue(page.locator("#record").evaluate("r => r.scrollWidth <= r.clientWidth"))
+            page.locator("#close").click()
+            page.locator(".campaign").click()
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
+
+    @browser_test
+    def test_bulk_prices_use_owner_or_parent_cards_and_stay_separate(self):
+        campaign = self.card_fixture()
+        self.data["evidence"] = [dict(id="E1", snapshot_url="https://example.org/archive")]
+        campaign["sections"] = [dict(name="Main", section_id="S1", products=[
+            dict(name="Main product", item_id="P1", url="https://example.org/product"),
+        ])]
+        campaign["supplemental_layouts"] = [dict(sections=[
+            dict(name="More", section_id="S2", products=[dict(name="Supplement", item_id="P2")]),
+        ])]
+        campaign["offers"] = [dict(item_id="P1", section_id="S1", product="Main product",
+                                   bundle_items=[], price_type="regular_min", sale_price=20,
+                                   is_from=False, evidence_id="E1")]
+        campaign["bulk_prices"] = [dict(item_id="P1", price=15, evidence_ids=["E1"])]
+        campaign["coupon_terms"] = dict(conditions=["Limited stock."], evidence_ids=["E1"], periods=[])
+        child = dict(campaign, id="C2", name="Child", parent_id="C1", level="L2", offers=[], sections=[],
+                     supplemental_layouts=[dict(sections=[dict(name="Local", section_id="S3", products=[
+                         dict(name="Local product", item_id="P1")])])],
+                     bulk_prices=[dict(item_id="P1", price=14.5, evidence_ids=["E1"]),
+                                  dict(item_id="P2", price=25, evidence_ids=["E1"])],
+                     mechanics=[dict(type="shipping", title="Free shipping", group="services",
+                                     reward="Standard shipping.", periods=[], evidence_ids=["E1"])])
+        self.data["campaigns"].append(child)
+        with self.offline_page() as page:
+            page.locator(".campaign").click()
+            self.assertEqual(page.locator(".benefits, .benefit-heading").count(), 0)
+            self.assertEqual(page.locator(".subcampaigns .mechanic summary").inner_text(), "Free shipping")
+            self.assertEqual(page.locator(".subcampaigns .coupon-terms").count(), 1)
+            self.assertEqual(page.locator("#record > .coupon-terms").count(), 1)
+            self.assertEqual(page.locator(".products .bulk-prices[open]").count(), 0)
+            page.get_by_role("button", name="Expand all").click()
+            rows = page.locator(".products .bulk-price")
+            self.assertEqual(rows.all_text_contents(), [
+                "Main product from $15", "Local product from $14.5", "Supplement from $25",
+            ])
+            self.assertEqual(rows.first.get_attribute("href"), "https://example.org/product")
+            self.assertEqual(rows.last.get_attribute("href"), "https://example.org/archive")
+            self.assertEqual(page.locator(".products .offer").all_text_contents(), ["Main product $20"])
+            self.assertEqual(page.locator(".bulk-prices[open]").count(), 2)
+            page.get_by_role("button", name="Collapse all").click()
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
+
+    @browser_test
+    def test_legacy_benefits_retain_titles_and_order(self):
+        campaign = self.card_fixture("0.6.0-draft")
+        campaign["mechanics"] = [
+            dict(type="price_match", evidence_id="E1", reward="Price adjustment.", periods=[]),
+            dict(type="coupon", evidence_id="E2", scope="Spring coupon", reward="Save $15.", periods=[]),
+        ]
+        with self.offline_page() as page:
+            page.locator(".campaign").click()
+            self.assertEqual(page.locator(".mechanic summary").all_text_contents(),
+                             ["Price match", "Spring coupon"])
+            self.assertEqual(page.locator(".benefit-heading, .coupon-terms, .bulk-prices").count(), 0)
+            self.assertEqual(page.locator(".mechanic p").all_text_contents(),
+                             ["Price adjustment.", "Save $15."])
+
+    @browser_test
+    def test_milled_links_use_market_and_full_record_dates_offline(self):
         brand = "A&B + Café #1"
         self.data["metadata"].update(brand=brand, market="Germany")
         self.data["coverage"]["milled"] = {"status": "not_run", "gaps": []}
@@ -128,13 +267,7 @@ class RenderTests(unittest.TestCase):
             dict(id="R3", name="Undated", start={"date": None}, end={"date": None},
                  stages=[], products=[]),
         ]
-        with sync_playwright() as runner:
-            browser = runner.chromium.launch(executable_path=shutil.which("chromium"))
-            page = browser.new_page(reduced_motion="reduce", offline=True)
-            page.set_default_timeout(4000)
-            requests = []
-            page.on("request", lambda request: requests.append(request.url))
-            page.set_content(render.render_html(json.dumps(self.data), self.template))
+        with self.offline_page() as page:
             for selector, start, end in [
                 ('.campaign[data-id="C03"]', "2026-01-04", "2026-01-15"),
                 ('.campaign[data-id="C06"]', "2026-01-09", "2026-02-15"),
@@ -155,8 +288,6 @@ class RenderTests(unittest.TestCase):
                         "dt_start": [start], "dt_end": [end],
                     })
                     page.locator("#close").click()
-            self.assertFalse(requests)
-            browser.close()
 
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation
@@ -236,7 +367,9 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(self.data["new_releases"], [])
         campaigns = self.data["campaigns"]
         self.assertEqual(Counter(c["level"] for c in campaigns), {"L1": 7, "L2": 6})
-        self.assertEqual(sum(len(c["mechanics"]) for c in campaigns), 40)
+        self.assertEqual(sum(len(c["mechanics"]) for c in campaigns), 36)
+        self.assertEqual(sum("coupon_terms" in c for c in campaigns), 3)
+        self.assertEqual(sum(len(c.get("bulk_prices", [])) for c in campaigns), 4)
 
     def test_ecoflow_offer_sources_in_main_and_supplemental_layouts(self):
         data = embedded_result(render.render_html(self.source, self.template))
@@ -287,9 +420,17 @@ class RenderTests(unittest.TestCase):
             self.assertNotEqual(self.cli(EXAMPLE, "--logo", invalid, "-o", output).returncode, 0)
             self.assertEqual(output.read_text(encoding="utf-8"), report)
 
+    def test_both_input_versions_preserve_original_data(self):
+        for version in ("0.6.0-draft", "0.7.0-draft"):
+            with self.subTest(version=version):
+                self.card_fixture(version)
+                html = render.render_html(json.dumps(self.data), self.template)
+                self.assertEqual(embedded_result(html), self.data)
+
     def test_reject_bad_json_and_unsupported_version(self):
+        self.data["metadata"]["schema_version"] = "0.5.0-draft"
         for raw in ("{", "[]", '{"id":1,"id":2}', '{"value":NaN}',
-                    self.source.replace("0.6.0-draft", "0.5.0-draft")):
+                    json.dumps(self.data)):
             with self.subTest(raw=raw[:20]), self.assertRaises(ValueError):
                 render.render_html(raw, self.template)
 

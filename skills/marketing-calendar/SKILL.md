@@ -7,7 +7,9 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | skill_version | schema_version | rules_revision |
 | --- | --- | --- |
-| `0.1.0-alpha.6` | `0.6.0-draft` | `Q1-Q323` |
+| `0.1.0-alpha.7` | `0.7.0-draft` | `Q1-Q327` |
+
+**Q324–Q327 · 权益整理。** 按[Benefit Guide](references/benefit-guide.md)从完整证据还原每套可独立解释的玩法。同场去重，跨场对照但不借用条件。先确定奖励和限制，再写英文标题。通用用券条款和单纯批量起价另列。
 
 **Q323 · 默认跳过 07、08。** 常规、深度、续调和更新默认只调研官网。将 07、08 记为 `skipped`，05、06 完成后直接进入 09。不询问是否采集邮件，不要求登录，不读 Milled 指南，不探测或请求 Milled，不采集邮件或保存邮件截图。仅在用户明确要求采集邮件时执行 07、08。
 
@@ -17,7 +19,7 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 - **新调研** 从 01 开始。提取品牌与目标市场、日期范围、调研深度，已知项直接采用。一次问清缺失或有歧义的项，不默认深度。常规调研看每日首尾、变化和档期边界，深度调研看全部相关不同版本。用户要求“还原 EcoFlow 美国站 2026 年 1 月的营销节奏”只需补问深度。
 - **继续或更新** 先读[任务管理](references/task-management.md)和本次运行的 `working/progress.json`。核对参数和文件后从断点继续，用户取消的任务须明确要求恢复。已有完整任务时按指示复用、增量更新或全量重调。版本有变化时查[变更记录](references/changelog.md)。
-- **已有 JSON** 只需校验或生成报告时，检查本地能力后从 10 开始。读文件内的品牌、市场和日期，深度未知时注明未做的截图检查。只校验则止于 10，只生成报告则核对 11 后交付所需文件。同一份 JSON 已通过含 Q322 的验收且仅改版式时可从 11 开始。不要重复采集或静默改写输入。
+- **已有 JSON** 只需校验或生成报告时，检查本地能力后从 10 开始。读文件内的品牌、市场和日期，深度未知时注明未做的截图检查。只校验则止于 10，只生成报告则核对 11 后交付所需文件。同一份 JSON 已通过含 Q322 的验收且仅改版式时可从 11 开始。不要重复采集或静默改写输入。原样校验或渲染仍支持 `0.6.0-draft`。需要整理旧权益时按[版本迁移](references/changelog.md)复核官网证据，在副本上操作。
 
 **取证边界。** 按市场当地日期处理。独立判断官网促销和新品，禁用邮件补官网事实。每封邮件最多指向一个 L1 和一个新品，期内两者可都为空。保留原文、来源和缺口。价格只取官网活动页明示值，不推算到手价。
 
@@ -39,8 +41,8 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
 | --- | --- | --- | --- |
-| 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)和[工具策略](references/tool-strategy.md) | 查询扩展窗口，筛选、回放快照，逐批保存原文与证据 | 规定范围已查或缺口已定位。失败与无存档分开记 |
-| 05 促销分析 | 04 已核实的批次可先处理，读[活动识别](references/campaign-rules.md)和[证据采纳](references/decision-rules.md) | 识别 L1、L2、L3，整理档期、布局、报价及取舍 | 04 收尾且各场依据可追溯。冲突保留候选 |
+| 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)、[工具策略](references/tool-strategy.md)和[权益 B01–B02](references/benefit-guide.md) | 查询扩展窗口，筛选、回放快照，保存完整规则、残片和逐项证据 | 规定范围已查或缺口已定位。失败与无存档分开记 |
+| 05 促销分析 | 04 已核实的批次可先处理，读[活动识别](references/campaign-rules.md)、[证据采纳](references/decision-rules.md)和[权益 B03–B07](references/benefit-guide.md) | 识别 L1、L2、L3，逐场拆合玩法，整理档期、布局、报价及取舍 | 04 收尾且各场依据可追溯。冲突保留候选 |
 | 06 新品分析 | 同样依赖 04，可与 05 并行，读[活动识别](references/campaign-rules.md)和[结果规范](schemas/result.schema.json) | 按系列、型号和阶段整理发布，核对配套促销 | 官网分析结束，双向关联已核对。查无新品也记录空结果 |
 | 07 邮件采集（默认跳过） | 仅用户明确要求采集邮件且 05、06 已完成时，读[Milled](references/milled-guide.md)及[工具策略](references/tool-strategy.md) | 查档案、筛市场、分批提取邮件，深度调研保存邮件长截图 | 记录档案状态、单封缺口及待核线索。启用采集时即使官网无活动也要查 |
 | 08 邮件关联（默认跳过） | 仅执行 07 后读[Milled](references/milled-guide.md)的关联与收录规则 | 分别匹配两条时间轴，核对边界邮件，保存关联批次 | 每封均有收录或排除依据。不强配，无匹配邮件可按条件跳过本阶段 |
@@ -51,9 +53,9 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
 | --- | --- | --- | --- |
-| 09 数据合并 | 05、06 完成，07、08 已跳过或结束，读[数据管理](references/data-management.md)及[结果规范](schemas/result.schema.json) | 只读有效批次，查重、拆分、编号，更新映射和引用，组装候选 JSON | 七个顶层字段齐备，展示文字已用英文定稿，临时 ID 只留在工作文件。冲突回查来源 |
-| 10 校验与复核 | 09 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)及[验收要求](references/delivery-guide.md) | 核对截图，运行 [validate.py](scripts/validate.py)，复查展示文字、来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
-| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML，禁止自行增加页面元素 | 按 Q321–Q323 展开卡片，离线核对英文、版式和 Milled 查询参数。Subcampaigns 保留子活动名称、链接和档期，不展示子活动条件段。生成失败时按 Q290 处理 |
+| 09 数据合并 | 05、06 完成，07、08 已跳过或结束，读[数据管理](references/data-management.md)、[结果规范](schemas/result.schema.json)和[权益 B08–B12](references/benefit-guide.md) | 只读有效批次，查重、拆分、编号，按类型跨场查漏，定稿标题和分组，更新映射和引用 | 七个顶层字段齐备，展示文字已用英文定稿，临时 ID 只留在工作文件。冲突回查来源 |
+| 10 校验与复核 | 09 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)、[权益 B13–B14](references/benefit-guide.md)及[验收要求](references/delivery-guide.md) | 逐项双向核对权益与证据，核对截图，运行 [validate.py](scripts/validate.py)，复查展示文字、来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
+| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML，禁止自行增加页面元素 | 按 Q321–Q323、Q327 展开卡片，离线核对英文、分组、券条款、商品起价和 Milled 查询参数。Subcampaigns 保留子活动名称、链接和档期，不展示子活动条件段。生成失败时按 Q290 处理 |
 | 12 交付归档 | 10 通过，11 有结果，读[交付指南](references/delivery-guide.md) | 核对资源及入口，按任务打包、汇报、归档 | 两份正式文件和配套资源验收完成才结案。HTML 失败时只交合格 JSON 及配套证据，继续记录未交项 |
 
 ### 本地执行

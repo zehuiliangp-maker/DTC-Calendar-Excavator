@@ -1,5 +1,17 @@
 # Skill 验收记录
 
+## 0.1.0-alpha.7 · Q324–Q327 权益整理
+
+按[权益整理指南](../skills/marketing-calendar/references/benefit-guide.md)从取证推演到交付。下表为独立的模拟输入。每次先核对归属和数量，再检查展开文案及证据，不用预期数量倒推合并。
+
+| 阶段 | 输入 | 预期 |
+| --- | --- | --- |
+| 04 → 05 · 残句 | 同场同版的手机端只显示 “Subscribe to save…”，桌面端同一表单写 “Subscribe to save 15% on your first order of $100 or more” | 一项订阅权益。主证据引用完整表单，保留首次下单和至少 $100 两个条件。若完整表单来自另一场，不能借用金额、门槛或折扣 |
+| 05 · 件数门槛 | 同场有“配件八折”与“同单买两件指定配件减 8%”两个独立规则，没有最高宣传折扣 | 前者按 Q30 仅记品类范围。后者按 Q324 用 `quantity_discount` 保留件数、范围和 8%。不补写 `max_discount`，不推断叠加 |
+| 09 · 跨场对照 | A 场好友首购超过 $299，推荐人获 100 积分。B 场好友注册，推荐人即获 100 积分 | 各留一项 `referral`，标题明确各自触发条件。A 场正好 $299 不达标，B 场不补 A 场门槛 |
+| 09 → 10 · 移出与追溯 | 一项抽奖含实物和券，各有期限。另有通用每单一券规则及商品卡批量价 $359 起 | 一项 L3，逐奖项标明期限。通用券限制归 `coupon_terms`，单独的批量起价归 `bulk_prices[]`。若报价已标明同一批量起价，不重复收录。重排后回查全部引用和取舍路径 |
+| 10 → 11 · 旧版重现 | 用户只要求校验和渲染一份 `0.6.0-draft` 结果 | 使用旧版字段与标题逻辑，不强制迁移或修改输入。升级新规则需回查证据，不能只替换版本号 |
+
 ## 0.1.0-alpha.6 · Q323 默认跳过邮件采集与关联
 
 按[入口](../skills/marketing-calendar/SKILL.md)、[进度示例](../skills/marketing-calendar/references/task-management.md)和[合并规则](../skills/marketing-calendar/references/data-management.md)核对以下场景。下方 alpha.1 的邮件处理仅记录当时的行为。

@@ -1,12 +1,12 @@
 # P08 首轮 · EcoFlow 美国站 2026 年 1 月常规实测
 
-2026-12-24 执行。Q317 选择 A，按 [Skill 入口](../skills/marketing-calendar/SKILL.md) 的常规深度调研。使用 `0.1.0-alpha.1`、`Q1-Q316` 和 [Schema `0.6.0-draft`](../skills/marketing-calendar/schemas/result.schema.json)。本次选择只确定测试深度。
+2026-12-24 执行。Q317 选择 A，按 [Skill 入口](../skills/marketing-calendar/SKILL.md) 的常规深度调研。使用 `0.1.0-alpha.1`、`Q1-Q316` 和 [Schema `0.6.0-draft`](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/87be366/skills/marketing-calendar/schemas/result.schema.json)。本次选择只确定测试深度。
 
 **首测当时为部分交付。** 六个已知页面均由 1 月首页独立发现。官网确认 7 场主促、6 场子促销和 40 项玩法。JSON 验收有 3 项警告。Milled 要求注册，未能验证真实邮件关联。[离线 HTML](../examples/report.html) 与 ZIP 的后续验收见文末。
 
 ## Q318 · 唯一报告样本
 
-首测验收文件固定在 [85b44eb](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/85b44eb/examples/result.json)。当前 [examples/result.json](../examples/result.json) 在此基础上补入商品卡链接并整理为英文，保留 `metadata.is_example: false`、`Q1-Q316` 和原有缺口。后续独立复测仍要先锁定官网发现清单，再打开这份样本对照。
+首测验收文件固定在 [85b44eb](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/85b44eb/examples/result.json)。[Q323 时的样本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/87be366/examples/result.json)在此基础上补入商品卡链接并整理为英文，保留 `metadata.is_example: false`、`Q1-Q316` 和原有缺口。当前[样本](../examples/result.json)的权益重整见文末。后续独立复测仍要先锁定官网发现清单，再打开这份样本对照。
 
 用这份数据核对促销层级、跨月日期、商品位置、报价、证据及缺口。新品和邮件可检查空列表及覆盖状态。Q323 起可使用原有活动核对邮件查询入口，实测 JSON 不填入模拟数据。
 
@@ -80,3 +80,21 @@ Offline Chromium checks at 390 and 1440 pixels covered all seven campaign cards,
 沿用首测的 `access_restricted` 和空邮件列表，未改动样本 JSON。新调研默认跳过 07、08，使用 `not_run`。离线打开 7 张主活动卡片，逐一核对 `View Emails on Milled` 链接。C03 查询 EcoFlow、美国市场、2026-01-04 至 2026-01-15，C01 与 C06 分别保留跨年和跨月的完整档期。打开卡片不请求 Milled。
 
 新品入口以临时数据验证，真实新品仍待补验。未登录 Milled 核对筛选或查询结果，邮件发送量保持未知。
+
+## Q324–Q327 · 用已有证据复核权益
+
+按照 [Benefit Guide](../skills/marketing-calendar/references/benefit-guide.md) 重审同一批 381 条证据。未补采外部资料。对照 `87be366`，保留原活动档期、布局、288 条报价（253 条普通价、35 条秒杀价）、覆盖缺口及新品与邮件列表。更新权益及相关取舍，采用 `0.7.0-draft` 和 `Q1-Q327`。
+
+| 主活动 | 原玩法数 | 当前权益数 | 复核要点 |
+| --- | --- | --- | --- |
+| C01 | 1 | 1 | 核对独立标题和适用条件 |
+| C02 | 7 | 6 | 通用用券规则移到 Coupon Terms |
+| C03 | 10 | 9 | 通用券期限与签到奖券期限分开。E140 的推荐奖励须满足首单条件，不能按 E129 单独承诺注册奖励 |
+| C06 | 1 | 1 | E080 只确认减免截止日，E082 支持加购服务后自动抵扣。其他活动不沿用此条件 |
+| C07 | 2 | 2 | 保留各自限制和退款条件 |
+| C08 | 12 | 10 | 单列通用券条款。E303、E304 的 4 个型号批量起价移到商品板块。E226 的赠品门槛为严格大于 $2,500 |
+| C11 | 7 | 7 | 将件数和折扣逐档对应。现有报价已含的起价不重复收录 |
+
+[JSON](../examples/result.json) 自动检查 0 错误。保留 P071、P004 的两项 Q209 轮次警告。6 项 Q210 缺端点，仅跳过区间顺序比较，其中新增一项为 C06。旧版 `0.6.0-draft` 对照样本仍通过，保留原有两项警告和 5 项跳过。
+
+[HTML](../examples/report.html) 重复生成结果一致。Chromium 在 320、390、768 和 1440 像素离线打开全部 7 张主活动卡片。逐场核对默认收起、36 项标题和展开内容、3 组通用券条款、4 个额外批量起价、317 行报价及 Milled 入口。未发现横向溢出、脚本报错或外部资源请求。旧版数据在新旧模板中的 7 张活动卡内容一致。其他品牌和真实新品仍待实测。

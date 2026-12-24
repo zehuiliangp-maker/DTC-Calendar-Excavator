@@ -4,7 +4,7 @@
 
 **Q126 · 保留[证据采纳规则 Q43](decision-rules.md)。** 邮件只用于关联和独立展示。邮件里的名称、日期、价格、优惠及参与条件只描述邮件本身。即使官网缺证，也不用邮件新建、合并、拆分或延长活动，不补写或修改官网促销和新品字段。官网与邮件说法不同时，分别保留各自的信息。
 
-**Q127、Q130、Q173、Q174 · 交付位置。** 用浏览器或检索工具采集，进度暂存在本地，无需固定采集脚本。正式邮件数据按 [Schema](../schemas/result.schema.json) 写入本任务的 `result.json`（`0.6.0-draft`）。[EcoFlow 实测样本](../../../examples/result.json)中 `emails` 为空且 `coverage.milled.status` 为 `access_restricted`，发送量未知。正式邮件存入顶层 `emails`，没有收录时写 `[]`。官网与邮件分别使用 `coverage.wayback` 和 `coverage.milled` 两个对象记录覆盖情况。邮件不进入官网 `evidence`。交付前按[跨记录校验指南](validation-rules.md) Q218–Q224 核对关联、发送时间、去重、截图和缺口。
+**Q127、Q130、Q173、Q174 · 交付位置。** 用浏览器或检索工具采集，进度暂存在本地，无需固定采集脚本。正式邮件数据按 [Schema](../schemas/result.schema.json) 写入本任务的 `result.json`（`0.7.0-draft`）。[EcoFlow 实测样本](../../../examples/result.json)中 `emails` 为空且 `coverage.milled.status` 为 `access_restricted`，发送量未知。正式邮件存入顶层 `emails`，没有收录时写 `[]`。官网与邮件分别使用 `coverage.wayback` 和 `coverage.milled` 两个对象记录覆盖情况。邮件不进入官网 `evidence`。交付前按[跨记录校验指南](validation-rules.md) Q218–Q224 核对关联、发送时间、去重、截图和缺口。
 
 ## 1. 找到品牌档案，逐封确认市场
 

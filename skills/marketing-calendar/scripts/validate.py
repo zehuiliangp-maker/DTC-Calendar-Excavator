@@ -25,6 +25,7 @@ REPORT_FIELDS = {
     "metadata", "campaigns", "mechanics", "tiers", "daily_offers", "offers",
     "supplemental_layouts", "sections", "products", "new_releases", "stages",
     "brand", "market", "name", "type", "scope", "reward",
+    "title", "eligibility", "action", "coupon_terms", "periods", "label",
     "conditions", "bundle_items", "round_id",
 }
 
@@ -73,8 +74,9 @@ def _check_report_text(value, report, path=""):
                 continue
             if key == "conditions" and "level" in value:
                 continue  # Campaign-wide conditions stay in the JSON for both L1 and L2.
-            if key == "type" and ("periods" not in value or (value.get("scope") and value.get("reward"))):
-                continue  # Only a benefit without a scope-and-reward pair uses its type as the title.
+            if key == "type" and ("title" in value or "periods" not in value
+                                  or (value.get("scope") and value.get("reward"))):
+                continue  # Only legacy benefits can use type as the visible heading.
             if key == "products" and "stages" in value:
                 models = {mid for stage in value["stages"] for mid in stage["product_ids"]}
                 for i, model in enumerate(item):
@@ -129,10 +131,13 @@ def _references(value, evidence, path, report):
     elif isinstance(value, dict):
         for key, item in value.items():
             here = f"{path}.{key}" if path else key
-            if key.endswith("evidence_id") or key == "selected_evidence_ids":
-                for ref in item if isinstance(item, list) else [item]:
-                    if ref is not None and ref not in evidence:
-                        report("error", "Q212", here, f"找不到官网证据 {ref}")
+            if key.endswith("evidence_id"):
+                if item is not None and item not in evidence:
+                    report("error", "Q212", here, f"找不到官网证据 {item}")
+            elif key in ("evidence_ids", "selected_evidence_ids"):
+                for i, ref in enumerate(item):
+                    if ref not in evidence:
+                        report("error", "Q212", f"{here}[{i}]", f"找不到官网证据 {ref}")
             elif key in ("url", "snapshot_url", "source_url", "milled_url") and item:
                 try:
                     parts = urlsplit(item)
@@ -142,6 +147,33 @@ def _references(value, evidence, path, report):
                     report("error", "schema", here, "网址缺少有效主机名、含凭据或端口无效")
             else:
                 _references(item, evidence, here, report)
+
+
+def _benefit_content(value):
+    """Compare structured data, ignoring citations even on endpoints and daily offers."""
+    if isinstance(value, dict):
+        return tuple(sorted((key, _benefit_content(item)) for key, item in value.items()
+                            if key not in ("evidence_id", "evidence_ids")))
+    if isinstance(value, list):
+        return tuple(_benefit_content(item) for item in value)
+    return value
+
+
+def _check_benefits(campaigns, report):
+    for i, campaign in enumerate(campaigns):
+        contents, titles = {}, {}
+        for j, benefit in enumerate(campaign["mechanics"]):
+            path = f"campaigns[{i}].mechanics[{j}]"
+            first = contents.setdefault(_benefit_content(benefit), j)
+            title = " ".join(benefit["title"].casefold().split())
+            if title.endswith(("...", "…")):
+                report("warning", "Q327", path + ".title", "权益标题疑似截断，请回查同场完整条款")
+            same_title = titles.setdefault(title, j)
+            if first != j:
+                report("error", "Q324", path, f"与本场权益 [{first}] 内容完全相同，请合并证据")
+            elif same_title != j:
+                report("warning", "Q324", path + ".title",
+                       f"与本场权益 [{same_title}] 标题相同，内容不同，请复核是否独立")
 
 
 def _item_ids(value):
@@ -214,6 +246,8 @@ def validate(data, *, root=None, depth=None):
     evidence = {e["id"]: e for e in data["evidence"]}
     _links(data, campaigns, releases, report)
     _references(data, evidence, "", report)
+    if data["metadata"]["schema_version"] == "0.7.0-draft":
+        _check_benefits(data["campaigns"], report)
     _decisions(data, campaigns | releases, report)
     check_dates(data, campaigns, report)
     check_products(data, evidence, root, report)

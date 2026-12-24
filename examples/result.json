@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "schema_version": "0.6.0-draft",
-    "rules_revision": "Q1-Q316",
+    "schema_version": "0.7.0-draft",
+    "rules_revision": "Q1-Q327",
     "is_example": false,
     "brand": "EcoFlow",
     "market": "US",
@@ -709,13 +709,15 @@
       ],
       "mechanics": [
         {
-          "type": "subscription_coupon",
-          "evidence_id": "E054",
-          "conditions": [
-            "Subscribers only."
+          "type": "subscription_reward",
+          "group": "referral_subscription",
+          "title": "5% Off When You Subscribe",
+          "evidence_ids": [
+            "E054",
+            "E055"
           ],
-          "reward": "Subscribe to get 5% off and updates",
-          "periods": []
+          "periods": [],
+          "reward": "Subscribe to receive 5% off and updates."
         }
       ],
       "new_release_ids": [],
@@ -1565,87 +1567,115 @@
       "mechanics": [
         {
           "type": "spin_to_win",
-          "evidence_id": "E047",
-          "conditions": [
-            "Keep your EcoFlow account and subscription active. Limit one basic spin per person, account and subscribed email address."
+          "group": "highlights",
+          "title": "Subscriber Spin-to-Win",
+          "evidence_ids": [
+            "E047"
           ],
-          "reward": "Win physical prizes, gift cards or coupons.",
-          "periods": []
+          "periods": [],
+          "reward": "A chance to win a discount coupon. Winners receive their code by email.",
+          "eligibility": "Keep a qualifying EcoFlow subscription and a valid us.ecoflow.com account active to play and claim a prize.",
+          "conditions": [
+            "One basic spin per person, account and subscribed email address."
+          ]
         },
         {
           "type": "registration_reward",
-          "evidence_id": "E048",
-          "conditions": [
-            "Register and sign in for the first time."
+          "group": "membership",
+          "title": "500 EcoCredits on Your First Sign-In",
+          "evidence_ids": [
+            "E048"
           ],
+          "periods": [],
           "reward": "500 EcoCredits",
-          "periods": []
+          "action": "Register and sign in for the first time."
         },
         {
           "type": "points_redemption",
-          "evidence_id": "E048",
-          "conditions": [
-            "Members only. Cannot be combined with coupons, spend-based discounts or gifts with purchase."
+          "group": "membership",
+          "title": "Use EcoCredits for Up to 5% Off",
+          "evidence_ids": [
+            "E048"
           ],
-          "reward": "Redeem EcoCredits for up to 5% off your order total.",
-          "periods": []
+          "periods": [],
+          "reward": "Redeem existing EcoCredits for up to 5% off the order total.",
+          "eligibility": "Members only.",
+          "conditions": [
+            "Cannot be combined with coupons, spend-based discounts or gifts with purchase."
+          ]
         },
         {
-          "type": "subscription_coupon",
-          "evidence_id": "E048",
-          "conditions": [
-            "Subscribers only. Coupon codes cannot be combined."
+          "type": "subscription_reward",
+          "group": "referral_subscription",
+          "title": "Subscriber Coupon Pack",
+          "evidence_ids": [
+            "E048"
           ],
-          "reward": "5% OFF and over $1000 discount on orders over $10,000",
-          "periods": []
+          "periods": [],
+          "reward": "All subscribers receive a coupon pack advertised as “5% OFF and over $1000 discount on orders over $10,000”.",
+          "conditions": [
+            "Codes in the pack cannot be combined. See the notification email for details."
+          ]
         },
         {
-          "type": "coupon",
-          "evidence_id": "E049",
-          "conditions": [
-            "Limit one coupon per order. Excludes flash sale items, Power Kits and recommended accessories."
+          "type": "referral",
+          "group": "referral_subscription",
+          "title": "Refer a Friend for 100 EcoCredits + 5% Cash Back",
+          "evidence_ids": [
+            "E051"
           ],
-          "reward": "Discounts vary by coupon. Available while supplies last.",
-          "periods": [
-            {
-              "period_type": "redemption",
-              "start": {
-                "date": "2026-01-01",
-                "basis": "explicit",
-                "evidence_id": "E049"
-              },
-              "end": {
-                "date": "2026-01-31",
-                "basis": "explicit",
-                "evidence_id": "E049"
-              }
-            }
+          "periods": [],
+          "reward": "Earn 100 EcoCredits and 5% cash back on your friend’s qualifying first order. Your friend receives a 5% off coupon for select products.",
+          "eligibility": "Your friend must be new to EcoCredits.",
+          "action": "Your friend must use your referral link to place a first order over $299 within 30 days of signing up.",
+          "conditions": [
+            "Cash back is capped at $500 per order and credited 30 days after delivery. Limit 20 referrals."
           ]
         },
         {
           "type": "shipping",
-          "evidence_id": "E050",
-          "conditions": [
-            "Eligibility depends on your ZIP code, warehouse coverage, stock and shipping capacity."
+          "group": "services",
+          "title": "Free Expedited Shipping",
+          "evidence_ids": [
+            "E050"
           ],
-          "reward": "Free expedited shipping upgrade on eligible orders.",
-          "periods": []
-        },
-        {
-          "type": "referral",
-          "evidence_id": "E051",
+          "periods": [],
+          "reward": "Free expedited shipping on eligible orders.",
+          "eligibility": "Availability depends on the delivery ZIP code, warehouse coverage, inventory and logistics capacity.",
           "conditions": [
-            "New members must use your referral link to place their first order of over $299 within 30 days of signing up. Limit 20 referrals."
-          ],
-          "reward": "Earn 100 EcoCredits and 5% cash back, up to $500 per order. Your friend gets a coupon for 5% off select products.",
-          "periods": []
+            "Orders placed on us.ecoflow.com during the promotion. Ineligible orders follow standard shipping timelines."
+          ]
         }
       ],
       "new_release_ids": [],
       "conditions": [
         "Participants must be 18 or older on January 1, 2026, with a valid shipping address in the continental U.S. Alaska, Hawaii, Puerto Rico and the U.S. Virgin Islands are excluded. Promotion staff and their immediate families are ineligible."
       ],
-      "layout_evidence_id": "E003"
+      "layout_evidence_id": "E003",
+      "coupon_terms": {
+        "conditions": [
+          "One coupon per order, while supplies last.",
+          "Excludes flash sale items, Power Kits and recommended accessories."
+        ],
+        "periods": [
+          {
+            "period_type": "redemption",
+            "start": {
+              "date": "2026-01-01",
+              "basis": "explicit",
+              "evidence_id": "E049"
+            },
+            "end": {
+              "date": "2026-01-31",
+              "basis": "explicit",
+              "evidence_id": "E049"
+            }
+          }
+        ],
+        "evidence_ids": [
+          "E049"
+        ]
+      }
     },
     {
       "id": "C03",
@@ -2585,13 +2615,13 @@
       "mechanics": [
         {
           "type": "check_in",
-          "evidence_id": "E133",
-          "scope": "New Year Surprise Calendar",
-          "conditions": [
-            "Sign in to your account to check in once a day for up to five consecutive days. One make-up check-in is allowed during the promotion.",
-            "Redeem points within 365 days of issuance. Accessory vouchers and discount codes expire Jan 31 at 11:59:59 PM PST unless the voucher specifies a different deadline. They cannot be used together."
+          "group": "highlights",
+          "title": "5-Day Check-In for Points and Up to 8% Off",
+          "evidence_ids": [
+            "E133",
+            "E127",
+            "E128"
           ],
-          "reward": "Check in to earn points and unlock accessory vouchers, discount codes and up to 8% off.",
           "periods": [
             {
               "period_type": "redemption",
@@ -2604,29 +2634,24 @@
                 "date": "2026-01-31",
                 "basis": "explicit",
                 "evidence_id": "E133"
-              }
+              },
+              "label": "Accessory vouchers and discount codes"
             }
+          ],
+          "reward": "Earn points, accessory vouchers and discount codes. Unlock up to 8% off.",
+          "action": "Sign in on the campaign page and check in once a day for up to five consecutive days. One make-up check-in is allowed during the promotion.",
+          "conditions": [
+            "Points are credited immediately after each valid check-in. Redeem them within 365 days of issue.",
+            "Use vouchers and codes before 11:59:59 PM PST on the deadline unless the voucher states otherwise. They cannot be used together on one order."
           ]
         },
         {
-          "type": "category_discount",
-          "evidence_id": "E134",
-          "scope": "Accessory Savings",
-          "conditions": [
-            "Buy two eligible accessories in one order. Excludes flash sale items, recommended accessories and app-only items. Cannot be combined with other offers."
-          ],
-          "reward": "Save when you buy eligible accessories together.",
-          "periods": []
-        },
-        {
           "type": "spin_to_win",
-          "evidence_id": "E135",
-          "scope": "EcoCredits Spin-to-Win",
-          "conditions": [
-            "Members spend 500 EcoCredits per spin. Limit two spins per email address per day. Prizes are limited. Winners must respond within 30 days to claim their prize.",
-            "Use the $200 coupon on orders of $3,000 or more, or the $20 accessory coupon on accessory purchases of $100 or more."
+          "group": "highlights",
+          "title": "Spin to Win · 500 EcoCredits per Spin",
+          "evidence_ids": [
+            "E135"
           ],
-          "reward": "One TRAIL 300 and one 28W Portable Solar Panel (0.1% chance each). Five Camping Lights (0.5%). 10,000 coupons for 5% off (83.3%). 200 coupons for $200 off and 200 accessory coupons for $20 off (8% chance each).",
           "periods": [
             {
               "period_type": "participation",
@@ -2641,93 +2666,115 @@
                 "evidence_id": "E135"
               }
             }
+          ],
+          "reward": "A chance to win physical prizes or discount coupons.",
+          "action": "Spend 500 EcoCredits per spin. Limit two spins per email address per day.",
+          "conditions": [
+            "1 TRAIL 300 ($648.99, 0.1%), 1 portable 28W solar panel ($119, 0.1%) and 5 camping lights ($129 each, 0.5%).",
+            "Coupons include 10,000 for 5% off (83.3%), 200 for $200 off orders of $3,000+ (8%) and 200 for $20 off accessory purchases of $100+ (8%).",
+            "Winners must respond within 30 days."
           ]
         },
         {
-          "type": "signup",
-          "evidence_id": "E136",
-          "scope": "Registration Bonus",
-          "conditions": [
-            "Register and sign in for the first time."
+          "type": "quantity_discount",
+          "group": "purchase",
+          "title": "8% Off When You Buy 2 Eligible Accessories",
+          "evidence_ids": [
+            "E134",
+            "E129",
+            "E141"
           ],
+          "periods": [],
+          "reward": "8% off two eligible accessories.",
+          "action": "Buy two eligible accessories in a single order.",
+          "conditions": [
+            "Excludes flash sale items, recommended accessories and app-only selections. Cannot be combined with other offers or coupons."
+          ]
+        },
+        {
+          "type": "registration_reward",
+          "group": "membership",
+          "title": "500 EcoCredits on Your First Sign-In",
+          "evidence_ids": [
+            "E136"
+          ],
+          "periods": [],
           "reward": "500 EcoCredits",
-          "periods": []
+          "action": "Register and sign in for the first time."
         },
         {
           "type": "points_redemption",
-          "evidence_id": "E136",
-          "scope": "Redeem EcoCredits",
+          "group": "membership",
+          "title": "Use EcoCredits for Up to 5% Off",
+          "evidence_ids": [
+            "E136"
+          ],
+          "periods": [],
+          "reward": "Redeem existing EcoCredits for up to 5% off the order total.",
+          "eligibility": "Members only.",
           "conditions": [
             "Cannot be combined with coupons, spend-based discounts or gifts with purchase."
-          ],
-          "reward": "Redeem EcoCredits for up to 5% off your order total.",
-          "periods": []
-        },
-        {
-          "type": "subscription",
-          "evidence_id": "E136",
-          "scope": "Subscription Benefits",
-          "conditions": [
-            "Subscribers only. Codes cannot be combined. See your email for terms."
-          ],
-          "reward": "5% OFF and over $1000 discount on orders over $10,000",
-          "periods": []
-        },
-        {
-          "type": "coupon",
-          "evidence_id": "E137",
-          "scope": "Coupon Codes",
-          "conditions": [
-            "U.S. customers only, at us.ecoflow.com. One single-use coupon per order. Excludes flash sale items, recommended accessories, Power Kits, gift cards, app-only items and the DELTA Pro Ultra X and DELTA Pro series.",
-            "Coupon savings on the RAPID series are capped at 5%. Coupons cannot be combined with the extra discount."
-          ],
-          "reward": "Enter your coupon code at checkout.",
-          "periods": [
-            {
-              "period_type": "redemption",
-              "start": {
-                "date": "2026-01-04",
-                "basis": "explicit",
-                "evidence_id": "E137"
-              },
-              "end": {
-                "date": "2026-01-15",
-                "basis": "explicit",
-                "evidence_id": "E137"
-              }
-            }
           ]
         },
         {
-          "type": "free_shipping",
-          "evidence_id": "E138",
-          "scope": "Fast & Free Shipping",
-          "conditions": [
-            "Eligibility depends on your ZIP code, warehouse coverage and stock at checkout. Excludes preorders, backorders, oversized or heavy items requiring special handling, remote areas, and commercial or bulk orders."
+          "type": "subscription_reward",
+          "group": "referral_subscription",
+          "title": "Subscriber Coupon Pack",
+          "evidence_ids": [
+            "E136"
           ],
-          "reward": "Free expedited shipping to eligible areas. Estimated delivery in 1–2 business days after shipment.",
-          "periods": []
-        },
-        {
-          "type": "price_match",
-          "evidence_id": "E139",
-          "scope": "30-Day Price Match Guarantee",
+          "periods": [],
+          "reward": "All subscribers receive a coupon pack advertised as “5% OFF and over $1000 discount on orders over $10,000”.",
           "conditions": [
-            "Request a price match if the same product costs less on us.ecoflow.com within 30 days of your order. Excludes flash sale and members-only prices."
-          ],
-          "reward": "The refund covers the price difference minus the value of any free gift.",
-          "periods": []
+            "Codes in the pack cannot be combined. See the notification email for details."
+          ]
         },
         {
           "type": "referral",
-          "evidence_id": "E140",
-          "scope": "Refer Your Friends",
-          "conditions": [
-            "Your friend must be new to EcoCredits and place their first order of over $299 through your referral link within 30 days of signing up. Limit 20 referrals.",
-            "Cash back is capped at $500 per order and credited 30 days after delivery. Withdraw at least $30 at a time, up to five times per day."
+          "group": "referral_subscription",
+          "title": "Refer a Friend for 100 EcoCredits + 5% Cash Back",
+          "evidence_ids": [
+            "E140"
           ],
-          "reward": "Earn 100 EcoCredits and 5% cash back on your friend’s order. Your friend gets a coupon for 5% off select products.",
-          "periods": []
+          "periods": [],
+          "reward": "Earn 100 EcoCredits and 5% cash back on your friend’s qualifying first order. Your friend receives a 5% off coupon for select products.",
+          "eligibility": "Your friend must be new to EcoCredits.",
+          "action": "Your friend must use your referral link to place a first order over $299 within 30 days of signing up.",
+          "conditions": [
+            "Cash back is capped at $500 per order and credited 30 days after delivery. Limit 20 referrals.",
+            "Minimum $30 per withdrawal, up to five withdrawals a day."
+          ]
+        },
+        {
+          "type": "shipping",
+          "group": "services",
+          "title": "Free Expedited Shipping",
+          "evidence_ids": [
+            "E138"
+          ],
+          "periods": [],
+          "reward": "Free expedited shipping on eligible orders.",
+          "eligibility": "Availability depends on the delivery ZIP code, warehouse coverage, inventory and logistics capacity.",
+          "conditions": [
+            "Estimated one- or two-day delivery.",
+            "Excludes preorders, backorders, oversized or heavy items requiring special handling, remote areas and commercial, bulk or corporate orders."
+          ]
+        },
+        {
+          "type": "price_match",
+          "group": "services",
+          "title": "30-Day Price Match Guarantee",
+          "evidence_ids": [
+            "E139",
+            "E130",
+            "E132"
+          ],
+          "periods": [],
+          "reward": "Get a price adjustment if the identical product costs less on us.ecoflow.com within 30 days of your order.",
+          "action": "Contact support@ecoflow.com.",
+          "conditions": [
+            "The price difference is reduced by the value of any free gift. Flash sale and members-only prices are excluded."
+          ]
         }
       ],
       "new_release_ids": [],
@@ -3015,7 +3062,32 @@
             }
           ]
         }
-      ]
+      ],
+      "coupon_terms": {
+        "conditions": [
+          "U.S. customers on us.ecoflow.com only. One single-use coupon per order, while supplies last.",
+          "RAPID discounts are capped at 5%. Cannot be combined with the Extra Discount.",
+          "Excludes flash sale items, Power Kits, recommended accessories, gift cards, app-only items, DELTA Pro Ultra X Series and DELTA Pro Series."
+        ],
+        "periods": [
+          {
+            "period_type": "redemption",
+            "start": {
+              "date": "2026-01-04",
+              "basis": "explicit",
+              "evidence_id": "E137"
+            },
+            "end": {
+              "date": "2026-01-15",
+              "basis": "explicit",
+              "evidence_id": "E137"
+            }
+          }
+        ],
+        "evidence_ids": [
+          "E137"
+        ]
+      }
     },
     {
       "id": "C04",
@@ -3640,13 +3712,32 @@
       ],
       "mechanics": [
         {
-          "type": "automatic_discount",
-          "evidence_id": "E080",
-          "conditions": [
-            "Eligible installation bundles include DELTA Pro Ultra X with Smart Home Panel 3 or Smart Gateway 200A, DELTA Pro Ultra with Smart Home Panel 2, and Smart Home Panel 2 or 3 with installation. Turnkey Installation Service also qualifies."
+          "type": "installation_discount",
+          "group": "highlights",
+          "title": "$500 Off Installation",
+          "evidence_ids": [
+            "E080",
+            "E082",
+            "E081"
           ],
-          "reward": "Save $500 automatically at checkout.",
-          "periods": []
+          "periods": [
+            {
+              "period_type": "participation",
+              "start": {
+                "date": null,
+                "basis": "unknown",
+                "evidence_id": null
+              },
+              "end": {
+                "date": "2026-02-15",
+                "basis": "explicit",
+                "evidence_id": "E080"
+              }
+            }
+          ],
+          "reward": "$500 off qualifying installation.",
+          "scope": "Eligible bundles with installation include DELTA Pro Ultra X with Smart Home Panel 3 or Smart Gateway 200A, DELTA Pro Ultra with Smart Home Panel 2, and Smart Home Panel 2 or 3. Turnkey Installation Service also qualifies.",
+          "action": "Add installation at checkout. The discount applies automatically."
         }
       ],
       "new_release_ids": [],
@@ -4456,22 +4547,32 @@
       ],
       "mechanics": [
         {
-          "type": "buy_three_get_one_free",
-          "evidence_id": "E099",
-          "conditions": [
-            "Add all three eligible items to your cart. Return all three together for a full refund."
+          "type": "buy_x_get_y",
+          "group": "highlights",
+          "title": "Buy 3, Get the Cheapest Item Free",
+          "evidence_ids": [
+            "E099",
+            "E100",
+            "E102"
           ],
-          "reward": "The lowest-priced of the three items is automatically free at checkout.",
-          "periods": []
+          "periods": [],
+          "reward": "The lowest-priced of the three eligible items is automatically free at checkout.",
+          "action": "Add three eligible items to your cart.",
+          "conditions": [
+            "Cannot be combined with other offers or discounts.",
+            "Return all three items together for a full refund. Returning only the free item earns no refund.",
+            "If you return paid items, the refund equals the amount paid minus the original retail price of all items you keep."
+          ]
         },
         {
-          "type": "subscription_coupon",
-          "evidence_id": "E100",
-          "conditions": [
-            "Subscribers only."
+          "type": "subscription_reward",
+          "group": "referral_subscription",
+          "title": "5% Off When You Subscribe",
+          "evidence_ids": [
+            "E100"
           ],
-          "reward": "Subscribe to get 5% off and updates",
-          "periods": []
+          "periods": [],
+          "reward": "Subscribe to receive 5% off and updates."
         }
       ],
       "new_release_ids": [],
@@ -5490,11 +5591,10 @@
       "mechanics": [
         {
           "type": "tiered_gift",
-          "evidence_id": "E226",
-          "conditions": [
-            "One per person, order and address, while supplies last.",
-            "Website orders only, pre-tax subtotal unless tax included.",
-            "Flash Sale items, Recommended accessories, Member-only products, App-only items, Power Kits, Gift Cards, the DELTA Pro Ultra X Series, Smart Home Panel 3, Smart Gateway, the DELTA Pro Series, the RAPID Series and Turnkey Installation Service are excluded from the free gift promotion. Orders containing these products are not eligible for free gifts."
+          "group": "highlights",
+          "title": "Free 220W Solar Panel on Orders Over $2,500",
+          "evidence_ids": [
+            "E226"
           ],
           "periods": [],
           "tiers": [
@@ -5503,17 +5603,21 @@
               "threshold": 2500,
               "reward": "220W Bifacial Portable Solar Panels (value $399 USD)"
             }
+          ],
+          "scope": "Orders on us.ecoflow.com",
+          "conditions": [
+            "One gift per person, order and address, while supplies last. Added automatically at us.ecoflow.com and shipped to the same address as the order.",
+            "The threshold applies to a single order before tax, unless prices already include tax.",
+            "Orders containing any of the following items are ineligible for the gift. Flash sale items, recommended accessories, member-only or app-only items, Power Kits, gift cards, DELTA Pro Ultra X Series, Smart Home Panel 3, Smart Gateway, DELTA Pro Series, RAPID Series or Turnkey Installation Service. Order eligible items separately."
           ]
         },
         {
           "type": "spin_to_win",
-          "evidence_id": "E228",
-          "conditions": [
-            "Valid subscribed account. One basic spin per person, account and subscribed email. Only the first prize counts.",
-            "Coupons require $3,000 for $200 off or $5,000 for $300 off. Not stackable.",
-            "Physical reward vouchers and discount coupons expire February 28, 2026. Gift cards expire January 16, 2027."
+          "group": "highlights",
+          "title": "Subscriber Spin-to-Win",
+          "evidence_ids": [
+            "E228"
           ],
-          "reward": "TRAIL 200 DC, 220W Solar Panel, $100 or $200 E-Gift Card, $200 or $300 OFF Coupon",
           "periods": [
             {
               "period_type": "claim",
@@ -5526,7 +5630,8 @@
                 "date": "2026-02-28",
                 "basis": "explicit",
                 "evidence_id": "E228"
-              }
+              },
+              "label": "Physical prizes"
             },
             {
               "period_type": "redemption",
@@ -5539,7 +5644,8 @@
                 "date": "2026-02-28",
                 "basis": "explicit",
                 "evidence_id": "E228"
-              }
+              },
+              "label": "Discount coupons"
             },
             {
               "period_type": "redemption",
@@ -5552,113 +5658,124 @@
                 "date": "2027-01-16",
                 "basis": "explicit",
                 "evidence_id": "E228"
-              }
+              },
+              "label": "E-gift cards"
             }
+          ],
+          "reward": "A chance to win physical prizes, e-gift cards or discount coupons.",
+          "eligibility": "Keep a valid account and qualifying subscription.",
+          "action": "One basic spin per person, account and subscribed email. Only the first prize counts. Codes are sent by email.",
+          "conditions": [
+            "Physical prizes include 1 TRAIL 200 DC ($119) and 1 portable 220W solar panel ($399). Use the emailed code to place a $0 order.",
+            "Prizes include 10 e-gift cards worth $100 each and 5 worth $200 each. No minimum spend. Gift cards are nontransferable, with no cash redemption or change.",
+            "Discount coupons include 3,000 × $200 off orders of $3,000+ and 2,000 × $300 off orders of $5,000+. Cannot be combined with other discount coupons."
           ]
         },
         {
           "type": "quiz",
-          "evidence_id": "E229",
-          "conditions": [
-            "U.S. 18+ registered users with a valid continental U.S. shipping address. One round per logged-in member."
+          "group": "highlights",
+          "title": "Earn Up to 500 EcoCredits in the Quiz",
+          "evidence_ids": [
+            "E229"
           ],
-          "reward": "50 EcoCredits per correct answer, up to 500 for ten.",
-          "periods": []
+          "periods": [],
+          "reward": "Earn 50 EcoCredits per correct answer across 10 questions. All 10 correct earn a total of 500 EcoCredits.",
+          "eligibility": "One round per signed-in member. Registered U.S. residents age 18+ on Jan 16, 2026, with a valid continental U.S. shipping address."
         },
         {
-          "type": "registration",
-          "evidence_id": "E230",
-          "conditions": [
-            "Register and log in for the first time."
+          "type": "registration_reward",
+          "group": "membership",
+          "title": "500 EcoCredits on Your First Sign-In",
+          "evidence_ids": [
+            "E230"
           ],
+          "periods": [],
           "reward": "500 EcoCredits",
-          "periods": []
+          "action": "Register and sign in for the first time."
         },
         {
           "type": "points_redemption",
-          "evidence_id": "E230",
-          "conditions": [
-            "Cannot combine with coupons, full discount or free gift."
+          "group": "membership",
+          "title": "Use EcoCredits for Up to 5% Off",
+          "evidence_ids": [
+            "E230"
           ],
-          "reward": "Up to 5% off with EcoCredits.",
-          "periods": []
-        },
-        {
-          "type": "subscription",
-          "evidence_id": "E230",
+          "periods": [],
+          "reward": "Redeem existing EcoCredits for up to 5% off the order total.",
+          "eligibility": "Members only.",
           "conditions": [
-            "Subscribers only. Codes may not be stacked."
-          ],
-          "reward": "5% OFF and over $1000 discount on orders over $10,000",
-          "periods": []
-        },
-        {
-          "type": "coupon",
-          "evidence_id": "E231",
-          "conditions": [
-            "U.S. customers on us.ecoflow.com only. One coupon per order, while supplies last.",
-            "Coupons are valid for all products, excluding Flash Sale items, Recommended accessories, Member-only products, Power Kits, Gift cards, APP-only selections, the DELTA Pro Ultra X Series, Smart Home Panel 3, Smart Gateway, the DELTA 2 Max Series, the DELTA Pro Series, and Turnkey Installation Service. For the RAPID Series, coupon discounts are limited to 5%."
-          ],
-          "periods": [
-            {
-              "period_type": "redemption",
-              "start": {
-                "date": "2026-01-16",
-                "basis": "explicit",
-                "evidence_id": "E231"
-              },
-              "end": {
-                "date": "2026-01-28",
-                "basis": "explicit",
-                "evidence_id": "E231"
-              }
-            }
+            "Cannot be combined with coupons, spend-based discounts or gifts with purchase."
           ]
         },
         {
-          "type": "expedited_shipping",
-          "evidence_id": "E232",
-          "conditions": [
-            "Depends on ZIP code, warehouse coverage, stock and logistics capacity."
+          "type": "subscription_reward",
+          "group": "referral_subscription",
+          "title": "Subscriber Coupon Pack",
+          "evidence_ids": [
+            "E230"
           ],
-          "reward": "Free expedited shipping upgrade on eligible orders.",
-          "periods": []
-        },
-        {
-          "type": "price_match",
-          "evidence_id": "E233",
+          "periods": [],
+          "reward": "All subscribers receive a coupon pack advertised as “5% OFF and over $1000 discount on orders over $10,000”.",
           "conditions": [
-            "Lower price on the identical product on us.ecoflow.com within 30 days. Excludes flash sale and members-only prices. Gift value deducted from difference."
-          ],
-          "reward": "30-Day Price Match Guarantee",
-          "periods": []
+            "Codes in the pack cannot be combined. See the notification email for details."
+          ]
         },
         {
           "type": "referral",
-          "evidence_id": "E234",
-          "conditions": [
-            "First order over $299 via referral link within 30 days of new sign-up. Up to 20 referrals."
+          "group": "referral_subscription",
+          "title": "Refer a Friend for 100 EcoCredits + 5% Cash Back",
+          "evidence_ids": [
+            "E234"
           ],
-          "reward": "Referrer gets 100 EcoCredits and 5% cash up to $500 per order. Friend receives 5% off select products.",
-          "periods": []
+          "periods": [],
+          "reward": "Earn 100 EcoCredits and 5% cash back on your friend’s qualifying first order. Your friend receives a 5% off coupon for select products.",
+          "eligibility": "Your friend must be new to EcoCredits.",
+          "action": "Your friend must use your referral link to place a first order over $299 within 30 days of signing up.",
+          "conditions": [
+            "Cash back is capped at $500 per order and credited 30 days after delivery. Limit 20 referrals."
+          ]
         },
         {
-          "type": "bulk_discount",
-          "evidence_id": "E304",
-          "conditions": [
-            "Bulk purchases only."
+          "type": "shipping",
+          "group": "services",
+          "title": "Free Expedited Shipping",
+          "evidence_ids": [
+            "E232"
           ],
-          "reward": "Bulk Deals from $359 DELTA 2 Portable Power Station, Bulk Deals from $449 DELTA 3 Portable Power Station, Bulk Deals from $305 RIVER 2 Pro Portable Power Station, Bulk Deals from $584 DELTA 3 Plus Portable Power Station",
-          "periods": []
+          "periods": [],
+          "reward": "Free expedited shipping on eligible orders.",
+          "eligibility": "Availability depends on the delivery ZIP code, warehouse coverage, inventory and logistics capacity.",
+          "conditions": [
+            "Orders placed on us.ecoflow.com during the promotion. Ineligible orders follow standard shipping timelines."
+          ]
+        },
+        {
+          "type": "price_match",
+          "group": "services",
+          "title": "30-Day Price Match Guarantee",
+          "evidence_ids": [
+            "E233",
+            "E224",
+            "E225"
+          ],
+          "periods": [],
+          "reward": "Get a price adjustment if the identical product costs less on us.ecoflow.com within 30 days of your order.",
+          "action": "Contact support@ecoflow.com.",
+          "conditions": [
+            "The price difference is reduced by the value of any free gift. Flash sale and members-only prices are excluded.",
+            "Purchases on us.ecoflow.com during this promotion only."
+          ]
         },
         {
           "type": "installation_discount",
-          "evidence_id": "E305",
-          "conditions": [
-            "Smart Home Panel 2/3 or Smart Gateway."
+          "group": "services",
+          "title": "$500 Off Installation",
+          "evidence_ids": [
+            "E305"
           ],
+          "periods": [],
           "reward": "$500 off installation",
-          "periods": []
+          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway."
         }
       ],
       "new_release_ids": [],
@@ -5833,6 +5950,61 @@
                 }
               ]
             }
+          ]
+        }
+      ],
+      "coupon_terms": {
+        "conditions": [
+          "U.S. customers on us.ecoflow.com only. One coupon per order, while supplies last. Cannot be combined with other offers or discounts.",
+          "RAPID discounts are capped at 5%.",
+          "Excludes flash sale items, recommended accessories, member-only products, Power Kits, gift cards, app-only selections, DELTA Pro Ultra X Series, Smart Home Panel 3, Smart Gateway, DELTA 2 Max Series, DELTA Pro Series and Turnkey Installation Service."
+        ],
+        "periods": [
+          {
+            "period_type": "redemption",
+            "start": {
+              "date": "2026-01-16",
+              "basis": "explicit",
+              "evidence_id": "E231"
+            },
+            "end": {
+              "date": "2026-01-28",
+              "basis": "explicit",
+              "evidence_id": "E231"
+            }
+          }
+        ],
+        "evidence_ids": [
+          "E231"
+        ]
+      },
+      "bulk_prices": [
+        {
+          "item_id": "P014",
+          "price": 359,
+          "evidence_ids": [
+            "E304"
+          ]
+        },
+        {
+          "item_id": "P076",
+          "price": 449,
+          "evidence_ids": [
+            "E304"
+          ]
+        },
+        {
+          "item_id": "P017",
+          "price": 305,
+          "evidence_ids": [
+            "E304"
+          ]
+        },
+        {
+          "item_id": "P016",
+          "price": 584,
+          "evidence_ids": [
+            "E303"
           ]
         }
       ]
@@ -6992,44 +7164,71 @@
       ],
       "mechanics": [
         {
-          "type": "multiple_credits",
-          "evidence_id": "E320",
-          "periods": [],
-          "conditions": [
-            "Sign in to EcoCredits with the same email address you use at checkout. Excludes flash sale items and recommended products."
+          "type": "points_multiplier",
+          "group": "highlights",
+          "title": "2× EcoCredits for Members, 3× for PLUS",
+          "evidence_ids": [
+            "E320"
           ],
-          "reward": "Members earn 2× EcoCredits. PLUS members earn 3×."
+          "periods": [],
+          "reward": "Members earn 2× EcoCredits. PLUS members earn 3×.",
+          "action": "Sign in to EcoCredits using the same email address as your order.",
+          "conditions": [
+            "Excludes flash sale items and recommended products."
+          ]
         },
         {
-          "type": "daily_check_in",
-          "evidence_id": "E321",
+          "type": "check_in",
+          "group": "highlights",
+          "title": "50 EcoCredits per Daily Check-In",
+          "evidence_ids": [
+            "E321",
+            "E314"
+          ],
           "periods": [],
-          "reward": "Earn 50 EcoCredits per daily check-in. Points expire 365 days after issuance.",
+          "reward": "50 EcoCredits per daily check-in.",
+          "action": "Sign in on the EcoCredits page and complete a daily check-in. One make-up check-in is allowed per 24 hours.",
           "conditions": [
-            "Sign in on the EcoCredits page. Limit one make-up check-in per 24 hours."
+            "Points are valid for 365 days after issue."
           ]
         },
         {
           "type": "points_redemption",
-          "evidence_id": "E323",
+          "group": "highlights",
+          "title": "Redeem Select Rewards for Half the EcoCredits",
+          "evidence_ids": [
+            "E323",
+            "E316"
+          ],
           "periods": [],
-          "reward": "Redeem select products and coupons for half the usual EcoCredits.",
+          "reward": "Select products and coupons cost half the usual number of EcoCredits, while supplies last.",
           "conditions": [
-            "Available while supplies last. Redemptions cannot be canceled, returned or exchanged."
+            "Redemptions cannot be canceled, returned or exchanged."
           ]
         },
         {
-          "type": "bulk_discount",
-          "evidence_id": "E324",
+          "type": "quantity_discount",
+          "group": "purchase",
+          "title": "Save 7%, 9% or 10% on Bulk Orders",
+          "evidence_ids": [
+            "E324",
+            "E316"
+          ],
           "periods": [],
-          "scope": "Buy Bulk, Save Big",
+          "reward": "Save 7% on 5+ units, 9% on 11+ units or 10% on 20+ units.",
+          "action": "Buy the same eligible item in one order.",
           "conditions": [
-            "Buy the same eligible item in one order and save 7% on 5 or more, 9% on 11 or more, or 10% on 20 or more. Cannot be combined with other offers."
+            "Savings apply to that item’s subtotal. Cannot be combined with other offers."
           ]
         },
         {
-          "type": "category_discount",
-          "evidence_id": "E325",
+          "type": "quantity_discount",
+          "group": "purchase",
+          "title": "10% Off 2+ Eligible Accessories",
+          "evidence_ids": [
+            "E325",
+            "E316"
+          ],
           "periods": [
             {
               "period_type": "participation",
@@ -7045,23 +7244,35 @@
               }
             }
           ],
-          "scope": "Accessories",
+          "reward": "10% off eligible accessories.",
+          "action": "Buy at least two eligible items from the Accessories section in one order.",
           "conditions": [
-            "Buy at least two eligible accessories in one order. Only eligible items in this section qualify. Cannot be combined with other offers."
+            "Cannot be combined with other promotions, offers or coupons."
+          ]
+        },
+        {
+          "type": "referral",
+          "group": "referral_subscription",
+          "title": "100 EcoCredits per Referral Sign-Up + 5% Cash Back",
+          "evidence_ids": [
+            "E327"
+          ],
+          "periods": [],
+          "reward": "Earn 100 EcoCredits per referral sign-up and 5% cash back on your friend’s first purchase.",
+          "conditions": [
+            "Top referrers earn additional monthly bonuses."
           ]
         },
         {
           "type": "installation_discount",
-          "evidence_id": "E326",
+          "group": "services",
+          "title": "$500 Off Installation",
+          "evidence_ids": [
+            "E326"
+          ],
           "periods": [],
-          "scope": "Smart Home Panel 2/3 or Smart Gateway",
-          "reward": "$500 off installation"
-        },
-        {
-          "type": "referral",
-          "evidence_id": "E327",
-          "periods": [],
-          "reward": "Earn 100 EcoCredits per referral sign-up and 5% cash back on your friend’s first purchase. Top referrers earn monthly bonuses."
+          "reward": "$500 off installation",
+          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway."
         }
       ],
       "new_release_ids": [],
@@ -10506,12 +10717,13 @@
     },
     {
       "target_id": "C08",
-      "field": "mechanics.10.reward",
+      "field": "bulk_prices",
       "rule_ids": [
         "Q35",
         "Q37",
         "Q216",
-        "Q217"
+        "Q217",
+        "Q326"
       ],
       "selected_evidence_ids": [
         "E303",
@@ -10742,6 +10954,24 @@
       "alternatives": [],
       "reason": "The starting bulk price shown on the same product card was recorded with its bulk-only condition. It does not represent the single-unit price. The card did not state the minimum quantity for this price.",
       "item_id": "P076"
+    },
+    {
+      "target_id": "C03",
+      "field": "mechanics.6.action",
+      "rule_ids": [
+        "Q38",
+        "Q324"
+      ],
+      "selected_evidence_ids": [
+        "E140"
+      ],
+      "alternatives": [
+        {
+          "value": "Earn 100 EcoCredits For Every New Signup.",
+          "evidence_id": "E129"
+        }
+      ],
+      "reason": "The referral terms require a first order over $299 through the referral link within 30 days of sign-up. The shorter page copy does not establish a separate sign-up reward for the referrer."
     }
   ],
   "coverage": {

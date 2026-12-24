@@ -4,13 +4,13 @@
 
 **[下载交互报告](examples/report.html) · [查看原始数据](examples/result.json) · [使用 Skill](skills/marketing-calendar/SKILL.md)**
 
-当前版本为 `0.1.0-alpha.6`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
+当前版本为 `0.1.0-alpha.7`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
 
 ## 报告样本
 
-**EcoFlow 美国站，2026 年 1 月。** 唯一报告样本来自[官网实测](tests/ecoflow-us-2026-01-p08.md)，含 7 场主促、6 场子促销、40 项玩法、115 种销售组合和 288 条报价。官网覆盖为 `partial`，`metadata.is_example` 保持 `false`。
+**EcoFlow 美国站，2026 年 1 月。** 唯一报告样本来自[官网实测](tests/ecoflow-us-2026-01-p08.md)，含 7 场主促、6 场子促销、36 项权益、3 组通用券条款、115 种销售组合和 288 条报价。另在 Winter Storm Sale 展示 4 个型号的批量起价。官网覆盖为 `partial`，`metadata.is_example` 保持 `false`。
 
-下载 HTML 后用浏览器打开。点击 EcoFlow New Year Sale，查看各子活动的档期，展开 Benefits 阅读条款，点击 Products 后展开商品板块查看报价。397 个商品位置中有 368 个保留商品卡的官网直链，其余位置链接至取价快照。打开外部来源需要联网。
+下载 HTML 后用浏览器打开。点击 EcoFlow New Year Sale，展开 Benefits 对照签到最高减 8% 和同单购买两件指定配件减 8% 的条件。Coupon Terms 单列通用券期限。点击 Winter Storm Sale，在商品板块中展开 Bulk prices 查看额外批量起价。397 个商品位置中有 368 个保留商品卡的官网直链，其余位置链接至取价快照。打开外部来源需要联网。
 
 使用样本时，请区分两种空列表。
 
@@ -31,9 +31,9 @@
 
 将品牌、市场、日期范围和调研深度换成你的目标。已提供的信息不必重复确认。常规调研优先看每日首尾和变化快照，深度调研查看相关页面的全部不同版本。
 
-1. 先按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md)查官网历史快照，按[活动识别](skills/marketing-calendar/references/campaign-rules.md)与[证据采纳](skills/marketing-calendar/references/decision-rules.md)规则核对两条时间轴、玩法和价格。
+1. 先按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md)查官网历史快照，按[活动识别](skills/marketing-calendar/references/campaign-rules.md)与[证据采纳](skills/marketing-calendar/references/decision-rules.md)规则核对两条时间轴和价格。按 [Benefit Guide](skills/marketing-calendar/references/benefit-guide.md) 合并同场多处宣传，保留独立机制、档位和期限，并跨场对照用词和条件。
 2. 两种深度均默认跳过 07 邮件采集和 08 邮件关联，新结果写地区对应的两位国家码、`emails: []` 和 `coverage.milled.status: "not_run"`。仅在明确要求采集邮件时使用 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)。已有邮件保存在 JSON 中，不补写官网字段。
-3. 按[结果规范](skills/marketing-calendar/schemas/result.schema.json)和[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)复核。[实测样本](examples/result.json)使用 `Q1-Q316` 和 `0.6.0-draft`。另有[35 个历史校验案例](tests/validation-cases.md)和[十项模拟演练](tests/skill-walkthrough.md)可供复查。
+3. 按[结果规范](skills/marketing-calendar/schemas/result.schema.json)和[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)复核。[实测样本](examples/result.json)使用 `Q1-Q327` 和 `0.7.0-draft`。既有 `0.6.0-draft` 文件仍可原样校验和渲染。另有[35 个历史校验案例](tests/validation-cases.md)和[Skill 模拟演练](tests/skill-walkthrough.md)可供复查。
 4. 逐个品牌和市场交付 `result.json`、离线 `report.html`，另提供含所引截图的完整 ZIP。渲染受阻时先交付已验收的 JSON 和所引截图，标明 HTML 待补。必要校验未完成时不得将草稿作为正式结果。
 
 ## 校验与复现报告
@@ -62,6 +62,7 @@ python3 skills/marketing-calendar/scripts/render.py examples/result.json
 | 需要处理的工作 | 入口 |
 | --- | --- |
 | 确认输入、拆分任务、从中断处恢复 | [任务管理](skills/marketing-calendar/references/task-management.md) |
+| 还原截断的权益条款、拆合玩法、确定英文标题和分组 | [权益整理](skills/marketing-calendar/references/benefit-guide.md) |
 | 复用缓存、修订批次、合并和编号 | [数据管理](skills/marketing-calendar/references/data-management.md) |
 | 确认环境能力、限流与访问失败 | [工具策略](skills/marketing-calendar/references/tool-strategy.md) |
 | 抽查证据、打包、部分交付和归档 | [验收与交付](skills/marketing-calendar/references/delivery-guide.md) |

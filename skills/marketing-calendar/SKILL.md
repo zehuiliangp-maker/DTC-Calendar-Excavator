@@ -1,6 +1,6 @@
 ---
 name: marketing-calendar
-description: 调研品牌独立站历史营销日历，按目标市场和日期核对官网存档中的活动、新品发布与商品价格。
+description: 调研品牌独立站历史营销日历，按目标市场和日期核对官网存档中的活动、新品发布与商品价格，关联 Milled 营销邮件。
 ---
 
 # 品牌营销日历调研
@@ -19,4 +19,5 @@ description: 调研品牌独立站历史营销日历，按目标市场和日期�
 - 核对市场、实际归档时间和页面内容。记录证据出处及缺口，区分查询失败与无存档。不得用邮件补充官网日历。
 - 活动归并见 [活动识别规则](references/campaign-rules.md)。
 - 逐字段遵循 [证据采纳规则](references/decision-rules.md)。商品价格只摘录活动页明示值，不逐个 SKU 核价或推算到手价。
+- 官网场次确定后，按 [Milled 指南](references/milled-guide.md) 采集并关联邮件。每封只存入 `emails` 一次，指向至多一个 L1 和一个新品发布。官网与邮件覆盖情况分别写入 `coverage.wayback` 和 `coverage.milled`。未查邮件时仍写 `emails: []`，邮件覆盖状态用 `not_run`。
 - 输出结构见 [JSON Schema](schemas/result.schema.json)，报告样式见 [HTML 模板](assets/report-template.html)。

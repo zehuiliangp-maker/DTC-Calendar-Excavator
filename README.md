@@ -13,7 +13,10 @@
 1. 明确品牌与市场、时间范围、调研深度。
 2. 从 Wayback Machine 保存的品牌官网页面取证。邮件可能含社群专享优惠，不用于补充官网日历。
 3. 识别主促与子活动，按字段采纳官网数据。商品价格只取活动页明示值，不逐个 SKU 核价。
-4. 校验 `result.json`，从同一份数据生成可离线阅读的 `report.html`。
+4. 按 [Milled 指南](skills/marketing-calendar/references/milled-guide.md) 核实营销邮件的目标市场，关联已确认的主活动和新品发布。
+5. 校验 `result.json`，从同一份数据生成可离线阅读的 `report.html`。
+
+[新版结果示例](examples/result.json) 使用虚构数据。`0.5.0-draft` 新增必填的 `emails` 数组，`coverage` 改为含 `wayback` 和 `milled` 的对象。旧版 `0.4.0-draft` 数据不能直接通过新版校验。
 
 ## 优先完善的三份文件
 
@@ -28,7 +31,7 @@
 | 目录 | 用途 |
 | --- | --- |
 | [skills/marketing-calendar/](skills/marketing-calendar/) | Skill 入口、调研规则、数据规范、脚本和模板 |
-| [examples/](examples/) | 预留 JSON 与 HTML 示例 |
+| [examples/](examples/) | JSON 示例与待生成的 HTML 示例 |
 | [tests/](tests/) | 预留测试素材、判断案例和校验测试 |
 
 用户的调研结果建议保存到本地 `runs/`，与公开示例分开。仓库的许可协议待选定。

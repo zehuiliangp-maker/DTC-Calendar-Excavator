@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DTC Calendar Excavator · result.json",
-  "description": "Q44–Q79。每份结果对应一个品牌和市场。两条时间轴独立，日期按市场时区记录，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
+  "description": "Q44–Q79、Q95–Q174。每份结果对应一个品牌和市场。促销和新品各用一条时间轴，邮件独立记录。按市场时区确定日期，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
   "type": "object",
   "additionalProperties": false,
-  "required": ["metadata", "campaigns", "new_releases", "evidence", "decisions", "coverage"],
+  "required": ["metadata", "campaigns", "new_releases", "emails", "evidence", "decisions", "coverage"],
   "properties": {
     "metadata": { "$ref": "#/$defs/metadata" },
     "campaigns": {
@@ -15,6 +15,12 @@
       "type": "array",
       "items": { "$ref": "#/$defs/release" }
     },
+    "emails": {
+      "description": "Q127–Q132、Q137、Q172。只收录已核实目标市场的邮件。按当地时间升序，再排仅有原时间和无时间的记录。去重、筛选后从 M001 编号。无邮件填空数组。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/email" },
+      "uniqueItems": true
+    },
     "evidence": {
       "type": "array",
       "items": { "$ref": "#/$defs/evidence" }
@@ -24,9 +30,40 @@
       "items": { "$ref": "#/$defs/decision" }
     },
     "coverage": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/coverage" },
-      "minItems": 1
+      "description": "Q157、Q173。官网和邮件档案各自报告覆盖情况。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wayback", "milled"],
+      "properties": {
+        "wayback": { "$ref": "#/$defs/waybackCoverage" },
+        "milled": { "$ref": "#/$defs/milledCoverage" }
+      }
+    }
+  },
+  "if": {
+    "properties": { "emails": { "maxItems": 0 } }
+  },
+  "then": {
+    "properties": {
+      "coverage": {
+        "properties": {
+          "milled": {
+            "properties": {
+              "status": { "not": { "const": "complete" } },
+              "gaps": { "items": { "properties": { "scope": { "not": { "const": "email" } } } } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "coverage": {
+        "properties": {
+          "milled": { "properties": { "status": { "enum": ["complete", "partial"] } } }
+        }
+      }
     }
   },
   "$defs": {
@@ -41,7 +78,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "rules_revision", "is_example", "brand", "market", "currency", "timezone", "period"],
       "properties": {
-        "schema_version": { "const": "0.4.0-draft" },
+        "schema_version": { "const": "0.5.0-draft" },
         "rules_revision": { "$ref": "#/$defs/text" },
         "is_example": { "type": "boolean" },
         "brand": { "$ref": "#/$defs/text" },
@@ -648,7 +685,284 @@
         "reason": { "$ref": "#/$defs/text" }
       }
     },
-    "coverage": {
+    "nullableText": {
+      "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }]
+    },
+    "nullableUrl": {
+      "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }]
+    },
+    "emailId": {
+      "type": "string",
+      "pattern": "^M(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+    },
+    "email": {
+      "description": "Q126–Q131、Q145–Q156。每次发送只记一次。邮件单向引用官网记录，不作为官网证据，不生成摘要或译文。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "subject", "preheader", "sent_at", "milled_url", "campaign_id", "new_release_id",
+        "email_type", "cta", "market_scope", "screenshot", "collection_status"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/emailId" },
+        "subject": { "description": "原始标题，获取失败填 null。", "$ref": "#/$defs/nullableText" },
+        "preheader": { "description": "原始预览文字，无预览文字时留空，不从正文补写。", "$ref": "#/$defs/nullableText" },
+        "sent_at": { "$ref": "#/$defs/sentAt" },
+        "milled_url": { "description": "Milled 邮件详情页，不能用品牌档案页代替。", "$ref": "#/$defs/nullableUrl" },
+        "campaign_id": {
+          "description": "至多一个所属 L1 主活动。无法唯一确定则填 null。",
+          "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }]
+        },
+        "new_release_id": {
+          "description": "独立判断的新品发布 ID。无法唯一确定则填 null。",
+          "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }]
+        },
+        "email_type": { "$ref": "#/$defs/emailType" },
+        "cta": { "anyOf": [{ "$ref": "#/$defs/cta" }, { "type": "null" }] },
+        "market_scope": {
+          "description": "Q148–Q150。unknown 表示已确认覆盖目标市场，但无法确认是否还覆盖其他市场。目标市场归属未确认的线索只进 gaps。",
+          "enum": ["single_market", "multi_market", "unknown"]
+        },
+        "screenshot": {
+          "description": "完整长截图的本地相对路径，文件名使用邮件 ID。常规调研填 null，深度调研缺图时填 null 且本封标为 partial。",
+          "anyOf": [
+            { "type": "string", "pattern": "^(?:[^/\\\\:?#]+/)*M[0-9]{3,}\\.[A-Za-z0-9]+$", "not": { "pattern": "(^|/)\\.\\./" } },
+            { "type": "null" }
+          ]
+        },
+        "collection_status": { "enum": ["complete", "partial"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "collection_status": { "const": "complete" } } },
+          "then": {
+            "properties": {
+              "subject": { "type": "string" },
+              "milled_url": { "type": "string" },
+              "sent_at": { "properties": { "original": { "type": "string" } } },
+              "email_type": { "properties": { "primary": { "type": "string" } } }
+            }
+          }
+        },
+        {
+          "description": "Q151、Q172。发送时间完全缺失时须能关联已收录的活动或新品。",
+          "if": { "properties": { "sent_at": { "properties": { "original": { "type": "null" } } } } },
+          "then": {
+            "anyOf": [
+              { "properties": { "campaign_id": { "type": "string" } } },
+              { "properties": { "new_release_id": { "type": "string" } } }
+            ]
+          }
+        }
+      ]
+    },
+    "sentAt": {
+      "description": "Q133–Q137、Q172。保留原始时间及其精度。只有日期或原时区未知时不推算当地时间。发送时间完全缺失时三项均为 null，时区状态为 unknown。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["local", "original", "original_timezone", "timezone_status"],
+      "properties": {
+        "local": {
+          "description": "按 metadata.timezone 换算的当地时间，含 UTC 偏移。",
+          "anyOf": [
+            { "$ref": "#/$defs/offsetTimestamp" },
+            { "type": "null" }
+          ]
+        },
+        "original": {
+          "anyOf": [
+            { "$ref": "#/$defs/date" },
+            { "$ref": "#/$defs/offsetTimestamp" },
+            { "$ref": "#/$defs/wallTime" },
+            { "type": "null" }
+          ]
+        },
+        "original_timezone": { "$ref": "#/$defs/nullableText" },
+        "timezone_status": { "enum": ["confirmed", "unknown"] }
+      },
+      "if": { "properties": { "timezone_status": { "const": "unknown" } } },
+      "then": {
+        "properties": {
+          "original_timezone": { "type": "null" },
+          "local": { "type": "null" },
+          "original": { "not": { "$ref": "#/$defs/offsetTimestamp" } }
+        }
+      },
+      "else": {
+        "properties": {
+          "original_timezone": { "type": "string" },
+          "original": { "type": "string" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "original": { "$ref": "#/$defs/date" } } },
+          "then": { "properties": { "local": { "type": "null" } } }
+        }
+      ]
+    },
+    "offsetTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "wallTime": {
+      "description": "原文提供日期与时间、未带 UTC 偏移。时区另存，缺失时不猜测。",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\\.[0-9]+)?)?$"
+    },
+    "emailCategory": {
+      "enum": [
+        "campaign_teaser", "campaign_promotion", "campaign_reminder", "campaign_extension",
+        "product_teaser", "product_launch", "product_promotion", "content_marketing",
+        "brand_marketing", "membership", "engagement", "other"
+      ]
+    },
+    "emailType": {
+      "description": "Q138–Q141。主要类型只选一个，次要类型不重复。other 表示已识别的其他营销，无法分类时 primary 为 null，secondary 为空数组。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": { "anyOf": [{ "$ref": "#/$defs/emailCategory" }, { "type": "null" }] },
+        "secondary": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/emailCategory" } }
+      },
+      "if": { "properties": { "primary": { "type": "null" } } },
+      "then": { "properties": { "secondary": { "maxItems": 0 } } },
+      "not": {
+        "description": "主类型不能同时列为次要类型。",
+        "anyOf": [
+          { "properties": { "primary": { "const": "campaign_teaser" }, "secondary": { "contains": { "const": "campaign_teaser" } } } },
+          { "properties": { "primary": { "const": "campaign_promotion" }, "secondary": { "contains": { "const": "campaign_promotion" } } } },
+          { "properties": { "primary": { "const": "campaign_reminder" }, "secondary": { "contains": { "const": "campaign_reminder" } } } },
+          { "properties": { "primary": { "const": "campaign_extension" }, "secondary": { "contains": { "const": "campaign_extension" } } } },
+          { "properties": { "primary": { "const": "product_teaser" }, "secondary": { "contains": { "const": "product_teaser" } } } },
+          { "properties": { "primary": { "const": "product_launch" }, "secondary": { "contains": { "const": "product_launch" } } } },
+          { "properties": { "primary": { "const": "product_promotion" }, "secondary": { "contains": { "const": "product_promotion" } } } },
+          { "properties": { "primary": { "const": "content_marketing" }, "secondary": { "contains": { "const": "content_marketing" } } } },
+          { "properties": { "primary": { "const": "brand_marketing" }, "secondary": { "contains": { "const": "brand_marketing" } } } },
+          { "properties": { "primary": { "const": "membership" }, "secondary": { "contains": { "const": "membership" } } } },
+          { "properties": { "primary": { "const": "engagement" }, "secondary": { "contains": { "const": "engagement" } } } },
+          { "properties": { "primary": { "const": "other" }, "secondary": { "contains": { "const": "other" } } } }
+        ]
+      }
+    },
+    "cta": {
+      "description": "Q142–Q144。只取主按钮。无按钮时整个 cta 为 null。原目标可确认时保留清洗后的地址，即使页面已失效或跳往其他页面。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "url", "status"],
+      "properties": {
+        "text": { "$ref": "#/$defs/nullableText" },
+        "url": { "$ref": "#/$defs/nullableUrl" },
+        "status": { "enum": ["accessible", "expired", "redirected", "restricted", "unresolved", "unknown"] }
+      },
+      "if": { "properties": { "status": { "const": "unresolved" } } },
+      "then": { "properties": { "url": { "type": "null" } } },
+      "else": { "properties": { "url": { "type": "string" } } }
+    },
+    "milledCoverage": {
+      "description": "Q157–Q160。status 只反映档案与调研期遍历情况。档案查全但单封资料缺失时仍可为 complete。检索完成无匹配为 no_matches，未执行为 not_run。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "gaps"],
+      "properties": {
+        "status": {
+          "enum": ["complete", "partial", "no_matches", "archive_not_found", "access_restricted", "failed", "not_run"]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "oneOf": [
+              { "$ref": "#/$defs/archiveGap" },
+              { "$ref": "#/$defs/emailGap" },
+              { "$ref": "#/$defs/unresolvedEmail" }
+            ],
+            "if": { "properties": { "reason": { "const": "other" } } },
+            "then": { "properties": { "note": { "$ref": "#/$defs/text" } } }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "not_run" } } },
+          "then": { "properties": { "gaps": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["complete", "no_matches"] } } },
+          "then": {
+            "properties": {
+              "gaps": { "items": { "properties": { "scope": { "not": { "const": "archive" } } } } }
+            }
+          }
+        }
+      ]
+    },
+    "archiveGap": {
+      "description": "Q161、Q165。档案未覆盖的日期按市场当地时间记录。没有可追溯的入口时 source_url 为 null。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "reason", "start_date", "end_date", "source_url", "note"],
+      "properties": {
+        "scope": { "const": "archive" },
+        "reason": {
+          "enum": [
+            "archive_not_found", "access_restricted", "rate_limited", "pagination_failed",
+            "network_error", "parse_failed", "history_limited", "other"
+          ]
+        },
+        "start_date": { "$ref": "#/$defs/date" },
+        "end_date": { "$ref": "#/$defs/date" },
+        "source_url": { "$ref": "#/$defs/nullableUrl" },
+        "note": { "$ref": "#/$defs/nullableText" }
+      }
+    },
+    "emailGap": {
+      "description": "Q162、Q166、Q168–Q171。每个独立原因一条。用点号列出同一原因导致的缺失字段。缺少详情链接时将可追溯的来源地址写入 note。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "email_id", "reason", "missing_fields", "note"],
+      "properties": {
+        "scope": { "const": "email" },
+        "email_id": { "$ref": "#/$defs/emailId" },
+        "reason": {
+          "enum": [
+            "detail_unavailable", "milled_url_missing", "subject_missing", "sent_at_missing",
+            "timezone_unknown", "content_incomplete", "cta_unresolved", "screenshot_failed", "other"
+          ]
+        },
+        "missing_fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "subject", "preheader", "milled_url", "sent_at", "sent_at.original", "sent_at.local",
+              "sent_at.original_timezone", "email_type", "email_type.primary", "email_type.secondary",
+              "cta", "cta.text", "cta.url", "campaign_id", "new_release_id", "screenshot"
+            ]
+          }
+        },
+        "note": { "$ref": "#/$defs/nullableText" }
+      },
+      "if": { "properties": { "reason": { "const": "milled_url_missing" } } },
+      "then": { "properties": { "note": { "type": "string", "pattern": "https?://[^\\s/]+/\\S+" } } }
+    },
+    "unresolvedEmail": {
+      "description": "Q149–Q151、Q163、Q167。市场归属不明，或调研期归属不明且无法关联时仅保留线索。不分配邮件 ID，不计入发送量。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "reason", "subject", "sent_at", "milled_url", "note"],
+      "properties": {
+        "scope": { "const": "unresolved" },
+        "reason": { "enum": ["market_uncertain", "date_uncertain", "market_and_date_uncertain", "other"] },
+        "subject": { "$ref": "#/$defs/nullableText" },
+        "sent_at": { "$ref": "#/$defs/sentAt" },
+        "milled_url": { "$ref": "#/$defs/nullableUrl" },
+        "note": { "$ref": "#/$defs/nullableText" }
+      }
+    },
+    "waybackCoverage": {
       "description": "记录覆盖程度和未解决的证据缺口。区分查无快照、查询失败、回放失败和内容缺失。无对应活动时可省略 campaign_id。不生成统计汇总。",
       "type": "object",
       "additionalProperties": false,

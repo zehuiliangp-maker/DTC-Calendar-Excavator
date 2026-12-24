@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "schema_version": "0.4.0-draft",
-    "rules_revision": "Q1-Q79",
+    "schema_version": "0.5.0-draft",
+    "rules_revision": "Q1-Q174",
     "is_example": true,
     "brand": "Example Power",
     "market": "US",
@@ -385,6 +385,84 @@
       "evidence_id": "E07"
     }
   ],
+  "emails": [
+    {
+      "id": "M001",
+      "subject": "Our Winter Power Sale starts January 4",
+      "preheader": "Preview the US offers before they go live.",
+      "sent_at": {
+        "local": "2025-12-31T19:00:00-08:00",
+        "original": "2026-01-01T03:00:00Z",
+        "original_timezone": "UTC",
+        "timezone_status": "confirmed"
+      },
+      "milled_url": "https://milled.example/example-power-us/winter-preview",
+      "market_scope": "single_market",
+      "campaign_id": "C01",
+      "new_release_id": null,
+      "email_type": { "primary": "campaign_teaser", "secondary": [] },
+      "cta": { "text": "Preview the sale", "url": "https://power.example/winter", "status": "expired" },
+      "screenshot": null,
+      "collection_status": "complete"
+    },
+    {
+      "id": "M002",
+      "subject": "Atlas 1000 is here ⚡ Get the early bird price",
+      "preheader": "Winter Power Sale subscribers pay $679 through January 8.",
+      "sent_at": {
+        "local": "2026-01-07T09:15:00-08:00",
+        "original": "2026-01-07T17:15:00Z",
+        "original_timezone": "UTC",
+        "timezone_status": "confirmed"
+      },
+      "milled_url": "https://milled.example/example-power-us/atlas-1000-launch",
+      "market_scope": "single_market",
+      "campaign_id": "C01",
+      "new_release_id": "R01",
+      "email_type": { "primary": "product_launch", "secondary": ["campaign_promotion"] },
+      "cta": { "text": "Shop Atlas 1000", "url": "https://power.example/winter", "status": "expired" },
+      "screenshot": null,
+      "collection_status": "complete"
+    },
+    {
+      "id": "M003",
+      "subject": "How our US and Canadian communities kept the lights on",
+      "preheader": null,
+      "sent_at": {
+        "local": "2026-01-31T19:00:00-08:00",
+        "original": "2026-02-01T03:00:00Z",
+        "original_timezone": "UTC",
+        "timezone_status": "confirmed"
+      },
+      "milled_url": "https://milled.example/example-power/community-stories",
+      "market_scope": "multi_market",
+      "campaign_id": null,
+      "new_release_id": null,
+      "email_type": { "primary": "brand_marketing", "secondary": [] },
+      "cta": null,
+      "screenshot": null,
+      "collection_status": "complete"
+    },
+    {
+      "id": "M004",
+      "subject": "US Members Weekend, January 24–26, 2026",
+      "preheader": null,
+      "sent_at": {
+        "local": null,
+        "original": null,
+        "original_timezone": null,
+        "timezone_status": "unknown"
+      },
+      "milled_url": null,
+      "market_scope": "single_market",
+      "campaign_id": "C04",
+      "new_release_id": null,
+      "email_type": { "primary": "membership", "secondary": ["campaign_promotion"] },
+      "cta": null,
+      "screenshot": null,
+      "collection_status": "partial"
+    }
+  ],
   "evidence": [
     {
       "id": "E01",
@@ -600,8 +678,8 @@
       "reason": "通过独立条款页确认该场活动。1 月 31 日快照已显示结束，依照同场条款记录 1 月 27–29 日，不把观察日计为活动日。"
     }
   ],
-  "coverage": [
-    {
+  "coverage": {
+    "wayback": {
       "status": "partial",
       "gaps": [
         {
@@ -626,6 +704,46 @@
           "note": "https://power.example/pages/adventure-days 仅存可读的历史条款，活动期间商品模块无法核实。"
         }
       ]
+    },
+    "milled": {
+      "status": "partial",
+      "gaps": [
+        {
+          "scope": "archive",
+          "reason": "pagination_failed",
+          "start_date": "2026-01-14",
+          "end_date": "2026-01-16",
+          "source_url": "https://milled.example/example-power-us",
+          "note": "美国档案翻页失败，1 月 14–16 日的发送记录未能查全。"
+        },
+        {
+          "scope": "email",
+          "email_id": "M004",
+          "reason": "milled_url_missing",
+          "missing_fields": ["milled_url", "preheader", "cta"],
+          "note": "https://milled.example/example-power-us 的列表未提供详情页链接，无法核对预览文字和按钮。"
+        },
+        {
+          "scope": "email",
+          "email_id": "M004",
+          "reason": "sent_at_missing",
+          "missing_fields": ["sent_at.original", "sent_at.original_timezone", "sent_at.local"],
+          "note": "列表未显示发送时间。标题中的日期只说明活动档期，可据此匹配 C04。"
+        },
+        {
+          "scope": "unresolved",
+          "reason": "market_and_date_uncertain",
+          "subject": "Ready for your next trip?",
+          "sent_at": {
+            "local": null,
+            "original": "2026-02-01",
+            "original_timezone": null,
+            "timezone_status": "unknown"
+          },
+          "milled_url": "https://milled.example/example-power/travel-checklist",
+          "note": "共用档案只有日期，无法判断美国当地是否仍为 1 月。邮件未明确适用市场，也未指向已收录的促销或新品。"
+        }
+      ]
     }
-  ]
+  }
 }

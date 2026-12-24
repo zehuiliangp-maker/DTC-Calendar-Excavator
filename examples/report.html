@@ -196,6 +196,7 @@
     .line-item time, .stage-meta time { text-align: right; color: #53637a; flex-shrink: 0; max-width: 48%; font-size: 14px }
     .mail:last-child { padding-bottom: 0 }
     .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
+    .record > .terms { margin: 12px var(--pad) 0; padding: 0 }
     .placement { margin-top: 12px }
     .record summary {
       list-style: none;
@@ -270,6 +271,7 @@
     .mail h4 a { min-height: 26px }
     .mail p { color: #55647a; margin-top: 4px; font-size: 14px }
     .record > .mail-switch { margin: 20px var(--pad) 0 }
+    #campaigns > .mail-switch { display: block; margin: 0 auto 16px }
     @media (max-width: 520px) {
       dialog { --pad: 19px }
       .panel-head { padding-block: 18px 12px }
@@ -1368,9 +1370,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const total = (to - from) / day + 1;
     const format = (n, options) => new Date(n).toLocaleDateString('en-US', {timeZone:'UTC', ...options});
     const dateLabel = n => format(n, {month:'short', day:'numeric'});
-    const cash = n => new Intl.NumberFormat('en-US', {
+    const cash = new Intl.NumberFormat('en-US', {
       style:'currency', currency, minimumFractionDigits:0, maximumFractionDigits: 8
-    }).format(n);
+    }).format;
 
     function el(tag, parent, cls, text) {
       const item = document.createElement(tag);
@@ -1518,8 +1520,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       trigger(name, release);
       const groups = new Map();
       for (const s of stages) {
-        const n = stamp(s.start.date ?? s.end.date);
-        if (n == null || n < from || n > to) continue;
+        const n = [s.start.date,s.end.date].map(stamp).find(t => t != null && t >= from && t <= to);
+        if (n == null) continue;
         if (!groups.has(n)) groups.set(n, []);
         groups.get(n).push(s);
       }
@@ -1581,6 +1583,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (!ct.querySelector('.lane')) el('p',ct,'no-entries','No campaigns');
       if (!rt.querySelector('.lane')) el('p',rt,'no-entries','No releases');
+      if (data.emails.length && !document.querySelector('.lane')) {
+        trigger(el('button',ct,'mail-switch','All emails (' + data.emails.length + ')'),null);
+      }
     }
     function link(parent, text, sourceId, className) {
       const source = evidence.get(sourceId);
@@ -1648,7 +1653,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const purposes = {participation:'Participation', redemption:'Redeem', claim:'Claim', unknown:'Dates'};
       for (const m of c.mechanics) {
         const box = el('details',parent,'mechanic');
-        el('summary',box,'',m.reward || kinds[m.type] || m.type.replaceAll('_',' '));
+        const title = m.reward || (Object.hasOwn(kinds,m.type) ? kinds[m.type] : m.type.replaceAll('_',' '));
+        const summary = el('summary',box,'',title);
         const body = el('div',box,'benefit-terms');
         if (m.scope) el('p',body,'',m.scope);
         for (const tier of m.tiers || []) {
@@ -1669,47 +1675,51 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           line.append(' ' + ranges.join(', '));
         }
         for (const condition of m.conditions || []) el('p',body,'',condition);
+        if (!body.childElementCount) box.replaceWith(el('p',null,'line-item',summary.textContent));
       }
     }
 
     function products(parent, campaign, children) {
       const placements = new Map();
-      const regular = new Map(campaign.offers.filter(o => o.price_type === 'regular_min').map(o => [o.item_id,o]));
-      const add = (owner, offer, date) => {
-        const entry = {owner,offer,date};
+      const add = (owner, offer, date, mechanic) => {
+        const entry = {owner,offer,date,mechanic};
         if (!placements.has(offer.section_id)) placements.set(offer.section_id,[]);
         placements.get(offer.section_id).push(entry);
       };
       for (const owner of [campaign,...children]) {
         for (const offer of owner.offers) add(owner,offer);
-        for (const m of owner.mechanics) {
+        for (const [index,m] of owner.mechanics.entries()) {
           for (const daily of m.daily_offers || []) {
-            for (const offer of daily.offers) add(owner,offer,daily.date);
+            for (const offer of daily.offers) add(owner,offer,daily.date,index);
           }
         }
       }
       function quote(container, name, o) {
         const amount = (o.is_from ? 'from ' : '') + cash(o.sale_price);
-        const a = link(container,name,o.evidence_id,'offer');
+        const extras = o.bundle_items.filter(item => !name.toLowerCase().includes(item.toLowerCase()));
+        const a = link(container,[name,...extras].join(' + '),o.evidence_id,'offer');
         el('strong',a,'',' ' + amount);
         a.dataset.offer = o.evidence_id;
         conditions(container, o.conditions);
       }
       // Combine placements by section and item, keeping each dated offer and its own link.
       for (const owner of [campaign,...children]) {
-        const groups = new Map();
+        const regular = new Map(owner.offers.filter(o => o.price_type === 'regular_min').map(o => [o.item_id,o]));
+        const groups = [];
         for (const source of [owner,...(owner.supplemental_layouts || [])]) {
           for (const section of source.sections) {
             if (!section.products.length) continue;
-            const key = section.name || section.section_id;
-            if (!groups.has(key)) groups.set(key,{
-              title:section.name || 'Section ' + section.position,
-              open:source === owner, products:new Map()
-            });
-            const group = groups.get(key);
+            // Preserve the main layout even if two distinct sections share a title.
+            const matches = source !== owner && section.name
+              ? groups.filter(g => g.section.name === section.name) : [];
+            let group = matches.length === 1 ? matches[0] : null;
+            if (!group) {
+              group = {section, open:source === owner, products:new Map()};
+              groups.push(group);
+            }
             const entries = placements.get(section.section_id) || [];
             for (const product of section.products) {
-              const id = product.item_id || product.name;
+              const id = product.item_id || product;
               if (!group.products.has(id)) group.products.set(id,{
                 product, sourceId:source.layout_evidence_id, offers:new Set()
               });
@@ -1720,11 +1730,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
           }
         }
-        if (owner !== campaign && groups.size) el('p',parent,'layout-date',owner.name);
-        for (const group of groups.values()) {
+        if (owner !== campaign && groups.length) el('p',parent,'layout-date',owner.name);
+        for (const group of groups) {
           const box = el('details',parent,'placement');
           box.open = group.open;
-          el('summary',box,'',group.title);
+          el('summary',box,'',group.section.name || 'Section ' + group.section.position);
           const rounds = new Map();
           for (const {product,sourceId,offers} of group.products.values()) {
             if (!offers.size) {
@@ -1732,17 +1742,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               if (minimum) quote(box,product.name,minimum);
               else link(box,product.name,sourceId,'link product');
             }
-            for (const {owner:origin,offer,date} of offers) {
-              const time = date ? dateLabel(stamp(date)) : origin !== campaign ? dates(origin) : '';
-              const caption = [time, offer.round_id].filter(Boolean).join(' · ');
-              if (!caption) quote(box,product.name,offer);
-              else {
-                if (!rounds.has(caption)) rounds.set(caption,[]);
-                rounds.get(caption).push({name:product.name,offer});
+            for (const {owner:origin,offer,date,mechanic} of offers) {
+              const time = date ? spanText(date,date) : origin !== campaign ? dates(origin) : '';
+              const caption = [time,offer.round_id].filter(Boolean).join(' · ');
+              if (!caption && offer.price_type !== 'flash') {
+                quote(box,product.name,offer);
+                continue;
               }
+              const key = JSON.stringify([origin.id,mechanic,date,offer.round_id]);
+              if (!rounds.has(key)) rounds.set(key,{caption:caption || 'Flash Sale',items:[]});
+              rounds.get(key).items.push({name:product.name,offer});
             }
           }
-          for (const [caption,items] of rounds) {
+          for (const {caption,items} of rounds.values()) {
             el('p',box,'round',caption);
             for (const item of items) quote(box,item.name,item.offer);
           }
@@ -1753,6 +1765,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function campaignCard(c) {
       const children = data.campaigns.filter(child => child.parent_id === c.id).sort(dateOrder);
       discounts(record,c.max_discount);
+      conditions(record,c.conditions);
       if (children.length) {
         const main = block('Subcampaigns','subcampaigns');
         for (const child of children) {
@@ -1760,11 +1773,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           link(row,child.name,child.name_evidence_id);
           el('time',row,'',dates(child));
           discounts(main,child.max_discount);
+          conditions(main,child.conditions);
           benefits(main,child);
         }
       }
       if (c.mechanics.length) benefits(block('Benefits','benefits'),c);
-      if ([c,...children].some(x => x.sections.length || x.supplemental_layouts?.length)) {
+      if ([c,...children].some(owner => [owner,...(owner.supplemental_layouts || [])]
+        .some(source => source.sections.some(s => s.products.length)))) {
         const section = block('Product sections','products');
         products(section,c,children);
         shortcut(section,'Products');
@@ -1847,14 +1862,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       opener.setAttribute('aria-expanded','true');
       const heading = byId('record-name');
       heading.replaceChildren();
-      link(heading,item.name,item.name_evidence_id || item.evidence_id);
-      byId('record-period').textContent = dates(item,true);
+      if (item) link(heading,item.name,item.name_evidence_id || item.evidence_id);
+      else heading.textContent = 'All emails';
+      byId('record-period').textContent = item ? dates(item,true) : range;
       panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
       panelTools.replaceChildren(byId('record-period'));
       record.replaceChildren();
-      if (item.stages) releaseCard(item,stage);
-      else campaignCard(item);
-      emailSection(item);
+      if (item) {
+        if (item.stages) releaseCard(item,stage);
+        else campaignCard(item);
+        emailSection(item);
+      } else {
+        const list = el('section',record,'emails');
+        for (const mail of data.emails) mailRow(list,mail);
+      }
       panel.showModal();
       record.scrollTop = 0;
       record.querySelector('.selected')?.scrollIntoView({block:'nearest'});

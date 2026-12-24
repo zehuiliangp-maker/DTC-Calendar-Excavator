@@ -5,7 +5,7 @@ description: 调研品牌独立站历史营销日历，按目标市场和日期�
 
 # 品牌营销日历调研
 
-**开发状态**　Agent 按指南取证与校验。[报告模板](assets/report-template.html)仍为占位文件，自动校验与报告生成待实现。
+**开发状态**　Agent 按指南取证与校验。使用 [render.py](scripts/render.py) 和[报告模板](assets/report-template.html)生成离线单文件报告。自动跨记录校验仍待实现。
 
 ## 先明确三项输入
 
@@ -20,4 +20,5 @@ description: 调研品牌独立站历史营销日历，按目标市场和日期�
 - 活动归并见 [活动识别规则](references/campaign-rules.md)。
 - 逐字段遵循 [证据采纳规则](references/decision-rules.md)。商品价格只摘录活动页明示值，不逐个 SKU 核价或推算到手价。
 - 官网场次确定后，按 [Milled 指南](references/milled-guide.md) 采集并关联邮件。每封只存入 `emails` 一次，指向至多一个 L1 和一个新品发布。官网与邮件覆盖情况分别写入 `coverage.wayback` 和 `coverage.milled`。未查邮件时仍写 `emails: []`，邮件覆盖状态用 `not_run`。
-- 按 [JSON Schema](schemas/result.schema.json) 核对 `0.6.0-draft` 的结构，再执行[跨记录校验](references/validation-rules.md)。按[校验案例](../../tests/validation-cases.md)区分错误、警告与无法比较的项目。有 Error 时先回查来源并复核，清除错误后交付 `result.json`。
+- 按 [JSON Schema](schemas/result.schema.json) 核对 `0.6.0-draft` 的结构，再执行[跨记录校验](references/validation-rules.md)。按[校验案例](../../tests/validation-cases.md)区分错误、警告与无法比较的项目。有 Error 时先回查来源并复核。
+- 清除错误后，在本 Skill 目录运行 `python3 scripts/render.py /path/to/result.json`，将路径换成实际文件位置。核对生成的时间轴、卡片、报价和邮件关联，交付同目录的 `result.json` 与 `report.html`。报告内嵌完整 JSON。

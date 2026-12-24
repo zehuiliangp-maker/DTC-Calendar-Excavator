@@ -1,1 +1,111 @@
-"""待实现。将校验后的 JSON 嵌入单文件 HTML 模板。"""
+"""将已按结果规范和跨记录指南校验的 result.json 渲染为离线 HTML。"""
+
+import argparse
+from datetime import date
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from typing import Optional
+
+
+TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "report-template.html"
+MARKER = "{{RESULT_JSON}}"
+VERSION = "0.6.0-draft"
+
+
+def _object(pairs):
+    """拒绝重复键，防止后一个值悄悄替换前一个值。"""
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"JSON 字段重复：{key}")
+        obj[key] = value
+    return obj
+
+
+def _invalid_number(value):
+    raise ValueError(f"无效的 JSON 数字：{value}")
+
+
+def _check_input(data):
+    """检查渲染入口所需的结构。完整 Schema 和跨记录校验在渲染前进行。"""
+    if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
+        raise ValueError("缺少 metadata 对象")
+    meta = data["metadata"]
+    if meta.get("schema_version") != VERSION:
+        raise ValueError(f"metadata.schema_version 必须为 {VERSION}")
+    for key in ("brand", "market", "timezone", "currency"):
+        if not isinstance(meta.get(key), str) or not meta[key].strip():
+            raise ValueError(f"metadata.{key} 必须是非空字符串")
+    if not re.fullmatch("[A-Z]{3}", meta["currency"]):
+        raise ValueError("metadata.currency 必须为三位大写货币代码")
+
+    period = meta.get("period")
+    if not isinstance(period, dict):
+        raise ValueError("缺少 metadata.period 对象")
+    for key in ("start", "end"):
+        value = period.get(key)
+        try:
+            if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+                raise ValueError
+        except ValueError:
+            raise ValueError(f"metadata.period.{key} 必须是有效的 YYYY-MM-DD 日期") from None
+    if period["start"] > period["end"]:
+        raise ValueError("metadata.period.start 不得晚于 end")
+
+    for key in ("campaigns", "new_releases", "emails", "evidence", "decisions"):
+        rows = data.get(key)
+        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+            raise ValueError(f"{key} 必须是对象数组")
+    coverage = data.get("coverage")
+    if not isinstance(coverage, dict) or not all(
+        isinstance(coverage.get(k), dict) for k in ("wayback", "milled")
+    ):
+        raise ValueError("缺少 coverage.wayback 或 coverage.milled 对象")
+
+
+def render_html(result_json: str, template: str) -> str:
+    """只替换一次数据占位符，保留原始 JSON 中的数值精度和字段顺序。"""
+    if template.count(MARKER) != 1:
+        raise ValueError(f"模板中必须恰好有一个 {MARKER}")
+    data = json.loads(result_json, object_pairs_hook=_object, parse_constant=_invalid_number)
+    _check_input(data)
+    # HTML 解析器也会识别 application/json 内的结束标签。用 JSON 转义保留原文。
+    safe = result_json.strip().translate(str.maketrans({
+        "<": r"\u003c", ">": r"\u003e", "&": r"\u0026",
+    }))
+    return template.replace(MARKER, safe)
+
+
+def render_file(source: Path, output: Optional[Path] = None) -> Path:
+    """先在目标目录完整写出临时文件，再替换报告。"""
+    source = Path(source)
+    output = source.with_name("report.html") if output is None else Path(output)
+    if output.resolve() in (source.resolve(), TEMPLATE.resolve()):
+        raise ValueError("输出路径不能覆盖输入 JSON 或报告模板")
+    html = render_html(
+        source.read_text(encoding="utf-8-sig"), TEMPLATE.read_text(encoding="utf-8")
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as folder:
+        pending = Path(folder) / "report.html"
+        pending.write_bytes(html.encode("utf-8"))
+        pending.replace(output)
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path, help="已校验的 result.json 路径")
+    parser.add_argument("-o", "--output", type=Path, help="输出路径，默认写入输入文件同目录的 report.html")
+    args = parser.parse_args()
+    try:
+        output = render_file(args.input, args.output)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

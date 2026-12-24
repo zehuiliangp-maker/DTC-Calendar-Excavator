@@ -1,1 +1,141 @@
-"""待补充。核对 HTML 与 JSON 的活动日期、优惠和证据链接。"""
+"""离线渲染回归测试，只使用 Python 标准库。"""
+
+import importlib.util
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "skills/marketing-calendar/scripts/render.py"
+EXAMPLE = ROOT / "examples/result.json"
+REPORT = ROOT / "examples/report.html"
+spec = importlib.util.spec_from_file_location("render", SCRIPT)
+render = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(render)
+
+
+def embedded_result(html):
+    (payload,) = re.findall(
+        r'<script id="result" type="application/json">(.*?)</script>', html, re.DOTALL
+    )
+    return json.loads(payload)
+
+
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        self.source = EXAMPLE.read_text(encoding="utf-8")
+        self.data = json.loads(self.source)
+        self.template = render.TEMPLATE.read_text(encoding="utf-8")
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+
+    def cli(self, *args):
+        return subprocess.run(
+            [sys.executable, "-S", str(SCRIPT), *args],
+            cwd=self.folder, capture_output=True, text=True,
+        )
+
+    def test_offline_example_is_reproducible(self):
+        report = render.render_html(self.source, self.template)
+        self.assertEqual(self.template.count(render.MARKER), 1)
+        self.assertNotIn(self.data["metadata"]["brand"], self.template)
+        self.assertNotIn(render.MARKER, report)
+        self.assertEqual(report, REPORT.read_text(encoding="utf-8"))
+        # Also covers nested offers, rounds, dates, email associations and evidence.
+        self.assertEqual(embedded_result(report), self.data)
+        self.assertNotRegex(report, r'(?i)<(?:script|img|link)\b[^>]*\b(?:src|href)\s*=')
+        self.assertNotRegex(report, r'(?i)url\(\s*["\x27]?(?:https?:)?//')
+
+    def test_special_characters_cannot_close_data_script(self):
+        title = '品牌 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
+        self.data["metadata"]["brand"] = title
+        self.data["emails"][0]["subject"] = title + render.MARKER
+        self.data["evidence"][0]["url"] = "https://example.org/?a=1&b=2"
+        raw = json.dumps(self.data, ensure_ascii=False)
+        html = render.render_html(raw, self.template)
+        self.assertEqual(html.lower().count("</script>"), self.template.lower().count("</script>"))
+        self.assertNotIn("<script>bad()", html)
+        self.assertEqual(embedded_result(html), self.data)
+
+    def test_single_day_without_records(self):
+        self.data["metadata"]["period"]["end"] = self.data["metadata"]["period"]["start"]
+        for key in ("campaigns", "new_releases", "emails", "evidence", "decisions"):
+            self.data[key] = []
+        self.data["coverage"] = {
+            "wayback": {"status": "complete", "gaps": []},
+            "milled": {"status": "not_run", "gaps": []},
+        }
+        html = render.render_html(json.dumps(self.data), self.template)
+        self.assertEqual(embedded_result(html), self.data)
+
+    def test_template_requires_a_single_slot(self):
+        for broken in ("<html></html>", self.template * 2):
+            with self.assertRaisesRegex(ValueError, "RESULT_JSON"):
+                render.render_html(self.source, broken)
+
+    def test_reject_bad_json_and_unsupported_version(self):
+        for raw in ("{", "[]", '{"id":1,"id":2}', '{"value":NaN}',
+                    self.source.replace("0.6.0-draft", "0.5.0-draft")):
+            with self.subTest(raw=raw[:20]), self.assertRaises(ValueError):
+                render.render_html(raw, self.template)
+
+    def test_bad_period_currency_and_missing_fields(self):
+        for path, value in [
+            ("metadata.period.start", "2026-02-01"),
+            ("metadata.period.end", "2026-02-30"),
+            ("metadata.currency", "$"),
+            ("emails", None),
+            ("campaigns", [1]),
+            ("coverage.milled", None),
+        ]:
+            data = json.loads(self.source)
+            *parents, key = path.split(".")
+            node = data
+            for name in parents:
+                node = node[name]
+            if value is None:
+                del node[key]
+            else:
+                node[key] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                render.render_html(json.dumps(data), self.template)
+
+    def test_cli_resolves_assets_and_writes_beside_input(self):
+        source = self.folder / "样本" / "result.json"
+        source.parent.mkdir()
+        source.write_text(self.source, encoding="utf-8-sig")
+        result = self.cli(source)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            source.with_name("report.html").read_text(encoding="utf-8"),
+            REPORT.read_text(encoding="utf-8"),
+        )
+
+    def test_cli_explicit_output_and_failure_preserve_existing_files(self):
+        output = self.folder / "new folder" / "preview.html"
+        source = self.folder / "result.json"
+        source.write_text(self.source, encoding="utf-8")
+        result = self.cli(source, "-o", output)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(output.read_text(encoding="utf-8"), REPORT.read_text(encoding="utf-8"))
+        original = output.read_bytes()
+        for protected in (source, render.TEMPLATE):
+            before = protected.read_bytes()
+            with self.assertRaises(ValueError):
+                render.render_file(source, protected)
+            self.assertEqual(protected.read_bytes(), before)
+        source.write_text("{", encoding="utf-8")
+        result = self.cli(source, "--output", output)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(output.read_bytes(), original)
+
+
+if __name__ == "__main__":
+    unittest.main()

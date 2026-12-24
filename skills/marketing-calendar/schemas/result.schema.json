@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DTC Calendar Excavator · result.json",
-  "description": "Q44–Q79、Q95–Q225。每份结果对应一个品牌和市场。促销和新品各用一条时间轴，邮件独立记录。按市场时区确定日期，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
+  "description": "Q44–Q79、Q95–Q225、Q322。每份结果对应一个品牌和市场。生成结果时，HTML 展示文字必须使用英文，证据摘录保留原文。促销和新品各用一条时间轴，邮件独立记录。按市场时区确定日期，金额使用 metadata.currency。展示语言、引用、跨记录去重及时间顺序需另行核验。",
   "type": "object",
   "additionalProperties": false,
   "required": ["metadata", "campaigns", "new_releases", "emails", "evidence", "decisions", "coverage"],
@@ -207,6 +207,7 @@
         },
         "extension_of": { "description": "明确延期的独立主活动引用原活动。", "$ref": "#/$defs/id" },
         "conditions": {
+          "description": "Q322。L1、L2 活动条款只保存在 JSON。权益及报价另有各自的英文展示条件。",
           "type": "array",
           "items": { "$ref": "#/$defs/text" }
         }

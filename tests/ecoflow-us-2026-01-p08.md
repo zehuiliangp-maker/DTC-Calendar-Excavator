@@ -6,7 +6,7 @@
 
 ## Q318 · 唯一报告样本
 
-首测验收文件固定在 [85b44eb](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/85b44eb/examples/result.json)。当前 [examples/result.json](../examples/result.json) 在此基础上补入商品卡链接，保留 `metadata.is_example: false`、`Q1-Q316` 和原有缺口。后续独立复测仍要先锁定官网发现清单，再打开这份样本对照。
+首测验收文件固定在 [85b44eb](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/85b44eb/examples/result.json)。当前 [examples/result.json](../examples/result.json) 在此基础上补入商品卡链接并整理为英文，保留 `metadata.is_example: false`、`Q1-Q316` 和原有缺口。后续独立复测仍要先锁定官网发现清单，再打开这份样本对照。
 
 用这份数据核对促销层级、跨月日期、商品位置、报价、证据及缺口。新品和邮件可检查空列表及覆盖提示。取得真实记录后再验收新品阶段、邮件详情、关联与未关联展示，期间不填入模拟数据。
 
@@ -58,9 +58,21 @@
 | --- | --- |
 | 归档定位 | 逐一对照 18 个布局快照的实际归档时间、板块、商品顺序、标题和已选配置。52 个主布局板块、25 个补充板块，共 397 个有价商品位置 |
 | 商品链接 | 205 个商品页链接、158 个带变体参数的商品链接、5 个来自已选选项的链接。163 个变体与同卡结账控件一致。19 个位置只有购物车链接，10 个只有结账控件，均不猜测详情页。未核验当前在售情况 |
-| 数据一致性 | 仅增加 368 个可选 `url`。去掉这些字段并使用原格式序列化后，与 `85b44eb` 逐字节一致。未改变报价、场次、日期、证据和缺口 |
+| 数据一致性 | `6ce979b` 仅增加 368 个可选 `url`。当时去掉这些字段并使用原格式序列化后，与 `85b44eb` 逐字节一致。未改变报价、场次、日期、证据和缺口 |
 | 校验 | [validate.py](../skills/marketing-calendar/scripts/validate.py) 以常规深度运行，0 错误、2 项 Q209 警告、5 项缺端点的顺序检查跳过。脚本只计实际执行的规则，首测另有人工比较。Q179 的 P035 与 P101 在原卡片上的代际表述仍不同，人工保留这项警告及独立编号 |
 | 报告 | Chromium 离线检查 1440 和 390 像素两种视口，逐个打开 7 张活动卡片，核对 6 个子活动、40 项权益、展开及收起、价格和链接。288 条不同报价中 259 条用直链、29 条用取价证据。普通价在多个板块复用后共显示 317 行，288 行直链、29 行快照。未请求外部资源 |
 | 交付 | 报告内嵌 JSON 与源数据一致，重复渲染字节一致。本样本无引用截图，ZIP 仅含 `result.json` 和 `report.html`。试解压后两份文件与原件逐字节一致 |
+
+## Q321 · English report regression
+
+The January sample now uses English copy and keeps review notes in the JSON. All 381 source records, 288 prices, dates and product links match `6ce979b`. The rendered file matches the template after restoring its four placeholders.
+
+Offline Chromium checks at 390 and 1440 pixels covered all seven campaign cards, six subcampaigns, 40 benefits and 317 price links. Each discount appeared once in its box. No campaign eligibility paragraphs appeared above Subcampaigns. The checks included expanded content, accessible labels and tooltips. Both files extracted from the ZIP matched the originals. Rendering again produced identical HTML.
+
+## Q322 · 英文数据与子活动展示
+
+样本 JSON 与 `9ccb5e9` 逐字节一致。阶段 10 自动检查 0 错误，原有两项 Q209 警告不变。在临时副本的签到条件中插入中文，`validate.py` 报告 Q322 和具体字段路径，输入未被修改。原样本重复渲染结果一致，解压后的 JSON 和 HTML 与仓库文件一致。
+
+390 和 1440 像素离线核对 6 个子活动名称和链接、5 个已知档期。未知日期未补写。8 条子活动条件保留在 JSON，页面不显示这些段落。40 项权益、28 条商品条件和 317 行报价链接均与修改前一致。
 
 真实新品和邮件仍待补验。优先在可访问的档案中恢复阶段 07–08，再重做 09–12。未核实的发送量保持未知。

@@ -65,9 +65,44 @@ class RenderTests(unittest.TestCase):
             "https://github.com/zehuiliangp-maker",
         ])
 
+    def test_example_only_fills_the_english_template(self):
+        report = REPORT.read_text(encoding="utf-8")
+        # Removing the payload, logo and two URLs must recover the exact template.
+        payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
+        self.assertIsNotNone(payload)
+        restored = report[:payload.start(1)] + render.MARKER + report[payload.end(1):]
+        restored = re.sub(r'data-image="data:[^"]+"', 'data-image="{{BRAND_LOGO}}"', restored)
+        for marker, url in render.FOOTER_LINKS.items():
+            restored = restored.replace(url, marker)
+        self.assertEqual(restored, self.template)
+        # Raw evidence in the embedded JSON may use the source language.
+        self.assertNotRegex(restored, r"[\u3400-\u9fff]")
+
+    def test_render_only_embeds_supplied_copy(self):
+        # Bypass validation deliberately. Only the JSON production and validation
+        # stages handle language, even when the source is a legacy report.
+        self.data["campaigns"][2]["mechanics"][0]["conditions"].append("会员专享")
+        source = self.folder / "result.json"
+        raw = json.dumps(self.data, ensure_ascii=False).encode("utf-8")
+        source.write_bytes(raw)
+        report = render.render_file(source).read_text(encoding="utf-8")
+        self.assertEqual(source.read_bytes(), raw)
+        self.assertEqual(embedded_result(report), self.data)
+
+    def test_subcampaign_conditions_stay_in_json_only(self):
+        data = embedded_result(render.render_html(self.source, self.template))
+        children = [c for c in data["campaigns"] if c["level"] == "L2"]
+        self.assertEqual(sum(len(c.get("conditions", [])) for c in children), 8)
+        card = self.template.split("function campaignCard(c) {", 1)[1].split("function releaseCard", 1)[0]
+        self.assertNotIn("child.conditions", card)
+        self.assertIn("child.name_evidence_id", card)
+        self.assertIn("dates(child)", card)
+
     def test_special_characters_cannot_close_data_script(self):
-        title = '品牌 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
+        title = 'Café 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
         self.data["metadata"]["brand"] = title
+        self.data["evidence"][0]["excerpt"] = "原文 " + title
+        self.data["emails"] = [{"subject": "Winter sale", "preheader": "预览"}]
         self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + "".join(render.FOOTER_LINKS)
         self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)

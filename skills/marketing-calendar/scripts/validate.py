@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import unicodedata
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -18,6 +19,14 @@ from check_products import check_products
 from render import _invalid_number, _object
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "result.schema.json"
+
+# Q322. Follow only report copy, including collapsed benefits and daily offers.
+REPORT_FIELDS = {
+    "metadata", "campaigns", "mechanics", "tiers", "daily_offers", "offers",
+    "supplemental_layouts", "sections", "products", "new_releases", "stages",
+    "emails", "sent_at", "brand", "market", "name", "type", "scope", "reward",
+    "conditions", "bundle_items", "round_id", "subject", "original", "original_timezone",
+}
 
 
 @dataclass(frozen=True)
@@ -52,6 +61,37 @@ def _index(rows, field, path, rule, report, seen=None):
             report("error", rule, f"{path}[{i}].{field}", f"重复编号 {key}")
         seen[key] = row
     return seen
+
+
+def _check_report_text(value, report, path=""):
+    """Catch non-Latin letters. English wording still needs human review."""
+    if isinstance(value, dict):
+        if "section_id" in value and value.get("products") == []:
+            return
+        for key, item in value.items():
+            if key not in REPORT_FIELDS:
+                continue
+            if key == "conditions" and "level" in value:
+                continue  # Campaign-wide conditions stay in the JSON for both L1 and L2.
+            if key == "type" and ("periods" not in value or (value.get("scope") and value.get("reward"))):
+                continue  # Only a benefit without a scope-and-reward pair uses its type as the title.
+            if key == "products" and "stages" in value:
+                models = {mid for stage in value["stages"] for mid in stage["product_ids"]}
+                for i, model in enumerate(item):
+                    if model["id"] in models:
+                        _check_report_text(model, report, f"{path}.products[{i}]")
+                continue
+            if key in ("original", "original_timezone") and value.get("local"):
+                continue
+            _check_report_text(item, report, f"{path}.{key}" if path else key)
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            _check_report_text(item, report, f"{path}[{i}]")
+    elif isinstance(value, str) and not value.isascii():
+        for char in value:
+            if char.isalpha() and char not in "µμΩ" and not unicodedata.name(char, "").startswith("LATIN "):
+                report("error", "Q322", path, "报告展示字段含非拉丁文字，请核对英文内容")
+                break
 
 
 def _links(data, campaigns, releases, report):
@@ -167,6 +207,7 @@ def validate(data, *, root=None, depth=None):
     if findings:
         return findings  # Remaining checks rely on the schema's shape and date formats.
 
+    _check_report_text(data, report)
     seen = {}
     for key in ("campaigns", "new_releases", "evidence", "emails"):
         _index(data[key], "id", key, "Q175", report, seen)

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DTC Calendar Excavator · result.json",
-  "description": "Q44–Q79、Q95–Q174。每份结果对应一个品牌和市场。促销和新品各用一条时间轴，邮件独立记录。按市场时区确定日期，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
+  "description": "Q44–Q79、Q95–Q225。每份结果对应一个品牌和市场。促销和新品各用一条时间轴，邮件独立记录。按市场时区确定日期，金额使用 metadata.currency。引用、跨记录去重及时间顺序需另行核验。",
   "type": "object",
   "additionalProperties": false,
   "required": ["metadata", "campaigns", "new_releases", "emails", "evidence", "decisions", "coverage"],
@@ -68,7 +68,7 @@
   },
   "$defs": {
     "text": { "type": "string", "pattern": "\\S" },
-    "id": { "description": "同一结果内稳定的标识。引用须指向对应类型的记录。", "$ref": "#/$defs/text" },
+    "id": { "description": "Q175、Q176、Q180。促销、新品发布、官网证据和邮件共用一个 ID 唯一性范围。板块、发布型号各自全局唯一。引用须指向对应类型的记录。", "$ref": "#/$defs/text" },
     "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
     "money": { "type": "number", "minimum": 0 },
     "url": { "type": "string", "format": "uri", "pattern": "^https?://[^\\s/]+(?:[/?#][^\\s]*)?$" },
@@ -78,7 +78,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "rules_revision", "is_example", "brand", "market", "currency", "timezone", "period"],
       "properties": {
-        "schema_version": { "const": "0.5.0-draft" },
+        "schema_version": { "const": "0.6.0-draft" },
         "rules_revision": { "$ref": "#/$defs/text" },
         "is_example": { "type": "boolean" },
         "brand": { "$ref": "#/$defs/text" },
@@ -279,7 +279,7 @@
       "minProperties": 1
     },
     "section": {
-      "description": "Q53、Q58、Q60、Q79。section_id 在主布局与补充布局间唯一。保留来源快照的板块名和从 1 开始的原始位置，补充板块允许跳号。无标题时 name 为 null。仅 Banner 保留截图引用，未取得时填 null。",
+      "description": "Q53、Q58、Q60、Q79、Q176。section_id 在所有活动的主布局与补充布局间全局唯一。保留来源快照的板块名和从 1 开始的原始位置，补充板块允许跳号。无标题时 name 为 null。仅 Banner 保留截图引用，未取得时填 null。",
       "type": "object",
       "additionalProperties": false,
       "required": ["section_id", "position", "type", "name", "products"],
@@ -320,7 +320,7 @@
       }
     },
     "placement": {
-      "description": "主布局保留所有展示位置。补充布局中有价商品保留来源位置，可跳号。同一销售组合跨快照和板块复用 item_id，单机与套装分开。无价商品只写 name，按原相对顺序排列，补充时取首次观察。",
+      "description": "主布局保留所有展示位置。补充布局中有价商品保留来源位置，可跳号。Q177–Q179。同一销售组合跨活动、快照和板块复用 item_id，单机与套装分开，按场次取价。无价商品只写 name，按原相对顺序排列，补充时取首次观察。",
       "type": "object",
       "additionalProperties": false,
       "required": ["name"],
@@ -350,6 +350,13 @@
         "price_type": {
           "enum": ["regular_min", "flash"]
         },
+        "round_id": {
+          "description": "Q205–Q209。flash 必填，无法确认轮次用 null。同一轮多款商品共用编号。活动报价按场次分别编号，含独立秒杀 L1 和主促内的 L2。每日轮换在同一玩法内每日重新编号。regular_min 禁用。",
+          "anyOf": [
+            { "type": "string", "pattern": "^F(?:0[1-9]|[1-9][0-9]+)$" },
+            { "type": "null" }
+          ]
+        },
         "sale_price": { "$ref": "#/$defs/money" },
         "is_from": { "type": "boolean" },
         "evidence_id": { "$ref": "#/$defs/id" },
@@ -357,13 +364,31 @@
           "type": "array",
           "items": { "$ref": "#/$defs/text" }
         }
-      }
+      },
+      "if": { "properties": { "price_type": { "const": "flash" } } },
+      "then": { "required": ["round_id"] },
+      "else": { "properties": { "round_id": false } }
+    },
+    "mechanicPeriod": {
+      "description": "Q193–Q201。一次独立时段，至少一端有日期。另一端缺失时用 unknown，不沿用活动档期。按当地自然日含首尾。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["period_type", "start", "end"],
+      "properties": {
+        "period_type": { "enum": ["participation", "redemption", "claim", "unknown"] },
+        "start": { "$ref": "#/$defs/datePoint" },
+        "end": { "$ref": "#/$defs/datePoint" }
+      },
+      "anyOf": [
+        { "properties": { "start": { "properties": { "date": { "type": "string" } } } } },
+        { "properties": { "end": { "properties": { "date": { "type": "string" } } } } }
+      ]
     },
     "mechanic": {
       "description": "Q47、Q50。类别优惠只记录适用范围。阶梯满赠按一项玩法记录。每日轮换价按日保存，仍属 L3。",
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "evidence_id"],
+      "required": ["type", "evidence_id", "periods"],
       "properties": {
         "type": {
           "$ref": "#/$defs/text",
@@ -380,10 +405,14 @@
           "items": { "$ref": "#/$defs/tier" },
           "minItems": 1
         },
-        "start": { "$ref": "#/$defs/datePoint" },
-        "end": { "$ref": "#/$defs/datePoint" },
+        "periods": {
+          "description": "同一玩法可有多段同类或不同用途的时段。没有独立日期时填 []。重复、重叠与所属活动边界另按跨记录规则核对。",
+          "type": "array",
+          "items": { "$ref": "#/$defs/mechanicPeriod" }
+        },
         "evidence_id": { "$ref": "#/$defs/id" },
         "daily_offers": {
+          "description": "Q203、Q204。每个当地自然日一条，同日的全部商品和轮次都写入该日的 offers。",
           "type": "array",
           "items": {
             "type": "object",
@@ -393,7 +422,11 @@
               "date": { "$ref": "#/$defs/date" },
               "offers": {
                 "type": "array",
-                "items": { "$ref": "#/$defs/offer" },
+                "items": {
+                  "$ref": "#/$defs/offer",
+                  "properties": { "price_type": { "const": "flash" } }
+                },
+                "uniqueItems": true,
                 "minItems": 1
               }
             }
@@ -461,7 +494,7 @@
       }
     },
     "releaseDate": {
-      "description": "Q66。起止独立优先使用新品活动页条款，缺失端按阶段最早开始日或最晚已知结束日计算。没有可用日期则为 unknown。",
+      "description": "Q66、Q189–Q191。起止独立优先使用新品活动页条款，缺失端按阶段最早开始日或最晚已知结束日计算，引用贡献该日期的阶段证据。没有可用日期则为 unknown。",
       "allOf": [
         { "$ref": "#/$defs/datePoint" },
         {
@@ -578,7 +611,7 @@
       ]
     },
     "stage": {
-      "description": "Q64、Q65、Q67。按 product_ids 标明适用型号，阶段允许重叠。只知开售日时 end.date 和 end.evidence_id 为 null，end.basis 为 unknown。早鸟阶段引用独立促销，不复制价格。",
+      "description": "Q64、Q65、Q67。按 product_ids 标明适用型号，阶段允许重叠。只知开售日时 end.date 和 end.evidence_id 为 null，end.basis 为 unknown。Q182–Q186。型号须属于本次发布。早鸟阶段必引实际承载优惠的 L1 或 L2，其他阶段有明确关联也可引用。阶段引用同时列入双方的关联列表，不复制价格。",
       "type": "object",
       "additionalProperties": false,
       "required": ["type", "name", "start", "end", "product_ids"],
@@ -649,7 +682,7 @@
       }
     },
     "decision": {
-      "description": "Q51。仅记录冲突、推定、计算和特殊取舍。target_id 指向活动或新品，field 为字段路径。无冲突候选时 alternatives 为空数组。",
+      "description": "Q51、Q209。仅记录冲突、推定、计算和特殊取舍。target_id 指向活动或新品，field 为字段路径。同轮同条件的价格冲突需复核，报价只保留采纳值，其他候选写入 alternatives。",
       "type": "object",
       "additionalProperties": false,
       "required": ["target_id", "field", "rule_ids", "selected_evidence_ids", "alternatives", "reason"],

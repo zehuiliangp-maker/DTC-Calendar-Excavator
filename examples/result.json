@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "schema_version": "0.5.0-draft",
-    "rules_revision": "Q1-Q174",
+    "schema_version": "0.6.0-draft",
+    "rules_revision": "Q1-Q225",
     "is_example": true,
     "brand": "Example Power",
     "market": "US",
@@ -125,6 +125,22 @@
               ]
             }
           ]
+        },
+        {
+          "layout_evidence_id": "E17",
+          "sections": [
+            {
+              "section_id": "S10",
+              "position": 2,
+              "type": "product_list",
+              "name": "Daily Flash Sale",
+              "products": [
+                { "item_id": "P03", "position": 1, "name": "Atlas 1500" },
+                { "item_id": "P04", "position": 2, "name": "Solar Panel 200W" },
+                { "item_id": "P02", "position": 3, "name": "Atlas 1000 + Solar Panel 200W" }
+              ]
+            }
+          ]
         }
       ],
       "offers": [
@@ -180,15 +196,90 @@
         }
       ],
       "mechanics": [
-        { "type": "category_discount", "scope": "Accessories", "evidence_id": "E02" },
+        { "type": "category_discount", "scope": "Accessories", "periods": [], "evidence_id": "E02" },
         {
           "type": "tiered_gift",
+          "periods": [],
           "tiers": [
             { "op": "gte", "threshold": 1000, "reward": "Carrying Case" },
             { "op": "gt", "threshold": 2500, "reward": "Solar Panel 200W" }
           ],
           "evidence_id": "E01",
           "conditions": ["One gift per order. Only the highest qualifying tier applies."]
+        },
+        {
+          "type": "coupon",
+          "reward": "$25 voucher",
+          "evidence_id": "E16",
+          "periods": [
+            {
+              "period_type": "participation",
+              "start": { "date": "2026-01-04", "basis": "explicit", "evidence_id": "E16" },
+              "end": { "date": "2026-01-05", "basis": "explicit", "evidence_id": "E16" }
+            },
+            {
+              "period_type": "participation",
+              "start": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E16" },
+              "end": { "date": "2026-01-09", "basis": "explicit", "evidence_id": "E16" }
+            },
+            {
+              "period_type": "redemption",
+              "start": { "date": "2026-01-04", "basis": "explicit", "evidence_id": "E16" },
+              "end": { "date": "2026-01-31", "basis": "explicit", "evidence_id": "E16" }
+            }
+          ]
+        },
+        {
+          "type": "rebate",
+          "reward": "$20 rebate",
+          "conditions": ["Submit a receipt for a Winter Power Sale purchase."],
+          "evidence_id": "E16",
+          "periods": [
+            {
+              "period_type": "claim",
+              "start": { "date": null, "basis": "unknown", "evidence_id": null },
+              "end": { "date": "2026-02-05", "basis": "explicit", "evidence_id": "E16" }
+            }
+          ]
+        },
+        {
+          "type": "daily_flash_sale",
+          "evidence_id": "E17",
+          "periods": [
+            {
+              "period_type": "participation",
+              "start": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E17" },
+              "end": { "date": "2026-01-09", "basis": "explicit", "evidence_id": "E17" }
+            }
+          ],
+          "daily_offers": [
+            {
+              "date": "2026-01-08",
+              "offers": [
+                {
+                  "item_id": "P03", "section_id": "S10", "product": "Atlas 1500", "bundle_items": [],
+                  "price_type": "flash", "round_id": "F01", "sale_price": 999, "is_from": false, "evidence_id": "E17"
+                },
+                {
+                  "item_id": "P04", "section_id": "S10", "product": "Solar Panel 200W", "bundle_items": [],
+                  "price_type": "flash", "round_id": "F01", "sale_price": 169, "is_from": false, "evidence_id": "E17"
+                },
+                {
+                  "item_id": "P03", "section_id": "S10", "product": "Atlas 1500", "bundle_items": [],
+                  "price_type": "flash", "round_id": "F02", "sale_price": 949, "is_from": false, "evidence_id": "E17"
+                }
+              ]
+            },
+            {
+              "date": "2026-01-09",
+              "offers": [
+                {
+                  "item_id": "P02", "section_id": "S10", "product": "Atlas 1000", "bundle_items": ["Solar Panel 200W"],
+                  "price_type": "flash", "round_id": "F01", "sale_price": 929, "is_from": false, "evidence_id": "E17"
+                }
+              ]
+            }
+          ]
         }
       ],
       "new_release_ids": []
@@ -212,6 +303,7 @@
           "product": "Atlas 1000",
           "bundle_items": [],
           "price_type": "flash",
+          "round_id": null,
           "sale_price": 699,
           "is_from": false,
           "evidence_id": "E05"
@@ -239,6 +331,7 @@
           "product": "Atlas 1000",
           "bundle_items": [],
           "price_type": "flash",
+          "round_id": null,
           "sale_price": 649,
           "is_from": false,
           "evidence_id": "E09"
@@ -583,6 +676,22 @@
       "snapshot_url": "https://archive.example/20260131180000/power.example/pages/adventure-days/terms",
       "captured_at": "2026-01-31T10:00:00-08:00",
       "excerpt": "Adventure Days | Sale ended. Promotional terms: valid in the United States from January 27 through January 29, 2026."
+    },
+    {
+      "id": "E16",
+      "type": "campaign_terms",
+      "url": "https://power.example/winter/rewards",
+      "snapshot_url": "https://archive.example/20260104181500/power.example/winter/rewards",
+      "captured_at": "2026-01-04T10:15:00-08:00",
+      "excerpt": "Winter Power Sale rewards | Download a $25 voucher January 4–5 or January 8–9, 2026. Redeem January 4–31, 2026. For a $20 rebate, submit a receipt for a Winter Power Sale purchase by February 5, 2026."
+    },
+    {
+      "id": "E17",
+      "type": "campaign_module",
+      "url": "https://power.example/winter",
+      "snapshot_url": "https://archive.example/20260108170000/power.example/winter",
+      "captured_at": "2026-01-08T09:00:00-08:00",
+      "excerpt": "Winter Power Sale | Daily Flash Sale, January 8–9, 2026. January 8, round 1: Atlas 1500 $999, Solar Panel 200W $169. Round 2: Atlas 1500 $949. January 9, round 1: Atlas 1000 + Solar Panel 200W $929."
     }
   ],
   "decisions": [
@@ -676,6 +785,14 @@
       "selected_evidence_ids": ["E15"],
       "alternatives": [],
       "reason": "通过独立条款页确认该场活动。1 月 31 日快照已显示结束，依照同场条款记录 1 月 27–29 日，不把观察日计为活动日。"
+    },
+    {
+      "target_id": "C01",
+      "field": "mechanics",
+      "rule_ids": ["Q16", "Q193", "Q198", "Q201", "Q204", "Q208"],
+      "selected_evidence_ids": ["E16", "E17"],
+      "alternatives": [],
+      "reason": "两次领券归同一玩法。用券和返现申请截止日不延长主促。每日轮换特价按日记录，1 月 8 日的两轮 Atlas 1500 报价分列，1 月 9 日重新从 F01 编号。"
     }
   ],
   "coverage": {

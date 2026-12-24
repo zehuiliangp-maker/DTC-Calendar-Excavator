@@ -69,7 +69,7 @@ showResumeKey=true
 
 核对每条 `offers[]` 的 `section_id` 能定位到对应 `item_id`，且 `evidence_id` 能证明该位置的页面价。子活动可引用父活动页面。布局和价格证据可以是同一快照的不同片段。按 `item_id` 识别同一组合，不能把补充的取价位置再算一款商品。
 
-[示例](../../../examples/result.json)中，C01 的主布局固定为 E08。Atlas 1000 的普通最低价取自 E04 的 S07，两个秒杀价分别来自 S02 和 S09。主布局没有 Clearance Sale，故只在 E13 的 S06 保留无价 Cable Organizer，在 E04 的 S08 保留 Atlas 2000 的最低价位置。
+[示例](../../../examples/result.json)中，C01 的主布局固定为 E08。Atlas 1000 的普通最低价取自 E04 的 S07，C02、C03 两场 L2 秒杀分别引用 S02 和 S09。没有各场内部轮次的证据，两条报价的 `round_id` 均为 `null`。主布局没有 Clearance Sale，故只在 E13 的 S06 保留无价 Cable Organizer，在 E04 的 S08 保留 Atlas 2000 的最低价位置。S10 来自 E17，记录另一项 L3 每日轮换。1 月 8 日有 F01、F02 两轮，1 月 9 日从 F01 重新开始。
 
 ## 6. 证据、失败与恢复
 

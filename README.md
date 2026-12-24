@@ -14,9 +14,9 @@
 2. 从 Wayback Machine 保存的品牌官网页面取证。邮件可能含社群专享优惠，不用于补充官网日历。
 3. 识别主促与子活动，按字段采纳官网数据。商品价格只取活动页明示值，不逐个 SKU 核价。
 4. 按 [Milled 指南](skills/marketing-calendar/references/milled-guide.md) 核实营销邮件的目标市场，关联已确认的主活动和新品发布。
-5. 校验 `result.json`，从同一份数据生成可离线阅读的 `report.html`。
+5. 用 [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) 检查结构，再按[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)核对关联、日期、商品、价格与覆盖缺口。离线报告生成待实现。
 
-[新版结果示例](examples/result.json) 使用虚构数据。`0.5.0-draft` 新增必填的 `emails` 数组，`coverage` 改为含 `wayback` 和 `milled` 的对象。旧版 `0.4.0-draft` 数据不能直接通过新版校验。
+[结果示例](examples/result.json) 使用虚构数据，可配合[校验案例](tests/validation-cases.md)逐项复核。当前版本 `0.6.0-draft` 要求每个 L3 玩法提供 `periods`，所有秒杀报价提供 `round_id`。从 `0.5.0-draft` 迁移时按指南 Q225 核对来源并转换字段。
 
 ## 优先完善的三份文件
 

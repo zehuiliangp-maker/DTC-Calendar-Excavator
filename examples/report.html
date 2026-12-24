@@ -28,7 +28,6 @@
       font: inherit;
       cursor: pointer;
     }
-    button:disabled { color: #a2abb7; cursor: default }
     :focus-visible { outline: 3px solid #195ed7; outline-offset: 3px }
     a { color: inherit; text-decoration: none }
     a:hover { color: var(--blue) }
@@ -36,24 +35,19 @@
     [hidden] { display: none !important }
     body { margin: 0 }
     main { max-width: 1760px; margin: 0 auto; padding: 0 var(--gutter) 60px }
-    .header, .row, .identity, .tools, .view, .heading, .legend, .legend span, .date-nav,
+    .header, .identity, .heading, .legend, .legend span, .period,
     .link, .close, .discounts, .publication, .line-item, .offer, .stage-meta {
       display: flex;
       align-items: center;
     }
-    .header, .heading, .row, .line-item, .offer { justify-content: space-between }
+    .header, .heading, .line-item, .offer { justify-content: space-between }
     .header { padding: 35px 0 29px; gap: 24px; border-bottom: 1px solid var(--line) }
     .identity { gap: 21px; min-width: 0 }
     h1 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); font-weight: 660; letter-spacing: -.045em; line-height: 1.15; overflow-wrap:anywhere }
     .market { border-left: 1px solid #d4dae2; padding-left: 20px; display:flex; align-items:center; gap: 8px; font-weight: 540; color:#465569; font-size: 17px }
-    .tools { gap: 24px; flex-shrink: 0 }
-    .date-nav { gap: 9px; font-size: 16px; font-weight: 570 }
-    .date-nav > svg { color:var(--muted) }
-    .date-nav button, .close { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center }
-    .view { padding: 4px; background: #eff2f6; border-radius: 10px; gap: 2px }
-    .view button { padding: 7px 16px; border-radius: 7px; font-weight: 550; color: #576478; font-size: 14px }
-    .view button[aria-pressed="true"] { background: white; color: var(--ink); box-shadow: 0 1px 4px #18233220, 0 0 0 1px #18233206 }
-    .view button:hover { color: var(--blue) }
+    .period { gap: 9px; flex-shrink: 0; font-size: 16px; font-weight: 570 }
+    .period > svg { color:var(--muted) }
+    .close { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center }
     .calendar { margin-top: clamp(30px, 4.4vh, 54px) }
     .calendar + .calendar { margin-top: clamp(36px, 5.4vh, 62px) }
     .heading { gap: 14px; margin-bottom: 18px; flex-wrap: wrap }
@@ -71,6 +65,12 @@
     .days .hovered { background: #eaf1ff }
     .days .hovered b { color: #164abb }
     .chart { padding-top: 60px }
+    .chart.dense { padding-top: 38px }
+    .dense .days > div { position: relative; padding-top: 0 }
+    .dense .days > div:not(.weekend) { border-color: transparent }
+    .dense .days b { font-size: 12px; position: absolute; top: 10px; margin: 0; left: 50%; transform: translateX(-50%); white-space: nowrap }
+    .dense .days div:first-child b { left: 5px; transform: none }
+    .dense .days div:last-child b { left: auto; right: 5px; transform: none }
     .lane { min-height: clamp(70px, 8.6vh, 92px); position: relative; border-top: 1px solid var(--line); display: flex; align-items: center }
     .campaign, .release { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
     .campaign {
@@ -150,9 +150,8 @@
       box-shadow: inset 0 4px var(--accent);
     }
     .panel-head h2 { font-size: 27px; font-weight: 665; letter-spacing: -.035em; line-height: 1.17 }
-    .panel-head h2 svg { width: 16px; height: 16px }
     .close { background: #f2f4f7; border-radius: 50% }
-    .date-nav button:not(:disabled):hover, .close:hover { background: #e7ebf1 }
+    .close:hover { background: #e7ebf1 }
     .panel-tools, .panel-tools button, .record h3, .mail-meta, .mail-heading {
       display: flex;
       align-items: center;
@@ -179,8 +178,6 @@
     .record section:focus { outline: none }
     .link, .offer { max-width: 100%; gap: 8px; min-height: 30px }
     .link { width: fit-content }
-    .link svg, .offer svg { color: #748399; align-self: center }
-    .link:hover svg, .offer:hover svg { color: var(--blue) }
     a.link:hover span, a.offer:hover span { text-decoration: underline; text-underline-offset: 3px }
     .discounts {
       margin: 20px var(--pad) 0;
@@ -193,16 +190,11 @@
     .saving { min-width: 0; flex: 1; padding: 0 20px; font-size: 14px; font-weight: 535 }
     .saving + .saving { border-left: 1px solid color-mix(in srgb, var(--accent) 18%, transparent) }
     .saving strong { display: block; font-size: clamp(23px, 4vw, 30px); line-height: 1.22; letter-spacing: -.035em; font-weight: 675 }
-    .row, .line-item, .stage-meta, .mail-meta { gap: 14px; align-items: baseline; justify-content: space-between }
+    .line-item, .stage-meta, .mail-meta { gap: 14px; align-items: baseline; justify-content: space-between }
     .line-item { align-items: center; min-height: 42px; font-weight: 555 }
-    .line-item + .line-item, .mechanic + .mechanic, .mail + .mail { border-top: 1px solid var(--line) }
-    .row > :last-child, .line-item time, .stage-meta time { text-align: right; color: #53637a; flex-shrink: 0; max-width: 48%; font-size: 14px }
-    .mechanic { padding: 10px 0 }
-    .mechanic:last-child, .mail:last-child { padding-bottom: 0 }
-    h3 + .mechanic { padding-top: 3px }
-    .mechanic .row:first-child > :first-child { font-weight: 580 }
-    .mechanic .row + .row { margin-top: 5px; padding-left: 14px; border-left: 2px solid #d9e1ec; font-size: 14px; color: #526277 }
-    .mechanic .row span:last-child { max-width: 58% }
+    .line-item + .line-item, .mail + .mail { border-top: 1px solid var(--line) }
+    .line-item time, .stage-meta time { text-align: right; color: #53637a; flex-shrink: 0; max-width: 48%; font-size: 14px }
+    .mail:last-child { padding-bottom: 0 }
     .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
     .placement { margin-top: 12px }
     .record summary {
@@ -219,21 +211,43 @@
     }
     .record summary::-webkit-details-marker { display: none }
     .record summary:hover { background: #e9eff7 }
-    .record summary::after {
+    .placement > summary::after {
       content: "";
       height: 7px; width: 7px; flex: none;
       border-right: 1.6px solid #526277; border-bottom: 1.6px solid #526277;
       margin: 0 5px 3px 0;
       transform: rotate(45deg);
     }
-    .record details[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
+    .placement[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
+    .mechanic { border: 1px solid #dfe5ed; border-radius: 9px; background: white }
+    .mechanic + .mechanic { margin-top: 7px }
+    .record .mechanic > summary {
+      min-height: 44px;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 565;
+      background: transparent;
+    }
+    .record .mechanic > summary:hover { background: #f6f8fb }
+    .mechanic > summary::after {
+      content: "";
+      width: 14px; height: 14px; flex: none;
+      color: #5e7087;
+      background: linear-gradient(currentColor 0 0) center / 12px 1.5px no-repeat,
+                  linear-gradient(currentColor 0 0) center / 1.5px 12px no-repeat;
+    }
+    .mechanic[open] { border-color: color-mix(in srgb, var(--accent) 30%, white) }
+    .record .mechanic[open] > summary { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, white); border-radius: 8px 8px 0 0 }
+    .mechanic[open] > summary::after { color: inherit; background-size: 12px 1.5px, 0 0 }
+    .benefit-terms { padding: 11px 14px 13px; color: #46586e; text-align: left; font-size: 14px; line-height: 1.55 }
+    .benefit-terms p + p { margin-top: 6px }
+    .benefit-terms strong { font-weight: 600; color: var(--ink); margin-right: 6px }
     .offer, .product { padding: 10px 12px; width: 100%; align-items: center; font-size: 14.5px }
     .offer + .offer, .product + .offer, .offer + .product { border-top: 1px solid #edf0f4 }
     .offer strong { margin-left: auto; padding-left: 6px; color: var(--accent); font-size: 15px; font-weight: 650; flex-shrink: 0; max-width: 46%; text-align: right }
     .offer span, .link span { min-width: 0 }
     .layout-date { font-weight: 600; margin-top: 20px; color: #536478; font-size: 14px }
-    .archive { margin-top: 12px }
-    .archive > summary { border: 1px solid #dce2eb; background: white; color: #43556d }
     .round { color: #526277; padding: 10px 12px 0; font-size: 13px; font-weight: 520 }
     .publication { position: relative; gap: 16px; align-items: flex-start; padding: 10px 0; scroll-margin: 16px }
     .publication:not(:last-child)::before {
@@ -253,8 +267,8 @@
     .mail-meta { flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-weight: 520; color: #596b80 }
     .mail-meta .category { color: #295797; font-weight: 590 }
     .mail h4 { margin-top: 5px; font-size: 16px; line-height: 1.35 }
-    .mail h4 a { display: flex; justify-content: space-between; width: 100%; min-height: 26px }
-    .mail p { color: #55647a; margin: 4px 24px 0 0; font-size: 14px }
+    .mail h4 a { min-height: 26px }
+    .mail p { color: #55647a; margin-top: 4px; font-size: 14px }
     .record > .mail-switch { margin: 20px var(--pad) 0 }
     @media (max-width: 520px) {
       dialog { --pad: 19px }
@@ -267,22 +281,17 @@
       .offer, .product { padding-inline: 6px }
       .offer strong { padding-left: 0 }
       .publication { gap: 13px }
-      .mail p { margin-right: 0 }
     }
     @media (max-width: 900px) {
       .header { padding: 26px 0 22px }
-      .tools { gap: 16px }
       .legend { gap: 8px 14px }
       .days > div { font-size: 11px }
     }
     @media (max-width: 740px) {
       :root { --gutter: 18px }
       main { padding-bottom: 30px }
-      .header { align-items: stretch; flex-direction: column; gap: 20px; padding-bottom: 17px }
-      .tools { justify-content: space-between; flex-wrap: wrap; gap: 6px }
-      .view button { padding: 7px 12px; font-size: 13px }
-      .date-nav { font-size: 15px; gap: 5px }
-      .date-nav button { width: 28px }
+      .header { flex-wrap: wrap; gap: 12px 20px; padding-bottom: 17px }
+      .period { font-size: 15px; gap: 7px }
       .identity { gap: 14px }
       .market { padding-left: 14px; font-size: 15px }
       .heading h2 { font-size: 20px }
@@ -307,21 +316,10 @@
       .campaign:hover::after { filter: brightness(.96) }
       .release { display: flex; position: static; padding: 10px 11px; width: 100%; font-size: 14px; min-height: 38px }
       .stage-dot::before { width: 10px; height: 10px; box-shadow: 0 0 0 1.5px white }
-      .chart.dense { padding-top: 36px }
-      .dense .days > div { padding-top: 0 }
-      .dense .days b { font-size: 12px; margin-top: 10px; position: absolute; transform: translateX(-50%) }
-      .dense .days div { display:flex; justify-content:center; position:relative }
-      .dense .days > div:not(.weekend) { border-color: transparent }
-      .dense .days span, .dense .days div:not(.tick) b { display: none }
-      .dense .days b { transform: none; z-index: 1 }
-      .dense .days div:last-child b { right: 3px }
       .dense .stage-dot { min-width: 9px }
       .dense .stage-dot::before { width: 8px; height: 8px; box-shadow: 0 0 0 1px white }
     }
     @media (max-width: 400px) {
-      .tools .date-nav > svg { display:none }
-      .tools .date-nav { gap: 1px; font-size:14px }
-      .view button { padding:7px 9px }
       .days > div { font-size: 10px }
       .stage-meta { flex-wrap: wrap; gap: 2px 10px }
     }
@@ -444,21 +442,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <span id="market"></span>
         </span>
       </div>
-      <div class="tools">
-        <div class="date-nav">
-          <button id="back" aria-label="Previous period" hidden>
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
-          </button>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
-          <span id="period" aria-live="polite"></span>
-          <button id="next" aria-label="Next period" hidden>
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
-          </button>
-        </div>
-        <div class="view" role="group" aria-label="Time scale">
-          <button id="month" aria-pressed="true">Month</button>
-          <button id="week" aria-pressed="false">Week</button>
-        </div>
+      <div class="period">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+        <span id="period"></span>
       </div>
     </header>
     <section class="calendar" aria-labelledby="campaign-title">
@@ -1363,7 +1349,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <script>
     'use strict';
     const data = JSON.parse(document.getElementById('result').textContent);
-    const {brand, market, period, currency, timezone} = data.metadata;
+    const {brand, market, period, currency} = data.metadata;
     const byId = id => document.getElementById(id);
     const evidence = new Map(data.evidence.map(e => [e.id, e]));
     const campaigns = data.campaigns.filter(c => c.level === 'L1');
@@ -1377,9 +1363,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const mobile = matchMedia('(max-width: 740px)');
     const day = 86400000;
     const stamp = iso => iso ? Date.parse(iso + 'T00:00:00Z') : null;
-    const isoDay = n => new Date(n).toISOString().slice(0, 10);
-    const first = stamp(period.start);
-    const last = stamp(period.end);
+    const from = stamp(period.start);
+    const to = stamp(period.end);
+    const total = (to - from) / day + 1;
     const format = (n, options) => new Date(n).toLocaleDateString('en-US', {timeZone:'UTC', ...options});
     const dateLabel = n => format(n, {month:'short', day:'numeric'});
     const cash = n => new Intl.NumberFormat('en-US', {
@@ -1414,7 +1400,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     byId('brand').textContent = brand;
     byId('market').textContent = market;
-    document.title = [brand, market, 'Marketing Calendar'].join(' · ');
+    const range = spanText(period.start,period.end,true);
+    byId('period').textContent = range;
+    document.title = [brand, market, range].join(' · ');
     for (const [type, title] of Object.entries(stageLabels)) {
       if (!data.new_releases.some(r => r.stages.some(s => s.type === type))) continue;
       const key = el('span', byId('legend'));
@@ -1422,38 +1410,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       key.append(title);
     }
 
-    let scale = 'month', from = first, to = last, total;
-    function monthOf(n, offset = 0) {
-      const date = new Date(n);
-      return Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1);
-    }
-    function setScale(which) {
-      if (scale === which) return;
-      scale = which;
-      from = Math.max(first, which === 'month' ? monthOf(from) : from - (from-first) % (7*day));
-      render();
-    }
-    byId('month').onclick = () => setScale('month');
-    byId('week').onclick = () => setScale('week');
-    byId('back').onclick = () => {
-      from = Math.max(first, scale === 'week' ? from-7*day : monthOf(from,-1));
-      render();
-    };
-    byId('next').onclick = () => { from = to + day; render() };
-
     function drawAxis(id) {
       const chart = byId(id);
       chart.replaceChildren();
       chart.style.setProperty('--days', total);
-      chart.classList.toggle('dense', total > 14);
+      const multiMonth = period.start.slice(0,7) !== period.end.slice(0,7);
+      const dense = chart.clientWidth / total < (multiMonth ? 48 : 20) || (mobile.matches && total > 14);
+      const step = Math.max(1, Math.ceil(total * (multiMonth ? 62 : 36) / chart.clientWidth));
+      chart.classList.toggle('dense',dense);
       const axis = el('div', chart, 'days');
       axis.setAttribute('aria-hidden','true');
       for (let i = 0; i < total; i++) {
         const n = from + day*i;
         const cell = el('div', axis, [0,6].includes(new Date(n).getUTCDay()) ? 'weekend' : '');
-        el('span', cell, '', format(n, {weekday: total > 16 ? 'narrow' : 'short'}));
-        el('b', cell, '', new Date(n).getUTCDate());
-        if ((i % 5 === 0 && i < total-2) || i === total-1) cell.classList.add('tick');
+        if (!dense) el('span', cell, '', format(n, {weekday: total > 16 ? 'narrow' : 'short'}));
+        if (!dense || i === 0 || i === total-1 || (i % step === 0 && total-1-i >= step)) {
+          el('b',cell,'',multiMonth ? dateLabel(n) : new Date(n).getUTCDate());
+        }
       }
       chart.onpointermove = event => {
         if (event.pointerType === 'touch') return;
@@ -1471,7 +1444,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function visible(record) {
       const a = stamp(record.start.date), b = stamp(record.end.date);
-      if (a == null && b == null) return from === first;
+      if (a == null && b == null) return true;
       return (a ?? b) <= to && (b ?? a) >= from;
     }
     function trigger(button, record, stage) {
@@ -1554,7 +1527,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const left = groups.size ? x(Math.min(...groups.keys())) : 0;
       const right = groups.size ? x(Math.max(...groups.keys())) : 0;
       const depth = Math.max(1,...Array.from(groups.values(), g => g.length));
-      const above = mobile.matches || scale === 'week' || Math.max(left, width-right) < 210;
+      const above = mobile.matches || total <= 7 || Math.max(left, width-right) < 210;
       if (above) {
         name.style.cssText = 'position:static; width:100%; padding:10px 12px;';
         lane.style.alignItems = 'start';
@@ -1578,7 +1551,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       for (const [when, list] of groups) {
         list.forEach((s, i) => {
-          // At month scale on a phone the whole release is one touch and keyboard target.
+          // On narrow day columns the whole release is one touch and keyboard target.
           const dot = el(wholeLane ? 'span' : 'button', wholeLane ? name : lane, 'stage-dot ' + s.type);
           dot.dataset.release = release.id;
           dot.style.top = (center + (i-(list.length-1)/2)*step)+'px';
@@ -1600,15 +1573,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function render() {
       hideTip();
-      const month = scale === 'month';
-      to = Math.min(last, month ? monthOf(from,1)-day : from+6*day);
-      total = (to-from)/day+1;
-      byId('period').textContent = month ? format(from, {month:'long', year:'numeric'}) : spanText(isoDay(from),isoDay(to),true);
-      byId('back').hidden = byId('next').hidden = from === first && to === last;
-      byId('back').disabled = from === first;
-      byId('next').disabled = to === last;
-      byId('month').setAttribute('aria-pressed', month);
-      byId('week').setAttribute('aria-pressed', !month);
       const ct = drawAxis('campaigns'), rt = drawAxis('releases');
       campaigns.filter(visible).sort(dateOrder).forEach(c => drawCampaign(ct,c));
       for (const r of data.new_releases.slice().sort(dateOrder)) {
@@ -1633,7 +1597,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       anchor.target = '_blank';
       anchor.rel = 'noopener noreferrer';
       el('span',anchor,'',text);
-      anchor.insertAdjacentHTML('beforeend','<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>');
       return anchor;
     }
     const record = byId('record');
@@ -1665,11 +1628,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
       };
     }
-    function pair(parent, title, value) {
-      const row = el('div',parent,'row');
-      el('span',row,'',title);
-      el('span',row,'',value);
-    }
     function conditions(parent, lines) {
       for (const text of lines || []) el('p',parent,'terms',text);
     }
@@ -1685,31 +1643,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (discount.amount) saving('Save up to', cash(discount.amount.value), discount.amount.scope);
     }
     function benefits(parent, c) {
-      const kinds = {category_discount:'Category discount',tiered_gift:'Gifts with purchase',coupon:'Coupon',
-        rebate:'Rebate',daily_flash_sale:'Daily Flash Sale'};
+      const kinds = {category_discount:'Category discount',tiered_gift:'Gifts with purchase',
+        coupon:'Coupon', rebate:'Rebate', daily_flash_sale:'Daily Flash Sale'};
       const purposes = {participation:'Participation', redemption:'Redeem', claim:'Claim', unknown:'Dates'};
       for (const m of c.mechanics) {
-        const wrapper = el('div',parent,'mechanic');
-        const title = m.reward || kinds[m.type] || m.type.replaceAll('_',' ');
+        const box = el('details',parent,'mechanic');
+        el('summary',box,'',m.reward || kinds[m.type] || m.type.replaceAll('_',' '));
+        const body = el('div',box,'benefit-terms');
+        if (m.scope) el('p',body,'',m.scope);
+        for (const tier of m.tiers || []) {
+          const line = el('p',body);
+          el('strong',line,'',(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold));
+          line.append(' ' + tier.reward);
+          for (const condition of tier.conditions || []) el('p',body,'',condition);
+        }
         const intervals = new Map();
         for (const interval of m.periods) {
           const key = interval.period_type;
           if (!intervals.has(key)) intervals.set(key,[]);
           intervals.get(key).push(dates(interval));
         }
-        let value = m.scope || '';
-        if (!value && intervals.has('participation')) {
-          value = intervals.get('participation').join(', ');
-          intervals.delete('participation');
-        } else if (!value && intervals.size === 1 && intervals.has('claim')) {
-          value = 'Claim ' + intervals.get('claim').join(', ').replace(/^Until /, 'by ');
-          intervals.clear();
+        for (const [kind,ranges] of intervals) {
+          const line = el('p',body);
+          el('strong',line,'',purposes[kind]);
+          line.append(' ' + ranges.join(', '));
         }
-        pair(wrapper, title, value);
-        for (const tier of m.tiers || []) {
-          pair(wrapper,(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold),tier.reward);
-        }
-        for (const [kind,ranges] of intervals) pair(wrapper,purposes[kind],ranges.join(', '));
+        for (const condition of m.conditions || []) el('p',body,'',condition);
       }
     }
 
@@ -1732,29 +1691,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function quote(container, name, o) {
         const amount = (o.is_from ? 'from ' : '') + cash(o.sale_price);
         const a = link(container,name,o.evidence_id,'offer');
-        a.insertBefore(el('strong',null,'',' ' + amount),a.querySelector('svg'));
+        el('strong',a,'',' ' + amount);
         a.dataset.offer = o.evidence_id;
         conditions(container, o.conditions);
       }
-      function layout(source, target = parent) {
-        for (const section of source.sections) {
-          if (!section.products.length) continue;
-          const entries = placements.get(section.section_id) || [];
-          const box = el('details',target,'placement');
-          box.open = true;
-          el('summary',box,'',section.name || 'Section ' + section.position);
+      // Combine placements by section and item, keeping each dated offer and its own link.
+      for (const owner of [campaign,...children]) {
+        const groups = new Map();
+        for (const source of [owner,...(owner.supplemental_layouts || [])]) {
+          for (const section of source.sections) {
+            if (!section.products.length) continue;
+            const key = section.name || section.section_id;
+            if (!groups.has(key)) groups.set(key,{
+              title:section.name || 'Section ' + section.position,
+              open:source === owner, products:new Map()
+            });
+            const group = groups.get(key);
+            const entries = placements.get(section.section_id) || [];
+            for (const product of section.products) {
+              const id = product.item_id || product.name;
+              if (!group.products.has(id)) group.products.set(id,{
+                product, sourceId:source.layout_evidence_id, offers:new Set()
+              });
+              const item = group.products.get(id);
+              for (const entry of entries) {
+                if (entry.offer.item_id === product.item_id) item.offers.add(entry);
+              }
+            }
+          }
+        }
+        if (owner !== campaign && groups.size) el('p',parent,'layout-date',owner.name);
+        for (const group of groups.values()) {
+          const box = el('details',parent,'placement');
+          box.open = group.open;
+          el('summary',box,'',group.title);
           const rounds = new Map();
-          for (const product of section.products) {
-            const found = entries.filter(e => e.offer.item_id === product.item_id);
-            if (!found.length) {
-              // A minimum belongs to this campaign and sales combination. Never copy a flash price.
+          for (const {product,sourceId,offers} of group.products.values()) {
+            if (!offers.size) {
               const minimum = regular.get(product.item_id);
               if (minimum) quote(box,product.name,minimum);
-              else link(box,product.name,source.layout_evidence_id,'link product');
-              continue;
+              else link(box,product.name,sourceId,'link product');
             }
-            for (const {owner,offer,date} of found) {
-              const time = date ? dateLabel(stamp(date)) : owner !== campaign ? dates(owner) : '';
+            for (const {owner:origin,offer,date} of offers) {
+              const time = date ? dateLabel(stamp(date)) : origin !== campaign ? dates(origin) : '';
               const caption = [time, offer.round_id].filter(Boolean).join(' · ');
               if (!caption) quote(box,product.name,offer);
               else {
@@ -1767,21 +1746,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             el('p',box,'round',caption);
             for (const item of items) quote(box,item.name,item.offer);
           }
-        }
-      }
-      for (const owner of [campaign,...children]) {
-        if (owner !== campaign && owner.sections.length) el('p',parent,'layout-date',owner.name);
-        layout(owner);
-        const snapshots = [...(owner.supplemental_layouts || [])].sort((a,b) =>
-          Date.parse(evidence.get(a.layout_evidence_id)?.captured_at) - Date.parse(evidence.get(b.layout_evidence_id)?.captured_at));
-        if (!snapshots.length) continue;
-        const archive = el('details',parent,'archive');
-        el('summary',archive,'','Additional snapshots (' + snapshots.length + ')');
-        for (const extra of snapshots) {
-          const captured = evidence.get(extra.layout_evidence_id)?.captured_at;
-          if (captured) el('p',archive,'layout-date','Snapshot · ' + new Date(captured).toLocaleDateString('en-US',
-            {month:'short', day:'numeric', year:'numeric', timeZone:timezone}));
-          layout(extra,archive);
         }
       }
     }

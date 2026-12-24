@@ -1,23 +1,53 @@
 ---
 name: marketing-calendar
-description: 调研品牌独立站历史营销日历，按目标市场和日期核对官网存档中的活动、新品发布与商品价格，关联 Milled 营销邮件。
+description: 调研或还原 DTC 品牌独立站的历史营销日历、促销档期、黑五活动、新品发布或营销节奏。按市场核对 Wayback 官网快照，关联 Milled 邮件。即使缺少市场、日期或深度，也从已有输入开始。
 ---
 
 # 品牌营销日历调研
 
-**开发状态**　Agent 按指南取证与校验。[报告模板](assets/report-template.html)仍为占位文件，自动校验与报告生成待实现。
+| skill_version | schema_version | rules_revision |
+| --- | --- | --- |
+| `0.1.0-alpha.1` | `0.6.0-draft` | `Q1-Q316` |
 
-## 先明确三项输入
+**先确认范围。** 识别品牌与目标市场、调研日期范围、调研深度（常规或深度）。已知项直接采用，缺失或有歧义的项一次问清。用户说“还原 Example Power 美国站 2026 年 1 月的营销节奏”，只需补问深度。市场和网址冲突时先确认。按品牌和市场分别建任务，每份结果只含一个组合。
 
-1. 品牌与目标市场
-2. 调研时间范围
-3. 调研深度
+**取证边界。** 按市场当地日期处理。独立完成官网促销和新品判断后再查邮件。禁用邮件补官网事实。每封邮件最多指向一个 L1 和一个新品，期内两者可都为空。保留原文、来源和缺口。价格只取官网活动页明示值，不推算到手价。
 
-## 调研流程
+**当前能力。** 本版提供操作指南和 [结果规范](schemas/result.schema.json)。[HTML 模板](assets/report-template.html)仍为占位，仓库没有可运行的自动校验器或渲染器。必须如实记录未执行的检查。正式任务须交付 JSON 和离线 HTML。当前若只有 JSON 验收通过，按阶段 12 部分交付，不能拿占位页充当报告。
 
-- 按 [Wayback 取证指南](references/wayback-guide.md) 查询并回放品牌官网快照。根据当前环境选用浏览器、HTTP 工具或临时脚本。无需安装项目依赖或运行仓库中的采集脚本。
-- 核对市场、实际归档时间和页面内容。记录证据出处及缺口，区分查询失败与无存档。不得用邮件补充官网日历。
-- 活动归并见 [活动识别规则](references/campaign-rules.md)。
-- 逐字段遵循 [证据采纳规则](references/decision-rules.md)。商品价格只摘录活动页明示值，不逐个 SKU 核价或推算到手价。
-- 官网场次确定后，按 [Milled 指南](references/milled-guide.md) 采集并关联邮件。每封只存入 `emails` 一次，指向至多一个 L1 和一个新品发布。官网与邮件覆盖情况分别写入 `coverage.wayback` 和 `coverage.milled`。未查邮件时仍写 `emails: []`，邮件覆盖状态用 `not_run`。
-- 按 [JSON Schema](schemas/result.schema.json) 核对 `0.6.0-draft` 的结构，再执行[跨记录校验](references/validation-rules.md)。按[校验案例](../../tests/validation-cases.md)区分错误、警告与无法比较的项目。有 Error 时先回查来源并复核，清除错误后交付 `result.json`。
+## 如何执行
+
+只加载当前步骤的必读指南和相关字段。子任务只带所需上下文。首次执行从 01 开始，恢复时先读[任务管理](references/task-management.md)和本任务的 `working/progress.json`。版本不同再查[变更记录](references/changelog.md)。每批、每阶段结束或中断前保存进度。
+
+### 确认任务
+
+| 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
+| --- | --- | --- | --- |
+| 01 需求确认 | 收到调研请求，读[任务管理](references/task-management.md)的输入规则 | 提取已知项，确认日期、品牌和市场组合、深度 | 三项明确。冲突只阻塞相关任务 |
+| 02 环境检查 | 可与 01 并行，读[工具策略](references/tool-strategy.md) | 轻量检查访问、存储、验证与协作能力，记录可用方案 | 必要能力可用或已标出缺口。安装依赖前先获同意 |
+| 03 任务初始化 | 01、02 就绪，读[任务管理](references/task-management.md)及[数据管理](references/data-management.md) | 核实历史官网和时区，核对旧任务，分配任务、缓存和工作目录 | 每项有明确范围、执行者与恢复点。已有完整结果时按用户选择处理 |
+
+### 先官网，后邮件
+
+| 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
+| --- | --- | --- | --- |
+| 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)和[工具策略](references/tool-strategy.md) | 查询扩展窗口，筛选、回放快照，逐批保存原文与证据 | 规定范围已查或缺口已定位。失败与无存档分开记 |
+| 05 促销分析 | 04 已核实的批次可先处理，读[活动识别](references/campaign-rules.md)和[证据采纳](references/decision-rules.md) | 识别 L1、L2、L3，整理档期、布局、报价及取舍 | 04 收尾且各场依据可追溯。冲突保留候选 |
+| 06 新品分析 | 同样依赖 04，可与 05 并行，读[活动识别](references/campaign-rules.md)和[结果规范](schemas/result.schema.json) | 按系列、型号和阶段整理发布，核对配套促销 | 官网分析结束，双向关联已核对。查无新品也记录空结果 |
+| 07 邮件采集 | 05、06 官网判断均已完成，读[Milled](references/milled-guide.md)及[工具策略](references/tool-strategy.md) | 查档案、筛市场、分批提取邮件及截图 | 记录档案状态、单封缺口及待核线索。官网无活动也要查 |
+| 08 邮件关联 | 05、06、07，读[Milled](references/milled-guide.md)的关联与收录规则 | 分别匹配两条时间轴，核对边界邮件，保存关联批次 | 每封均有收录或排除依据。不强配，无匹配邮件可按条件跳过本阶段 |
+
+### 组装、验收与交付
+
+| 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
+| --- | --- | --- | --- |
+| 09 数据合并 | 05–08 已满足，读[数据管理](references/data-management.md)及[结果规范](schemas/result.schema.json) | 只读有效批次，查重、拆分、编号，更新映射和引用，组装候选 JSON | 七个顶层字段齐备，临时 ID 只留在工作文件。冲突回查来源 |
+| 10 校验与复核 | 09，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)及[验收要求](references/delivery-guide.md) | 备齐所引用的截图，完整验证结构、关联与证据，主 Agent 复核并保存清单 | 校验通过才可交付 JSON。未验证不可算通过，有 Error 则退回修正 |
+| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md)与可用的[模板](assets/report-template.html) | 从已验收的同一版 JSON 和截图生成离线 HTML 并核对内容 | 页面可用且与数据一致。缺模板或失败则保留补生成任务 |
+| 12 交付归档 | 10 通过，11 有结果，读[交付指南](references/delivery-guide.md) | 核对资源及入口，按任务打包、汇报、归档 | 两份正式文件和配套资源验收完成才结案。HTML 失败时只交合格 JSON 及配套证据，继续记录未交项 |
+
+## 交接与纠错
+
+- 每个任务跟踪执行、校验、交付三种状态，数据源覆盖另记。只安装 Skill 时，仓库根目录下的示例和测试案例可选读，不影响执行。阶段间的依赖、暂停、跳过和回退见[任务管理](references/task-management.md)。
+- 只在关键节点和重大异常汇报。报实际完成量与已知总量，不估算整体百分比。用户预览时标出暂定判断，默认继续。
+- 调整范围或修订证据后，按[数据管理](references/data-management.md)追踪影响。处理受影响的批次，再做全量校验。保留旧版正式结果。

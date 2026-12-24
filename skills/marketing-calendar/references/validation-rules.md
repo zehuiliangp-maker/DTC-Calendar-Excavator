@@ -1,6 +1,6 @@
 # 营销日历跨记录校验指南
 
-适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。可直接对照[完整示例](../../../examples/result.json)和[校验案例](../../../tests/validation-cases.md)执行。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)、[官网取证](wayback-guide.md)和[邮件采集](milled-guide.md)规则核实。
+适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[完整示例](../../../examples/result.json)和[校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)、[官网取证](wayback-guide.md)和[邮件采集](milled-guide.md)规则核实。
 
 ## 如何判定
 
@@ -89,7 +89,7 @@
 | Q221 · 截图 | 有截图时，检查相对路径、文件名与邮件 ID 一致，并在交付目录核对文件。常规调研无图正常。深度调研缺图应标 `partial` 并记录原因。调研深度或文件环境未知时跳过相应检查，不擅自推断 |
 | Q222 · 单封缺口 | `scope: "email"` 引用真实的 `partial` 邮件。每封不完整邮件都能追溯到对应缺口。逐个核对 `missing_fields` 的点号路径和实际缺失值。同一原因合并，不同原因分列。详情链接缺失时核对 `note` 的来源。没有预览文字、没有按钮或已确认目标但网页失效不单独构成缺口 |
 | Q223 · 档案覆盖 | 单封缺口不降低已查全档案的状态。只查完部分范围时记 `partial`，说明未覆盖的区间和原因。完整检索无匹配用 `no_matches`，未执行用 `not_run`，其余失败按 [Milled 指南](milled-guide.md) 区分。待确认线索只在 `gaps` 中保留，不分配 ID，不计入发送量 |
-| Q224 · 官网覆盖 | `coverage.wayback` 独立评价官网取证。每个可选的 `campaign_id` 都要指向已收录的活动。未识别场次的缺口可不填。时间范围对应实际缺证部分，不能将查询失败当作没有活动。跨期和定向补查可涉及调研期外日期 |
+| Q52、Q224 · 官网覆盖 | `coverage.wayback` 独立评价官网取证。每个可选的 `campaign_id` 都要指向已收录的活动。未识别场次的缺口可不填。时间范围对应实际缺证部分，不能将查询失败当作没有活动。跨期和定向补查可涉及调研期外日期 |
 
 ## Q225 · 版本与交付
 

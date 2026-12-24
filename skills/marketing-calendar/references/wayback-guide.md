@@ -1,6 +1,6 @@
 # Wayback Machine 取证指南
 
-适用范围为单品牌、单市场、一个调研期。先查询索引，再按需回放。把能核实的官网内容写入 [result.json](../../../examples/result.json)。场次划分遵循[活动识别规则](campaign-rules.md)，字段取舍遵循[证据采纳规则](decision-rules.md)，字段格式见 [JSON Schema](../schemas/result.schema.json)。
+适用范围为单品牌、单市场、一个调研期。先查询索引，再按需回放。把能核实的官网内容存为[取证批次](data-management.md)，合并后写入本任务的 `result.json`。场次划分遵循[活动识别规则](campaign-rules.md)，字段取舍遵循[证据采纳规则](decision-rules.md)，字段格式见 [JSON Schema](../schemas/result.schema.json)。
 
 每次回放分开判断三个问题。索引里是否有记录？页面能证明哪些字段？该场优惠在观察时是否仍然有效？只有最后一项能用于推定活动起止日。
 
@@ -72,6 +72,8 @@ showResumeKey=true
 [示例](../../../examples/result.json)中，C01 的主布局固定为 E08。Atlas 1000 的普通最低价取自 E04 的 S07，C02、C03 两场 L2 秒杀分别引用 S02 和 S09。没有各场内部轮次的证据，两条报价的 `round_id` 均为 `null`。主布局没有 Clearance Sale，故只在 E13 的 S06 保留无价 Cable Organizer，在 E04 的 S08 保留 Atlas 2000 的最低价位置。S10 来自 E17，记录另一项 L3 每日轮换。1 月 8 日有 F01、F02 两轮，1 月 9 日从 F01 重新开始。
 
 ## 6. 证据、失败与恢复
+
+对本次请求的重试、限流和恢复统一按[工具策略](tool-strategy.md)执行。区分历史原站与本次访问的状态，主、子 Agent 共享同一请求的重试次数。
 
 成功取证时，`evidence[]` 记录原网址、实际快照网址、带时区的归档观察时间、页面来源类型和原文片段。推定、冲突、计算及特殊取舍写入 `decisions[]`。请求失败不生成虚构证据。未解决的缺口写入 `coverage.wayback.gaps[]`，用 `start` 和 `end` 标明受影响的日期，`reason` 记录原因，`note` 说明网址和字段。没有已识别的活动时省略 `campaign_id`。
 

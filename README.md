@@ -1,37 +1,30 @@
 # DTC Calendar Excavator
 
-对比不同品牌在独立站的促销档期，追溯活动日期、优惠和适用范围的证据。
+按品牌、市场和日期还原独立站的历史促销档期、新品发布和邮件触达。每场活动都能追溯到官网存档，Milled 邮件用于核对触达时间和关联对象。
 
-**当前进度 · 按指南调研**
+**当前版本为 `0.1.0-alpha.1`。** [Skill 入口](skills/marketing-calendar/SKILL.md)和执行指南已整合。已用虚构数据做[十个场景的模拟演练](tests/skill-walkthrough.md)。真实品牌采集仍待验收，自动校验脚本、HTML 模板与报告渲染脚本仍为占位文件。
 
-从 [Skill 入口](skills/marketing-calendar/SKILL.md) 开始。Agent 根据 [Wayback 取证指南](skills/marketing-calendar/references/wayback-guide.md) 选择可用的浏览器、HTTP 工具或临时脚本，查询并核对官网历史快照。取证无需安装项目的 Python 依赖或运行内置采集脚本。无法取得的证据须标明缺口。
+## 开始一次调研
 
-[开发进度](PROGRESS.md) 记录尚待验证的环节。可用 [EcoFlow 历史样本](tests/ecoflow-us-2026-01.md) 复核页面发现情况。
+让支持本地文件和网页取证的 Agent 读取 [SKILL.md](skills/marketing-calendar/SKILL.md)。下面是一条完整的示例请求。
 
-## 计划的调研流程
+> 还原 Example Power 美国站 2026 年 1 月的营销日历，采用常规调研。
 
-1. 明确品牌与市场、时间范围、调研深度。
-2. 从 Wayback Machine 保存的品牌官网页面取证。邮件可能含社群专享优惠，不用于补充官网日历。
-3. 识别主促与子活动，按字段采纳官网数据。商品价格只取活动页明示值，不逐个 SKU 核价。
-4. 按 [Milled 指南](skills/marketing-calendar/references/milled-guide.md) 核实营销邮件的目标市场，关联已确认的主活动和新品发布。
-5. 用 [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) 检查结构，再按[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)核对关联、日期、商品、价格与覆盖缺口。离线报告生成待实现。
+Example Power 为虚构品牌。换成目标品牌即可。提供品牌与市场、日期范围、调研深度，已提供的信息不必重复确认。常规调研优先看每日首尾和变化快照，深度调研查看相关页面的全部不同版本并保存收录邮件的长截图。
 
-[结果示例](examples/result.json) 使用虚构数据，可配合[校验案例](tests/validation-cases.md)逐项复核。当前版本 `0.6.0-draft` 要求每个 L3 玩法提供 `periods`，所有秒杀报价提供 `round_id`。从 `0.5.0-draft` 迁移时按指南 Q225 核对来源并转换字段。
+1. 先按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md)查官网历史快照，按[活动识别](skills/marketing-calendar/references/campaign-rules.md)与[证据采纳](skills/marketing-calendar/references/decision-rules.md)规则核对两条时间轴、玩法和价格。
+2. 再按 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)核实目标市场，独立匹配主促和新品。邮件不补写官网字段。
+3. 按[结果规范](skills/marketing-calendar/schemas/result.schema.json)和[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)复核。可参考[虚构示例](examples/result.json)和[35 个校验案例](tests/validation-cases.md)。示例保留原规则标识 `Q1-Q225`，正式格式仍为 `0.6.0-draft`。
+4. 逐个品牌和市场交付 `result.json`、离线 `report.html`，另提供含所引截图的完整 ZIP。当前模板尚未就绪时，先交付已验收的 JSON 和所引截图，标明 HTML 待补。必要校验未完成时不得将草稿作为正式结果。
 
-## 优先完善的三份文件
+## 遇到问题时查哪份指南
 
-| 文件 | 要解决的问题 |
+| 需要处理的工作 | 入口 |
 | --- | --- |
-| [活动识别规则](skills/marketing-calendar/references/campaign-rules.md) | 哪些记录应合并，哪些活动要单列？ |
-| [证据采纳规则](skills/marketing-calendar/references/decision-rules.md) | 不同证据支持哪些字段，发生冲突如何处理？ |
-| [结果数据规范](skills/marketing-calendar/schemas/result.schema.json) | 下游 Agent 可以读取哪些数据，如何追溯依据？ |
+| 确认输入、拆分任务、从中断处恢复 | [任务管理](skills/marketing-calendar/references/task-management.md) |
+| 复用缓存、修订批次、合并和编号 | [数据管理](skills/marketing-calendar/references/data-management.md) |
+| 确认环境能力、限流与访问失败 | [工具策略](skills/marketing-calendar/references/tool-strategy.md) |
+| 抽查证据、打包、部分交付和归档 | [验收与交付](skills/marketing-calendar/references/delivery-guide.md) |
+| 旧版任务能否继续、哪些步骤要重做 | [规则变更记录](skills/marketing-calendar/references/changelog.md) |
 
-## 仓库导航
-
-| 目录 | 用途 |
-| --- | --- |
-| [skills/marketing-calendar/](skills/marketing-calendar/) | Skill 入口、调研规则、数据规范、脚本和模板 |
-| [examples/](examples/) | JSON 示例与待生成的 HTML 示例 |
-| [tests/](tests/) | 预留测试素材、判断案例和校验测试 |
-
-用户的调研结果建议保存到本地 `runs/`，与公开示例分开。仓库的许可协议待选定。
+选择本地工作区保存 `runs/` 和 `cache/`，与公开仓库分开。正式交付不包含工作批次、重试记录及原始缓存。取证无需安装仓库 Python 依赖。详见[开发进度](PROGRESS.md)和[EcoFlow 旧版历史样本](tests/ecoflow-us-2026-01.md)。许可协议待选定。

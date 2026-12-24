@@ -1,0 +1,33 @@
+# Skill 0.1.0-alpha.1 验收记录
+
+**2026-12-24 · Q316**　按[12 阶段入口](../skills/marketing-calendar/SKILL.md)检查指南，使用虚构品牌 Example Power 演练。下表记录人工推演的输入、检查点和实际判断。JSON 示例、引用、数字及同轮冲突另用临时离线工具复核。没有访问品牌、Wayback 或 Milled，未制作真实报告、截图或交付包。阶段 11、12 的完整交付仅为模拟条件。
+
+## 静态检查
+
+| 范围 | 核对结果 |
+| --- | --- |
+| Q1–Q43 | [场次和阶段](../skills/marketing-calendar/references/campaign-rules.md)与[证据采纳](../skills/marketing-calendar/references/decision-rules.md)分别维护，Q43、Q126 均禁止邮件补写官网字段 |
+| Q44–Q79 | 对照[结果规范](../skills/marketing-calendar/schemas/result.schema.json)、[虚构样例](../examples/result.json)及[官网取证](../skills/marketing-calendar/references/wayback-guide.md)。Q52 的官网缺口由 `coverage.wayback` 承载。Q59、Q61 在既有规范中按 Q55–Q62 成组说明，未推定单题原文 |
+| Q80–Q94 | Q80–Q85 的有效方法已转入[工具策略](../skills/marketing-calendar/references/tool-strategy.md)。Q86–Q94 仅见开发计划中的范围引用，缺逐项依据。本段无法宣称全部核实 |
+| Q95–Q225 | [邮件](../skills/marketing-calendar/references/milled-guide.md)与[跨记录校验](../skills/marketing-calendar/references/validation-rules.md)对齐。Q152 覆盖 Q116，不生成摘要。已澄清邮件数据写入 JSON 与整体双文件交付的区别，共享访问重试额度 |
+| Q226–Q316 | 91 个编号均能在四份执行指南和[变更记录](../skills/marketing-calendar/references/changelog.md)定位。核对入口版本、分阶段必读文档、相对链接、状态枚举、依赖条件及五段工作 JSON，不改变正式 Schema |
+| 执行顺序 | 01 与 02 可并行，05、06 先处理 04 的已知批次，07 须等官网独立判断。08 有条件跳过，09 合并，10 不可免验，11 失败仍可在 12 部分交付。恢复时只读交接列出的必要材料 |
+
+## 十个独立场景
+
+按 [任务管理](../skills/marketing-calendar/references/task-management.md)、[数据管理](../skills/marketing-calendar/references/data-management.md)、[工具策略](../skills/marketing-calendar/references/tool-strategy.md)和[验收与交付](../skills/marketing-calendar/references/delivery-guide.md)核对。每行从独立副本开始。实操时用真实证据替换虚构输入。
+
+| 编号 | 输入或操作 | 推演结果与复核点 |
+| --- | --- | --- |
+| S01 单品牌 | Example Power 美国站，2026 年 1 月，常规。用已有 `Q1-Q225` 示例模拟完成取证后合并 | 先判断两条官网时间轴，后处理邮件。L1、L2、L3 分别 3、2、5 项，2 次发布含 10 个阶段，共 11 条报价。4 封邮件有 3 封已关联，M002 双关联只算一次，M003 期内未关联仍保留。两源覆盖均为 `partial`。当前缺模板，进入 S10 |
+| S02 并行调度 | 明确要求 3 个品牌、3 个市场的全部组合，其中一个任务失败 | 9 个独立任务、9 个缓存范围。保存失败项及恢复点，剩下 8 项可继续。无子 Agent 时串行。同一市场若又要重叠日期，已验证的共享原文只取一次 |
+| S03 输入不完整 | 只给品牌。另试只缺深度，以及指定德国但给美国站 | 首次一起补问市场、日期、深度。第二种只补深度。冲突时列出核实过的候选等用户选择，不替换市场 |
+| S04 恢复与复用 | 未完成任务参数一致，只有一份缓存损坏。再分别模拟暂停、取消和已完成 | 补该资源及其依赖，保留其他成果。暂停待继续，取消须明确要求恢复。已完成且未指明处理方式时提供复用、增量、全量三种选择 |
+| S05 升级深度 | 相同参数从常规改为深度 | 保留原版，新建运行目录。重新核对当地 2025-12-25 至 2026-02-07 检索窗口和边界，补查全部相关不同版本。深度邮件默认每批 5 封并核对完整长截图。结合全部证据重判并全量校验 |
+| S06 访问异常 | 模拟超时、503、超时、成功，再分别试 429、拒绝页和连续故障 | 请求起点为第 0、5、20、65 秒。HTTP 200 的拒绝页按访问受限处理。有 `Retry-After: 120` 至少等 120 秒。没有提示的连续限流累计等 840 秒，影响共享额度的任务。5 个不同请求各耗尽重试才暂停该源，5 分钟后测试，失败再等 15 分钟。其他来源继续 |
+| S07 上下文交接 | 读指南中 `progress.json` 及两份批次示例，随后核对 09 的索引和映射 | 05 已结束，下一步 06。读指定指南和两份有效文件。活动 `CAM-B001-001` 的起日来自 `EVD-B001-001`，不能据此推断有新品。09 才生成索引与映射，最终 `C01.start.evidence_id` 为 `E01` |
+| S08 校验与返工 | 在副本中将 1 月 8 日 P03 的 949 美元报价从 F02 改到 F01，参见[案例 V23](validation-cases.md) | 结构仍合法，Q209 检出与 999 美元冲突。回查 E17，恢复 F02 后全量复验通过。仅修订有效批次，更新 09，重跑 10，旧 11、12 结论失效。另模拟三轮仍错误，停止自动修正，校验 `failed`，不交付 |
+| S09 部分任务失败 | 假设报告生成和传输能力就绪，9 项中 7 项通过、2 项失败 | 按任务给出 7 组 JSON、HTML 和 ZIP 入口。9 项总览均有状态，失败项保留恢复点，未知数量不填零，不泄露内部资料 |
+| S10 报告不可用 | 假设 JSON 校验无错误或警告且已交付，模板仍占位，暂无其他可执行工作 | `task_status=blocked`、`validation_status=passed`、`delivery_status=partial`。说明缺 HTML 与完整包。后续确认同一已验收版本，补做 11、12，检查离线可读、相对路径、内容一致、试解压和交付入口后才可结案 |
+
+**结论**　10 项模拟的判定符合已确认规则。号码追溯缺口独立保留。真实数据的命中率、邮件关联准确率、时间与上下文开销，以及实际离线报告可用性仍待后续验收。

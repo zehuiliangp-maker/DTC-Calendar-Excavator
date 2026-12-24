@@ -65,9 +65,46 @@ class RenderTests(unittest.TestCase):
             "https://github.com/zehuiliangp-maker",
         ])
 
+    def test_example_only_fills_the_english_template(self):
+        report = REPORT.read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"[\u3400-\u9fff]", report))
+        # Removing the payload, logo and two URLs must recover the exact template.
+        payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
+        self.assertIsNotNone(payload)
+        restored = report[:payload.start(1)] + render.MARKER + report[payload.end(1):]
+        restored = re.sub(r'data-image="data:[^"]+"', 'data-image="{{BRAND_LOGO}}"', restored)
+        for marker, url in render.FOOTER_LINKS.items():
+            restored = restored.replace(url, marker)
+        self.assertEqual(restored, self.template)
+
+    def test_non_english_card_text_cannot_overwrite_a_report(self):
+        source = self.folder / "result.json"
+        output = self.folder / "report.html"
+        output.write_text("previous report", encoding="utf-8")
+        self.data["campaigns"][2]["mechanics"][0]["conditions"].append("会员专享")
+        source.write_text(json.dumps(self.data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, r"campaigns\[2\]\.mechanics\[0\]\.conditions\[\d+\].*English"):
+            render.render_file(source)
+        self.assertEqual(output.read_text(encoding="utf-8"), "previous report")
+
+    def test_english_check_includes_collapsed_and_linked_content(self):
+        for key, record in [
+            ("campaigns", {"name": "新年促销"}),
+            ("campaigns", {"level": "L2", "conditions": ["仅限两件"]}),
+            ("campaigns", {"mechanics": [{"reward": "获得积分"}]}),
+            ("campaigns", {"offers": [{"conditions": ["不含运费"]}]}),
+            ("campaigns", {"supplemental_layouts": [{"sections": [{"products": [{"name": "电池"}]}]}]}),
+            ("new_releases", {"stages": [{"name": "预售"}]}),
+            ("emails", {"subject": "冬日优惠"}),
+        ]:
+            with self.subTest(record=record), self.assertRaisesRegex(ValueError, "English"):
+                render.render_html(json.dumps({**self.data, key: [record]}), self.template)
+
     def test_special_characters_cannot_close_data_script(self):
-        title = '品牌 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
+        title = 'Café 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
         self.data["metadata"]["brand"] = title
+        self.data["evidence"][0]["excerpt"] = "原文 " + title
+        self.data["emails"] = [{"subject": "Winter sale", "preheader": "预览"}]
         self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + "".join(render.FOOTER_LINKS)
         self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)

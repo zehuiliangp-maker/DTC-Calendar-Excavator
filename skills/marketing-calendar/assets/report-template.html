@@ -824,15 +824,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function discounts(parent, discount) {
       if (!discount?.percent && !discount?.amount) return;
       const row = el('div',parent,'discounts');
-      function saving(title, value, scope) {
+      function saving(title, value) {
         const cell = el('div',row,'saving',title);
         el('strong',cell,'',' ' + value);
-        if (scope && scope.trim().toLowerCase() !== cell.textContent.toLowerCase()) {
-          el('span',cell,'',scope);
-        }
       }
-      if (discount.percent) saving('Up to', discount.percent.value + '% off', discount.percent.scope);
-      if (discount.amount) saving('Save up to', cash(discount.amount.value), discount.amount.scope);
+      if (discount.percent) saving('Up to', discount.percent.value + '% off');
+      if (discount.amount) saving('Save up to', cash(discount.amount.value));
     }
     function benefits(parent, c) {
       const kinds = {category_discount:'Category discount',tiered_gift:'Gifts with purchase',
@@ -1000,7 +997,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function campaignCard(c) {
       const children = data.campaigns.filter(child => child.parent_id === c.id).sort(dateOrder);
       discounts(record,c.max_discount);
-      conditions(record,c.conditions);
       if (children.length) {
         const main = block('Subcampaigns','subcampaigns');
         for (const child of children) {

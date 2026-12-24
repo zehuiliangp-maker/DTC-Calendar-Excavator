@@ -4,7 +4,7 @@
 
 **[下载交互报告](examples/report.html) · [查看原始数据](examples/result.json) · [使用 Skill](skills/marketing-calendar/SKILL.md)**
 
-当前版本为 `0.1.0-alpha.3`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
+当前版本为 `0.1.0-alpha.4`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
 
 ## 报告样本
 
@@ -43,7 +43,7 @@ python3 skills/marketing-calendar/scripts/validate.py examples/result.json --dep
 
 换成实际文件路径。深度调研使用 `--depth deep`。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。示例保留两项闪购轮次警告，另需人工复核两款太阳能板的代际差异。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
 
-完成来源复核后，从同一份 JSON 生成报告。渲染只依赖 Python 标准库。
+完成来源复核后，从同一份 JSON 生成全英文报告。只使用[正式模板](skills/marketing-calendar/assets/report-template.html)，不额外添加页面元素。脚本遇到展示字段中的非拉丁文字会指出字段路径并保留旧报告，英文内容仍需人工复核。渲染只依赖 Python 标准库。
 
 ```sh
 python3 skills/marketing-calendar/scripts/render.py examples/result.json

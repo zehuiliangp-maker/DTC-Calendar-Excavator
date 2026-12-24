@@ -7,7 +7,7 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | skill_version | schema_version | rules_revision |
 | --- | --- | --- |
-| `0.1.0-alpha.3` | `0.6.0-draft` | `Q1-Q320` |
+| `0.1.0-alpha.4` | `0.6.0-draft` | `Q1-Q321` |
 
 ## 选择起点
 
@@ -47,7 +47,7 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 | --- | --- | --- | --- |
 | 09 数据合并 | 05–08 已满足，读[数据管理](references/data-management.md)及[结果规范](schemas/result.schema.json) | 只读有效批次，查重、拆分、编号，更新映射和引用，组装候选 JSON | 七个顶层字段齐备，临时 ID 只留在工作文件。冲突回查来源 |
 | 10 校验与复核 | 09 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)及[验收要求](references/delivery-guide.md) | 核对截图，运行 [validate.py](scripts/validate.py)，按指南复查来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
-| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML | 核对页面、交互和数据。生成失败时按 Q290 处理 |
+| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成英文离线 HTML，禁止自行增加页面元素 | 按 Q321 展开各卡片复核英文、版式和数据。生成失败时按 Q290 处理 |
 | 12 交付归档 | 10 通过，11 有结果，读[交付指南](references/delivery-guide.md) | 核对资源及入口，按任务打包、汇报、归档 | 两份正式文件和配套资源验收完成才结案。HTML 失败时只交合格 JSON 及配套证据，继续记录未交项 |
 
 ### 本地执行

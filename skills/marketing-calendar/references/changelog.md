@@ -6,7 +6,7 @@
 
 | 日期 | skill_version | schema_version | rules_revision | 状态 |
 | --- | --- | --- | --- | --- |
-| 2026-12-24 | `0.1.0-alpha.3` | `0.6.0-draft` | `Q1-Q320` | 合并 EcoFlow 首测、正式模板、校验脚本和 12 阶段指南。真实邮件、新品与多品牌验收待完成 |
+| 2026-12-24 | `0.1.0-alpha.4` | `0.6.0-draft` | `Q1-Q321` | 报告只用英文，限定正式模板。真实邮件、新品与多品牌验收待完成 |
 
 **Q312、Q313 · 三种版本独立维护。** Skill 按语义化版本管理，重大不兼容变更、向后兼容的新增能力、修复分别调整主、次、修订版本。Alpha 和 Beta 表示预发布阶段。结果格式以后续实际采用的 [Schema](../schemas/result.schema.json) 为准，规则范围标识本次适用的决策集，须扣除废止项，不能据编号推断缺少原文的决定。
 
@@ -16,7 +16,13 @@
 
 ## 变更与恢复清单
 
+### 2026-12-24 · Q321 · English report copy
+
+`0.1.0-alpha.4` / `0.6.0-draft` / `Q1-Q321`. This refines Q319 for stages 09–12. Follow the [delivery guide](delivery-guide.md) for all previews and final reports. Keep the existing schema, evidence and historical rule IDs. If display copy changes, validate the revised JSON and regenerate the report. For accepted English data, resume at stage 11.
+
 ### 2026-12-24 · Q319、Q320 · 报告与 P07 集成
+
+`0.1.0-alpha.3` / `0.6.0-draft` / `Q1-Q320`.
 
 本次同时整合此前计划的 Alpha 2 和 Alpha 3 工作。保留 Alpha 1 的 12 阶段、任务恢复和验收约定。调研数据沿用原版本，重新生成报告不改写历史规则编号。
 

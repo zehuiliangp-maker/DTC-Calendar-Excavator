@@ -33,6 +33,11 @@
 
 ## 11 · 确认验收结果并生成报告
 
+**Q321 · English only.** Use the [approved template](../assets/report-template.html) as the sole source of the report layout. Fill only its existing data, logo and link placeholders. Do not insert additional elements, notes, translations alongside the original, or custom scripts. Apply the same rule to previews.
+
+- Write benefit names, terms and price qualifications in English. Keep eligibility rules for the main campaign, source excerpts, review notes and coverage gaps in the JSON. Preserve verbatim source fields. If an original field conflicts with English display, flag its path during review and keep the source intact.
+- Check every card on desktop and mobile, including expanded sections, link labels and tooltips. Verify each discount appears once in its box. The renderer flags non-Latin text in display fields. Review English wording separately, including other languages written in Latin script.
+
 **Q289、Q290、Q291**　每个任务固定交付 `result.json` 和 `report.html`。按下表处理单个任务，其他任务独立继续。校验状态、任务状态、交付状态分别记录在 `working/progress.json`。
 
 | 验收情况 | 处理 |

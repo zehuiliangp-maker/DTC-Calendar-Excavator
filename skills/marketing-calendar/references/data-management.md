@@ -86,7 +86,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
   "market": "US",
   "date_range": {"start": "2026-01-04", "end": "2026-01-04"},
   "created_at": "2026-03-01T10:05:00Z",
-  "rules_revision": "Q1-Q320",
+  "rules_revision": "Q1-Q321",
   "source_refs": ["cache/ExamplePower/US/wayback/snapshots/20260104180000-terms.html"],
   "records": [{
     "temp_id": "EVD-B001-001",
@@ -110,7 +110,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
   "market": "US",
   "date_range": {"start": "2026-01-04", "end": "2026-01-04"},
   "created_at": "2026-03-01T10:10:00Z",
-  "rules_revision": "Q1-Q320",
+  "rules_revision": "Q1-Q321",
   "source_refs": ["cache/ExamplePower/US/wayback/snapshots/20260104180000-terms.html"],
   "records": [{
     "temp_id": "CAM-B001-001",

@@ -67,16 +67,39 @@ class RenderTests(unittest.TestCase):
 
     def test_example_only_fills_the_english_template(self):
         report = REPORT.read_text(encoding="utf-8")
-        # Removing the payload, logo and two URLs must recover the exact template.
+        # Removing the payload, calendar columns, logo and URLs must recover the exact template.
         payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
         self.assertIsNotNone(payload)
         restored = report[:payload.start(1)] + render.MARKER + report[payload.end(1):]
         restored = re.sub(r'data-image="data:[^"]+"', 'data-image="{{BRAND_LOGO}}"', restored)
+        restored = restored.replace('data-month-days="31"', 'data-month-days="{{MONTH_DAYS}}"')
         for marker, url in render.FOOTER_LINKS.items():
             restored = restored.replace(url, marker)
         self.assertEqual(restored, self.template)
         # Raw evidence in the embedded JSON may use the source language.
         self.assertNotRegex(restored, r"[\u3400-\u9fff]")
+
+    def test_full_month_columns_preserve_original_period(self):
+        for start, end, expected in [
+            ("2026-01-16", "2026-01-16", "31"),
+            ("2026-01-01", "2026-02-05", "31,28"),
+            ("2027-12-30", "2028-03-01", "31,31,29,31"),
+        ]:
+            with self.subTest(start=start, end=end):
+                self.data["metadata"]["period"] = {"start": start, "end": end}
+                html = render.render_html(json.dumps(self.data), self.template)
+                self.assertIn(f'data-month-days="{expected}"', html)
+                self.assertEqual(embedded_result(html), self.data)
+                self.assertNotIn("Drag to scroll", html)
+                self.assertNotIn("Outside research period", html)
+
+    def test_card_disclosures_start_closed(self):
+        for kind in ("mechanic", "placement"):
+            self.assertIn(f"el('details',parent,'{kind}')", self.template)
+        self.assertIn("el('details',item)", self.template)
+        self.assertNotIn("box.open = group.open", self.template)
+        self.assertNotIn("box.open = i === 0", self.template)
+        self.assertIn("for (const box of boxes) box.open = open", self.template)
 
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation
@@ -103,7 +126,7 @@ class RenderTests(unittest.TestCase):
         self.data["metadata"]["brand"] = title
         self.data["evidence"][0]["excerpt"] = "原文 " + title
         self.data["emails"] = [{"subject": "Winter sale", "preheader": "预览"}]
-        self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + "".join(render.FOOTER_LINKS)
+        self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + render.MONTH_MARKER + "".join(render.FOOTER_LINKS)
         self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)
         html = render.render_html(raw, self.template)
@@ -126,7 +149,7 @@ class RenderTests(unittest.TestCase):
         for broken in ("<html></html>", self.template * 2):
             with self.assertRaisesRegex(ValueError, "RESULT_JSON"):
                 render.render_html(self.source, broken)
-        for marker in (render.LOGO_MARKER, *render.FOOTER_LINKS):
+        for marker in (render.LOGO_MARKER, render.MONTH_MARKER, *render.FOOTER_LINKS):
             with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, re.escape(marker)):
                 render.render_html(self.source, self.template.replace(marker, ""))
 

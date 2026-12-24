@@ -71,26 +71,89 @@
     .heading h2 svg { color: var(--blue) }
     .legend { gap: 8px 19px; flex-wrap: wrap }
     .legend span { gap: 7px; font-size: 13px; font-weight: 510; color: #526073 }
-    .chart { border-radius: 14px; border: 1px solid #dce2ea; isolation: isolate; position: relative; overflow: hidden; background: #fff }
-    .days { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); position: absolute; inset: 0; z-index: -1 }
+    #month-nav {
+      display: flex; align-items: center; gap: 2px; margin-left: auto;
+      position: relative; z-index: 2; font-size: 15px; font-weight: 580;
+    }
+    #month-nav svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+    #month-nav button {
+      display: flex; justify-content: center; align-items: center; gap: 7px;
+      min-width: 32px; height: 34px; border-radius: 8px;
+    }
+    #prev, #next, #month svg { color: var(--muted) }
+    #month-nav button:disabled { color: #c1cad6; cursor: default }
+    #month-nav button:enabled:hover, #month[aria-expanded="true"] { background: #f0f5ff; color: var(--blue) }
+    #month-nav :focus-visible { outline: 2px solid #82a7f4; outline-offset: -2px }
+    #month-nav #month { padding-inline: 10px; min-width: 148px }
+    #month svg { transition: transform .15s }
+    #month[aria-expanded="true"] svg { color: inherit; transform: rotate(180deg) }
+    .short-month { display: none }
+    #month-options {
+      position: absolute; right: 0; top: calc(100% + 6px); width: max(100%, 188px);
+      background: #fff; border: 1px solid #e0e6ef; border-radius: 12px; padding: 5px;
+      box-shadow: 0 8px 28px #192a421a, 0 2px 6px #192a4208;
+      max-height: min(280px, 48vh); overflow-y: auto; overscroll-behavior: contain;
+    }
+    #month-options [role="option"] {
+      display: flex; align-items: center; justify-content: space-between; padding: 11px 12px;
+      cursor: pointer; font-size: 14px; font-weight: 510; border-radius: 8px;
+    }
+    #month-options [role="option"] + [role="option"] { margin-top: 2px }
+    #month-options [role="option"]:hover { background: #f6f8fb }
+    #month-options [aria-selected="true"] { color: var(--blue); font-weight: 610; background: #edf3ff }
+    #month-options [aria-selected="true"]::after {
+      content: ""; width: 10px; height: 5px; border-left: 2px solid; border-bottom: 2px solid;
+      transform: translateY(-1px) rotate(-45deg); margin-right: 2px;
+    }
+    @media (max-width: 550px) {
+      .heading:has(#month-nav:not([hidden])) { gap: 5px }
+      .heading #campaign-title { font-size: 18px; gap: 6px }
+      #campaign-title svg { width: 18px }
+      #month-nav { font-size: 13px; gap: 0 }
+      #month-nav button { min-width: 27px; gap: 3px }
+      #month-nav #month { padding-inline: 4px; min-width: 82px }
+      .short-month { display: inline }
+      .long-month { display: none }
+    }
+    @media (max-width: 375px) {
+      .heading #campaign-title { font-size: 16px }
+      #campaign-title svg { display: none }
+      #month-nav button { min-width: 24px }
+    }
+    .chart {
+      border-radius: 14px; border: 1px solid #dce2ea; position: relative; background: #fff;
+      overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+      -webkit-user-select: none; user-select: none;
+    }
+    .chart::-webkit-scrollbar { display: none }
+    .chart.scrollable { cursor: grab }
+    .chart.grabbing, .chart.grabbing * { cursor: grabbing }
+    .track { position: relative; isolation: isolate; padding-top: 60px }
+    .days { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); position: absolute; top: 0; bottom: 0; z-index: -1 }
+    .days .off { background: #e8ecf1; color: #697789 }
+    .days .off b { color: #606e81 }
+    .split .days + .days > div:first-child { box-shadow: inset 2px 0 #a9bde5 }
+    .split .days + .days > div:first-child span { color: var(--blue); font-weight: 640 }
+    .track > :is(.lane, .no-entries, .mail-switch) { position: sticky; left: 0; width: var(--view) }
     .days > div { color: var(--muted); text-align: center; font-size: 12px; font-weight: 490; padding-top: 11px }
     .days > div + div { border-left: 1px solid #edf0f4 }
+    .days > div.off { border-color: #dce1e9 }
     .days b { display: block; font-weight: 570; font-size: 15px; margin-top: 4px; color: #364254 }
     .days .weekend { background: #f6f8fb }
     .days .weekend b { color: #617186 }
     .days .hovered { background: #eaf1ff }
     .days .hovered b { color: #164abb }
-    .chart { padding-top: 60px }
-    .chart.dense { padding-top: 38px }
+    .dense .track { padding-top: 38px }
     .dense .days > div { position: relative; padding-top: 0 }
-    .dense .days > div:not(.weekend) { border-color: transparent }
+    .dense .days > div:not(.weekend, .off) { border-color: transparent }
     .dense .days b { font-size: 12px; position: absolute; top: 10px; margin: 0; left: 50%; transform: translateX(-50%); white-space: nowrap }
     .dense .days div:first-child b { left: 5px; transform: none }
     .dense .days div:last-child b { left: auto; right: 5px; transform: none }
-    .lane { min-height: clamp(70px, 8.6vh, 92px); position: relative; border-top: 1px solid var(--line); display: flex; align-items: center }
+    .lane { min-height: clamp(70px, 8.6vh, 92px); border-top: 1px solid rgb(36 64 106 / 10%); display: flex; align-items: center }
     @media (min-width: 741px) {
       .chart.compact .lane { min-height: clamp(58px, 7.15vh, 81px) }
-      .campaign.continues { border-radius: 8px 0 0 8px }
+      .campaign.continues { border-top-right-radius: 0; border-bottom-right-radius: 0 }
+      .campaign.began { border-top-left-radius: 0; border-bottom-left-radius: 0 }
     }
     .campaign, .release { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
     .campaign {
@@ -122,7 +185,6 @@
       display:grid;
       place-items: center;
       position: absolute;
-      width: min(32px, 100% / var(--days));
       height: 26px;
       transform: translate(-50%, -50%);
       border-radius: 12px;
@@ -238,14 +300,14 @@
     }
     .record summary::-webkit-details-marker { display: none }
     .record summary:hover { background: #e9eff7 }
-    .placement > summary::after {
+    .placement > summary::after, .publication summary::after {
       content: "";
       height: 7px; width: 7px; flex: none;
       border-right: 1.6px solid #526277; border-bottom: 1.6px solid #526277;
       margin: 0 5px 3px 0;
       transform: rotate(45deg);
     }
-    .placement[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
+    .placement[open] > summary::after, .publication details[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
     .mechanic { border: 1px solid #dfe5ed; border-radius: 9px; background: white }
     .mechanic + .mechanic { margin-top: 7px }
     .record .mechanic > summary {
@@ -276,18 +338,18 @@
     .offer span, .link span { min-width: 0 }
     .layout-date { font-weight: 600; margin-top: 20px; color: #536478; font-size: 14px }
     .round { color: #526277; padding: 10px 12px 0; font-size: 13px; font-weight: 520 }
-    .publication { position: relative; gap: 16px; align-items: flex-start; padding: 10px 0; scroll-margin: 16px }
+    .publication { position: relative; gap: 16px; align-items: flex-start; padding: 5px 0; scroll-margin: 16px }
     .publication:not(:last-child)::before {
       content: "";
-      position: absolute; top: 22px; bottom: -22px; left: 5px;
+      position: absolute; top: 27px; bottom: -27px; left: 5px;
       border-left: 2px solid #dfe5ee;
     }
-    .publication .dot { width: 12px; height: 12px; margin-top: 6px; z-index: 1; box-shadow: 0 0 0 4px #fff }
-    .publication > div { min-width: 0; flex: 1 }
+    .publication .dot { width: 12px; height: 12px; margin-top: 16px; z-index: 1; box-shadow: 0 0 0 4px #fff }
+    .publication details, .publication h4 { min-width: 0; flex: 1 }
     .publication h4 { font-size: 16px }
-    .publication p { color: #53637a; font-size: 14px; margin-top: 3px }
-    .publication.selected > div { border-radius: 4px; background: #edf4ff; box-shadow: 0 0 0 8px #edf4ff }
-    .publication.selected h4 { color: #1b51bc }
+    .publication time { font-weight: 500 }
+    .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
+    .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
     .mail-heading { justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px }
     .mail-heading h3 { margin: 0 }
     .mail { padding: 15px 0 }
@@ -339,6 +401,8 @@
         content:''; position:absolute; bottom:19px; left:var(--start); width:var(--duration);
         height:18px; border-radius:5px; background:var(--color)
       }
+      .campaign.continues::after { border-top-right-radius: 0; border-bottom-right-radius: 0 }
+      .campaign.began::after { border-top-left-radius: 0; border-bottom-left-radius: 0 }
       .campaign:hover { transform: none; box-shadow:none }
       .campaign:hover::after { filter: brightness(.96) }
       .release { display: flex; position: static; padding: 10px 11px; width: 100%; font-size: 14px; min-height: 38px }
@@ -486,8 +550,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h9M8 12h13M5 19h10"/></svg>
           Campaign Timeline
         </h2>
+        <nav id="month-nav" aria-label="Timeline month" data-month-days="{{MONTH_DAYS}}" hidden>
+          <button id="prev" aria-label="Previous month">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
+          </button>
+          <button id="month" aria-haspopup="listbox" aria-controls="month-options" aria-expanded="false">
+            <span class="long-month"></span><span class="short-month"></span>
+            <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+          </button>
+          <button id="next" aria-label="Next month">
+            <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+          </button>
+          <div id="month-options" role="listbox" aria-label="Select month" hidden></div>
+        </nav>
       </div>
-      <div id="campaigns" class="chart"></div>
+      <div id="campaigns" class="chart" role="region" aria-labelledby="campaign-title"></div>
     </section>
     <section class="calendar" aria-labelledby="release-title">
       <div class="heading">
@@ -497,7 +574,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </h2>
         <div class="legend" id="legend"></div>
       </div>
-      <div id="releases" class="chart"></div>
+      <div id="releases" class="chart" role="region" aria-labelledby="release-title"></div>
     </section>
     <footer class="credits">
       Powered by <a href="{{REPOSITORY_URL}}" target="_blank" rel="noopener noreferrer">DTC Calendar Excavator</a>
@@ -538,7 +615,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stamp = iso => iso ? Date.parse(iso + 'T00:00:00Z') : null;
     const from = stamp(period.start);
     const to = stamp(period.end);
-    const total = (to - from) / day + 1;
     const format = (n, options) => new Date(n).toLocaleDateString('en-US', {timeZone:'UTC', ...options});
     const dateLabel = n => format(n, {month:'short', day:'numeric'});
     const cash = new Intl.NumberFormat('en-US', {
@@ -594,38 +670,215 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       key.append(title);
     }
 
-    function drawAxis(id) {
-      const chart = byId(id);
-      chart.replaceChildren();
-      chart.style.setProperty('--days', total);
-      const multiMonth = period.start.slice(0,7) !== period.end.slice(0,7);
-      const dense = chart.clientWidth / total < (multiMonth ? 48 : 20) || (mobile.matches && total > 14);
-      const step = Math.max(1, Math.ceil(total * (multiMonth ? 62 : 36) / chart.clientWidth));
-      chart.classList.toggle('dense',dense);
-      const axis = el('div', chart, 'days');
-      axis.setAttribute('aria-hidden','true');
-      for (let i = 0; i < total; i++) {
-        const n = from + day*i;
-        const cell = el('div', axis, [0,6].includes(new Date(n).getUTCDay()) ? 'weekend' : '');
-        if (!dense) el('span', cell, '', format(n, {weekday: total > 16 ? 'narrow' : 'short'}));
-        if (!dense || i === 0 || i === total-1 || (i % step === 0 && total-1-i >= step)) {
-          el('b',cell,'',multiMonth ? dateLabel(n) : new Date(n).getUTCDate());
+    const charts = [byId('campaigns'), byId('releases')];
+    const nav = byId('month-nav'), picker = byId('month'), menu = byId('month-options');
+    const prev = byId('prev'), next = byId('next');
+    let firstDay = stamp(period.start.slice(0, 7) + '-01');
+    const months = nav.dataset.monthDays.split(',').map(Number).map(count => {
+      const first = firstDay;
+      firstDay += count * day;
+      return {
+        first, count, title: format(first, {month:'long', year:'numeric'}),
+        short: format(first, {month:'short'}), year: new Date(first).getUTCFullYear()
+      };
+    });
+    nav.hidden = months.length < 2;
+    let width, offset = 0, firstVisible = 0, lastVisible = 0;
+    let activeDate, gesture, settle;
+    const columns = new Map(), rows = [];
+
+    // Each month fills one desktop viewport. Narrow screens keep legible day columns.
+    function updatePicker() {
+      firstVisible = months.findIndex(m => m.right > offset + 1);
+      lastVisible = months.findLastIndex(m => m.left < offset + width - 1);
+      const first = months[firstVisible], last = months[lastVisible];
+      const split = first !== last;
+      prev.disabled = !split && firstVisible === 0;
+      next.disabled = !split && lastVisible === months.length - 1;
+      const caption = split ? first.short + ' – ' + last.short : first.short;
+      const full = first.year !== last.year
+        ? first.short + ' ' + first.year + ' – ' + last.short + ' ' + last.year
+        : split ? caption + ' ' + last.year : first.title;
+      if (picker.getAttribute('aria-label') === full) return;
+      picker.setAttribute('aria-label', full);
+      picker.querySelector('.long-month').textContent = full;
+      picker.querySelector('.short-month').textContent = split ? caption : first.short + ' ' + first.year;
+      for (const chart of charts) chart.classList.toggle('split', split);
+      for (const m of months) {
+        m.option.setAttribute('aria-selected', !split && m === first);
+        const column = columns.get(m.first);
+        for (const cell of column.cells) {
+          const weekday = cell.querySelector('span');
+          if (weekday) weekday.textContent = split && m === last ? m.short : column.weekday;
         }
       }
-      chart.onpointermove = event => {
-        if (event.pointerType === 'touch') return;
-        const rect = chart.getBoundingClientRect();
-        highlight(Math.floor((event.clientX - rect.left - 1) / chart.clientWidth * total));
-      };
-      chart.onpointerleave = () => highlight(-1);
-      return chart;
     }
-    function highlight(i) {
-      for (const grid of document.querySelectorAll('.days')) {
-        grid.querySelector('.hovered')?.classList.remove('hovered');
-        grid.children[i]?.classList.add('hovered');
+    function closeMenu(focus = false) {
+      menu.hidden = true;
+      picker.setAttribute('aria-expanded', 'false');
+      if (focus) picker.focus({preventScroll:true});
+    }
+    function focusMonth(index) {
+      const option = months[Math.max(0, Math.min(index, months.length-1))].option;
+      option.focus({preventScroll:true});
+      menu.scrollTop = option.offsetTop - (menu.clientHeight - option.offsetHeight)/2;
+    }
+    function showMenu(index) {
+      menu.hidden = false;
+      picker.setAttribute('aria-expanded', 'true');
+      focusMonth(index);
+    }
+    function go(index) {
+      if (!months[index]) return;
+      if (!menu.hidden) closeMenu(true);
+      moveTo(months[index].left, true);
+    }
+    months.forEach((m, i) => {
+      const option = el('div',menu,'',m.title);
+      option.setAttribute('role','option');
+      option.tabIndex = -1;
+      option.onclick = () => go(i);
+      option.onkeydown = e => {
+        switch (e.key) {
+          case 'ArrowUp': focusMonth(i-1); break;
+          case 'ArrowDown': focusMonth(i+1); break;
+          case 'Home': focusMonth(0); break;
+          case 'End': focusMonth(months.length-1); break;
+          case 'Enter': case ' ': go(i); break;
+          case 'Escape': closeMenu(true); break;
+          default: return;
+        }
+        e.preventDefault();
+      };
+      m.option = option;
+    });
+    prev.onclick = () => go(firstVisible === lastVisible ? firstVisible-1 : firstVisible);
+    next.onclick = () => go(firstVisible === lastVisible ? firstVisible+1 : lastVisible);
+    picker.onclick = () => menu.hidden ? showMenu(firstVisible) : closeMenu(true);
+    picker.onkeydown = e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      showMenu(e.key === 'ArrowDown' ? firstVisible : lastVisible);
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!menu.hidden && !menu.contains(e.target) && !picker.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('focusin', e => {
+      if (!menu.hidden && !menu.contains(e.target) && e.target !== picker) closeMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (!menu.hidden && e.key === 'Escape') closeMenu(true);
+    });
+
+    function drawAxis(chart) {
+      const track = el('div',null,'track');
+      chart.replaceChildren(track);
+      track.style.width = months.at(-1).right + 'px';
+      track.style.setProperty('--view',width+'px');
+      const scrollable = months.at(-1).right > width;
+      chart.classList.toggle('scrollable',scrollable);
+      chart.tabIndex = scrollable ? 0 : -1;
+      const dense = months.length === 1 && (mobile.matches || width / months[0].count < 20);
+      chart.classList.toggle('dense',dense);
+      for (const m of months) {
+        const axis = el('div',track,'days');
+        axis.setAttribute('aria-hidden','true');
+        axis.style.cssText = 'left:'+m.left+'px;width:'+m.width+'px;--days:'+m.count;
+        const step = Math.ceil(m.count * 36 / width);
+        for (let i = 0; i < m.count; i++) {
+          const n = m.first + i*day;
+          const off = n < from || n > to;
+          const weekend = [0,6].includes(new Date(n).getUTCDay());
+          const cell = el('div',axis,off ? 'off' : weekend ? 'weekend' : '');
+          const column = columns.get(n);
+          column.cells.push(cell);
+          if (!dense) el('span',cell,'',column.weekday);
+          if (!dense || i === 0 || i === m.count-1 || (i % step === 0 && m.count-1-i >= step)) {
+            el('b',cell,'',i+1);
+          }
+        }
+      }
+      return track;
+    }
+
+    function highlight(n) {
+      if (n === activeDate) return;
+      for (const cell of columns.get(activeDate)?.cells || []) cell.classList.remove('hovered');
+      activeDate = n;
+      if (n >= from && n <= to) {
+        for (const cell of columns.get(n).cells) cell.classList.add('hovered');
       }
     }
+    // Scroll either timeline without re-creating buttons, losing focus or changing the research dates.
+    function moveTo(x, settled = false) {
+      offset = Math.max(0, Math.min(x, months.at(-1).right - width));
+      for (const chart of charts) {
+        if (chart.scrollLeft !== offset) chart.scrollLeft = offset;
+      }
+      highlight(-1);
+      hideTip();
+      updatePicker();
+      for (const row of rows) row(settled);
+      clearTimeout(settle);
+      if (!settled) settle = setTimeout(() => { if (!gesture) moveTo(offset, true) }, 130);
+    }
+    for (const chart of charts) {
+      chart.addEventListener('scroll', () => {
+        if (chart.clientWidth === width && Math.abs(chart.scrollLeft-offset) > .5) moveTo(chart.scrollLeft);
+      }, {passive:true});
+      chart.onkeydown = e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'Home') go(0);
+        else if (e.key === 'End') go(months.length-1);
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          moveTo(offset + (e.key === 'ArrowRight' ? 1 : -1) * Math.min(Math.round(width/2),160));
+        } else return;
+        e.preventDefault();
+      };
+      // Native touch panning. Only capture the mouse after it has actually dragged.
+      let dragged = false;
+      chart.onpointerdown = e => {
+        if (!e.isPrimary || e.button !== 0) return;
+        dragged = false;
+        if (e.pointerType === 'touch' || !chart.classList.contains('scrollable')) return;
+        gesture = {chart,id:e.pointerId,x:e.clientX,offset};
+      };
+      chart.onpointermove = e => {
+        if (e.pointerType === 'touch') return;
+        if (gesture?.chart === chart && gesture.id === e.pointerId && e.buttons === 1) {
+          const delta = gesture.x - e.clientX;
+          if (!dragged && Math.abs(delta) < 5) return;
+          if (!dragged) {
+            chart.setPointerCapture(e.pointerId);
+            chart.classList.add('grabbing');
+            dragged = true;
+          }
+          moveTo(gesture.offset + Math.round(delta));
+          return;
+        }
+        const x = offset + e.clientX - chart.getBoundingClientRect().left - chart.clientLeft;
+        const m = months.find(m => x >= m.left && x < m.right);
+        highlight(m ? m.first + Math.floor((x-m.left)*m.count/m.width)*day : -1);
+      };
+      chart.onpointerleave = () => highlight(-1);
+      chart.addEventListener('click', e => {
+        if (dragged && e.detail) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+      chart.onlostpointercapture = finishDrag;
+    }
+    function finishDrag(e) {
+      if (!gesture || (e.pointerId != null && gesture.id !== e.pointerId)) return;
+      gesture.chart.classList.remove('grabbing');
+      gesture = null;
+      moveTo(offset, true);
+    }
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    window.addEventListener('blur', finishDrag);
+
     function visible(record) {
       const a = stamp(record.start.date), b = stamp(record.end.date);
       if (a == null && b == null) return true;
@@ -645,42 +898,54 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       name.style.maxWidth = (Math.max(x1, width-x2)-14)+'px';
       name.style.textAlign = left ? 'right' : 'left';
     }
-    function drawCampaign(chart, c) {
-      const lane = el('div', chart, 'lane');
-      const width = lane.clientWidth;
+    function drawCampaign(track, c) {
+      const lane = el('div',track,'lane');
       const start = stamp(c.start.date), end = stamp(c.end.date);
-      const x1 = Math.max(0, ((start ?? end ?? from)-from)/day) * width/total;
-      const x2 = Math.min(total, ((end ?? start ?? from)-from)/day+1) * width/total;
-      const bar = el('button', lane, 'campaign');
+      const bar = el('button',lane,'campaign');
       bar.dataset.id = c.id;
       bar.style.setProperty('--color', palette[campaigns.indexOf(c) % palette.length]);
-      bar.style.setProperty('--start',(x1 + 1)+'px');
-      bar.style.setProperty('--duration',Math.max(3, x2-x1-2)+'px');
-      bar.setAttribute('aria-label', [c.name,dates(c)].filter(Boolean).join(', '));
+      bar.setAttribute('aria-label',[c.name,dates(c)].filter(Boolean).join(', '));
       trigger(bar,c);
-      const title = el('span', bar, '', c.name);
-      const range = el('span', bar, 'dates', dates(c));
+      const title = el('span',bar,'',c.name);
+      const dateText = dates(c);
+      const range = el('span',bar,'dates',dateText);
       if (start == null && end == null) {
         bar.classList.add('undated');
         return;
       }
-      if (end > to) bar.classList.add('continues');
-      if (mobile.matches) return;
+      const first = columns.get(Math.max(from,start ?? end)).left;
+      const last = columns.get(Math.min(to,end ?? start)).right;
+      bar.style.setProperty('--duration',width+'px');
       title.style.whiteSpace = 'nowrap';
-      const required = title.scrollWidth + range.offsetWidth + 42;
+      const dateWidth = range.offsetWidth;
+      const required = title.scrollWidth + dateWidth + 44;
       title.style.whiteSpace = '';
-      if (x2-x1 < required && Math.max(x1, width-x2) > 160) {
-        bar.classList.add('short');
-        title.className = 'outside';
-        positionName(title, x1, x2, width, true);
-        if (range.offsetWidth+14 > x2-x1) {
-          title.append(' · ' + dates(c));
-          range.hidden = true;
+      const minHeight = lane.clientHeight;
+      rows.push(settled => {
+        const x1 = Math.max(0,first-offset), x2 = Math.min(width,last-offset);
+        const size = x2-x1;
+        bar.hidden = size <= 1;
+        if (settled || !bar.hidden) lane.hidden = bar.hidden;
+        if (bar.hidden) return;
+        bar.style.setProperty('--start',(x1+1)+'px');
+        bar.style.setProperty('--duration',Math.max(1,size-2)+'px');
+        bar.classList.toggle('continues',last > offset+width || end > to);
+        bar.classList.toggle('began',first < offset || (start != null && start < from));
+        if (mobile.matches) return;
+        const outside = size < required && Math.max(x1,width-x2) > 160;
+        bar.classList.toggle('short',outside);
+        title.classList.toggle('outside',outside);
+        const tiny = outside && dateWidth + 16 > size;
+        if (range.hidden !== tiny) {
+          range.hidden = tiny;
+          title.textContent = tiny ? c.name + ' · ' + dateText : c.name;
         }
-      } else {
-        title.style.overflowWrap = 'anywhere';
-      }
-      lane.style.minHeight = Math.max(lane.clientHeight, title.offsetHeight+26, bar.offsetHeight+22)+'px';
+        if (outside) {
+          title.removeAttribute('style');
+          positionName(title,x1,x2,width,true);
+        } else title.style.cssText = 'overflow-wrap:anywhere';
+        lane.style.minHeight = Math.max(minHeight,title.offsetHeight+26,bar.offsetHeight+22)+'px';
+      });
     }
 
     function showTip(button, content) {
@@ -695,82 +960,110 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     window.addEventListener('scroll', hideTip, {passive: true});
     document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip() });
 
-    function drawRelease(chart, release, stages) {
-      const lane = el('div', chart, 'lane');
-      const width = lane.clientWidth;
-      const name = el('button', lane, 'release', release.name);
+    function drawRelease(track, release, stages) {
+      const lane = el('div',track,'lane');
+      const name = el('button',lane,'release',release.name);
       name.dataset.id = release.id;
-      trigger(name, release);
+      trigger(name,release);
       const groups = new Map();
       for (const s of stages) {
         const n = [s.start.date,s.end.date].map(stamp).find(t => t != null && t >= from && t <= to);
         if (n == null) continue;
-        if (!groups.has(n)) groups.set(n, []);
+        if (!groups.has(n)) groups.set(n,[]);
         groups.get(n).push(s);
       }
-      const x = n => ((n-from)/day + .5)*width/total;
+      const x = n => (columns.get(n).left + columns.get(n).right) / 2;
       const left = groups.size ? x(Math.min(...groups.keys())) : 0;
       const right = groups.size ? x(Math.max(...groups.keys())) : 0;
-      const depth = Math.max(1,...Array.from(groups.values(), g => g.length));
-      const above = mobile.matches || total <= 7 || Math.max(left, width-right) < 210;
+      const depth = Math.max(1,...Array.from(groups.values(),g => g.length));
+      const above = mobile.matches || months.length > 1 || Math.max(left,width-right) < 210;
       if (above) {
         name.style.cssText = 'position:static; width:100%; padding:10px 12px;';
         lane.style.alignItems = 'start';
       } else {
-        positionName(name, left, right, width, false);
+        positionName(name,left,right,width,false);
       }
       const step = 27;
-      const offset = above ? name.offsetHeight : 0;
-      const height = Math.max(above ? 39 : name.offsetHeight+18, depth*step+12);
-      lane.style.minHeight = Math.max(lane.clientHeight, height + offset)+'px';
-      const center = offset + (lane.clientHeight-offset)/2;
-      const wholeLane = mobile.matches && width/total < 24;
-      if (wholeLane) {
-        name.style.position = 'absolute';
-        name.style.inset = '0';
-        name.style.alignItems = 'start';
-      }
-      if (left < right) {
-        const line = el('div', lane, 'connector');
-        line.style.cssText = 'top:' + (center-1) + 'px;left:' + left + 'px;width:' + (right-left) + 'px';
-      }
-      for (const [when, list] of groups) {
-        list.forEach((s, i) => {
-          // On narrow day columns the whole release is one touch and keyboard target.
-          const dot = el(wholeLane ? 'span' : 'button', wholeLane ? name : lane, 'stage-dot ' + s.type);
+      const top = above ? name.offsetHeight : 0;
+      const height = Math.max(above ? 39 : name.offsetHeight+18,depth*step+12);
+      lane.style.minHeight = Math.max(lane.clientHeight,height+top)+'px';
+      const center = top + (lane.clientHeight-top)/2;
+      const line = el('div',lane,'connector');
+      line.style.top = (center-1)+'px';
+      const dots = [];
+      for (const [when,list] of groups) {
+        const cell = columns.get(when);
+        list.forEach((s,i) => {
+          const dot = el('button',lane,'stage-dot '+s.type);
           dot.dataset.release = release.id;
           dot.style.top = (center + (i-(list.length-1)/2)*step)+'px';
-          dot.style.left = x(when)+'px';
-          const info = [label(s) + ' · ' + dates(s), models(release,s)].join('\n');
-          if (wholeLane) {
-            dot.setAttribute('aria-hidden','true');
-            dot.onclick = ev => { ev.stopPropagation(); openPanel(name,release,s) };
-            return;
-          }
-          dot.setAttribute('aria-label', info);
-          dot.onpointerenter = ev => { if (ev.pointerType !== 'touch') showTip(dot,info) };
+          dot.style.width = Math.min(32,cell.right-cell.left)+'px';
+          const info = [label(s) + ' · ' + dates(s),models(release,s)].join('\n');
+          dot.setAttribute('aria-label',info);
+          dot.onpointerenter = ev => { if (ev.pointerType !== 'touch' && !gesture) showTip(dot,info) };
           dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
           dot.onblur = dot.onpointerleave = hideTip;
-          trigger(dot, release, s);
+          trigger(dot,release,s);
+          dots.push({dot,position:x(when)});
         });
       }
+      const endpoints = [release,...stages].filter(visible)
+        .flatMap(s => [stamp(s.start.date),stamp(s.end.date)]).filter(t => t != null);
+      const first = endpoints.length ? columns.get(Math.max(from,Math.min(...endpoints))).left : 0;
+      const last = endpoints.length ? columns.get(Math.min(to,Math.max(...endpoints))).right : Infinity;
+      rows.push(settled => {
+        const inView = first < offset+width && last > offset;
+        if (settled || inView) lane.hidden = !inView;
+        lane.style.visibility = inView ? '' : 'hidden';
+        const start = Math.max(0,left-offset), end = Math.min(width,right-offset);
+        line.hidden = start >= end;
+        line.style.left = start+'px';
+        line.style.width = Math.max(0,end-start)+'px';
+        for (const {dot,position} of dots) {
+          dot.hidden = position < offset || position >= offset+width;
+          dot.style.left = (position-offset)+'px';
+        }
+      });
     }
 
     function render() {
-      hideTip();
-      const ct = drawAxis('campaigns'), rt = drawAxis('releases');
+      if (charts[0].clientWidth < 2) return;
+      const anchor = months[firstVisible];
+      const fraction = anchor.width ? (offset-anchor.left)/anchor.width : 0;
+      width = charts[0].clientWidth;
+      const visibleDays = Math.max(1,Math.floor(width/(mobile.matches ? 34 : 28)));
+      columns.clear();
+      rows.length = 0;
+      picker.removeAttribute('aria-label');
+      let left = 0;
+      for (const m of months) {
+        m.left = left;
+        m.width = months.length === 1 ? width : Math.max(width, Math.round(width*m.count/visibleDays));
+        m.right = left + m.width;
+        const step = m.width / m.count;
+        for (let i=0; i<m.count; i++) {
+          const n = m.first + i*day;
+          columns.set(n,{left:left+i*step,right:left+(i+1)*step,weekday:format(n,{weekday:'narrow'}),cells:[]});
+        }
+        left = m.right;
+      }
+      const [ct,rt] = charts.map(drawAxis);
       const active = campaigns.filter(visible).sort(dateOrder);
-      ct.classList.toggle('compact',active.length >= 5);
+      charts[0].classList.toggle('compact',active.length >= 5);
       active.forEach(c => drawCampaign(ct,c));
       for (const r of data.new_releases.slice().sort(dateOrder)) {
         const stages = r.stages.filter(visible).sort(dateOrder);
         if (visible(r) || stages.length) drawRelease(rt,r,stages);
       }
-      if (!ct.querySelector('.lane')) el('p',ct,'no-entries','No campaigns');
-      if (!rt.querySelector('.lane')) el('p',rt,'no-entries','—').setAttribute('aria-label','No release dates');
+      for (const track of [ct,rt]) {
+        const empty = el('p',track,'no-entries',track === ct ? 'No campaigns' : '—');
+        if (track === rt) empty.setAttribute('aria-label','No release dates');
+        rows.push(() => { empty.hidden = !!track.querySelector('.lane:not([hidden])') });
+      }
       if (data.emails.length && !document.querySelector('.lane')) {
         trigger(el('button',ct,'mail-switch','All emails (' + data.emails.length + ')'),null);
       }
+      moveTo(Math.round(anchor.left+anchor.width*fraction),true);
     }
     function link(parent, text, sourceId, className) {
       const source = evidence.get(sourceId);
@@ -912,7 +1205,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               ? groups.filter(g => g.section.name === section.name) : [];
             let group = matches.length === 1 ? matches[0] : null;
             if (!group) {
-              group = {section, open:source === owner, products:new Map()};
+              group = {section, products:new Map()};
               groups.push(group);
             }
             const entries = placements.get(section.section_id) || [];
@@ -934,7 +1227,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (owner !== campaign && groups.length) el('p',parent,'layout-date',owner.name);
         for (const group of groups) {
           const box = el('details',parent,'placement');
-          box.open = group.open;
           const entries = [...group.products.values()];
           const flashOnly = entries.every(item => item.offers.size &&
             [...item.offers.keys()].every(entry => entry.offer.price_type === 'flash'));
@@ -982,10 +1274,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const update = () => {
         all.textContent = boxes.every(box => box.open) ? 'Collapse all' : 'Expand all';
       };
-      boxes.forEach((box,i) => {
-        box.open = i === 0;
-        box.ontoggle = update;
-      });
+      for (const box of boxes) box.ontoggle = update;
       all.onclick = () => {
         const open = boxes.some(box => !box.open);
         for (const box of boxes) box.open = open;
@@ -1021,9 +1310,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const item = el('div',main,'publication');
         if (stage === selection) item.classList.add('selected');
         el('i',item,'dot '+stage.type);
-        const body = el('div',item);
-        const head = el('div',body,'stage-meta');
-        el('h4',head,'',label(stage));
+        const body = el('details',item);
+        const head = el('h4',el('summary',body),'stage-meta');
+        el('span',head,'',label(stage));
         el('time',head,'',dates(stage));
         el('p',body,'',models(r,stage));
       }

@@ -81,6 +81,10 @@
     .dense .days div:first-child b { left: 5px; transform: none }
     .dense .days div:last-child b { left: auto; right: 5px; transform: none }
     .lane { min-height: clamp(70px, 8.6vh, 92px); position: relative; border-top: 1px solid var(--line); display: flex; align-items: center }
+    @media (min-width: 741px) {
+      .chart.compact .lane { min-height: clamp(58px, 7.15vh, 81px) }
+      .campaign.continues { border-radius: 8px 0 0 8px }
+    }
     .campaign, .release { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
     .campaign {
       display:flex;
@@ -207,6 +211,12 @@
     .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
     .record > .terms { margin: 12px var(--pad) 0; padding: 0 }
     .placement { margin-top: 12px }
+    .placement .terms { padding-inline: 12px }
+    .item-count { margin-left: auto; font-size: 13px; color: #526277; font-weight: 520 }
+    .products-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+    .products-head h3 { margin: 0 }
+    .products-head button { color: var(--blue); font-size: 14px; font-weight: 575; min-height: 34px }
+    .products-head button:hover { text-decoration: underline; text-underline-offset: 4px }
     .record summary {
       list-style: none;
       cursor: pointer;
@@ -508,7 +518,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       teaser: 'Teaser', announcement: 'Announcement', pre_order: 'Pre-order',
       early_bird: 'Early bird', official_launch: 'Launch'
     };
-    const palette = ['#245bd5', '#0c826f', '#b94c23', '#56659e'];
+    const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
     const panel = byId('panel');
     const tip = byId('tip');
     const mobile = matchMedia('(max-width: 740px)');
@@ -642,6 +652,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         bar.classList.add('undated');
         return;
       }
+      if (end > to) bar.classList.add('continues');
       if (mobile.matches) return;
       title.style.whiteSpace = 'nowrap';
       const required = title.scrollWidth + range.offsetWidth + 42;
@@ -736,13 +747,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function render() {
       hideTip();
       const ct = drawAxis('campaigns'), rt = drawAxis('releases');
-      campaigns.filter(visible).sort(dateOrder).forEach(c => drawCampaign(ct,c));
+      const active = campaigns.filter(visible).sort(dateOrder);
+      ct.classList.toggle('compact',active.length >= 5);
+      active.forEach(c => drawCampaign(ct,c));
       for (const r of data.new_releases.slice().sort(dateOrder)) {
         const stages = r.stages.filter(visible).sort(dateOrder);
         if (visible(r) || stages.length) drawRelease(rt,r,stages);
       }
       if (!ct.querySelector('.lane')) el('p',ct,'no-entries','No campaigns');
-      if (!rt.querySelector('.lane')) el('p',rt,'no-entries','No releases');
+      if (!rt.querySelector('.lane')) el('p',rt,'no-entries','—').setAttribute('aria-label','No release dates');
       if (data.emails.length && !document.querySelector('.lane')) {
         trigger(el('button',ct,'mail-switch','All emails (' + data.emails.length + ')'),null);
       }
@@ -854,13 +867,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           }
         }
       }
-      function quote(container, name, o) {
+      function quote(container, product, o, terms = o.conditions) {
+        const {name, url} = product;
         const amount = (o.is_from ? 'from ' : '') + cash(o.sale_price);
         const extras = o.bundle_items.filter(item => !name.toLowerCase().includes(item.toLowerCase()));
-        const a = link(container,[name,...extras].join(' + '),o.evidence_id,'offer');
+        const label = [name,...extras].join(' + ');
+        const a = url ? external(container,label,url,'offer') : link(container,label,o.evidence_id,'offer');
         el('strong',a,'',' ' + amount);
         a.dataset.offer = o.evidence_id;
-        conditions(container, o.conditions);
+        conditions(container, terms);
       }
       // Combine placements by section and item, keeping each dated offer and its own link.
       for (const owner of [campaign,...children]) {
@@ -894,32 +909,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const group of groups) {
           const box = el('details',parent,'placement');
           box.open = group.open;
-          el('summary',box,'',group.section.name || 'Section ' + group.section.position);
+          const entries = [...group.products.values()];
+          const flashOnly = entries.every(item => item.offers.size &&
+            [...item.offers].every(entry => entry.offer.price_type === 'flash'));
+          const title = group.section.name || (flashOnly ? 'Flash Sale' : 'Section ' + group.section.position);
+          const summary = el('summary',box,'',title);
+          el('span',summary,'item-count',entries.length);
           const rounds = new Map();
-          for (const {product,sourceId,offers} of group.products.values()) {
+          for (const {product,sourceId,offers} of entries) {
             if (!offers.size) {
               const minimum = regular.get(product.item_id);
-              if (minimum) quote(box,product.name,minimum);
+              if (minimum) quote(box,product,minimum);
               else link(box,product.name,sourceId,'link product');
             }
             for (const {owner:origin,offer,date,mechanic} of offers) {
               const time = date ? spanText(date,date) : origin !== campaign ? dates(origin) : '';
               const caption = [time,offer.round_id].filter(Boolean).join(' · ');
               if (!caption && offer.price_type !== 'flash') {
-                quote(box,product.name,offer);
+                quote(box,product,offer);
                 continue;
               }
               const key = JSON.stringify([origin.id,mechanic,date,offer.round_id]);
               if (!rounds.has(key)) rounds.set(key,{caption:caption || 'Flash Sale',items:[]});
-              rounds.get(key).items.push({name:product.name,offer});
+              rounds.get(key).items.push({product,offer});
             }
           }
           for (const {caption,items} of rounds.values()) {
             el('p',box,'round',caption);
-            for (const item of items) quote(box,item.name,item.offer);
+            const shared = (items[0].offer.conditions || []).filter(term =>
+              items.every(item => item.offer.conditions?.includes(term)));
+            conditions(box,shared);
+            for (const {product,offer} of items) {
+              quote(box,product,offer,offer.conditions?.filter(term => !shared.includes(term)));
+            }
           }
         }
       }
+      const boxes = [...parent.querySelectorAll('details.placement')];
+      if (boxes.length < 2) return;
+      const head = el('div',null,'products-head');
+      parent.prepend(head);
+      head.append(parent.querySelector('h3'));
+      const all = el('button',head);
+      const update = () => {
+        all.textContent = boxes.every(box => box.open) ? 'Collapse all' : 'Expand all';
+      };
+      boxes.forEach((box,i) => {
+        box.open = i === 0;
+        box.ontoggle = update;
+      });
+      all.onclick = () => {
+        const open = boxes.some(box => !box.open);
+        for (const box of boxes) box.open = open;
+        update();
+      };
+      update();
     }
 
     function campaignCard(c) {

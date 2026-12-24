@@ -327,9 +327,11 @@
       "properties": {
         "name": { "$ref": "#/$defs/text" },
         "item_id": { "$ref": "#/$defs/id" },
+        "url": { "description": "原商品卡提供的官网详情页链接，仅供跳转。没有直链时省略，价格仍由报价证据支持。", "$ref": "#/$defs/url" },
         "position": { "type": "integer", "minimum": 1 }
       },
       "dependentRequired": {
+        "url": ["item_id", "position"],
         "item_id": ["position"],
         "position": ["item_id"]
       }

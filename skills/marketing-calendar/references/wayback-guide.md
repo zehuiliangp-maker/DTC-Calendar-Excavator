@@ -18,11 +18,11 @@
 | 回放 | `https://web.archive.org/web/{timestamp}/{original}` | 使用索引返回的完整 14 位时间戳和原网址，核对最终回放的归档时间、网址和页面正文 |
 | 邻近补查 | [Availability API](https://archive.org/help/wayback_api.php) | 向 `https://archive.org/wayback/available` 传 `url` 与 `timestamp`。核查 `archived_snapshots.closest` 的实际时间与可用性。返回空对象时仍须检查索引查询是否成功 |
 
-以下参数使用虚构域名。请求时对 `url` 值做 URL 编码，保留影响页面内容、市场和资格的查询参数。
+以下参数以 EcoFlow 美国站 2026 年 1 月为例。请求时对 `url` 值做 URL 编码，保留影响页面内容、市场和资格的查询参数。
 
 ```text
 GET https://web.archive.org/cdx/search/cdx
-url=https://power.example/
+url=https://us.ecoflow.com/
 matchType=exact
 from=20251225080000
 to=20260208075959
@@ -69,7 +69,7 @@ showResumeKey=true
 
 核对每条 `offers[]` 的 `section_id` 能定位到对应 `item_id`，且 `evidence_id` 能证明该位置的页面价。子活动可引用父活动页面。布局和价格证据可以是同一快照的不同片段。按 `item_id` 识别同一组合，不能把补充的取价位置再算一款商品。
 
-[示例](../../../examples/result.json)中，C01 的主布局固定为 E08。Atlas 1000 的普通最低价取自 E04 的 S07，C02、C03 两场 L2 秒杀分别引用 S02 和 S09。没有各场内部轮次的证据，两条报价的 `round_id` 均为 `null`。主布局没有 Clearance Sale，故只在 E13 的 S06 保留无价 Cable Organizer，在 E04 的 S08 保留 Atlas 2000 的最低价位置。S10 来自 E17，记录另一项 L3 每日轮换。1 月 8 日有 F01、F02 两轮，1 月 9 日从 F01 重新开始。
+[EcoFlow 1 月示例](../../../examples/result.json)中，C02 的主布局来自活动页 L02，子活动 C02a 引用父活动的 48hrs Flash Sale 板块。有价商品若保留了商品卡上的官网详情页直链，可写入 `sections[].products[].url`，保留商品选项参数。没有直链时省略，报告会链接到取价证据。仍只用活动页明示价格。
 
 ## 6. 证据、失败与恢复
 

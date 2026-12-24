@@ -81,6 +81,10 @@
     .dense .days div:first-child b { left: 5px; transform: none }
     .dense .days div:last-child b { left: auto; right: 5px; transform: none }
     .lane { min-height: clamp(70px, 8.6vh, 92px); position: relative; border-top: 1px solid var(--line); display: flex; align-items: center }
+    @media (min-width: 741px) {
+      .chart.compact .lane { min-height: clamp(58px, 7.15vh, 81px) }
+      .campaign.continues { border-radius: 8px 0 0 8px }
+    }
     .campaign, .release { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
     .campaign {
       display:flex;
@@ -207,6 +211,12 @@
     .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
     .record > .terms { margin: 12px var(--pad) 0; padding: 0 }
     .placement { margin-top: 12px }
+    .placement .terms { padding-inline: 12px }
+    .item-count { margin-left: auto; font-size: 13px; color: #526277; font-weight: 520 }
+    .products-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+    .products-head h3 { margin: 0 }
+    .products-head button { color: var(--blue); font-size: 14px; font-weight: 575; min-height: 34px }
+    .products-head button:hover { text-decoration: underline; text-underline-offset: 4px }
     .record summary {
       list-style: none;
       cursor: pointer;
@@ -448,7 +458,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <header class="header">
       <div class="identity">
         <h1>
-          <span id="brand-logo" aria-hidden="true" data-image="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0iIzI0NWJkNSI+CiAgPHBhdGggZD0iTTEwIDRINDBMMzMgMTJIN1oiLz4KICA8cGF0aCBkPSJNNiAxNkgzMkwyNSAyNEgzWiIvPgogIDxwYXRoIGQ9Ik0yIDI4SDMwTDIzIDM2SDBaIi8+Cjwvc3ZnPgo="></span>
+          <span id="brand-logo" aria-hidden="true" data-image="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAApmVYSWZJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAPAECAAkAAABmAAAAaYcEAAEAAABwAAAAAAAAADhjAADoAwAAOGMAAOgDAABpbWFnZXJ5NAAABAAAkAcABAAAADAyMTABoAMAAQAAAP//AAACoAQAAQAAALQAAAADoAQAAQAAALQAAAAAAAAAV/P//QAAAQtpQ0NQaWNjAAB4nGNgYFyRk5xbzCTAwJCbV1IU5O6kEBEZpcB+h4GRQZKBmUGTwTIxubjAMSDAhwEn+HaNgRFEX9YFmcVAGuBMSS1OZmBg+MDAwBCfXFBUwsDACLKLp7ykAMSOYGBgECmKiIxiYGDMAbHTIewGEDsJwp4CVhMS5MzAwMjDwMDgkI7ETkJiQ+0CAdZko+RMZIcklxaVQZlSDAwMpxlPMiezTuLI5v4mYC8aKG2i+FFzgpGE9SQ31sDy2LfZBVWsnRtn1azJ3F97+fBLg///S1IrSkCanZ0NGEBhiB42CLH8RQwMFl8ZGJgnIMSSZjIwbG9lYJC4hRBTWcDAwN/CwLDtPADw/U3bQyU8RgAAAAlwSFlzAAAD6AAAA+gBtXtSawAADT9JREFUeNrtnU2MHOWZx3/vU9WfA2HMlxDaC1xiYSSQLLEHcoiFCJFWq2glFm3EZVfCQr6sQeKyOUQ+5bSS4wNkUQ77gXxIlj1w2wShZLX4AHvFyDmAT74YQ4zlmf6oqufdQ1f1dI/H9vRQPZ6u+f9Q27inunvqfX/19FPvZ/jxG3/FTnj597+e/Q8MMKx83sufGR1S7qdLm7R6WQAeAJ4AngOOAU+W/34QWAP6QII4DBTAJrABfANcBr4ELgKflv/+FojgZOTcIGdITiAvLZzYFjECYDiURgL8wxt/X5o3OS7d/e/mBCDBaJVCt8oPKUU9BrwInAC+DzwE9FSnh5oEuL98PAY8VT4/AL4G/gT8AfgQuGjYRmuqpOHkFOR4GSkpg6lNw63d8oG3Fdp2EDopo3JSvsyw9QR7AXgVeB54eMeXCjFPD/iL8nEC+EeiXUiCne/BR13a10MZsQcMyRhPFd6SuiT47oTeLndaytydCN1z+BHYKcOeB+5THYk9YsCjBP4GeLEFF4Bfgf3eSAeRlICTk5exutJ6NlIvKHRCSp+ULhaAp4i8YaQvA+tVziFEDdwHvAT8Jfj7AX7Zpft5gsVNbs5k1NX9nO14ddyW4EaLlDYpLdIWMX2ZaL8h8hqRdZW/qAufPhzH1x1eM/hNEu3lNmmrQ5s2KSnp3E3hdlK/g9mJG2u0aZF+L8CbBE5DeoQwuS9VdBZ1YTPRN25JfszgXSN9qkf/bEL7xiZDnHzmMpgQyhdtpRyxVDo4wY3EjU6e0iF9OCE94/hrDp2q+W4rGdc9oKhX6rk4GThC5J8spo+0zc5k+LUI09YPcELccjBciV9tC+FOC2ONLh3ShwP2z4a9ulgTnxB1UQbOaDmB8xn5W2OG14YMycgxIMz4m9qMyIaRYFXO/L0EO4NkFvdU5mkjXQq82sJuQvtnBX6jOma2rcOs7AM0clKcNdr06bYTeNPxk+CSWdwjbOsxyUNSsJMJ6Zs9uu0eXRLa03gbJ0caASvbmW3SzhztJwangbYKVdx7qedoG3a6RfqTDl1ak0aL6XFWBewObboTf48R+TnYEbtD84gQ+0YsH1scIdrPE9Jj3bI5L6lGHHnZPJ1MegC7RDsNPD1p9ZDM4gAQZsTe4mkipxOsOxehmf5lOPYSwV6RyOIg4OVwvYId+jyCQ/BXiPbSjL9YZ9KigWHrYKeI9gBBnSbiAHKrkw8ApwxbTyuP76dPb9Kp+IJhP5DM4qBgpYrhtj81CPwgYC/0aHM/Xaxsc+6XnSdrKkZx0KS+SwK8ZpP26X6bdHrs0+V4ZiFWkedLh6dCvwg8qnIRK8qjpcMYsA78UGUiVpwfAutWTmA9qvIQK85R4AkrZ2c/pPIQK85DwHNWztbW7Gyx6vSYTAjgSZWFaAhPVjm0EE3gCStXNBKiCTxo6h0UDWItxBhzrTUnGkIRYoxR5SCaggY+CwkthIQWQkILIaGFhBZCQgshoYWQ0EJIaCGhhZDQQkhoISS0EBJaSGghJLQQElqIetmXHa4O0yyvEPa+uHaM8Tu9XuyT0Kqku0usqZ0HUOgY4+Thk8rx6NPnm04IAQtGsEAIYdcXcQgBdyfPc4qiaHxZddqdyXlbmJ4/NQa92md9J0kyJ/hhEbrC3ReqIHcnhECr1cLMKIqi0eWz3YWqvOpiqSlH3VffSghd+C3R525lVB3n7rdUeNPKbtnno1aOuoWOPk25DkIFHzYk9BKo8mix/2hj+prZ6/2CWjnqQRFaNApF6JqZjbS76Sg5jC1By0QRegkof5bQKy9wFWElc8OEnq3Yquewycy2HVcpxiLt7yEE8jwnhECn05m+fpHexlWh8mGZ51W70O12e07sJhNCwMxwd8wMM5vrKV2kot2d8Xjc+DKbdaPVaq2G0DFGkiSh1Wo1+iu4is5JklAUxVTsvbzPXi6EVQwArVaLJEmIMU6D34EW+p133pkOuNlL5a5aBc3+//Hjx/f0Pt1ulxMnTtQ+ruEgUn2jhRB4++23668TbUkhGnXBqAiEhBZCQgshoYWQ0EJCCyGhhZDQQkhoISS0kNBCSGghJLQQEloICS0OE7UvY7C5uUm/37/jAP+mDcEejUZ0u92FX+c+WTYsSZs/W2W2rDqdDqPRiKIo6Pf7tb7/0gb4H6bFu6tzzbJsKfPkmlZWXjhJmizFkaXPWLnd8rJNkb2aTlRV0nd5n/F4TKfTabTQy6732lOOq1evcunSJfI8p9frkWXZ3NVJw1KOEMJ0TefHH3+co0ePLvT6GCNZlnHlyhW++OKLxkf4aimD0WjEs88+y2OPPVZvfSxzwfPDyM2bN+n1egu9xt3pdruNX+x8J+o+Z7VyiEYhoYWEFkJCCyGhhZDQQkILIaGFkNBCSGghJPS9Yb8GXWkV5J2pfXDSlStXuHTpEp1OZyW2WKhDjMFgQK/X45FHHqGVtvbtd/7kk0/Y2NhYKeGKoiCEwHA45Jlnnqk/oCx7+OhBHxddx+nHGL/TbgWLDk6qfuc8z1dql4TZDaWqYbd1u7G0jTerGSsHfdxzHb9f9R77sbWbu9NqtciyjOhxpZLGqlyWuV1J7e9a5AXj8bjx+6tUAlfnW+TFvmzF1u/3p5HcktUsYzMjxriUlLT2lGP72zV9GlYd57tIypEkyXRfw8M4fvquF4uKYPVo4qacEloICS2aTu2tHIftq1Bf/QcLRWghoYWQ0EJIaCEktJDQQkhoISS0mCfGSPQ4WSt6F8NqquOqh5DQQkILIaGF2HdqH8vx3nvvcfLkSUaj0dw4h2oqVvXc9lkeq4q7kyQJ7s7x48f5+OOPabfbhBAO1bYcB4XaB/ivra2RZRlFUUxvXGYl3l7Bqyx0dW5JkpBlGSEEBoPBQkJXe450up3pPLs7VtjMfLxqoL/YovaUYzAY3CJrCGEl5hcuXHjlNLNqs6DDMO3soFN7yhFjnEaQpm9PUZ2rmZHnuWw6ANQeUjQeWjRK6MP4tasOjgYLLYSEFqImUhXBd2OnHXK3t7WL/UMRWkhocXsUlSW0LgLb20Wg1pVbWUrHyt1+1uSKsLBYjKiW4i2Kgna7fdf16oqiIEkS+v2+vg32Q+jNzc0dn9/p5klsLQA+Go0YjUZ0Op07V1iakuf5rsZ9HEaWvvqoBN59ue2mjKrBTMGCxo7sdMHXfoVI3D2R5zlpevfqCCHsOec+DCx9S4qdmP1IXQCiTvSdJSS0EBJaiH3gnozlUN4sloUitJDQQkhoISS0EBJaSGghJLQQEloICS2EhBYSWggJLYSEFkJCC7EboQsVg2gIhQGbKgfREDYN2FA5iIawYcA3KgfREL4x4LLKQTSEywZ8qXIQDeFLAy4CA5WFWHEGwEUDPgW+BmfyEGKVmHr7NfBplUNfUsGIFedSlUNfB/6o8hCrxbaMIvJHIterru8Pwa6qJ1ysJnaVwIcEMHCIfEbkwpb7PnMFKLcWB1JiwHAMhwsFfFYAlpFThHyTwPnZXkMvDxbigGu9EeF8gW9m5NgNxmwwJsM/Aj6uDotALMVWKiIOLv6/kH80YsiQITYkZ4RT4NeBXwHfqpDEivAt8C+OXy9wxuRlDg3YJAr/Dvy3ypvFivBbsN9FjALIt3IJJyenwIcO5ww+CxihTLt3klvKi3vMZ46fy/BhhpcNGRCuxK8wjBYpXdp0aZNE+1vgXQJHKnW9iuHln0X1BtPnhVgCszsABao2uD8Drxf4f/701N8xSnMKc2Io7XScjJwhYzJyPPgHBM4RGTMj8S0fIMT+yz2O+LmC/IMx44nMSQ7BCThWtWYUpdQb3GSDzbHjZ4n8mmg505YOm75xgpEoOotlE6rIDJM02X7tcHbIeDxkTLT5xHfORydnxLj8L7/hxpmyfTq32Q9AkVrsF+XdWiD3wPmM/MyY8Y0xOcUkm5gXOkwvAp86XgCbDNlgeC0jfwv8XWB0m6tGiGXrPHJ4t8DfGjC8tslwIvMOx6eTpMHnegXzMlrHSSvHNbCfJaRfGelp4Mj8xynpEEvlzxE/5/jZMfmNETkZ+W2TXaty4+rHsewlBCjIGTJkwPBGQf4L8NeBi5MDNM5DLJ2LwOuO/2LI8MaQYdm6ZjPjjebZYVs3n/uz6nZJyDNI30+wzw3eAF4GW1eEFkvgOvC+478s8M/H5LHKmbcTA4SZ+7nw49N/DdPE2vEyN7byoH8/+28EjIQ2rbKduoX1gB8Bp4DngftUB2IxZqPrNCjeBL8wGYJhv8/wwU9PvcIozYnmeJi0Nd+JdFbmWZHnrgIoU/AcAyLpAOyDgP1PAi8YvFqK/bCSarG42X4N7IJPRs19BH49YmT4VjvzLklvlwNvhXGbfm5OTsQZlr3mCXZ9jfZ/GfbfwDHgReAE8H3gIaCn+hI7MAD7GvgT+B+ADx0u5vjGiDEFTlEmvIUtdo+2662R53PqSatIi5Q4SdI3ysm2/we8DTwBPFdK/mT57weBNaAPJKrTQ0FRLjW3US5odLlcNuNi6cvlcsRcjJXA5ai5KibHsFgL8f8D0scrUt8WcpAAAAAASUVORK5CYII="></span>
           <span id="brand"></span>
         </h1>
         <span class="market">
@@ -500,796 +510,1663 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "schema_version": "0.6.0-draft",
     "rules_revision": "Q1-Q225",
     "is_example": true,
-    "brand": "Example Power",
+    "brand": "EcoFlow",
     "market": "US",
     "currency": "USD",
     "timezone": "America/Los_Angeles",
-    "period": { "start": "2026-01-01", "end": "2026-01-31" }
+    "period": {"start": "2026-01-01", "end": "2026-01-31"}
   },
   "campaigns": [
     {
       "id": "C01",
       "level": "L1",
       "parent_id": null,
-      "name": "Winter Power Sale",
+      "name": "EcoFlow Backup Power Deals",
       "name_source": "official_title",
-      "name_evidence_id": "E02",
-      "start": { "date": "2026-01-04", "basis": "explicit", "evidence_id": "E01" },
-      "end": { "date": "2026-01-23", "basis": "inferred", "evidence_id": "E06" },
-      "max_discount": {
-        "percent": { "value": 60, "evidence_id": "E03" },
-        "amount": { "value": 1200, "evidence_id": "E03" }
-      },
-      "layout_evidence_id": "E08",
+      "name_evidence_id": "L01",
+      "start": {"date": "2026-01-01", "basis": "explicit", "evidence_id": "L01"},
+      "end": {"date": "2026-01-03", "basis": "explicit", "evidence_id": "L01"},
+      "max_discount": {"percent": {"value": 65, "evidence_id": "H01"}},
+      "layout_evidence_id": "L01",
+      "mechanics": [
+        {"type": "registration", "evidence_id": "L01", "periods": [], "reward": "500 EcoCredits", "scope": "First registration and login"},
+        {
+          "type": "points_redemption",
+          "evidence_id": "L01",
+          "periods": [],
+          "reward": "Redeem EcoCredits for up to 5% off",
+          "scope": "Cannot be combined with coupons or gift offers"
+        },
+        {
+          "type": "subscriber_coupon",
+          "evidence_id": "L01",
+          "periods": [],
+          "reward": "Subscriber coupon pack",
+          "scope": "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
+        },
+        {
+          "type": "coupon",
+          "evidence_id": "L01",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-01", "basis": "explicit", "evidence_id": "L01"},
+              "end": {"date": "2026-01-31", "basis": "explicit", "evidence_id": "L01"}
+            }
+          ],
+          "reward": "Coupon redemption",
+          "scope": "One code per order · Exclusions apply",
+          "conditions": [
+            "Flash sale items, Power Kits and recommended accessories are excluded.",
+            "Coupon discounts on RAPID products are capped at 5%.",
+            "Excludes gift cards, app-only products, DELTA Pro Ultra X and DELTA Pro."
+          ]
+        },
+        {
+          "type": "shipping",
+          "evidence_id": "L01",
+          "periods": [],
+          "reward": "Free expedited shipping",
+          "scope": "Eligible ZIP codes and in-stock items only"
+        },
+        {
+          "type": "referral",
+          "evidence_id": "L01",
+          "periods": [],
+          "reward": "100 EcoCredits + 5% cash back",
+          "scope": "Referred first order over $299 within 30 days · Up to $500 per order",
+          "conditions": ["New EcoCredits customers only.", "Up to 20 referrals."]
+        },
+        {"type": "referral_coupon", "evidence_id": "L01", "periods": [], "reward": "5% off for referred friends", "scope": "Selected products"}
+      ],
       "sections": [
         {
-          "section_id": "S01",
+          "section_id": "S001",
           "position": 1,
-          "type": "banner",
-          "name": "Winter Power Sale",
-          "screenshot": null,
-          "products": []
+          "type": "product_list",
+          "name": "Hot Deals",
+          "products": [
+            {"name": "DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel", "item_id": "P001", "position": 1, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=54715275477065"},
+            {"name": "DELTA Pro 3 + 400W Portable Solar Panel", "item_id": "P002", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721069641"},
+            {"name": "DELTA Pro Ultra (1 × Inverter + 1 × Battery)", "item_id": "P003", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830071881"},
+            {"name": "DELTA 3 Max Plus + DELTA 3 Max Plus Smart Extra Battery", "item_id": "P004", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718700093513"}
+          ]
         },
         {
-          "section_id": "S02",
+          "section_id": "S002",
           "position": 2,
           "type": "product_list",
-          "name": "Flash Sale",
+          "name": "Whole-Home Backup",
           "products": [
-            { "item_id": "P01", "position": 1, "name": "Atlas 1000" }
+            {"name": "DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor", "item_id": "P005", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281"},
+            {"name": "DELTA Pro + 2 x 220W Solar Panel + Free DELTA Pro Bag", "item_id": "P006", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=41646325661769"},
+            {"name": "DELTA Pro 3 Portable Power Station", "item_id": "P007", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station"},
+            {"name": "DELTA Pro Portable Power Station", "item_id": "P008", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station"},
+            {"name": "DELTA Pro 3 + Extra Battery", "item_id": "P009", "position": 5, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station"},
+            {"name": "DELTA Pro + DELTA Pro Smart Extra Battery", "item_id": "P010", "position": 6, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station"},
+            {"name": "DELTA 3 Ultra Plus Portable Power Station", "item_id": "P011", "position": 7, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station"},
+            {"name": "DELTA Pro Ultra + DELTA Pro Ultra Extra Battery (1 × Inverter + 2 × Batteries)", "item_id": "P012", "position": 8, "url": "https://us.ecoflow.com/products/delta-pro-ultra"}
           ]
         },
         {
-          "section_id": "S03",
+          "section_id": "S003",
           "position": 3,
           "type": "product_list",
-          "name": "Best Sellers",
+          "name": "Portable Power",
           "products": [
-            { "item_id": "P01", "position": 1, "name": "Atlas 1000 Portable Power Station" },
-            { "item_id": "P03", "position": 2, "name": "Atlas 1500" },
-            { "item_id": "P02", "position": 3, "name": "Atlas 1000 + Solar Panel 200W" }
+            {"name": "EcoFlow DELTA 3 Max Series Portable Power Station (2048Wh)", "item_id": "P013", "position": 1, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162764873"},
+            {"name": "EcoFlow DELTA 2 Portable Power Station", "item_id": "P014", "position": 2, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553"},
+            {"name": "DELTA 2 Max + 2 x 220W NextGen Bifacial Solar Panels", "item_id": "P015", "position": 3, "url": "https://us.ecoflow.com/products/delta-2-max-portable-power-station?variant=41751970021449"},
+            {"name": "DELTA 3 Plus Portable Power Station", "item_id": "P016", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station?variant=41826182496329"},
+            {"name": "RIVER 2 Pro Portable Power Station", "item_id": "P017", "position": 5, "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985"},
+            {"name": "WAVE 3 + Add-on Battery", "item_id": "P018", "position": 6, "url": "https://us.ecoflow.com/products/ecoflow-wave-3-portable-air-conditioner-with-heater?variant=54335533842505"}
           ]
         },
         {
-          "section_id": "S04",
+          "section_id": "S004",
           "position": 4,
           "type": "product_list",
-          "name": "Home Backup",
+          "name": "New Arrivals",
           "products": [
-            { "item_id": "P02", "position": 1, "name": "Atlas 1000 + Solar Panel 200W" },
-            { "item_id": "P01", "position": 2, "name": "Atlas 1000" }
+            {"name": "DELTA Pro Ultra X + Smart Home Panel 3", "item_id": "P019", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x"},
+            {"name": "EcoFlow DELTA Pro Ultra X Whole-Home Backup Power", "item_id": "P020", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x"}
           ]
         },
         {
-          "section_id": "S05",
+          "section_id": "S005",
           "position": 5,
           "type": "product_list",
-          "name": null,
+          "name": "EcoFlow RAPID Power Bank Deals",
           "products": [
-            { "item_id": "P04", "position": 1, "name": "Solar Panel 200W" },
-            { "name": "Carrying Case" }
-          ]
-        }
-      ],
-      "supplemental_layouts": [
-        {
-          "layout_evidence_id": "E13",
-          "sections": [
-            {
-              "section_id": "S06",
-              "position": 3,
-              "type": "product_list",
-              "name": "Clearance Sale",
-              "products": [
-                { "name": "Cable Organizer" }
-              ]
-            }
+            {"name": "EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)", "item_id": "P021", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321"},
+            {"name": "EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "item_id": "P022", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank?variant=54815759859785"}
           ]
         },
         {
-          "layout_evidence_id": "E04",
-          "sections": [
-            {
-              "section_id": "S07",
-              "position": 3,
-              "type": "product_list",
-              "name": "Home Backup",
-              "products": [
-                { "item_id": "P01", "position": 2, "name": "Atlas 1000" }
-              ]
-            },
-            {
-              "section_id": "S08",
-              "position": 4,
-              "type": "product_list",
-              "name": "Clearance Sale",
-              "products": [
-                { "item_id": "P06", "position": 2, "name": "Atlas 2000" }
-              ]
-            }
+          "section_id": "S006",
+          "position": 6,
+          "type": "product_list",
+          "name": "Add-Ons \u0026 Accessories · Extra Batteries",
+          "products": [
+            {"name": "DELTA Pro Ultra Smart Extra Battery", "item_id": "P023", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra-battery"},
+            {"name": "DELTA Pro 3 Extra Battery", "item_id": "P024", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-3-extra-battery"},
+            {"name": "DELTA Pro Smart Extra Battery", "item_id": "P025", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-smart-extra-battery"},
+            {"name": "DELTA 3 Max Plus (2048Wh) Smart Extra Battery", "item_id": "P026", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery"},
+            {"name": "DELTA 2 Max Smart Extra Battery", "item_id": "P027", "position": 5, "url": "https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales"},
+            {"name": "DELTA 3 Series Smart Extra Battery", "item_id": "P028", "position": 6, "url": "https://us.ecoflow.com/products/delta-3-series-smart-extra-battery"},
+            {"name": "DELTA 2 Smart Extra Battery", "item_id": "P029", "position": 7, "url": "https://us.ecoflow.com/products/delta-2-smart-extra-battery"},
+            {"name": "WAVE 3 Add-on Battery", "item_id": "P030", "position": 8, "url": "https://us.ecoflow.com/products/ecoflow-wave-3-add-on-battery"}
           ]
         },
         {
-          "layout_evidence_id": "E09",
-          "sections": [
-            {
-              "section_id": "S09",
-              "position": 2,
-              "type": "product_list",
-              "name": "Flash Sale",
-              "products": [
-                { "item_id": "P01", "position": 1, "name": "Atlas 1000" }
-              ]
-            }
+          "section_id": "S007",
+          "position": 7,
+          "type": "product_list",
+          "name": "Add-Ons \u0026 Accessories · Solar Panels",
+          "products": [
+            {"name": "220W Portable Solar Panel x 1", "item_id": "P031", "position": 1, "url": "https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294454857"},
+            {"name": "400W Portable Solar Panel", "item_id": "P032", "position": 2, "url": "https://us.ecoflow.com/products/400w-portable-solar-panel?variant=39998021697609"},
+            {"name": "160W Portable Solar Panel", "item_id": "P033", "position": 3, "url": "https://us.ecoflow.com/products/nextgen-160w-portable-solar-panel?variant=41682906218569"},
+            {"name": "110W Portable Solar Panel", "item_id": "P034", "position": 4, "url": "https://us.ecoflow.com/products/110w-portable-solar-panel?variant=39998109941833"},
+            {"name": "2 x EcoFlow 220W Bifacial Portable Solar Panel", "item_id": "P035", "position": 5, "url": "https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294422089"},
+            {"name": "EcoFlow 4*125W Bifacial Modular Solar Panel", "item_id": "P036", "position": 6, "url": "https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel?variant=41838060404809"},
+            {"name": "175W Rigid Solar Panel", "item_id": "P037", "position": 7, "url": "https://us.ecoflow.com/products/175w-rigid-solar-panel?variant=41362064179273"},
+            {"name": "2 x 100W Rigid Solar Panel", "item_id": "P038", "position": 8, "url": "https://us.ecoflow.com/products/100w-rigid-solar-panel?variant=54781687758921"}
           ]
         },
         {
-          "layout_evidence_id": "E17",
-          "sections": [
-            {
-              "section_id": "S10",
-              "position": 2,
-              "type": "product_list",
-              "name": "Daily Flash Sale",
-              "products": [
-                { "item_id": "P03", "position": 1, "name": "Atlas 1500" },
-                { "item_id": "P04", "position": 2, "name": "Solar Panel 200W" },
-                { "item_id": "P02", "position": 3, "name": "Atlas 1000 + Solar Panel 200W" }
-              ]
-            }
+          "section_id": "S008",
+          "position": 8,
+          "type": "product_list",
+          "name": "Add-Ons \u0026 Accessories · Other",
+          "products": [
+            {"name": "800W Alternator Charger", "item_id": "P039", "position": 1, "url": "https://us.ecoflow.com/products/800w-alternator-charger?variant=41064248836169"},
+            {"name": "500W Alternator Charger", "item_id": "P040", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-500w-alternator-charger?variant=54348224954441"},
+            {"name": "EcoFlow Smart Home Panel 2", "item_id": "P041", "position": 3, "url": "https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369"},
+            {"name": "Smart Generator 3000 (Dual Fuel)", "item_id": "P042", "position": 4, "url": "https://us.ecoflow.com/products/smart-generator-3000-dual-fuel?variant=41631793250377"},
+            {"name": "Smart Generator 4000 (Dual Fuel)", "item_id": "P043", "position": 5, "url": "https://us.ecoflow.com/products/smart-generator-4000-dual-fuel?variant=41434656637001"}
           ]
         }
       ],
       "offers": [
-        {
-          "item_id": "P01",
-          "section_id": "S07",
-          "product": "Atlas 1000",
-          "bundle_items": [],
-          "price_type": "regular_min",
-          "sale_price": 799,
-          "is_from": false,
-          "evidence_id": "E04"
-        },
-        {
-          "item_id": "P02",
-          "section_id": "S03",
-          "product": "Atlas 1000",
-          "bundle_items": ["Solar Panel 200W"],
-          "price_type": "regular_min",
-          "sale_price": 999,
-          "is_from": false,
-          "evidence_id": "E08"
-        },
-        {
-          "item_id": "P03",
-          "section_id": "S03",
-          "product": "Atlas 1500",
-          "bundle_items": [],
-          "price_type": "regular_min",
-          "sale_price": 1099,
-          "is_from": true,
-          "evidence_id": "E08"
-        },
-        {
-          "item_id": "P04",
-          "section_id": "S05",
-          "product": "Solar Panel 200W",
-          "bundle_items": [],
-          "price_type": "regular_min",
-          "sale_price": 199,
-          "is_from": false,
-          "evidence_id": "E08"
-        },
-        {
-          "item_id": "P06",
-          "section_id": "S08",
-          "product": "Atlas 2000",
-          "bundle_items": [],
-          "price_type": "regular_min",
-          "sale_price": 1199,
-          "is_from": false,
-          "evidence_id": "E04"
-        }
-      ],
-      "mechanics": [
-        { "type": "category_discount", "scope": "Accessories", "periods": [], "evidence_id": "E02" },
-        {
-          "type": "tiered_gift",
-          "periods": [],
-          "tiers": [
-            { "op": "gte", "threshold": 1000, "reward": "Carrying Case" },
-            { "op": "gt", "threshold": 2500, "reward": "Solar Panel 200W" }
-          ],
-          "evidence_id": "E01",
-          "conditions": ["One gift per order. Only the highest qualifying tier applies."]
-        },
-        {
-          "type": "coupon",
-          "reward": "$25 voucher",
-          "evidence_id": "E16",
-          "periods": [
-            {
-              "period_type": "participation",
-              "start": { "date": "2026-01-04", "basis": "explicit", "evidence_id": "E16" },
-              "end": { "date": "2026-01-05", "basis": "explicit", "evidence_id": "E16" }
-            },
-            {
-              "period_type": "participation",
-              "start": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E16" },
-              "end": { "date": "2026-01-09", "basis": "explicit", "evidence_id": "E16" }
-            },
-            {
-              "period_type": "redemption",
-              "start": { "date": "2026-01-04", "basis": "explicit", "evidence_id": "E16" },
-              "end": { "date": "2026-01-31", "basis": "explicit", "evidence_id": "E16" }
-            }
-          ]
-        },
-        {
-          "type": "rebate",
-          "reward": "$20 rebate",
-          "conditions": ["Submit a receipt for a Winter Power Sale purchase."],
-          "evidence_id": "E16",
-          "periods": [
-            {
-              "period_type": "claim",
-              "start": { "date": null, "basis": "unknown", "evidence_id": null },
-              "end": { "date": "2026-02-05", "basis": "explicit", "evidence_id": "E16" }
-            }
-          ]
-        },
-        {
-          "type": "daily_flash_sale",
-          "evidence_id": "E17",
-          "periods": [
-            {
-              "period_type": "participation",
-              "start": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E17" },
-              "end": { "date": "2026-01-09", "basis": "explicit", "evidence_id": "E17" }
-            }
-          ],
-          "daily_offers": [
-            {
-              "date": "2026-01-08",
-              "offers": [
-                {
-                  "item_id": "P03", "section_id": "S10", "product": "Atlas 1500", "bundle_items": [],
-                  "price_type": "flash", "round_id": "F01", "sale_price": 999, "is_from": false, "evidence_id": "E17"
-                },
-                {
-                  "item_id": "P04", "section_id": "S10", "product": "Solar Panel 200W", "bundle_items": [],
-                  "price_type": "flash", "round_id": "F01", "sale_price": 169, "is_from": false, "evidence_id": "E17"
-                },
-                {
-                  "item_id": "P03", "section_id": "S10", "product": "Atlas 1500", "bundle_items": [],
-                  "price_type": "flash", "round_id": "F02", "sale_price": 949, "is_from": false, "evidence_id": "E17"
-                }
-              ]
-            },
-            {
-              "date": "2026-01-09",
-              "offers": [
-                {
-                  "item_id": "P02", "section_id": "S10", "product": "Atlas 1000", "bundle_items": ["Solar Panel 200W"],
-                  "price_type": "flash", "round_id": "F01", "sale_price": 929, "is_from": false, "evidence_id": "E17"
-                }
-              ]
-            }
-          ]
-        }
+        {"item_id": "P001", "section_id": "S001", "product": "DELTA 2", "bundle_items": ["DELTA 2 Smart Extra Battery", "2 x 110W Solar Panel"], "price_type": "regular_min", "sale_price": 939, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P002", "section_id": "S001", "product": "DELTA Pro 3", "bundle_items": ["400W Portable Solar Panel"], "price_type": "regular_min", "sale_price": 2799, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P003", "section_id": "S001", "product": "DELTA Pro Ultra (1 × Inverter + 1 × Battery)", "bundle_items": [], "price_type": "regular_min", "sale_price": 4099, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P004", "section_id": "S001", "product": "DELTA 3 Max Plus", "bundle_items": ["DELTA 3 Max Plus Smart Extra Battery"], "price_type": "regular_min", "sale_price": 1899, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P005", "section_id": "S002", "product": "DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "400W Portable Solar Panel", "Free Monitor"], "price_type": "regular_min", "sale_price": 5499, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P006", "section_id": "S002", "product": "DELTA Pro", "bundle_items": ["2 x 220W Solar Panel", "Free DELTA Pro Bag"], "price_type": "regular_min", "sale_price": 1799, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P007", "section_id": "S002", "product": "DELTA Pro 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 2299, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P008", "section_id": "S002", "product": "DELTA Pro Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1399, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P009", "section_id": "S002", "product": "DELTA Pro 3", "bundle_items": ["Extra Battery"], "price_type": "regular_min", "sale_price": 3599, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P010", "section_id": "S002", "product": "DELTA Pro", "bundle_items": ["DELTA Pro Smart Extra Battery"], "price_type": "regular_min", "sale_price": 2499, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P011", "section_id": "S002", "product": "DELTA 3 Ultra Plus Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1499, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P012", "section_id": "S002", "product": "DELTA Pro Ultra", "bundle_items": ["DELTA Pro Ultra Extra Battery (1 × Inverter + 2 × Batteries)"], "price_type": "regular_min", "sale_price": 5999, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P013", "section_id": "S003", "product": "EcoFlow DELTA 3 Max Series Portable Power Station (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 899, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P014", "section_id": "S003", "product": "EcoFlow DELTA 2 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 419, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P015", "section_id": "S003", "product": "DELTA 2 Max", "bundle_items": ["2 x 220W NextGen Bifacial Solar Panels"], "price_type": "regular_min", "sale_price": 1249, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P016", "section_id": "S003", "product": "DELTA 3 Plus Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 699, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P017", "section_id": "S003", "product": "RIVER 2 Pro Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 339, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P018", "section_id": "S003", "product": "WAVE 3", "bundle_items": ["Add-on Battery"], "price_type": "regular_min", "sale_price": 1359, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P019", "section_id": "S004", "product": "DELTA Pro Ultra X", "bundle_items": ["Smart Home Panel 3"], "price_type": "regular_min", "sale_price": 10899, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P020", "section_id": "S004", "product": "EcoFlow DELTA Pro Ultra X Whole-Home Backup Power", "bundle_items": [], "price_type": "regular_min", "sale_price": 7999, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P021", "section_id": "S005", "product": "EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 269.99, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P022", "section_id": "S005", "product": "EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 69.99, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P023", "section_id": "S006", "product": "DELTA Pro Ultra Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 2099, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P024", "section_id": "S006", "product": "DELTA Pro 3 Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1899, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P025", "section_id": "S006", "product": "DELTA Pro Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1199, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P026", "section_id": "S006", "product": "DELTA 3 Max Plus (2048Wh) Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 799, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P027", "section_id": "S006", "product": "DELTA 2 Max Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P028", "section_id": "S006", "product": "DELTA 3 Series Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 409, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P029", "section_id": "S006", "product": "DELTA 2 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 409, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P030", "section_id": "S006", "product": "WAVE 3 Add-on Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 649, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P031", "section_id": "S007", "product": "220W Portable Solar Panel x 1", "bundle_items": [], "price_type": "regular_min", "sale_price": 399, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P032", "section_id": "S007", "product": "400W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P033", "section_id": "S007", "product": "160W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 219, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P034", "section_id": "S007", "product": "110W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 169, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P035", "section_id": "S007", "product": "2 x EcoFlow 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P036", "section_id": "S007", "product": "EcoFlow 4*125W Bifacial Modular Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 659, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P037", "section_id": "S007", "product": "175W Rigid Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 169, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P038", "section_id": "S007", "product": "2 x 100W Rigid Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 179, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P039", "section_id": "S008", "product": "800W Alternator Charger", "bundle_items": [], "price_type": "regular_min", "sale_price": 289, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P040", "section_id": "S008", "product": "500W Alternator Charger", "bundle_items": [], "price_type": "regular_min", "sale_price": 199, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P041", "section_id": "S008", "product": "EcoFlow Smart Home Panel 2", "bundle_items": [], "price_type": "regular_min", "sale_price": 1599, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P042", "section_id": "S008", "product": "Smart Generator 3000 (Dual Fuel)", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L01"},
+        {"item_id": "P043", "section_id": "S008", "product": "Smart Generator 4000 (Dual Fuel)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1259, "is_from": false, "evidence_id": "L01"}
       ],
       "new_release_ids": []
     },
     {
       "id": "C02",
-      "level": "L2",
-      "parent_id": "C01",
-      "type": "flash_sale",
-      "name": "48-Hour Flash Sale",
+      "level": "L1",
+      "parent_id": null,
+      "name": "EcoFlow New Year Sale",
       "name_source": "official_title",
-      "name_evidence_id": "E05",
-      "start": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E05" },
-      "end": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E05" },
-      "max_discount": null,
-      "sections": [],
-      "offers": [
+      "name_evidence_id": "L02",
+      "start": {"date": "2026-01-04", "basis": "explicit", "evidence_id": "L02"},
+      "end": {"date": "2026-01-15", "basis": "explicit", "evidence_id": "L02"},
+      "max_discount": {"percent": {"value": 65, "evidence_id": "H02"}},
+      "layout_evidence_id": "L02",
+      "mechanics": [
         {
-          "item_id": "P01",
-          "section_id": "S02",
-          "product": "Atlas 1000",
-          "bundle_items": [],
-          "price_type": "flash",
-          "round_id": null,
-          "sale_price": 699,
-          "is_from": false,
-          "evidence_id": "E05"
+          "type": "daily_check_in",
+          "evidence_id": "L02",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": null, "basis": "unknown", "evidence_id": null},
+              "end": {"date": "2026-01-31", "basis": "explicit", "evidence_id": "L02"}
+            }
+          ],
+          "reward": "New Year Surprise Calendar",
+          "scope": "Check in for up to 5 consecutive days for points and up to 8% off · One make-up check-in",
+          "conditions": [
+            "Members only.",
+            "Redeem accessory vouchers and codes by the stated deadline unless the voucher specifies another date.",
+            "Points expire 365 days after issuance."
+          ]
+        },
+        {
+          "type": "multi_buy_discount",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "Accessory savings",
+          "scope": "8% off two eligible accessories in one order · Cannot be combined"
+        },
+        {
+          "type": "points_prize_draw",
+          "evidence_id": "L02",
+          "periods": [
+            {
+              "period_type": "participation",
+              "start": {"date": "2026-01-04", "basis": "explicit", "evidence_id": "L02"},
+              "end": {"date": "2026-01-15", "basis": "explicit", "evidence_id": "L02"}
+            }
+          ],
+          "reward": "EcoCredits Spin-to-Win",
+          "scope": "500 EcoCredits per spin · Up to two spins per email per day",
+          "conditions": ["EcoFlow Points members only.", "Winners must respond within 30 days to claim their prize."]
+        },
+        {
+          "type": "member_price",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "Limited-time Member Prices",
+          "scope": "Selected items · Excluded from the 30-day price match"
+        },
+        {"type": "registration", "evidence_id": "L02", "periods": [], "reward": "500 EcoCredits", "scope": "First registration and login"},
+        {
+          "type": "points_redemption",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "Redeem EcoCredits for up to 5% off",
+          "scope": "Cannot be combined with coupons or gift offers"
+        },
+        {
+          "type": "subscriber_coupon",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "Subscriber coupon pack",
+          "scope": "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
+        },
+        {
+          "type": "coupon",
+          "evidence_id": "L02",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-04", "basis": "explicit", "evidence_id": "L02"},
+              "end": {"date": "2026-01-15", "basis": "explicit", "evidence_id": "L02"}
+            }
+          ],
+          "reward": "Coupon redemption",
+          "scope": "One code per order · Exclusions apply",
+          "conditions": [
+            "Flash sale items, Power Kits and recommended accessories are excluded.",
+            "Coupon discounts on RAPID products are capped at 5%.",
+            "Excludes gift cards, app-only products, DELTA Pro Ultra X and DELTA Pro."
+          ]
+        },
+        {
+          "type": "shipping",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "Free expedited shipping",
+          "scope": "Eligible ZIP codes and in-stock items only"
+        },
+        {
+          "type": "price_match",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "30-day price match",
+          "scope": "Eligible orders only · Excludes flash and member-only prices"
+        },
+        {
+          "type": "referral",
+          "evidence_id": "L02",
+          "periods": [],
+          "reward": "100 EcoCredits + 5% cash back",
+          "scope": "Referred first order over $299 within 30 days · Up to $500 per order",
+          "conditions": ["New EcoCredits customers only.", "Up to 20 referrals."]
+        },
+        {"type": "referral_coupon", "evidence_id": "L02", "periods": [], "reward": "5% off for referred friends", "scope": "Selected products"}
+      ],
+      "sections": [
+        {
+          "section_id": "S009",
+          "position": 1,
+          "type": "product_list",
+          "name": "48hrs Flash Sale",
+          "products": [
+            {"name": "DELTA 2 + Extra Battery + Free Bag", "item_id": "P044", "position": 1},
+            {"name": "NextGen 220W Bifacial Portable Solar Panel", "item_id": "P031", "position": 2},
+            {"name": "DELTA 3 Ultra Plus Portable Power Station (3072Wh)", "item_id": "P011", "position": 3},
+            {"name": "DELTA 3 Max Plus (2048Wh) + 400W Solar Panel", "item_id": "P045", "position": 4}
+          ]
+        },
+        {
+          "section_id": "S010",
+          "position": 2,
+          "type": "product_list",
+          "name": "New Year Power Selections",
+          "products": [
+            {"name": "DELTA 3 Max Plus + DELTA 3 Max Plus Smart Extra Battery (non-member price)", "item_id": "P004", "position": 1, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station"},
+            {"name": "2 x DELTA 3 Portable Power Station (member price)", "item_id": "P046", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station"},
+            {"name": "DELTA 3 Ultra Plus + 400W Solar Panel", "item_id": "P047", "position": 3, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station"},
+            {"name": "(Members-only) DELTA Pro + DELTA Pro Smart Extra Battery", "item_id": "P010", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station"}
+          ]
+        },
+        {
+          "section_id": "S011",
+          "position": 3,
+          "type": "product_list",
+          "name": "Home Power Upgrades",
+          "products": [
+            {"name": "EcoFlow DELTA Pro 3 + Extra Battery + 400W Solar Panel + Free Transfer Switch", "item_id": "P048", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=54592238846025"},
+            {"name": "DELTA Pro Ultra + DELTA Pro Ultra Extra Battery (1 x Inverter + 2 x Batteries) + Free Trolley", "item_id": "P049", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=41748275626057"},
+            {"name": "DELTA Pro + Free DELTA Pro Bag", "item_id": "P050", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station"},
+            {"name": "DELTA Pro 3 Portable Power Station", "item_id": "P007", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station"},
+            {"name": "DELTA Pro Ultra + 400W Portable Solar Panel", "item_id": "P051", "position": 5, "url": "https://us.ecoflow.com/products/ecoflow-delta-pro-ultra-400w-portable-solar-panel"},
+            {"name": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3", "item_id": "P019", "position": 6, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x"}
+          ]
+        },
+        {
+          "section_id": "S012",
+          "position": 4,
+          "type": "product_list",
+          "name": "Portable Power for Every Moment",
+          "products": [
+            {"name": "DELTA 3 Max Plus (2048Wh)", "item_id": "P052", "position": 1, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718699962441"},
+            {"name": "DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel", "item_id": "P001", "position": 2, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=54715275477065"},
+            {"name": "DELTA 3 Max Plus + 4x125W Solar Panel", "item_id": "P053", "position": 3, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station"},
+            {"name": "DELTA 3 Max Series Portable Power Station (2048Wh)", "item_id": "P013", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station"},
+            {"name": "DELTA 2 Portable Power Station", "item_id": "P014", "position": 5, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station"},
+            {"name": "DELTA 3 Plus + 220W Portable Solar Panel", "item_id": "P054", "position": 6, "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station"},
+            {"name": "DELTA 3 Portable Power Station", "item_id": "P055", "position": 7, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station"},
+            {"name": "WAVE 3 + Add-on Battery", "item_id": "P018", "position": 8, "url": "https://us.ecoflow.com/products/ecoflow-wave-3-portable-air-conditioner-with-heater"},
+            {"name": "RIVER 3 Plus + 45W Solar Panel", "item_id": "P056", "position": 9, "url": "https://us.ecoflow.com/products/river-3-plus-portable-power-station"}
+          ]
+        },
+        {
+          "section_id": "S013",
+          "position": 5,
+          "type": "product_list",
+          "name": "EcoFlow RAPID Power Bank Deals",
+          "products": [
+            {"name": "EcoFlow RAPID Pro X Power Bank", "item_id": "P021", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321"},
+            {"name": "EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)", "item_id": "P057", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable?variant=54593876000841"},
+            {"name": "EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank", "item_id": "P058", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable?variant=54815758450761"},
+            {"name": "EcoFlow RAPID Mag Power Bank", "item_id": "P059", "position": 4, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging?variant=54593884684361"},
+            {"name": "EcoFlow RAPID Power Bank (with 100W Built-In and Retractable Cables) - Black", "item_id": "P060", "position": 5, "url": "https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable?variant=54593881374793"},
+            {"name": "EcoFlow RAPID Power Bank (25,000mAh, 170W) - Silver", "item_id": "P061", "position": 6, "url": "https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w?variant=54593882161225"},
+            {"name": "EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)", "item_id": "P062", "position": 7, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w?variant=54593877606473"},
+            {"name": "RAPID Pro 20K", "item_id": "P063", "position": 8, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable?variant=54627329474633"}
+          ]
+        },
+        {
+          "section_id": "S014",
+          "position": 6,
+          "type": "product_list",
+          "name": "Accessory Savings: Buy Two, Save 8%",
+          "products": [
+            {"name": "DELTA 2 Max Smart Extra Battery", "item_id": "P027", "position": 1, "url": "https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales"},
+            {"name": "DELTA 3 Max Plus (2048Wh) Smart Extra Battery", "item_id": "P026", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery"},
+            {"name": "DELTA Pro Ultra Smart Extra Battery", "item_id": "P023", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-ultra-battery"},
+            {"name": "DELTA Pro Smart Extra Battery", "item_id": "P025", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-smart-extra-battery"},
+            {"name": "220W Portable Solar Panel x 1", "item_id": "P031", "position": 5, "url": "https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle"},
+            {"name": "400W Portable Solar Panel", "item_id": "P032", "position": 6, "url": "https://us.ecoflow.com/products/400w-portable-solar-panel"},
+            {"name": "EcoFlow 4*125W Bifacial Modular Solar Panel", "item_id": "P036", "position": 7, "url": "https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel"},
+            {"name": "110W Portable Solar Panel", "item_id": "P034", "position": 8, "url": "https://us.ecoflow.com/products/110w-portable-solar-panel"}
+          ]
+        },
+        {
+          "section_id": "S015",
+          "position": 7,
+          "type": "product_list",
+          "name": "Refurbished with Care",
+          "products": [
+            {"name": "RIVER 2 Portable Power Station (Refurbished)", "item_id": "P064", "position": 1, "url": "https://us.ecoflow.com/products/river-2-portable-power-station-refurbished"},
+            {"name": "DELTA Pro Portable Power Station (Refurbished)", "item_id": "P065", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station-refurbished"},
+            {"name": "DELTA Pro 3 Portable Power Station (Refurbished)", "item_id": "P066", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-delta-pro-3-portable-power-station-2"},
+            {"name": "110W Portable Solar Panel (Refurbished)", "item_id": "P067", "position": 4, "url": "https://us.ecoflow.com/products/110w-portable-solar-panel-refurbished"}
+          ]
         }
       ],
+      "offers": [
+        {"item_id": "P004", "section_id": "S010", "product": "DELTA 3 Max Plus", "bundle_items": ["DELTA 3 Max Plus Smart Extra Battery"], "price_type": "regular_min", "sale_price": 1699, "is_from": false, "evidence_id": "L02", "conditions": ["Non-member price"]},
+        {"item_id": "P046", "section_id": "S010", "product": "2 x DELTA 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 979, "is_from": false, "evidence_id": "L02", "conditions": ["Member price"]},
+        {"item_id": "P047", "section_id": "S010", "product": "DELTA 3 Ultra Plus", "bundle_items": ["400W Solar Panel"], "price_type": "regular_min", "sale_price": 1699, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P010", "section_id": "S010", "product": "DELTA Pro", "bundle_items": ["DELTA Pro Smart Extra Battery"], "price_type": "regular_min", "sale_price": 2449, "is_from": false, "evidence_id": "L02", "conditions": ["Members only"]},
+        {"item_id": "P048", "section_id": "S011", "product": "EcoFlow DELTA Pro 3", "bundle_items": ["Extra Battery", "400W Solar Panel", "Free Transfer Switch"], "price_type": "regular_min", "sale_price": 4099, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P049", "section_id": "S011", "product": "DELTA Pro Ultra", "bundle_items": ["DELTA Pro Ultra Extra Battery (1 x Inverter + 2 x Batteries)", "Free Trolley"], "price_type": "regular_min", "sale_price": 5999, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P050", "section_id": "S011", "product": "DELTA Pro", "bundle_items": ["Free DELTA Pro Bag"], "price_type": "regular_min", "sale_price": 1399, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P007", "section_id": "S011", "product": "DELTA Pro 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 2299, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P051", "section_id": "S011", "product": "DELTA Pro Ultra", "bundle_items": ["400W Portable Solar Panel"], "price_type": "regular_min", "sale_price": 4399, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P019", "section_id": "S011", "product": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)", "bundle_items": ["Smart Home Panel 3"], "price_type": "regular_min", "sale_price": 10899, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P052", "section_id": "S012", "product": "DELTA 3 Max Plus (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1049, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P001", "section_id": "S012", "product": "DELTA 2", "bundle_items": ["DELTA 2 Smart Extra Battery", "2 x 110W Solar Panel"], "price_type": "regular_min", "sale_price": 929, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P053", "section_id": "S012", "product": "DELTA 3 Max Plus", "bundle_items": ["4x125W Solar Panel"], "price_type": "regular_min", "sale_price": 1599, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P013", "section_id": "S012", "product": "DELTA 3 Max Series Portable Power Station (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P014", "section_id": "S012", "product": "DELTA 2 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 399, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P054", "section_id": "S012", "product": "DELTA 3 Plus", "bundle_items": ["220W Portable Solar Panel"], "price_type": "regular_min", "sale_price": 899, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P055", "section_id": "S012", "product": "DELTA 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 499, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P018", "section_id": "S012", "product": "WAVE 3", "bundle_items": ["Add-on Battery"], "price_type": "regular_min", "sale_price": 1688, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P056", "section_id": "S012", "product": "RIVER 3 Plus", "bundle_items": ["45W Solar Panel"], "price_type": "regular_min", "sale_price": 337, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P021", "section_id": "S013", "product": "EcoFlow RAPID Pro X Power Bank", "bundle_items": [], "price_type": "regular_min", "sale_price": 269.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P057", "section_id": "S013", "product": "EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)", "bundle_items": [], "price_type": "regular_min", "sale_price": 169.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P058", "section_id": "S013", "product": "EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank", "bundle_items": [], "price_type": "regular_min", "sale_price": 85.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P059", "section_id": "S013", "product": "EcoFlow RAPID Mag Power Bank", "bundle_items": [], "price_type": "regular_min", "sale_price": 49.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P060", "section_id": "S013", "product": "EcoFlow RAPID Power Bank (with 100W Built-In and Retractable Cables) - Black", "bundle_items": [], "price_type": "regular_min", "sale_price": 99.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P061", "section_id": "S013", "product": "EcoFlow RAPID Power Bank (25,000mAh, 170W) - Silver", "bundle_items": [], "price_type": "regular_min", "sale_price": 85.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P062", "section_id": "S013", "product": "EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 89.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P063", "section_id": "S013", "product": "RAPID Pro 20K", "bundle_items": [], "price_type": "regular_min", "sale_price": 149.99, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P027", "section_id": "S014", "product": "DELTA 2 Max Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P026", "section_id": "S014", "product": "DELTA 3 Max Plus (2048Wh) Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P023", "section_id": "S014", "product": "DELTA Pro Ultra Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 2099, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P025", "section_id": "S014", "product": "DELTA Pro Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1199, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P031", "section_id": "S014", "product": "220W Portable Solar Panel x 1", "bundle_items": [], "price_type": "regular_min", "sale_price": 399, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P032", "section_id": "S014", "product": "400W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P036", "section_id": "S014", "product": "EcoFlow 4*125W Bifacial Modular Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 659, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P034", "section_id": "S014", "product": "110W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 169, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P064", "section_id": "S015", "product": "RIVER 2 Portable Power Station (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 177.89, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P065", "section_id": "S015", "product": "DELTA Pro Portable Power Station (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1699, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P066", "section_id": "S015", "product": "DELTA Pro 3 Portable Power Station (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1911, "is_from": false, "evidence_id": "L02"},
+        {"item_id": "P067", "section_id": "S015", "product": "110W Portable Solar Panel (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 134, "is_from": false, "evidence_id": "L02"}
+      ],
+      "new_release_ids": []
+    },
+    {
+      "id": "C02a",
+      "level": "L2",
+      "parent_id": "C02",
+      "type": "flash_sale",
+      "name": "48hrs Flash Sale",
+      "name_source": "official_title",
+      "name_evidence_id": "L02",
+      "start": {"date": "2026-01-04", "basis": "explicit", "evidence_id": "L02"},
+      "end": {"date": "2026-01-05", "basis": "calculated", "evidence_id": "T02"},
+      "max_discount": null,
+      "conditions": ["Up to two units per participant, while supplies last. No price match."],
       "mechanics": [],
-      "new_release_ids": ["R01"]
+      "sections": [],
+      "offers": [
+        {"item_id": "P044", "section_id": "S009", "product": "DELTA 2", "bundle_items": ["Extra Battery", "Free Bag"], "price_type": "flash", "sale_price": 769, "is_from": false, "evidence_id": "L02", "round_id": null},
+        {"item_id": "P031", "section_id": "S009", "product": "NextGen 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "flash", "sale_price": 229, "is_from": false, "evidence_id": "L02", "round_id": null},
+        {"item_id": "P011", "section_id": "S009", "product": "DELTA 3 Ultra Plus Portable Power Station (3072Wh)", "bundle_items": [], "price_type": "flash", "sale_price": 1359, "is_from": false, "evidence_id": "L02", "round_id": null},
+        {"item_id": "P045", "section_id": "S009", "product": "DELTA 3 Max Plus (2048Wh)", "bundle_items": ["400W Solar Panel"], "price_type": "flash", "sale_price": 1059, "is_from": false, "evidence_id": "L02", "round_id": null}
+      ],
+      "new_release_ids": []
     },
     {
       "id": "C03",
-      "level": "L2",
-      "parent_id": "C01",
-      "type": "flash_sale",
-      "name": "Weekend Flash Sale",
-      "name_source": "official_title",
-      "name_evidence_id": "E09",
-      "start": { "date": "2026-01-10", "basis": "explicit", "evidence_id": "E09" },
-      "end": { "date": "2026-01-11", "basis": "explicit", "evidence_id": "E09" },
-      "max_discount": null,
-      "sections": [],
-      "offers": [
+      "level": "L1",
+      "parent_id": null,
+      "name": "Save $500 on Installation",
+      "name_source": "official_slogan",
+      "name_evidence_id": "L03",
+      "start": {"date": "2026-01-10", "basis": "inferred", "evidence_id": "H03"},
+      "end": {"date": "2026-02-15", "basis": "explicit", "evidence_id": "L03"},
+      "max_discount": {"amount": {"value": 500, "evidence_id": "H03"}},
+      "layout_evidence_id": "L03",
+      "mechanics": [
         {
-          "item_id": "P01",
-          "section_id": "S09",
-          "product": "Atlas 1000",
-          "bundle_items": [],
-          "price_type": "flash",
-          "round_id": null,
-          "sale_price": 649,
-          "is_from": false,
-          "evidence_id": "E09"
+          "type": "installation_discount",
+          "evidence_id": "L03",
+          "periods": [],
+          "reward": "Automatic installation discount",
+          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway · Add eligible installation at checkout"
+        },
+        {
+          "type": "installation_service",
+          "evidence_id": "L03",
+          "periods": [],
+          "reward": "Turnkey installation",
+          "scope": "Includes up to 2 ft of wiring and removal of the existing subpanel on upgrade"
         }
       ],
-      "mechanics": [],
+      "sections": [
+        {
+          "section_id": "S016",
+          "position": 1,
+          "type": "product_list",
+          "name": "Smart Energy, Smart Savings",
+          "products": [
+            {"name": "EcoFlow DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor + Free Trolley", "item_id": "P068", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281"},
+            {"name": "DELTA Pro Ultra + Smart Home Panel 2 + Free Trolley + Free Monitor", "item_id": "P069", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830104649"},
+            {"name": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)", "item_id": "P020", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781171785"},
+            {"name": "DELTA Pro Ultra X + Smart Home Panel 3", "item_id": "P019", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781204553"},
+            {"name": "Smart Home Panel 3 (32 Circuits)", "item_id": "P070", "position": 5, "url": "https://us.ecoflow.com/products/smart-home-panel-3?variant=54714805551177"},
+            {"name": "EcoFlow Smart Home Panel 2", "item_id": "P041", "position": 6, "url": "https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369"},
+            {"name": "Installation Service without permit for Smart Home Panel 2", "item_id": "P071", "position": 7, "url": "https://us.ecoflow.com/products/installation-service?variant=54527686869065"}
+          ]
+        },
+        {
+          "section_id": "S017",
+          "position": 2,
+          "type": "product_list",
+          "name": "Installation-Free Backup Options",
+          "products": [
+            {"name": "DELTA Pro 3 Portable Power Station", "item_id": "P007", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721004105"},
+            {"name": "DELTA 3 Ultra Plus Portable Power Station", "item_id": "P011", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705008713"},
+            {"name": "DELTA Pro + 2 x 220W Portable Solar Panel + Free DELTA Pro Bag", "item_id": "P006", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=41646325661769"},
+            {"name": "DELTA Pro Portable Power Station", "item_id": "P008", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=40516140138569"},
+            {"name": "DELTA Pro 3 + Extra Battery", "item_id": "P009", "position": 5, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721036873"},
+            {"name": "DELTA 3 Ultra Plus (3072Wh) + DELTA 3 Max Plus Extra Battery", "item_id": "P072", "position": 6, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705107017"}
+          ]
+        }
+      ],
+      "offers": [
+        {"item_id": "P068", "section_id": "S016", "product": "EcoFlow DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "400W Portable Solar Panel", "Free Monitor", "Free Trolley"], "price_type": "regular_min", "sale_price": 5599.0, "is_from": false, "evidence_id": "L03", "conditions": ["Installation package required"]},
+        {"item_id": "P069", "section_id": "S016", "product": "DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "Free Trolley", "Free Monitor"], "price_type": "regular_min", "sale_price": 4999.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P020", "section_id": "S016", "product": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)", "bundle_items": [], "price_type": "regular_min", "sale_price": 7999.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P019", "section_id": "S016", "product": "DELTA Pro Ultra X", "bundle_items": ["Smart Home Panel 3"], "price_type": "regular_min", "sale_price": 10899.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P070", "section_id": "S016", "product": "Smart Home Panel 3 (32 Circuits)", "bundle_items": [], "price_type": "regular_min", "sale_price": 2999.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P041", "section_id": "S016", "product": "EcoFlow Smart Home Panel 2", "bundle_items": [], "price_type": "regular_min", "sale_price": 1599.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P071", "section_id": "S016", "product": "Installation Service without permit for Smart Home Panel 2", "bundle_items": [], "price_type": "regular_min", "sale_price": 1500.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P007", "section_id": "S017", "product": "DELTA Pro 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1999.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P011", "section_id": "S017", "product": "DELTA 3 Ultra Plus Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1499.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P006", "section_id": "S017", "product": "DELTA Pro", "bundle_items": ["2 x 220W Portable Solar Panel", "Free DELTA Pro Bag"], "price_type": "regular_min", "sale_price": 1899.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P008", "section_id": "S017", "product": "DELTA Pro Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1599.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P009", "section_id": "S017", "product": "DELTA Pro 3", "bundle_items": ["Extra Battery"], "price_type": "regular_min", "sale_price": 3499.0, "is_from": false, "evidence_id": "L03"},
+        {"item_id": "P072", "section_id": "S017", "product": "DELTA 3 Ultra Plus (3072Wh)", "bundle_items": ["DELTA 3 Max Plus Extra Battery"], "price_type": "regular_min", "sale_price": 1999.0, "is_from": false, "evidence_id": "L03"}
+      ],
       "new_release_ids": []
     },
     {
       "id": "C04",
       "level": "L1",
       "parent_id": null,
-      "name": "Members Weekend",
+      "name": "Power Up the New Year",
       "name_source": "official_title",
-      "name_evidence_id": "E14",
-      "start": { "date": "2026-01-24", "basis": "explicit", "evidence_id": "E14" },
-      "end": { "date": "2026-01-26", "basis": "explicit", "evidence_id": "E14" },
-      "max_discount": {
-        "percent": { "value": 20, "evidence_id": "E14" }
-      },
-      "sections": [],
-      "offers": [],
-      "mechanics": [],
-      "new_release_ids": [],
-      "conditions": ["Open to all US customers who join for free."]
+      "name_evidence_id": "L04",
+      "start": {"date": "2026-01-12", "basis": "explicit", "evidence_id": "L04"},
+      "end": {"date": "2026-01-31", "basis": "explicit", "evidence_id": "L04"},
+      "max_discount": null,
+      "layout_evidence_id": "L04",
+      "mechanics": [
+        {
+          "type": "buy_x_get_y",
+          "evidence_id": "L04",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-12", "basis": "explicit", "evidence_id": "L04"},
+              "end": {"date": "2026-01-31", "basis": "explicit", "evidence_id": "L04"}
+            }
+          ],
+          "reward": "Buy 3, get the cheapest item free",
+          "scope": "Selected RAPID products · Applied at checkout · No stacking",
+          "conditions": ["Add three eligible items to the cart.", "Return all three items together for a full refund."]
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "S018",
+          "position": 1,
+          "type": "product_list",
+          "name": "Hot Deals · Buy 3, Get the Cheapest Item Free",
+          "products": [
+            {"name": "EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)", "item_id": "P021", "position": 1, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w"},
+            {"name": "EcoFlow RAPID Power Bank (25,000mAh, 170W)", "item_id": "P061", "position": 2, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25000mah-170w"},
+            {"name": "EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "item_id": "P022", "position": 3, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank"},
+            {"name": "EcoFlow RAPID 65W GaN Charger with 100W Cable", "item_id": "P073", "position": 4, "url": "https://us.ecoflow.com/collections/power-bank/products/rapid-65w-gan-charger-with-100w-cable"},
+            {"name": "EcoFlow RAPID Pro Power Bank(20,000mAh, 230W, 100W Built-in Cable)", "item_id": "P063", "position": 5, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable"},
+            {"name": "EcoFlow RAPID Mag Power Bank (5,000mAh, 7.5W)", "item_id": "P074", "position": 6, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-5000mah-7-5w-magnetic-charging"},
+            {"name": "EcoFlow RAPID 30W GaN Charger with 60W Cable", "item_id": "P075", "position": 7, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-30w-gan-charger-with-60w-cable"},
+            {"name": "EcoFlow RAPID Pro USB-C to USB-C Cable (240W, Nylon)", "item_id": "P076", "position": 8, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-usb-c-to-usb-c-cable-240w-nylon"}
+          ]
+        },
+        {
+          "section_id": "S019",
+          "position": 2,
+          "type": "product_list",
+          "name": "Hot Deals · Up to 50% Off",
+          "products": [
+            {"name": "EcoFlow RAPID Mag Qi2.2 Wireless Charging Station (3-in-1 Foldable)", "item_id": "P077", "position": 1, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-wireless-charging-station-3-in-1-foldable"},
+            {"name": "EcoFlow RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)", "item_id": "P059", "position": 2, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging"},
+            {"name": "EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank (10,000mAh, 25W, Built-in USB-C Cable)", "item_id": "P058", "position": 3, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable"},
+            {"name": "EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)", "item_id": "P057", "position": 4, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable"},
+            {"name": "EcoFlow RAPID Power Bank (25,000mAh, 170W, 100W Built-In and Retractable Cables)", "item_id": "P060", "position": 5, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable"},
+            {"name": "EcoFlow RAPID Magnetic Power Bank (10000mAh)", "item_id": "P078", "position": 6, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-magnetic-power-bank-10000mah"},
+            {"name": "EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)", "item_id": "P062", "position": 7, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w"},
+            {"name": "EcoFlow RAPID Magnetic Power Bank (5000mAh)", "item_id": "P079", "position": 8, "url": "https://us.ecoflow.com/collections/power-bank/products/rapid-magnetic-power-bank-5000mah"},
+            {"name": "EcoFlow RAPID Pro Charger (140W, 4 Ports, GaN)", "item_id": "P080", "position": 9, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-140w-4-ports-gan"},
+            {"name": "EcoFlow RAPID Pro Charger (100W, 3 Ports, GaN)", "item_id": "P081", "position": 10, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-100w-3-ports-gan"},
+            {"name": "EcoFlow RAPID Charger (45W, Retractable Cable, GaN)", "item_id": "P082", "position": 11, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-charger-45w-retractable-calble-gan"}
+          ]
+        },
+        {
+          "section_id": "S020",
+          "position": 3,
+          "type": "product_list",
+          "name": "EcoFlow RAPID Pro",
+          "products": [
+            {"name": "RAPID Pro X Power Bank (27K, 300W)", "item_id": "P021", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w"},
+            {"name": "RAPID Pro Power Bank (27K, 300W)", "item_id": "P057", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable"},
+            {"name": "RAPID Pro Power Bank (20K, 230W)", "item_id": "P063", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable"},
+            {"name": "RAPID Pro 3-in-1 Power Bank (10K, 67W)", "item_id": "P062", "position": 4, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w"}
+          ]
+        },
+        {
+          "section_id": "S021",
+          "position": 4,
+          "type": "product_list",
+          "name": "EcoFlow RAPID Mag",
+          "products": [
+            {"name": "RAPID Mag Power Bank (10K, 25W, Qi2.2)", "item_id": "P058", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable"},
+            {"name": "RAPID Mag Power Bank (10K, 15W, Qi2)", "item_id": "P022", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank"},
+            {"name": "RAPID Mag Power Bank (5K, 7.5W)", "item_id": "P074", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-5000mah-7-5w-magnetic-charging"},
+            {"name": "RAPID Mag Power Bank (10K, 7.5W)", "item_id": "P059", "position": 4, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging"}
+          ]
+        },
+        {
+          "section_id": "S022",
+          "position": 5,
+          "type": "product_list",
+          "name": "EcoFlow RAPID",
+          "products": [
+            {"name": "RAPID Power Bank (25K, 170W, with Built-In Cables)", "item_id": "P060", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable"},
+            {"name": "RAPID Power Bank (25K, 170W)", "item_id": "P061", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w"}
+          ]
+        },
+        {
+          "section_id": "S023",
+          "position": 6,
+          "type": "product_list",
+          "name": "Shop By Scenarios",
+          "products": [
+            {"name": "EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank (10,000mAh, 25W, Built-in USB-C Cable)", "item_id": "P058", "position": 1, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable"},
+            {"name": "EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "item_id": "P022", "position": 2, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank"},
+            {"name": "EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)", "item_id": "P021", "position": 3, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w"},
+            {"name": "EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)", "item_id": "P057", "position": 4, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable"},
+            {"name": "EcoFlow RAPID Power Bank (25,000mAh, 170W, 100W Built-In and Retractable Cables)", "item_id": "P060", "position": 5, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable"},
+            {"name": "EcoFlow RAPID Power Bank (25,000mAh, 170W)", "item_id": "P061", "position": 6, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25000mah-170w"},
+            {"name": "EcoFlow RAPID Pro Power Bank(20,000mAh, 230W, 100W Built-in Cable)", "item_id": "P063", "position": 7, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable"},
+            {"name": "EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)", "item_id": "P062", "position": 8, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w"},
+            {"name": "EcoFlow RAPID Mag Power Bank (5,000mAh, 7.5W)", "item_id": "P074", "position": 9, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-5000mah-7-5w-magnetic-charging"},
+            {"name": "EcoFlow RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)", "item_id": "P059", "position": 10, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging"},
+            {"name": "EcoFlow RAPID Magnetic Power Bank (10000mAh)", "item_id": "P078", "position": 11, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-magnetic-power-bank-10000mah"},
+            {"name": "EcoFlow RAPID Magnetic Power Bank (5000mAh)", "item_id": "P079", "position": 12, "url": "https://us.ecoflow.com/collections/power-bank/products/rapid-magnetic-power-bank-5000mah"},
+            {"name": "EcoFlow RAPID Mag Qi2.2 Wireless Charging Station (3-in-1 Foldable)", "item_id": "P077", "position": 13, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-wireless-charging-station-3-in-1-foldable"}
+          ]
+        },
+        {
+          "section_id": "S024",
+          "position": 7,
+          "type": "product_list",
+          "name": "Accessories",
+          "products": [
+            {"name": "EcoFlow RAPID 65W GaN Charger with 100W Cable", "item_id": "P073", "position": 1, "url": "https://us.ecoflow.com/collections/power-bank/products/rapid-65w-gan-charger-with-100w-cable"},
+            {"name": "EcoFlow RAPID 20W GaN Charger with 60W Cable", "item_id": "P083", "position": 2, "url": "https://us.ecoflow.com/collections/power-bank/products/rapid-charger-20w"},
+            {"name": "EcoFlow RAPID Pro USB-C to USB-C Cable (240W, Nylon)", "item_id": "P076", "position": 3, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-usb-c-to-usb-c-cable-240w-nylon"},
+            {"name": "EcoFlow RAPID 30W GaN Charger with 60W Cable", "item_id": "P075", "position": 4, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-30w-gan-charger-with-60w-cable"},
+            {"name": "EcoFlow RAPID Pro Charger (140W, 4 Ports, GaN)", "item_id": "P080", "position": 5, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-140w-4-ports-gan"},
+            {"name": "EcoFlow RAPID Charger (65W, Retractable Cable, GaN)", "item_id": "P084", "position": 6, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-charger-65w-retractable-calble-gan"},
+            {"name": "EcoFlow RAPID Charger (45W, Retractable Cable, GaN)", "item_id": "P082", "position": 7, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-charger-45w-retractable-calble-gan"},
+            {"name": "EcoFlow RAPID Pro Charger (100W, 3 Ports, GaN)", "item_id": "P081", "position": 8, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-100w-3-ports-gan"},
+            {"name": "Ecoflow RAPID Pro X Power Bank Case", "item_id": "P085", "position": 9, "url": "https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-x-case"}
+          ]
+        }
+      ],
+      "offers": [
+        {"item_id": "P021", "section_id": "S018", "product": "EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 279.99, "is_from": true, "evidence_id": "L04"},
+        {"item_id": "P061", "section_id": "S018", "product": "EcoFlow RAPID Power Bank (25,000mAh, 170W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 99.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P022", "section_id": "S018", "product": "EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 79.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P073", "section_id": "S018", "product": "EcoFlow RAPID 65W GaN Charger with 100W Cable", "bundle_items": [], "price_type": "regular_min", "sale_price": 45.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P063", "section_id": "S018", "product": "EcoFlow RAPID Pro Power Bank(20,000mAh, 230W, 100W Built-in Cable)", "bundle_items": [], "price_type": "regular_min", "sale_price": 169.99, "is_from": true, "evidence_id": "L04"},
+        {"item_id": "P074", "section_id": "S018", "product": "EcoFlow RAPID Mag Power Bank (5,000mAh, 7.5W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 44.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P075", "section_id": "S018", "product": "EcoFlow RAPID 30W GaN Charger with 60W Cable", "bundle_items": [], "price_type": "regular_min", "sale_price": 25.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P076", "section_id": "S018", "product": "EcoFlow RAPID Pro USB-C to USB-C Cable (240W, Nylon)", "bundle_items": [], "price_type": "regular_min", "sale_price": 24.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P077", "section_id": "S019", "product": "EcoFlow RAPID Mag Qi2.2 Wireless Charging Station (3-in-1 Foldable)", "bundle_items": [], "price_type": "regular_min", "sale_price": 94.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P059", "section_id": "S019", "product": "EcoFlow RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)", "bundle_items": [], "price_type": "regular_min", "sale_price": 33.99, "is_from": true, "evidence_id": "L04"},
+        {"item_id": "P058", "section_id": "S019", "product": "EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank (10,000mAh, 25W, Built-in USB-C Cable)", "bundle_items": [], "price_type": "regular_min", "sale_price": 69.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P057", "section_id": "S019", "product": "EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)", "bundle_items": [], "price_type": "regular_min", "sale_price": 179.99, "is_from": true, "evidence_id": "L04"},
+        {"item_id": "P060", "section_id": "S019", "product": "EcoFlow RAPID Power Bank (25,000mAh, 170W, 100W Built-In and Retractable Cables)", "bundle_items": [], "price_type": "regular_min", "sale_price": 99.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P078", "section_id": "S019", "product": "EcoFlow RAPID Magnetic Power Bank (10000mAh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 69.99, "is_from": true, "evidence_id": "L04"},
+        {"item_id": "P062", "section_id": "S019", "product": "EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 89.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P079", "section_id": "S019", "product": "EcoFlow RAPID Magnetic Power Bank (5000mAh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 49.99, "is_from": true, "evidence_id": "L04"},
+        {"item_id": "P080", "section_id": "S019", "product": "EcoFlow RAPID Pro Charger (140W, 4 Ports, GaN)", "bundle_items": [], "price_type": "regular_min", "sale_price": 75.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P081", "section_id": "S019", "product": "EcoFlow RAPID Pro Charger (100W, 3 Ports, GaN)", "bundle_items": [], "price_type": "regular_min", "sale_price": 59.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P082", "section_id": "S019", "product": "EcoFlow RAPID Charger (45W, Retractable Cable, GaN)", "bundle_items": [], "price_type": "regular_min", "sale_price": 34.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P083", "section_id": "S024", "product": "EcoFlow RAPID 20W GaN Charger with 60W Cable", "bundle_items": [], "price_type": "regular_min", "sale_price": 15.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P084", "section_id": "S024", "product": "EcoFlow RAPID Charger (65W, Retractable Cable, GaN)", "bundle_items": [], "price_type": "regular_min", "sale_price": 44.99, "is_from": false, "evidence_id": "L04"},
+        {"item_id": "P085", "section_id": "S024", "product": "Ecoflow RAPID Pro X Power Bank Case", "bundle_items": [], "price_type": "regular_min", "sale_price": 19.99, "is_from": false, "evidence_id": "L04"}
+      ],
+      "new_release_ids": []
     },
     {
       "id": "C05",
       "level": "L1",
       "parent_id": null,
-      "name": "Adventure Days",
+      "name": "EcoFlow Winter Storm Sale",
       "name_source": "official_title",
-      "name_evidence_id": "E15",
-      "start": { "date": "2026-01-27", "basis": "explicit", "evidence_id": "E15" },
-      "end": { "date": "2026-01-29", "basis": "explicit", "evidence_id": "E15" },
+      "name_evidence_id": "L05",
+      "start": {"date": "2026-01-16", "basis": "explicit", "evidence_id": "L05"},
+      "end": {"date": "2026-01-28", "basis": "explicit", "evidence_id": "L05"},
+      "max_discount": {"percent": {"value": 65, "evidence_id": "H05"}},
+      "layout_evidence_id": "L05",
+      "mechanics": [
+        {
+          "type": "tiered_gift",
+          "evidence_id": "L05",
+          "periods": [],
+          "scope": "Eligible pre-tax subtotal · One gift per order, person and address",
+          "conditions": [
+            "While supplies last.",
+            "Excludes flash sale items, recommended accessories, member-only and app-only items, Power Kits, gift cards, DELTA Pro Ultra X, Smart Home Panel 3, Smart Gateway, DELTA Pro, RAPID and Turnkey Installation Service."
+          ],
+          "tiers": [
+            {"op": "gt", "threshold": 2500, "reward": "220W Bifacial Portable Solar Panel"}
+          ]
+        },
+        {
+          "type": "subscriber_prize_draw",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "Spin \u0026 Win",
+          "scope": "One free spin per verified subscriber · Hardware, e-gift cards or coupons",
+          "conditions": ["Only the first prize counts."]
+        },
+        {
+          "type": "prize_coupon",
+          "evidence_id": "L05",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": null, "basis": "unknown", "evidence_id": null},
+              "end": {"date": "2026-02-28", "basis": "explicit", "evidence_id": "L05"}
+            }
+          ],
+          "reward": "Spin \u0026 Win prize coupons",
+          "scope": "Hardware redemption codes and discount coupons",
+          "conditions": ["$200 off orders of $3,000 or more or $300 off orders of $5,000 or more.", "No stacking with other discount coupons."]
+        },
+        {
+          "type": "gift_card",
+          "evidence_id": "L05",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": null, "basis": "unknown", "evidence_id": null},
+              "end": {"date": "2027-01-16", "basis": "explicit", "evidence_id": "L05"}
+            }
+          ],
+          "reward": "Spin \u0026 Win e-gift cards",
+          "scope": "$100 or $200"
+        },
+        {
+          "type": "quiz",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "Prize Quiz",
+          "scope": "50 EcoCredits per correct answer, up to 500 · One round per member"
+        },
+        {
+          "type": "installation_discount",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "$500 off installation",
+          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway"
+        },
+        {
+          "type": "buy_x_get_y",
+          "evidence_id": "L05",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-12", "basis": "explicit", "evidence_id": "L05"},
+              "end": {"date": "2026-01-31", "basis": "explicit", "evidence_id": "L05"}
+            }
+          ],
+          "reward": "Buy 3, get the cheapest item free",
+          "scope": "Selected RAPID products · Applied at checkout · No stacking",
+          "conditions": ["Add three eligible items to the cart.", "Return all three items together for a full refund."]
+        },
+        {
+          "type": "member_price",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "Limited-time Member Prices",
+          "scope": "Selected items · Excluded from the 30-day price match"
+        },
+        {"type": "registration", "evidence_id": "L05", "periods": [], "reward": "500 EcoCredits", "scope": "First registration and login"},
+        {
+          "type": "points_redemption",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "Redeem EcoCredits for up to 5% off",
+          "scope": "Cannot be combined with coupons or gift offers"
+        },
+        {
+          "type": "subscriber_coupon",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "Subscriber coupon pack",
+          "scope": "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
+        },
+        {
+          "type": "coupon",
+          "evidence_id": "L05",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-16", "basis": "explicit", "evidence_id": "L05"},
+              "end": {"date": "2026-01-28", "basis": "explicit", "evidence_id": "L05"}
+            }
+          ],
+          "reward": "Coupon redemption",
+          "scope": "One code per order · Exclusions apply",
+          "conditions": [
+            "Flash sale items, Power Kits and recommended accessories are excluded.",
+            "Coupon discounts on RAPID products are capped at 5%.",
+            "Excludes member-only and app-only items, gift cards, DELTA Pro Ultra X, Smart Home Panel 3, Smart Gateway, DELTA 2 Max, DELTA Pro and Turnkey Installation Service."
+          ]
+        },
+        {
+          "type": "shipping",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "Free expedited shipping",
+          "scope": "Eligible ZIP codes and in-stock items only"
+        },
+        {
+          "type": "price_match",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "30-day price match",
+          "scope": "Eligible orders only · Excludes flash and member-only prices"
+        },
+        {
+          "type": "referral",
+          "evidence_id": "L05",
+          "periods": [],
+          "reward": "100 EcoCredits + 5% cash back",
+          "scope": "Referred first order over $299 within 30 days · Up to $500 per order",
+          "conditions": ["New EcoCredits customers only.", "Up to 20 referrals."]
+        },
+        {"type": "referral_coupon", "evidence_id": "L05", "periods": [], "reward": "5% off for referred friends", "scope": "Selected products"}
+      ],
+      "sections": [
+        {
+          "section_id": "S025",
+          "position": 1,
+          "type": "product_list",
+          "name": null,
+          "products": [
+            {"name": "2 x DELTA Pro 3 Extra Battery", "item_id": "P086", "position": 1},
+            {"name": "DELTA 3 Classic Portable Power Station (1024Wh)", "item_id": "P087", "position": 2},
+            {"name": "DELTA 3 Max (2048Wh) + 2 × 220W Solar Panel", "item_id": "P088", "position": 3},
+            {"name": "NextGen 220W Bifacial Portable Solar Panel", "item_id": "P031", "position": 4}
+          ]
+        },
+        {
+          "section_id": "S026",
+          "position": 2,
+          "type": "product_list",
+          "name": "First Choice Backup",
+          "products": [
+            {"name": "DELTA Pro 3 Portable Power Station", "item_id": "P007", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721004105"},
+            {"name": "2 x DELTA 3 Max Portable Power Station (2048Wh)", "item_id": "P089", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=55406699839561"},
+            {"name": "DELTA 3 Ultra Plus (3072Wh) + 500W Solar Panel", "item_id": "P090", "position": 3, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705074249"},
+            {"name": "DELTA 3 Plus Portable Power Station", "item_id": "P016", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station?variant=41826182496329"}
+          ]
+        },
+        {
+          "section_id": "S027",
+          "position": 3,
+          "type": "product_list",
+          "name": "Smart Backup Power",
+          "products": [
+            {"name": "DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor + Free Trolley", "item_id": "P068", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281"},
+            {"name": "DELTA Pro Ultra + Free Trolley", "item_id": "P091", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830071881"},
+            {"name": "DELTA Pro Ultra + Smart Home Panel 2 + Free Monitor + Free Trolley", "item_id": "P069", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830104649"},
+            {"name": "DELTA Pro Ultra X Whole-Home Backup Power", "item_id": "P020", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781171785"},
+            {"name": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3", "item_id": "P019", "position": 5, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781204553"}
+          ]
+        },
+        {
+          "section_id": "S028",
+          "position": 4,
+          "type": "product_list",
+          "name": "Keep Home Running",
+          "products": [
+            {"name": "DELTA Pro 3 + DELTA Pro 3 Extra Battery", "item_id": "P009", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station"},
+            {"name": "DELTA 3 Ultra Plus (3072Wh) Portable Power Station", "item_id": "P011", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705008713"},
+            {"name": "DELTA Pro + 2 x 220W Portable Solar Panel + Free Bag", "item_id": "P006", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=41646325661769"},
+            {"name": "DELTA Pro 3 + 2 × 220W Solar Panels", "item_id": "P092", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=54633017606217"},
+            {"name": "DELTA Pro 3 + Smart Generator 4000 (Dual Fuel)", "item_id": "P093", "position": 5, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=42073596100681"}
+          ]
+        },
+        {
+          "section_id": "S029",
+          "position": 5,
+          "type": "product_list",
+          "name": "Power for Essentials",
+          "products": [
+            {"name": "DELTA 3 Max Plus Portable Power Station (2048Wh)", "item_id": "P052", "position": 1, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718699962441"},
+            {"name": "DELTA 2 Portable Power Station", "item_id": "P014", "position": 2, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553"},
+            {"name": "DELTA 2 Portable Power Station · Bulk orders", "item_id": "P094", "position": 3, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553"},
+            {"name": "DELTA 3 Max (2048Wh) + 500W Solar Panel", "item_id": "P095", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162895945"},
+            {"name": "DELTA 3 Portable Power Station", "item_id": "P055", "position": 5, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937"},
+            {"name": "DELTA 3 Portable Power Station · Bulk orders", "item_id": "P096", "position": 6, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937"},
+            {"name": "DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel", "item_id": "P001", "position": 7, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=54715275477065"},
+            {"name": "RIVER 2 Pro Portable Power Station", "item_id": "P017", "position": 8, "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985"}
+          ]
+        },
+        {
+          "section_id": "S030",
+          "position": 6,
+          "type": "product_list",
+          "name": "RAPID Power Bank Deals",
+          "products": [
+            {"name": "RAPID Pro X Power Bank", "item_id": "P021", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321"},
+            {"name": "RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "item_id": "P022", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank?variant=54815759859785"},
+            {"name": "RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)", "item_id": "P059", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging?variant=54593884651593"},
+            {"name": "RAPID Power Bank (25,000mAh, 170W)", "item_id": "P061", "position": 4, "url": "https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w?variant=54593882161225"}
+          ]
+        },
+        {
+          "section_id": "S031",
+          "position": 7,
+          "type": "product_list",
+          "name": "Add-Ons \u0026 Accessories · Extra Batteries",
+          "products": [
+            {"name": "DELTA Pro Ultra Battery", "item_id": "P023", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra-battery?variant=41446274465865"},
+            {"name": "DELTA Pro Ultra X Smart Extra Battery", "item_id": "P097", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x-smart-extra-battery?variant=54732348719177"},
+            {"name": "DELTA Pro 3 Smart Extra Battery", "item_id": "P024", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-3-extra-battery?variant=41385808199753"},
+            {"name": "DELTA Pro Smart Extra Battery", "item_id": "P025", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-smart-extra-battery?variant=40558805385289"},
+            {"name": "DELTA 3 Max Plus Smart Extra Battery", "item_id": "P026", "position": 5, "url": "https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery?variant=55069632790601"},
+            {"name": "DELTA 2 Max Smart Extra Battery", "item_id": "P027", "position": 6, "url": "https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales?variant=40573812310089"},
+            {"name": "DELTA 3 Smart Extra Battery", "item_id": "P028", "position": 7, "url": "https://us.ecoflow.com/products/delta-3-series-smart-extra-battery?variant=41631849971785"},
+            {"name": "DELTA 2 Smart Extra Battery", "item_id": "P029", "position": 8, "url": "https://us.ecoflow.com/products/delta-2-smart-extra-battery?variant=40573812408393"},
+            {"name": "WAVE 3 Add-on Battery", "item_id": "P030", "position": 9, "url": "https://us.ecoflow.com/products/ecoflow-wave-3-add-on-battery?variant=54386591006793"}
+          ]
+        },
+        {
+          "section_id": "S032",
+          "position": 8,
+          "type": "product_list",
+          "name": "Add-Ons \u0026 Accessories · Solar Panels",
+          "products": [
+            {"name": "NextGen 220W Bifacial Portable Solar Panel", "item_id": "P031", "position": 1, "url": "https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294454857"},
+            {"name": "400W Portable Solar Panel", "item_id": "P032", "position": 2, "url": "https://us.ecoflow.com/products/400w-portable-solar-panel?variant=39998021697609"},
+            {"name": "NextGen 160W Portable Solar Panel", "item_id": "P033", "position": 3, "url": "https://us.ecoflow.com/products/nextgen-160w-portable-solar-panel?variant=41682906218569"},
+            {"name": "110W Portable Solar Panel", "item_id": "P034", "position": 4, "url": "https://us.ecoflow.com/products/110w-portable-solar-panel?variant=39998109941833"},
+            {"name": "2 x NextGen 220W Bifacial Portable Solar Panel", "item_id": "P098", "position": 5, "url": "https://us.ecoflow.com/products/nextgen-220w-bifacial-portable-solar-panel?variant=54553987547209"},
+            {"name": "4 × 125W Bifacial Modular Solar Panel", "item_id": "P036", "position": 6, "url": "https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel?variant=41838060404809"},
+            {"name": "2 x 100W Rigid Solar Panel", "item_id": "P038", "position": 7, "url": "https://us.ecoflow.com/products/100w-rigid-solar-panel?variant=40133459640393"}
+          ]
+        },
+        {
+          "section_id": "S033",
+          "position": 9,
+          "type": "product_list",
+          "name": "Add-Ons \u0026 Accessories · Others",
+          "products": [
+            {"name": "800W Alternator Charger", "item_id": "P039", "position": 1, "url": "https://us.ecoflow.com/products/800w-alternator-charger?variant=41064248836169"},
+            {"name": "500W Alternator Charger", "item_id": "P040", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-500w-alternator-charger?variant=54348224954441"},
+            {"name": "Smart Home Panel 2", "item_id": "P041", "position": 3, "url": "https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369"},
+            {"name": "Smart Home Panel 3", "item_id": "P070", "position": 4, "url": "https://us.ecoflow.com/products/smart-home-panel-3?variant=54714805551177"},
+            {"name": "Smart Gateway (200A)", "item_id": "P099", "position": 5, "url": "https://us.ecoflow.com/products/smart-gateway?variant=54714810073161"},
+            {"name": "Smart Generator 3000 (Dual Fuel)", "item_id": "P042", "position": 6, "url": "https://us.ecoflow.com/products/smart-generator-3000-dual-fuel?variant=41631793250377"},
+            {"name": "Smart Generator 4000 (Dual Fuel)", "item_id": "P043", "position": 7, "url": "https://us.ecoflow.com/products/smart-generator-4000-dual-fuel?variant=41434656637001"}
+          ]
+        }
+      ],
+      "offers": [
+        {"item_id": "P007", "section_id": "S026", "product": "DELTA Pro 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1999, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P089", "section_id": "S026", "product": "2 x DELTA 3 Max Portable Power Station (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1449, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P090", "section_id": "S026", "product": "DELTA 3 Ultra Plus (3072Wh)", "bundle_items": ["500W Solar Panel"], "price_type": "regular_min", "sale_price": 1799, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P016", "section_id": "S026", "product": "DELTA 3 Plus Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 649, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P068", "section_id": "S027", "product": "DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "400W Portable Solar Panel", "Free Monitor", "Free Trolley"], "price_type": "regular_min", "sale_price": 5599, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P091", "section_id": "S027", "product": "DELTA Pro Ultra", "bundle_items": ["Free Trolley"], "price_type": "regular_min", "sale_price": 4099, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P069", "section_id": "S027", "product": "DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "Free Monitor", "Free Trolley"], "price_type": "regular_min", "sale_price": 4999, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P020", "section_id": "S027", "product": "DELTA Pro Ultra X Whole-Home Backup Power", "bundle_items": [], "price_type": "regular_min", "sale_price": 7999, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P019", "section_id": "S027", "product": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)", "bundle_items": ["Smart Home Panel 3"], "price_type": "regular_min", "sale_price": 10899, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P009", "section_id": "S028", "product": "DELTA Pro 3", "bundle_items": ["DELTA Pro 3 Extra Battery"], "price_type": "regular_min", "sale_price": 3499, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P011", "section_id": "S028", "product": "DELTA 3 Ultra Plus (3072Wh) Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1499, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P006", "section_id": "S028", "product": "DELTA Pro", "bundle_items": ["2 x 220W Portable Solar Panel", "Free Bag"], "price_type": "regular_min", "sale_price": 1899, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P092", "section_id": "S028", "product": "DELTA Pro 3", "bundle_items": ["2 × 220W Solar Panels"], "price_type": "regular_min", "sale_price": 2799, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P093", "section_id": "S028", "product": "DELTA Pro 3", "bundle_items": ["Smart Generator 4000 (Dual Fuel)"], "price_type": "regular_min", "sale_price": 4099, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P052", "section_id": "S029", "product": "DELTA 3 Max Plus Portable Power Station (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1049, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P014", "section_id": "S029", "product": "DELTA 2 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 419, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P094", "section_id": "S029", "product": "DELTA 2 Portable Power Station · Bulk orders", "bundle_items": [], "price_type": "regular_min", "sale_price": 377, "is_from": true, "evidence_id": "L05", "conditions": ["Bulk orders only"]},
+        {"item_id": "P095", "section_id": "S029", "product": "DELTA 3 Max (2048Wh)", "bundle_items": ["500W Solar Panel"], "price_type": "regular_min", "sale_price": 1299, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P055", "section_id": "S029", "product": "DELTA 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 499, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P096", "section_id": "S029", "product": "DELTA 3 Portable Power Station · Bulk orders", "bundle_items": [], "price_type": "regular_min", "sale_price": 449, "is_from": true, "evidence_id": "L05", "conditions": ["Bulk orders only"]},
+        {"item_id": "P001", "section_id": "S029", "product": "DELTA 2", "bundle_items": ["DELTA 2 Smart Extra Battery", "2 x 110W Solar Panel"], "price_type": "regular_min", "sale_price": 919, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P017", "section_id": "S029", "product": "RIVER 2 Pro Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 339, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P021", "section_id": "S030", "product": "RAPID Pro X Power Bank", "bundle_items": [], "price_type": "regular_min", "sale_price": 279.99, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P022", "section_id": "S030", "product": "RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 79.99, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P059", "section_id": "S030", "product": "RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)", "bundle_items": [], "price_type": "regular_min", "sale_price": 55.99, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P061", "section_id": "S030", "product": "RAPID Power Bank (25,000mAh, 170W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 99.99, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P023", "section_id": "S031", "product": "DELTA Pro Ultra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 2199, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P097", "section_id": "S031", "product": "DELTA Pro Ultra X Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 2199, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P024", "section_id": "S031", "product": "DELTA Pro 3 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1899, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P025", "section_id": "S031", "product": "DELTA Pro Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1199, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P026", "section_id": "S031", "product": "DELTA 3 Max Plus Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P027", "section_id": "S031", "product": "DELTA 2 Max Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 699, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P028", "section_id": "S031", "product": "DELTA 3 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 389, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P029", "section_id": "S031", "product": "DELTA 2 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 379, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P030", "section_id": "S031", "product": "WAVE 3 Add-on Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 649, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P031", "section_id": "S032", "product": "NextGen 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 399, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P032", "section_id": "S032", "product": "400W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P033", "section_id": "S032", "product": "NextGen 160W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 219, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P034", "section_id": "S032", "product": "110W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 169, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P098", "section_id": "S032", "product": "2 x NextGen 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P036", "section_id": "S032", "product": "4 × 125W Bifacial Modular Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 659, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P038", "section_id": "S032", "product": "2 x 100W Rigid Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 179, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P039", "section_id": "S033", "product": "800W Alternator Charger", "bundle_items": [], "price_type": "regular_min", "sale_price": 289, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P040", "section_id": "S033", "product": "500W Alternator Charger", "bundle_items": [], "price_type": "regular_min", "sale_price": 199, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P041", "section_id": "S033", "product": "Smart Home Panel 2", "bundle_items": [], "price_type": "regular_min", "sale_price": 1599, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P070", "section_id": "S033", "product": "Smart Home Panel 3", "bundle_items": [], "price_type": "regular_min", "sale_price": 2999, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P099", "section_id": "S033", "product": "Smart Gateway (200A)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1999, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P042", "section_id": "S033", "product": "Smart Generator 3000 (Dual Fuel)", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L05"},
+        {"item_id": "P043", "section_id": "S033", "product": "Smart Generator 4000 (Dual Fuel)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1259, "is_from": false, "evidence_id": "L05"}
+      ],
+      "new_release_ids": []
+    },
+    {
+      "id": "C05a",
+      "level": "L2",
+      "parent_id": "C05",
+      "type": "flash_sale",
+      "name": "Limited-Time Flash Sale on Selected Products",
+      "name_source": "official_title",
+      "name_evidence_id": "L05",
+      "start": {"date": "2026-01-16", "basis": "explicit", "evidence_id": "L05"},
+      "end": {"date": "2026-01-28", "basis": "explicit", "evidence_id": "L05"},
       "max_discount": null,
+      "conditions": ["Up to two units per participant, while supplies last. No price match."],
+      "mechanics": [],
+      "sections": [],
+      "offers": [
+        {"item_id": "P086", "section_id": "S025", "product": "2 x DELTA Pro 3 Extra Battery", "bundle_items": [], "price_type": "flash", "sale_price": 2599, "is_from": false, "evidence_id": "L05", "round_id": null, "conditions": ["Offer ends Jan 17 (PST)"]},
+        {"item_id": "P087", "section_id": "S025", "product": "DELTA 3 Classic Portable Power Station (1024Wh)", "bundle_items": [], "price_type": "flash", "sale_price": 399, "is_from": false, "evidence_id": "L05", "round_id": null, "conditions": ["Offer ends Jan 17 (PST)"]},
+        {"item_id": "P088", "section_id": "S025", "product": "DELTA 3 Max (2048Wh)", "bundle_items": ["2 × 220W Solar Panel"], "price_type": "flash", "sale_price": 1249, "is_from": false, "evidence_id": "L05", "round_id": null, "conditions": ["Offer ends Jan 17 (PST)"]},
+        {"item_id": "P031", "section_id": "S025", "product": "NextGen 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "flash", "sale_price": 229, "is_from": false, "evidence_id": "L05", "round_id": null, "conditions": ["Offer ends Jan 17 (PST)"]}
+      ],
+      "new_release_ids": []
+    },
+    {
+      "id": "C06",
+      "level": "L1",
+      "parent_id": null,
+      "name": "EcoCredits Monthly Madness",
+      "name_source": "official_title",
+      "name_evidence_id": "L06",
+      "start": {"date": "2026-01-29", "basis": "explicit", "evidence_id": "L06"},
+      "end": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"},
+      "max_discount": {"percent": {"value": 68, "evidence_id": "H06"}},
+      "layout_evidence_id": "L06",
+      "mechanics": [
+        {
+          "type": "points_purchase",
+          "evidence_id": "L06",
+          "periods": [
+            {
+              "period_type": "participation",
+              "start": {"date": "2026-01-29", "basis": "explicit", "evidence_id": "L06"},
+              "end": {"date": null, "basis": "unknown", "evidence_id": null}
+            },
+            {
+              "period_type": "participation",
+              "start": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"},
+              "end": {"date": null, "basis": "unknown", "evidence_id": null}
+            }
+          ],
+          "reward": "1,000 EcoCredits for $2",
+          "scope": "9 AM PST · 50 per drop day · One purchase per member",
+          "conditions": ["Log in to participate.", "No coupon codes."]
+        },
+        {
+          "type": "points_multiplier",
+          "evidence_id": "L06",
+          "periods": [],
+          "reward": "3× EcoCredits for PLUS, 2× for members",
+          "scope": "Excludes flash sales and recommended products"
+        },
+        {
+          "type": "daily_check_in",
+          "evidence_id": "L06",
+          "periods": [],
+          "reward": "50 EcoCredits per daily check-in",
+          "scope": "Sign in on the EcoCredits page",
+          "conditions": ["Points expire 365 days after issuance."]
+        },
+        {
+          "type": "points_redemption",
+          "evidence_id": "L06",
+          "periods": [],
+          "reward": "Half the usual EcoCredits",
+          "scope": "Selected rewards and coupons"
+        },
+        {
+          "type": "installation_discount",
+          "evidence_id": "L06",
+          "periods": [],
+          "reward": "$500 off installation",
+          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway"
+        },
+        {
+          "type": "bulk_discount",
+          "evidence_id": "L06",
+          "periods": [],
+          "reward": "7% off 5+ · 9% off 11+ · 10% off 20+",
+          "scope": "Same eligible item in one order · Cannot be combined"
+        },
+        {
+          "type": "coupon",
+          "evidence_id": "L06",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-29", "basis": "explicit", "evidence_id": "L06"},
+              "end": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"}
+            }
+          ],
+          "reward": "Extra 5% off refurbished units",
+          "scope": "Use REF5 at checkout"
+        },
+        {
+          "type": "buy_x_get_y",
+          "evidence_id": "L06",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-12", "basis": "explicit", "evidence_id": "L06"},
+              "end": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"}
+            }
+          ],
+          "reward": "Buy 3, get the cheapest item free",
+          "scope": "Selected RAPID products · Applied at checkout · No stacking",
+          "conditions": ["Add three eligible items to the cart.", "Return all three items together for a full refund."]
+        },
+        {
+          "type": "multi_buy_discount",
+          "evidence_id": "L06",
+          "periods": [
+            {
+              "period_type": "redemption",
+              "start": {"date": "2026-01-29", "basis": "explicit", "evidence_id": "L06"},
+              "end": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"}
+            }
+          ],
+          "reward": "10% off 2+ accessories",
+          "scope": "Eligible items in one order · Cannot be combined"
+        },
+        {
+          "type": "referral",
+          "evidence_id": "L06",
+          "periods": [],
+          "reward": "100 EcoCredits per referral sign-up",
+          "scope": "5% cash back on the first purchase"
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "S034",
+          "position": 1,
+          "type": "product_list",
+          "name": "Flash Sale",
+          "products": [
+            {"name": "NextGen 220W Bifacial Portable Solar Panel", "item_id": "P031", "position": 1},
+            {"name": "DELTA Pro Smart Extra Battery", "item_id": "P025", "position": 2},
+            {"name": "DELTA 2 + 220W Solar Panel", "item_id": "P100", "position": 3},
+            {"name": "(Members-only) 1000 EcoCredits - One Purchase Per User", "item_id": "P101", "position": 4}
+          ]
+        },
+        {
+          "section_id": "S035",
+          "position": 2,
+          "type": "product_list",
+          "name": "Prime Choice",
+          "products": [
+            {"name": "DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor + Free Trolley", "item_id": "P068", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281"},
+            {"name": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3 + Free PowerInsight 2", "item_id": "P102", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=55367797211209"},
+            {"name": "DELTA Pro Ultra + 2 × 400W Rigid Solar Panels", "item_id": "P103", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=41963464360009"},
+            {"name": "DELTA Pro Ultra + Smart Home Panel 2 + Free Monitor + Free Trolley", "item_id": "P069", "position": 4, "url": "https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830104649"},
+            {"name": "DELTA Pro Ultra X Whole-Home Backup Power", "item_id": "P020", "position": 5, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781171785"},
+            {"name": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3", "item_id": "P019", "position": 6, "url": "https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781204553"}
+          ]
+        },
+        {
+          "section_id": "S036",
+          "position": 3,
+          "type": "product_list",
+          "name": "Best Sellers",
+          "products": [
+            {"name": "DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel", "item_id": "P001", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-delta-2-portable-power-station?variant=54328312987721"},
+            {"name": "DELTA 3 Max Plus Portable Power Station (2048Wh)", "item_id": "P052", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718699962441"},
+            {"name": "DELTA Pro 3 Portable Power Station", "item_id": "P007", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721004105"},
+            {"name": "DELTA 3 Ultra Plus Portable Power Station (3072Wh)", "item_id": "P011", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705008713"},
+            {"name": "DELTA Pro 3 + DELTA Pro 3 Extra Battery", "item_id": "P009", "position": 5, "url": "https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721036873"},
+            {"name": "DELTA 3 Plus Portable Power Station", "item_id": "P016", "position": 6, "url": "https://us.ecoflow.com/products/delta-3-plus-portable-power-station?variant=41826182496329"},
+            {"name": "DELTA 3 Max Series Portable Power Station (2048Wh)", "item_id": "P013", "position": 7, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162764873"},
+            {"name": "DELTA 2 Portable Power Station", "item_id": "P014", "position": 8, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553"},
+            {"name": "DELTA 2 Portable Power Station · Bulk orders", "item_id": "P094", "position": 9, "url": "https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553"},
+            {"name": "DELTA 3 1000 Air (10ms UPS) Portable Power Station", "item_id": "P104", "position": 10, "url": "https://us.ecoflow.com/products/delta-3-1000-air-10ms-ups-portable-power-station?variant=54810612793417"},
+            {"name": "RIVER 2 Pro Portable Power Station", "item_id": "P017", "position": 11, "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985"},
+            {"name": "WAVE 3 + Add-on Battery", "item_id": "P018", "position": 12, "url": "https://us.ecoflow.com/products/ecoflow-wave-3-portable-air-conditioner-with-heater?variant=54335533842505"}
+          ]
+        },
+        {
+          "section_id": "S037",
+          "position": 4,
+          "type": "product_list",
+          "name": "Buy Bulk, Save Big",
+          "products": [
+            {"name": "DELTA 3 Classic (1024Wh)", "item_id": "P087", "position": 1, "url": "https://us.ecoflow.com/products/delta-3-classic-portable-power-station?variant=54691871227977"},
+            {"name": "DELTA 3 Classic (1024Wh) · Bulk orders", "item_id": "P105", "position": 2, "url": "https://us.ecoflow.com/products/delta-3-classic-portable-power-station?variant=54691871227977"},
+            {"name": "DELTA 3 Portable Power Station", "item_id": "P055", "position": 3, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937"},
+            {"name": "DELTA 3 Portable Power Station · Bulk orders", "item_id": "P096", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937"},
+            {"name": "DELTA 3 Max Series Portable Power Station (2048Wh)", "item_id": "P013", "position": 5, "url": "https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162764873"},
+            {"name": "RIVER 2 Pro Portable Power Station", "item_id": "P017", "position": 6, "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985"},
+            {"name": "RIVER 2 Pro Portable Power Station · Bulk orders", "item_id": "P106", "position": 7, "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985"}
+          ]
+        },
+        {
+          "section_id": "S038",
+          "position": 5,
+          "type": "product_list",
+          "name": "Refurbished Units-Renewed \u0026 Ready",
+          "products": [
+            {"name": "DELTA Pro Portable Power Station (Refurbished)", "item_id": "P065", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-portable-power-station-refurbished?variant=40563656523849"},
+            {"name": "DELTA Pro 3 Portable Power Station (Refurbished)", "item_id": "P066", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-delta-pro-3-portable-power-station-2?variant=54532233789513"},
+            {"name": "RIVER 2 Portable Power Station (Refurbished)", "item_id": "P064", "position": 3, "url": "https://us.ecoflow.com/products/river-2-portable-power-station-refurbished?variant=40563657605193"},
+            {"name": "160W Portable Solar Panel (Refurbished)", "item_id": "P107", "position": 4, "url": "https://us.ecoflow.com/products/160w-portable-solar-panel-refurbished?variant=40563657867337"}
+          ]
+        },
+        {
+          "section_id": "S039",
+          "position": 6,
+          "type": "product_list",
+          "name": "RAPID Power Bank Deals",
+          "products": [
+            {"name": "RAPID Pro X Power Bank", "item_id": "P021", "position": 1, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321"},
+            {"name": "RAPID Power Bank (25,000mAh, 170W)", "item_id": "P061", "position": 2, "url": "https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w?variant=54593882161225"},
+            {"name": "RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "item_id": "P022", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank?variant=54815759859785"},
+            {"name": "RAPID Pro USB-C to USB-C Cable (240W, Nylon)", "item_id": "P076", "position": 4, "url": "https://us.ecoflow.com/products/ecoflow-rapid-pro-usb-c-to-usb-c-cable-240w-nylon?variant=54593880064073"}
+          ]
+        },
+        {
+          "section_id": "S040",
+          "position": 7,
+          "type": "product_list",
+          "name": "Get 2+ items for 10% off instantly! · Extra Batteries",
+          "products": [
+            {"name": "DELTA Pro Ultra Battery", "item_id": "P023", "position": 1, "url": "https://us.ecoflow.com/products/delta-pro-ultra-battery?variant=41446274465865"},
+            {"name": "DELTA Pro 3 Smart Extra Battery", "item_id": "P024", "position": 2, "url": "https://us.ecoflow.com/products/delta-pro-3-extra-battery?variant=41385808199753"},
+            {"name": "DELTA Pro Smart Extra Battery", "item_id": "P025", "position": 3, "url": "https://us.ecoflow.com/products/delta-pro-smart-extra-battery?variant=40558805385289"},
+            {"name": "DELTA 3 Max Plus Smart Extra Battery", "item_id": "P026", "position": 4, "url": "https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery?variant=55069632790601"},
+            {"name": "DELTA 2 Max Smart Extra Battery", "item_id": "P027", "position": 5, "url": "https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales?variant=40573812310089"},
+            {"name": "DELTA 3 Smart Extra Battery", "item_id": "P028", "position": 6, "url": "https://us.ecoflow.com/products/delta-3-series-smart-extra-battery?variant=41631849971785"},
+            {"name": "DELTA 2 Smart Extra Battery", "item_id": "P029", "position": 7, "url": "https://us.ecoflow.com/products/delta-2-smart-extra-battery?variant=40573812408393"},
+            {"name": "WAVE 3 Add-on Battery", "item_id": "P030", "position": 8, "url": "https://us.ecoflow.com/products/ecoflow-wave-3-add-on-battery?variant=54386591006793"}
+          ]
+        },
+        {
+          "section_id": "S041",
+          "position": 8,
+          "type": "product_list",
+          "name": "Get 2+ items for 10% off instantly! · Solar Panels",
+          "products": [
+            {"name": "NextGen 220W Bifacial Portable Solar Panel", "item_id": "P031", "position": 1, "url": "https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294454857"},
+            {"name": "400W Portable Solar Panel", "item_id": "P032", "position": 2, "url": "https://us.ecoflow.com/products/400w-portable-solar-panel?variant=39998021697609"},
+            {"name": "NextGen 160W Portable Solar Panel", "item_id": "P033", "position": 3, "url": "https://us.ecoflow.com/products/nextgen-160w-portable-solar-panel?variant=41682906218569"},
+            {"name": "110W Portable Solar Panel", "item_id": "P034", "position": 4, "url": "https://us.ecoflow.com/products/110w-portable-solar-panel?variant=39998109941833"},
+            {"name": "2 × 220W Bifacial Portable Solar Panel", "item_id": "P035", "position": 5, "url": "https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294422089"},
+            {"name": "4 × 125W Bifacial Modular Solar Panel", "item_id": "P036", "position": 6, "url": "https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel?variant=41838060404809"},
+            {"name": "175W Rigid Solar Panel", "item_id": "P037", "position": 7, "url": "https://us.ecoflow.com/products/175w-rigid-solar-panel?variant=41362064179273"},
+            {"name": "EcoFlow 45W Portable Solar Panel", "item_id": "P108", "position": 8, "url": "https://us.ecoflow.com/products/45w-portable-solar-panel?variant=41731341353033"}
+          ]
+        },
+        {
+          "section_id": "S042",
+          "position": 9,
+          "type": "product_list",
+          "name": "Get 2+ items for 10% off instantly! · Others",
+          "products": [
+            {"name": "2 x 100W Rigid Solar Panel", "item_id": "P038", "position": 1, "url": "https://us.ecoflow.com/products/100w-rigid-solar-panel?variant=40133459640393"},
+            {"name": "800W Alternator Charger", "item_id": "P039", "position": 2, "url": "https://us.ecoflow.com/products/800w-alternator-charger?variant=41064248836169"},
+            {"name": "500W Alternator Charger", "item_id": "P040", "position": 3, "url": "https://us.ecoflow.com/products/ecoflow-500w-alternator-charger?variant=54348224954441"},
+            {"name": "Smart Home Panel 2", "item_id": "P041", "position": 4, "url": "https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369"},
+            {"name": "Smart Generator 3000 (Dual Fuel)", "item_id": "P042", "position": 5, "url": "https://us.ecoflow.com/products/smart-generator-3000-dual-fuel?variant=41631793250377"},
+            {"name": "Smart Generator 4000 (Dual Fuel)", "item_id": "P043", "position": 6, "url": "https://us.ecoflow.com/products/smart-generator-4000-dual-fuel?variant=41434656637001"}
+          ]
+        }
+      ],
+      "offers": [
+        {"item_id": "P068", "section_id": "S035", "product": "DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "400W Portable Solar Panel", "Free Monitor", "Free Trolley"], "price_type": "regular_min", "sale_price": 5499, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P102", "section_id": "S035", "product": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)", "bundle_items": ["Smart Home Panel 3", "Free PowerInsight 2"], "price_type": "regular_min", "sale_price": 10899, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P103", "section_id": "S035", "product": "DELTA Pro Ultra", "bundle_items": ["2 × 400W Rigid Solar Panels"], "price_type": "regular_min", "sale_price": 4799, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P069", "section_id": "S035", "product": "DELTA Pro Ultra", "bundle_items": ["Smart Home Panel 2", "Free Monitor", "Free Trolley"], "price_type": "regular_min", "sale_price": 4999, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P020", "section_id": "S035", "product": "DELTA Pro Ultra X Whole-Home Backup Power", "bundle_items": [], "price_type": "regular_min", "sale_price": 7999, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P019", "section_id": "S035", "product": "DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)", "bundle_items": ["Smart Home Panel 3"], "price_type": "regular_min", "sale_price": 10899, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P001", "section_id": "S036", "product": "DELTA 2", "bundle_items": ["DELTA 2 Smart Extra Battery", "2 x 110W Solar Panel"], "price_type": "regular_min", "sale_price": 919, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P052", "section_id": "S036", "product": "DELTA 3 Max Plus Portable Power Station (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1049, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P007", "section_id": "S036", "product": "DELTA Pro 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 1999, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P011", "section_id": "S036", "product": "DELTA 3 Ultra Plus Portable Power Station (3072Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1499, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P009", "section_id": "S036", "product": "DELTA Pro 3", "bundle_items": ["DELTA Pro 3 Extra Battery"], "price_type": "regular_min", "sale_price": 3499, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P016", "section_id": "S036", "product": "DELTA 3 Plus Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P013", "section_id": "S036", "product": "DELTA 3 Max Series Portable Power Station (2048Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 799, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P014", "section_id": "S036", "product": "DELTA 2 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 399, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P094", "section_id": "S036", "product": "DELTA 2 Portable Power Station · Bulk orders", "bundle_items": [], "price_type": "regular_min", "sale_price": 359, "is_from": true, "evidence_id": "L06", "conditions": ["Bulk orders only"]},
+        {"item_id": "P104", "section_id": "S036", "product": "DELTA 3 1000 Air (10ms UPS) Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 309, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P017", "section_id": "S036", "product": "RIVER 2 Pro Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 339, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P018", "section_id": "S036", "product": "WAVE 3", "bundle_items": ["Add-on Battery"], "price_type": "regular_min", "sale_price": 1459, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P087", "section_id": "S037", "product": "DELTA 3 Classic (1024Wh)", "bundle_items": [], "price_type": "regular_min", "sale_price": 449, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P105", "section_id": "S037", "product": "DELTA 3 Classic (1024Wh) · Bulk orders", "bundle_items": [], "price_type": "regular_min", "sale_price": 386, "is_from": true, "evidence_id": "L06", "conditions": ["Bulk orders only"]},
+        {"item_id": "P055", "section_id": "S037", "product": "DELTA 3 Portable Power Station", "bundle_items": [], "price_type": "regular_min", "sale_price": 499, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P096", "section_id": "S037", "product": "DELTA 3 Portable Power Station · Bulk orders", "bundle_items": [], "price_type": "regular_min", "sale_price": 449, "is_from": true, "evidence_id": "L06", "conditions": ["Bulk orders only"]},
+        {"item_id": "P106", "section_id": "S037", "product": "RIVER 2 Pro Portable Power Station · Bulk orders", "bundle_items": [], "price_type": "regular_min", "sale_price": 377, "is_from": true, "evidence_id": "L06", "conditions": ["Bulk orders only"]},
+        {"item_id": "P065", "section_id": "S038", "product": "DELTA Pro Portable Power Station (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1119, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P066", "section_id": "S038", "product": "DELTA Pro 3 Portable Power Station (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1649, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P064", "section_id": "S038", "product": "RIVER 2 Portable Power Station (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 175, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P107", "section_id": "S038", "product": "160W Portable Solar Panel (Refurbished)", "bundle_items": [], "price_type": "regular_min", "sale_price": 175, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P021", "section_id": "S039", "product": "RAPID Pro X Power Bank", "bundle_items": [], "price_type": "regular_min", "sale_price": 279.99, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P061", "section_id": "S039", "product": "RAPID Power Bank (25,000mAh, 170W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 99.99, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P022", "section_id": "S039", "product": "RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)", "bundle_items": [], "price_type": "regular_min", "sale_price": 79.99, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P076", "section_id": "S039", "product": "RAPID Pro USB-C to USB-C Cable (240W, Nylon)", "bundle_items": [], "price_type": "regular_min", "sale_price": 24.99, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P023", "section_id": "S040", "product": "DELTA Pro Ultra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 2199, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P024", "section_id": "S040", "product": "DELTA Pro 3 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1899, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P025", "section_id": "S040", "product": "DELTA Pro Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 1199, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P026", "section_id": "S040", "product": "DELTA 3 Max Plus Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P027", "section_id": "S040", "product": "DELTA 2 Max Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 699, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P028", "section_id": "S040", "product": "DELTA 3 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 389, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P029", "section_id": "S040", "product": "DELTA 2 Smart Extra Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 379, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P030", "section_id": "S040", "product": "WAVE 3 Add-on Battery", "bundle_items": [], "price_type": "regular_min", "sale_price": 649, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P031", "section_id": "S041", "product": "NextGen 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 399, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P032", "section_id": "S041", "product": "400W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P033", "section_id": "S041", "product": "NextGen 160W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 219, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P034", "section_id": "S041", "product": "110W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 169, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P035", "section_id": "S041", "product": "2 × 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 599, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P036", "section_id": "S041", "product": "4 × 125W Bifacial Modular Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 659, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P037", "section_id": "S041", "product": "175W Rigid Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 169, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P108", "section_id": "S041", "product": "EcoFlow 45W Portable Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 79, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P038", "section_id": "S042", "product": "2 x 100W Rigid Solar Panel", "bundle_items": [], "price_type": "regular_min", "sale_price": 179, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P039", "section_id": "S042", "product": "800W Alternator Charger", "bundle_items": [], "price_type": "regular_min", "sale_price": 289, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P040", "section_id": "S042", "product": "500W Alternator Charger", "bundle_items": [], "price_type": "regular_min", "sale_price": 199, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P041", "section_id": "S042", "product": "Smart Home Panel 2", "bundle_items": [], "price_type": "regular_min", "sale_price": 1599, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P042", "section_id": "S042", "product": "Smart Generator 3000 (Dual Fuel)", "bundle_items": [], "price_type": "regular_min", "sale_price": 749, "is_from": false, "evidence_id": "L06"},
+        {"item_id": "P043", "section_id": "S042", "product": "Smart Generator 4000 (Dual Fuel)", "bundle_items": [], "price_type": "regular_min", "sale_price": 1259, "is_from": false, "evidence_id": "L06"}
+      ],
+      "new_release_ids": []
+    },
+    {
+      "id": "C06a",
+      "level": "L2",
+      "parent_id": "C06",
+      "type": "flash_sale",
+      "name": "48-Hr Flash Sale",
+      "name_source": "official_title",
+      "name_evidence_id": "L06",
+      "start": {"date": "2026-01-29", "basis": "explicit", "evidence_id": "L06"},
+      "end": {"date": "2026-01-30", "basis": "explicit", "evidence_id": "L06"},
+      "max_discount": null,
+      "conditions": ["Sign in to purchase. Limited quantities. No coupon codes or price guarantee."],
+      "mechanics": [],
       "sections": [],
       "offers": [],
+      "new_release_ids": []
+    },
+    {
+      "id": "C06b",
+      "level": "L2",
+      "parent_id": "C06",
+      "type": "flash_sale",
+      "name": "24-Hr Flash Sale",
+      "name_source": "official_title",
+      "name_evidence_id": "L06",
+      "start": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"},
+      "end": {"date": "2026-02-01", "basis": "explicit", "evidence_id": "L06"},
+      "max_discount": null,
+      "conditions": ["Sign in to purchase. Limited quantities. No coupon codes or price guarantee."],
       "mechanics": [],
+      "sections": [],
+      "offers": [
+        {"item_id": "P031", "section_id": "S034", "product": "NextGen 220W Bifacial Portable Solar Panel", "bundle_items": [], "price_type": "flash", "sale_price": 269, "is_from": false, "evidence_id": "L06", "round_id": null},
+        {"item_id": "P025", "section_id": "S034", "product": "DELTA Pro Smart Extra Battery", "bundle_items": [], "price_type": "flash", "sale_price": 999, "is_from": false, "evidence_id": "L06", "round_id": null},
+        {"item_id": "P100", "section_id": "S034", "product": "DELTA 2", "bundle_items": ["220W Solar Panel"], "price_type": "flash", "sale_price": 599, "is_from": false, "evidence_id": "L06", "round_id": null},
+        {"item_id": "P101", "section_id": "S034", "product": "1000 EcoCredits", "bundle_items": [], "price_type": "flash", "sale_price": 2, "is_from": false, "evidence_id": "L06", "round_id": null, "conditions": ["Members only", "One purchase per user"]}
+      ],
       "new_release_ids": []
     }
   ],
-  "new_releases": [
-    {
-      "id": "R01",
-      "name": "Atlas Series New Release",
-      "name_source": "generated",
-      "series": "Atlas",
-      "products": [
-        { "id": "P01", "name": "Atlas 1000" },
-        { "id": "P03", "name": "Atlas 1500" }
-      ],
-      "start": { "date": "2026-01-01", "basis": "calculated", "evidence_id": "E10" },
-      "end": { "date": "2026-01-08", "basis": "calculated", "evidence_id": "E05" },
-      "stages": [
-        {
-          "type": "teaser",
-          "name": "Coming Soon",
-          "start": { "date": "2026-01-01", "basis": "explicit", "evidence_id": "E10" },
-          "end": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E10" },
-          "product_ids": ["P01", "P03"]
-        },
-        {
-          "type": "announcement",
-          "name": "Product Reveal",
-          "start": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
-          "end": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
-          "product_ids": ["P01", "P03"]
-        },
-        {
-          "type": "pre_order",
-          "name": "Pre-order",
-          "start": { "date": "2026-01-03", "basis": "explicit", "evidence_id": "E11" },
-          "end": { "date": "2026-01-06", "basis": "explicit", "evidence_id": "E11" },
-          "product_ids": ["P01"]
-        },
-        {
-          "type": "pre_order",
-          "name": "Pre-order",
-          "start": { "date": "2026-01-03", "basis": "explicit", "evidence_id": "E11" },
-          "end": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E11" },
-          "product_ids": ["P03"]
-        },
-        {
-          "type": "official_launch",
-          "name": "Official Launch",
-          "start": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E11" },
-          "end": { "date": null, "basis": "unknown", "evidence_id": null },
-          "product_ids": ["P01"]
-        },
-        {
-          "type": "early_bird",
-          "name": "Atlas 1000 Early Bird Offer",
-          "start": { "date": "2026-01-07", "basis": "explicit", "evidence_id": "E05" },
-          "end": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E05" },
-          "product_ids": ["P01"],
-          "campaign_id": "C02"
-        },
-        {
-          "type": "official_launch",
-          "name": "Official Launch",
-          "start": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E11" },
-          "end": { "date": null, "basis": "unknown", "evidence_id": null },
-          "product_ids": ["P03"]
-        }
-      ],
-      "campaign_ids": ["C02"],
-      "evidence_id": "E07"
-    },
-    {
-      "id": "R02",
-      "name": "Breeze 500 New Release",
-      "name_source": "generated",
-      "series": "Breeze",
-      "products": [
-        { "id": "P05", "name": "Breeze 500" }
-      ],
-      "start": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E12" },
-      "end": { "date": "2026-01-10", "basis": "explicit", "evidence_id": "E12" },
-      "stages": [
-        {
-          "type": "announcement",
-          "name": "Product Reveal",
-          "start": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
-          "end": { "date": "2026-01-02", "basis": "explicit", "evidence_id": "E07" },
-          "product_ids": ["P05"]
-        },
-        {
-          "type": "pre_order",
-          "name": "Pre-order",
-          "start": { "date": "2026-01-03", "basis": "explicit", "evidence_id": "E12" },
-          "end": { "date": "2026-01-08", "basis": "explicit", "evidence_id": "E12" },
-          "product_ids": ["P05"]
-        },
-        {
-          "type": "official_launch",
-          "name": "Official Launch",
-          "start": { "date": "2026-01-09", "basis": "explicit", "evidence_id": "E12" },
-          "end": { "date": null, "basis": "unknown", "evidence_id": null },
-          "product_ids": ["P05"]
-        }
-      ],
-      "campaign_ids": [],
-      "evidence_id": "E07"
-    }
-  ],
-  "emails": [
-    {
-      "id": "M001",
-      "subject": "Our Winter Power Sale starts January 4",
-      "preheader": "Preview the US offers before they go live.",
-      "sent_at": {
-        "local": "2025-12-31T19:00:00-08:00",
-        "original": "2026-01-01T03:00:00Z",
-        "original_timezone": "UTC",
-        "timezone_status": "confirmed"
-      },
-      "milled_url": "https://milled.example/example-power-us/winter-preview",
-      "market_scope": "single_market",
-      "campaign_id": "C01",
-      "new_release_id": null,
-      "email_type": { "primary": "campaign_teaser", "secondary": [] },
-      "cta": { "text": "Preview the sale", "url": "https://power.example/winter", "status": "expired" },
-      "screenshot": null,
-      "collection_status": "complete"
-    },
-    {
-      "id": "M002",
-      "subject": "Atlas 1000 is here ⚡ Get the early bird price",
-      "preheader": "Winter Power Sale subscribers pay $679 through January 8.",
-      "sent_at": {
-        "local": "2026-01-07T09:15:00-08:00",
-        "original": "2026-01-07T17:15:00Z",
-        "original_timezone": "UTC",
-        "timezone_status": "confirmed"
-      },
-      "milled_url": "https://milled.example/example-power-us/atlas-1000-launch",
-      "market_scope": "single_market",
-      "campaign_id": "C01",
-      "new_release_id": "R01",
-      "email_type": { "primary": "product_launch", "secondary": ["campaign_promotion"] },
-      "cta": { "text": "Shop Atlas 1000", "url": "https://power.example/winter", "status": "expired" },
-      "screenshot": null,
-      "collection_status": "complete"
-    },
-    {
-      "id": "M003",
-      "subject": "How our US and Canadian communities kept the lights on",
-      "preheader": null,
-      "sent_at": {
-        "local": "2026-01-31T19:00:00-08:00",
-        "original": "2026-02-01T03:00:00Z",
-        "original_timezone": "UTC",
-        "timezone_status": "confirmed"
-      },
-      "milled_url": "https://milled.example/example-power/community-stories",
-      "market_scope": "multi_market",
-      "campaign_id": null,
-      "new_release_id": null,
-      "email_type": { "primary": "brand_marketing", "secondary": [] },
-      "cta": null,
-      "screenshot": null,
-      "collection_status": "complete"
-    },
-    {
-      "id": "M004",
-      "subject": "US Members Weekend, January 24–26, 2026",
-      "preheader": null,
-      "sent_at": {
-        "local": null,
-        "original": null,
-        "original_timezone": null,
-        "timezone_status": "unknown"
-      },
-      "milled_url": null,
-      "market_scope": "single_market",
-      "campaign_id": "C04",
-      "new_release_id": null,
-      "email_type": { "primary": "membership", "secondary": ["campaign_promotion"] },
-      "cta": null,
-      "screenshot": null,
-      "collection_status": "partial"
-    }
-  ],
+  "new_releases": [],
+  "emails": [],
   "evidence": [
     {
-      "id": "E01",
-      "type": "campaign_terms",
-      "url": "https://power.example/winter/terms",
-      "snapshot_url": "https://archive.example/20260104180000/power.example/winter/terms",
-      "captured_at": "2026-01-04T10:00:00-08:00",
-      "excerpt": "Winter Power Sale starts January 4, 2026. Gifts by order value — $1,000 or more earns a Carrying Case. Over $2,500 earns a Solar Panel 200W. One gift per order. Only the highest qualifying tier applies."
-    },
-    {
-      "id": "E02",
-      "type": "campaign_banner",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260104180000/power.example/winter",
-      "captured_at": "2026-01-04T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Up to 70% off. Special discounts on accessories."
-    },
-    {
-      "id": "E03",
+      "id": "H01",
       "type": "homepage_banner",
-      "url": "https://power.example/",
-      "snapshot_url": "https://archive.example/20260104180000/power.example/",
-      "captured_at": "2026-01-04T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Up to 60% off. Save up to $1,200."
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20260101215412/https://us.ecoflow.com/",
+      "captured_at": "2026-01-01T13:54:12-08:00",
+      "excerpt": "Power Steady. Deal Ready. Up to 65% Off Reliable power solutions with year-round savings. Jan 1-Jan 3 (PST) Shop Now"
     },
     {
-      "id": "E04",
+      "id": "L01",
       "type": "campaign_page",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260106180000/power.example/winter",
-      "captured_at": "2026-01-06T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Best Sellers: Atlas 1500 | Home Backup: Atlas 1500, Atlas 1000 $799 | Clearance Sale: Cable Organizer, Atlas 2000 $1,199."
+      "url": "https://us.ecoflow.com/pages/power-solution-deals",
+      "snapshot_url": "https://web.archive.org/web/20260102131204/https://us.ecoflow.com/pages/power-solution-deals",
+      "captured_at": "2026-01-02T05:12:04-08:00",
+      "excerpt": "The Ecoflow Backup Power Deals (hereinafter referred to as the 'Promotion Period') begins at 12:00 AM PST on January 1, 2026, and ends at 11:59 PM PST on January 3, 2026. […] DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel 1024Wh Capacity | 1800W Output $939 […] The promotion is valid from November 12 to December 7 (PST)."
     },
     {
-      "id": "E05",
-      "type": "campaign_module",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260107180000/power.example/winter",
-      "captured_at": "2026-01-07T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Flash Sale | 48-Hour Flash Sale | Atlas 1000 Early Bird Offer | January 7–8, 2026 | Atlas 1000 $699."
-    },
-    {
-      "id": "E06",
-      "type": "campaign_banner",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260123180000/power.example/winter",
-      "captured_at": "2026-01-23T10:00:00-08:00",
-      "excerpt": "Winter Power Sale is live. Shop deals now."
-    },
-    {
-      "id": "E07",
-      "type": "release_announcement",
-      "url": "https://power.example/news/january-product-reveal",
-      "snapshot_url": "https://archive.example/20260102180000/power.example/news/january-product-reveal",
-      "captured_at": "2026-01-02T10:00:00-08:00",
-      "excerpt": "Product Reveal | January 2, 2026 only. Introducing two new product lines together today: the Atlas series (Atlas 1000 and Atlas 1500) and the Breeze series (Breeze 500)."
-    },
-    {
-      "id": "E08",
-      "type": "campaign_page",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260107180000/power.example/winter",
-      "captured_at": "2026-01-07T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Flash Sale: Atlas 1000 | Best Sellers: Atlas 1000 Portable Power Station, Atlas 1500 from $1,099, Atlas 1000 + Solar Panel 200W $999 | Home Backup: Atlas 1000 + Solar Panel 200W, Atlas 1000 | Solar Panel 200W $199, Carrying Case."
-    },
-    {
-      "id": "E09",
-      "type": "campaign_module",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260111180000/power.example/winter",
-      "captured_at": "2026-01-11T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Flash Sale | Weekend Flash Sale | January 10–11, 2026. Atlas 1000 $649."
-    },
-    {
-      "id": "E10",
-      "type": "release_banner",
-      "url": "https://power.example/launch/atlas",
-      "snapshot_url": "https://archive.example/20260101180000/power.example/launch/atlas",
-      "captured_at": "2026-01-01T10:00:00-08:00",
-      "excerpt": "Coming Soon | Atlas 1000 and Atlas 1500 | Preview available January 1–2, 2026."
-    },
-    {
-      "id": "E11",
-      "type": "release_terms",
-      "url": "https://power.example/launch/atlas/terms",
-      "snapshot_url": "https://archive.example/20260102180000/power.example/launch/atlas/terms",
-      "captured_at": "2026-01-02T10:00:00-08:00",
-      "excerpt": "Atlas series | January 2026. Pre-order: Atlas 1000, January 3–6. Atlas 1500, January 3–7. Official Launch: Atlas 1000 on January 7 and Atlas 1500 on January 8. Atlas 1000 Early Bird Offer: January 7–8, as part of the 48-Hour Flash Sale on the Winter Power Sale page."
-    },
-    {
-      "id": "E12",
-      "type": "release_terms",
-      "url": "https://power.example/launch/breeze-500/terms",
-      "snapshot_url": "https://archive.example/20260102180000/power.example/launch/breeze-500/terms",
-      "captured_at": "2026-01-02T10:00:00-08:00",
-      "excerpt": "Breeze 500 launch event period: January 2–10, 2026. Pre-order: January 3–8, 2026. Official Launch: Breeze 500 goes on sale January 9, 2026."
-    },
-    {
-      "id": "E13",
-      "type": "campaign_page",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260105180000/power.example/winter",
-      "captured_at": "2026-01-05T10:00:00-08:00",
-      "excerpt": "Winter Power Sale | Best Sellers: Atlas 1000 | Clearance Sale: Cable Organizer, Atlas 2000."
-    },
-    {
-      "id": "E14",
+      "id": "H02",
       "type": "homepage_banner",
-      "url": "https://power.example/",
-      "snapshot_url": "https://archive.example/20260124180000/power.example/",
-      "captured_at": "2026-01-24T10:00:00-08:00",
-      "excerpt": "Members Weekend | January 24–26, 2026 | Up to 20% off. Open to all US customers who join for free."
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20260104130121/https://us.ecoflow.com/",
+      "captured_at": "2026-01-04T05:01:21-08:00",
+      "excerpt": "Start Fresh, Power Ahead Up to 65% Off Join our 5-Day New Year Check-in: Earn daily points \u0026 unlock up to 8% off Jan 4–Jan 15 (PST) Shop Now"
     },
     {
-      "id": "E15",
-      "type": "campaign_terms",
-      "url": "https://power.example/pages/adventure-days/terms",
-      "snapshot_url": "https://archive.example/20260131180000/power.example/pages/adventure-days/terms",
-      "captured_at": "2026-01-31T10:00:00-08:00",
-      "excerpt": "Adventure Days | Sale ended. Promotional terms: valid in the United States from January 27 through January 29, 2026."
+      "id": "L02",
+      "type": "campaign_page",
+      "url": "https://us.ecoflow.com/pages/new-year-sale-2026",
+      "snapshot_url": "https://web.archive.org/web/20260104094134/https://us.ecoflow.com/pages/new-year-sale-2026",
+      "captured_at": "2026-01-04T01:41:34-08:00",
+      "excerpt": "The Ecoflow New Year Sale (hereinafter referred to as the 'Promotion Period') begins at 12:00 AM PST on January 4, 2026, and ends at 11:59 PM PST on January 15, 2026. […] 48hrs Flash Sale Ends In Days : Hours : Minutes : Seconds 59% OFF DELTA 2 + Extra Battery + Free Bag - Flash Sale $769 […] Limited-Time Flash Sale on Selected Products A. A limited-time flash sale on selected products will run from 12:00 AM PST on January 4, 2026 and ends at 11:59 PM PST on January 15, 2026 (https://us.ecoflow.com/pages/new-year-sale). B. Selected flash sale products are limited in quantity and available for the promotion period. Sales stop when the products are sold out. If selected products remain unsold after the promotion period, the sale ends, and no price match guarantee will be offered. C. Each participant can purchase up to two units of selected flash sale products during the promotion."
     },
     {
-      "id": "E16",
-      "type": "campaign_terms",
-      "url": "https://power.example/winter/rewards",
-      "snapshot_url": "https://archive.example/20260104181500/power.example/winter/rewards",
-      "captured_at": "2026-01-04T10:15:00-08:00",
-      "excerpt": "Winter Power Sale rewards | Download a $25 voucher January 4–5 or January 8–9, 2026. Redeem January 4–31, 2026. For a $20 rebate, submit a receipt for a Winter Power Sale purchase by February 5, 2026."
+      "id": "T02",
+      "type": "countdown",
+      "url": "https://us.ecoflow.com/pages/new-year-sale-2026",
+      "snapshot_url": "https://web.archive.org/web/20260104094134/https://us.ecoflow.com/pages/new-year-sale-2026",
+      "captured_at": "2026-01-04T01:41:34-08:00",
+      "excerpt": "data-countdown-end-date=\"Tue 6 Jan 2026 16:00:00 GMT+8\""
     },
     {
-      "id": "E17",
+      "id": "H03",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20260110182831/https://us.ecoflow.com/",
+      "captured_at": "2026-01-10T10:28:31-08:00",
+      "excerpt": "Official Live Installation Support - Now Available Save $500 on Installation Live Demo Environment | Real-Time Q\u0026A | Limited-Time Free Access by Feb 15 Shop Now"
+    },
+    {
+      "id": "L03",
+      "type": "campaign_page",
+      "url": "https://us.ecoflow.com/pages/installation-subsidy",
+      "snapshot_url": "https://web.archive.org/web/20260119153136/https://us.ecoflow.com/pages/installation-subsidy",
+      "captured_at": "2026-01-19T07:31:36-08:00",
+      "excerpt": "Official Live Installation Support - Now Available Save $500 on Installation Ends February 15. […] Get $500 off installation on Smart Home Panel 2/3 or Smart Gateway. (Discount auto-applies after adding installation at checkout). […] Offer valid until February 15 2. Get $500 off with auto code, for use with the following bundles:"
+    },
+    {
+      "id": "H04",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20260112203003/https://us.ecoflow.com/",
+      "captured_at": "2026-01-12T12:30:03-08:00",
+      "excerpt": "Power Up the New Year RAPID Power Banks — Buy 3, Get the Cheapest Item Free Jan 12–31 Shop Now"
+    },
+    {
+      "id": "L04",
+      "type": "campaign_page",
+      "url": "https://us.ecoflow.com/collections/power-bank",
+      "snapshot_url": "https://web.archive.org/web/20260129000508/https://us.ecoflow.com/collections/power-bank",
+      "captured_at": "2026-01-28T16:05:08-08:00",
+      "excerpt": "Power Up the New Year Buy 3, Get the Cheapest Item Free Jan 12–Feb 1 […] Promotion is valid from January 12 to January 31. 2. Offer applies to select products only. Customer must add three (3) eligible items to cart to qualify."
+    },
+    {
+      "id": "B04",
+      "type": "campaign_banner",
+      "url": "https://us.ecoflow.com/collections/power-bank",
+      "snapshot_url": "https://web.archive.org/web/20260129000508/https://us.ecoflow.com/collections/power-bank",
+      "captured_at": "2026-01-28T16:05:08-08:00",
+      "excerpt": "Power Up the New Year Buy 3, Get the Cheapest Item Free Jan 12–Feb 1"
+    },
+    {
+      "id": "H05",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20260116201311/https://us.ecoflow.com/",
+      "captured_at": "2026-01-16T12:13:11-08:00",
+      "excerpt": "Power Through Winter — No Grid, No Worries Up to 65% Off Free 220W Solar Panel, Spin to Win the TRAIL 200 DC \u0026 Earn Points with Our Quiz! Jan 16-28 PST Shop Now"
+    },
+    {
+      "id": "L05",
+      "type": "campaign_page",
+      "url": "https://us.ecoflow.com/pages/home-backup-sale",
+      "snapshot_url": "https://web.archive.org/web/20260117040636/https://us.ecoflow.com/pages/home-backup-sale",
+      "captured_at": "2026-01-16T20:06:36-08:00",
+      "excerpt": "The Ecoflow Winter Storm Sale (hereinafter referred to as the 'Promotion Period') begins at 12:00 AM PST on January 16, 2026, and ends at 11:59 PM PST on January 28, 2026. […] Limited-Time Flash Sale on Selected Products A. A limited-time flash sale on selected products will run from 12:00 AM PST on January 16, 2026 and ends at 11:59 PM PST on January 28, 2026 (https://us.ecoflow.com/pages/home-backup-sale). B. Selected flash sale products are limited in quantity and available for the promotion period. Sales stop when the products are sold out. If selected products remain unsold after the promotion period, the sale ends, and no price match guarantee will be offered. C. Each participant can purchase up to two units of selected flash sale products during the promotion. […] a single order over $2,500 USD to receive free 220W Bifacial Portable Solar Panels (value $399 USD) while supplies last. […] 2 x NextGen 220W Bifacial Portable Solar Panel $599"
+    },
+    {
+      "id": "T05",
+      "type": "countdown",
+      "url": "https://us.ecoflow.com/pages/home-backup-sale",
+      "snapshot_url": "https://web.archive.org/web/20260117040636/https://us.ecoflow.com/pages/home-backup-sale",
+      "captured_at": "2026-01-16T20:06:36-08:00",
+      "excerpt": "data-countdown-end-date=\"18 Jan 2026 16:00:00 GMT+8\""
+    },
+    {
+      "id": "B05",
       "type": "campaign_module",
-      "url": "https://power.example/winter",
-      "snapshot_url": "https://archive.example/20260108170000/power.example/winter",
-      "captured_at": "2026-01-08T09:00:00-08:00",
-      "excerpt": "Winter Power Sale | Daily Flash Sale, January 8–9, 2026. January 8, round 1: Atlas 1500 $999, Solar Panel 200W $169. Round 2: Atlas 1500 $949. January 9, round 1: Atlas 1000 + Solar Panel 200W $929."
+      "url": "https://us.ecoflow.com/pages/home-backup-sale",
+      "snapshot_url": "https://web.archive.org/web/20260117040636/https://us.ecoflow.com/pages/home-backup-sale",
+      "captured_at": "2026-01-16T20:06:36-08:00",
+      "excerpt": "Free 220W Solar Panel on $2,500+ Orders"
+    },
+    {
+      "id": "H06",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20260129202433/https://us.ecoflow.com/",
+      "captured_at": "2026-01-29T12:24:33-08:00",
+      "excerpt": "Up to 68% Off Become a member and get exclusive deals every month! Jan 29 to Feb 1 Shop Now"
+    },
+    {
+      "id": "L06",
+      "type": "campaign_page",
+      "url": "https://us.ecoflow.com/pages/ecocredits-monthly-madness",
+      "snapshot_url": "https://web.archive.org/web/20260201193920/https://us.ecoflow.com/pages/ecocredits-monthly-madness",
+      "captured_at": "2026-02-01T11:39:20-08:00",
+      "excerpt": "EcoCredits Monthly Madness (hereinafter referred to as the 'Promotion Period') runs from Jan 29, 2026, 12 AM (PST) to Feb 1, 2026, 11:59 PM (PST). […] 48-Hr Flash Sale Days: Jan 29-30 - 24-Hr Flash Sale Days: Feb 1 […] EcoFlow EcoCredits Flash Sale will start at 9:00 AM (PST) on January 29, 2026, with subsequent flash sale beginning at 9:00 AM on February 1. 2. EcoFlow will release Flash Sale items during EcoCredits Monthly Madness from Jan 29, 2026, 12 AM (PST) to Feb 1, 2026, 11:59 PM (PST). 3. You must log in to unlock Flash Sale deals. 4. Flash Sale products are only available in limited quantities. If the Flash Sale products are not sold out within 24/48 hours during the Flash Sale period, the Flash Sale will end, and no price guarantee service will be provided. 1. Each person is limited to one EcoCredits Flash Sale purchase. 2. Coupon codes can not be applied to any Flash Sale products. […] Bulk Deals from $377 RIVER 2 Pro Portable Power Station 768Wh Capacity | 800W Output $339 […] During the promotional period from January 1 through January 8, participants may redeem a maximum of two additional check-in opportunities."
+    },
+    {
+      "id": "B06",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/ecocredits-monthly-madness",
+      "snapshot_url": "https://web.archive.org/web/20260201193920/https://us.ecoflow.com/pages/ecocredits-monthly-madness",
+      "captured_at": "2026-02-01T11:39:20-08:00",
+      "excerpt": "EcoCredits Flash Sale | 1/29, 1/30 \u0026 2/1 | 9AM"
     }
   ],
   "decisions": [
     {
-      "target_id": "C01",
-      "field": "max_discount.percent.value",
-      "rule_ids": ["Q28"],
-      "selected_evidence_ids": ["E03"],
-      "alternatives": [
-        { "value": 70, "evidence_id": "E02" }
-      ],
-      "reason": "同场同期宣传冲突，按首页 Banner 采纳，活动页的数值仅作为冲突证据。"
+      "target_id": "C02a",
+      "field": "end",
+      "rule_ids": ["Q18", "Q54"],
+      "selected_evidence_ids": ["L02", "T02"],
+      "alternatives": [],
+      "reason": "The 48hrs Flash Sale module counts down to Jan 6 at 00:00 PST. Jan 5 is the last included day. The general Jan 4–15 flash-sale terms cover a longer period than this offer."
     },
     {
-      "target_id": "C01",
-      "field": "end.date",
-      "rule_ids": ["Q19", "Q21"],
-      "selected_evidence_ids": ["E06"],
+      "target_id": "C03",
+      "field": "start",
+      "rule_ids": ["Q2", "Q54"],
+      "selected_evidence_ids": ["H03", "L03"],
       "alternatives": [],
-      "reason": "条款、横幅和可靠倒计时均未给出截止日。用最后一次确认优惠有效的快照日期推定结束日。"
-    },
-    {
-      "target_id": "C01",
-      "field": "layout_evidence_id",
-      "rule_ids": ["Q60", "Q74"],
-      "selected_evidence_ids": ["E08"],
-      "alternatives": [],
-      "reason": "1 月 7 日的 E08 最完整，决定主布局。其他日期的商品和取价位置另存，不改变主布局的板块和商品顺序。"
-    },
-    {
-      "target_id": "C01",
-      "field": "offers",
-      "item_id": "P01",
-      "rule_ids": ["Q36", "Q56", "Q57", "Q77"],
-      "selected_evidence_ids": ["E04", "E05", "E08", "E09"],
-      "alternatives": [],
-      "reason": "Atlas 1000 单机在主快照中出现三次。最低非秒杀价取自 1 月 6 日 Home Backup 的第二张卡片 S07，套装单独记为 P02。两轮秒杀分别引用 1 月 7 日的 S02 和 1 月 11 日的 S09。"
-    },
-    {
-      "target_id": "R01",
-      "field": "products",
-      "rule_ids": ["Q63", "Q64"],
-      "selected_evidence_ids": ["E07", "E11"],
-      "alternatives": [],
-      "reason": "同一公告发布 Atlas 和 Breeze 两个系列，分别记为 R01 和 R02。Atlas 1000 与 Atlas 1500 属于同一系列、同一次发布，按型号分别记录预售和开售日期。"
-    },
-    {
-      "target_id": "R01",
-      "field": "start.date",
-      "rule_ids": ["Q66"],
-      "selected_evidence_ids": ["E10", "E11"],
-      "alternatives": [],
-      "reason": "新品活动页条款没有写明 Atlas 系列的整体开始日。取全部阶段中最早的开始日，即 1 月 1 日的预热开始日。"
-    },
-    {
-      "target_id": "R01",
-      "field": "end.date",
-      "rule_ids": ["Q65", "Q66"],
-      "selected_evidence_ids": ["E05", "E11"],
-      "alternatives": [],
-      "reason": "条款没有写明 Atlas 系列的整体结束日。两款新品的开售阶段均没有截止日，计算时跳过空值。已知阶段中最晚结束的是 1 月 8 日的早鸟优惠。"
-    },
-    {
-      "target_id": "R01",
-      "field": "campaign_ids",
-      "rule_ids": ["Q67"],
-      "selected_evidence_ids": ["E05", "E11"],
-      "alternatives": [],
-      "reason": "Atlas 1000 的早鸟优惠与 C02 是同一项限时优惠。新品阶段引用 C02，活动页价格只保存在 C02 的 offers 中。"
-    },
-    {
-      "target_id": "C01",
-      "field": "supplemental_layouts",
-      "rule_ids": ["Q74", "Q78", "Q79"],
-      "selected_evidence_ids": ["E13", "E04", "E08"],
-      "alternatives": [],
-      "reason": "主快照没有 Clearance Sale。1 月 5 日和 6 日都展示了 Cable Organizer 与 Atlas 2000。前者无标价，只保留首次观察到的 S06。后者只保留最低非秒杀价所在的 S08，商品原序号为 2。"
+      "reason": "The installation offer ends Feb 15. Jan 10 is the first active banner in the sample. No explicit start was found."
     },
     {
       "target_id": "C04",
-      "field": "name",
-      "rule_ids": ["Q73", "Q75"],
-      "selected_evidence_ids": ["E14"],
-      "alternatives": [],
-      "reason": "美国站首页明示活动名称、日期、最高折扣及公开注册资格。详情页回放失败，未补录商品与玩法。"
+      "field": "end",
+      "rule_ids": ["Q23"],
+      "selected_evidence_ids": ["L04", "H04"],
+      "alternatives": [
+        {"value": "2026-02-01", "evidence_id": "B04"}
+      ],
+      "reason": "The Jan 12–31 terms agree with the homepage. The collection banner instead shows Feb 1."
     },
     {
       "target_id": "C05",
-      "field": "end.date",
-      "rule_ids": ["Q70", "Q71"],
-      "selected_evidence_ids": ["E15"],
-      "alternatives": [],
-      "reason": "通过独立条款页确认该场活动。1 月 31 日快照已显示结束，依照同场条款记录 1 月 27–29 日，不把观察日计为活动日。"
+      "field": "mechanics[0].tiers[0].op",
+      "rule_ids": ["Q38"],
+      "selected_evidence_ids": ["L05"],
+      "alternatives": [
+        {"value": "$2,500+", "evidence_id": "B05"}
+      ],
+      "reason": "The terms require a single order over $2,500, excluding the exact threshold. The module uses $2,500+."
     },
     {
-      "target_id": "C01",
-      "field": "mechanics",
-      "rule_ids": ["Q16", "Q193", "Q198", "Q201", "Q204", "Q208"],
-      "selected_evidence_ids": ["E16", "E17"],
+      "target_id": "C05a",
+      "field": "offers",
+      "rule_ids": ["Q18", "Q36"],
+      "selected_evidence_ids": ["T05", "L05"],
       "alternatives": [],
-      "reason": "两次领券归同一玩法。用券和返现申请截止日不延长主促。每日轮换特价按日记录，1 月 8 日的两轮 Atlas 1500 报价分列，1 月 9 日重新从 F01 编号。"
+      "reason": "The price module counts down to midnight PST on Jan 18. Jan 17 is the last included date for these four prices. The overall flash sale runs through Jan 28 under the terms."
+    },
+    {
+      "target_id": "C05",
+      "field": "offers",
+      "item_id": "P098",
+      "rule_ids": ["Q177", "Q179"],
+      "selected_evidence_ids": ["L05"],
+      "alternatives": [
+        {"value": "P035", "evidence_id": "L01"},
+        {"value": "P035", "evidence_id": "L06"}
+      ],
+      "reason": "The two-panel bundle explicitly names NextGen and has a different variant. The other two-panel offers lack this qualifier. Keep them separate pending verification."
+    },
+    {
+      "target_id": "C06",
+      "field": "mechanics[0].periods",
+      "rule_ids": ["Q23", "Q38"],
+      "selected_evidence_ids": ["L06"],
+      "alternatives": [
+        {"value": "2026-01-30 09:00 PST", "evidence_id": "B06"}
+      ],
+      "reason": "The terms specify 9 AM starts on Jan 29 and Feb 1. The module also lists Jan 30. No separate Jan 30 opening was adopted."
+    },
+    {
+      "target_id": "C06",
+      "field": "offers",
+      "item_id": "P106",
+      "rule_ids": ["Q35", "Q217"],
+      "selected_evidence_ids": ["L06"],
+      "alternatives": [],
+      "reason": "The RIVER 2 Pro bulk offer starts at $377, above the $339 individual price. The two quantity conditions differ, so the prices are not interchangeable."
     }
   ],
   "coverage": {
@@ -1297,68 +2174,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "status": "partial",
       "gaps": [
         {
-          "campaign_id": "C01",
-          "start": "2026-01-12",
-          "end": "2026-01-22",
-          "reason": "no_capture",
-          "note": "https://power.example/winter 在 1 月 11 日和 23 日均可确认优惠有效，中间未查到快照，无法逐日确认。"
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "reason": "sample_only",
+          "note": "Six US homepage captures and six linked landing pages only. Other dates, pages, price changes and release milestones have not been systematically surveyed."
         },
         {
-          "campaign_id": "C04",
-          "start": "2026-01-24",
-          "end": "2026-01-26",
-          "reason": "replay_error",
-          "note": "首页可读。https://power.example/pages/members-weekend 有索引记录，回放超时，无法核实活动页商品、价格和玩法。"
+          "campaign_id": "C03",
+          "start": "2026-01-01",
+          "end": "2026-01-09",
+          "reason": "start_unconfirmed",
+          "note": "The first active installation offer in the sample is on Jan 10. The actual start may predate that capture."
         },
         {
-          "campaign_id": "C05",
-          "start": "2026-01-27",
-          "end": "2026-01-29",
-          "reason": "partial_content",
-          "note": "https://power.example/pages/adventure-days 仅存可读的历史条款，活动期间商品模块无法核实。"
+          "campaign_id": "C06a",
+          "start": "2026-01-29",
+          "end": "2026-01-30",
+          "reason": "missing_layout",
+          "note": "The Feb 1 landing page confirms the Jan 29–30 flash sale but does not establish which products and prices were available then."
         }
       ]
     },
-    "milled": {
-      "status": "partial",
-      "gaps": [
-        {
-          "scope": "archive",
-          "reason": "pagination_failed",
-          "start_date": "2026-01-14",
-          "end_date": "2026-01-16",
-          "source_url": "https://milled.example/example-power-us",
-          "note": "美国档案翻页失败，1 月 14–16 日的发送记录未能查全。"
-        },
-        {
-          "scope": "email",
-          "email_id": "M004",
-          "reason": "milled_url_missing",
-          "missing_fields": ["milled_url", "preheader", "cta"],
-          "note": "https://milled.example/example-power-us 的列表未提供详情页链接，无法核对预览文字和按钮。"
-        },
-        {
-          "scope": "email",
-          "email_id": "M004",
-          "reason": "sent_at_missing",
-          "missing_fields": ["sent_at.original", "sent_at.original_timezone", "sent_at.local"],
-          "note": "列表未显示发送时间。标题中的日期只说明活动档期，可据此匹配 C04。"
-        },
-        {
-          "scope": "unresolved",
-          "reason": "market_and_date_uncertain",
-          "subject": "Ready for your next trip?",
-          "sent_at": {
-            "local": null,
-            "original": "2026-02-01",
-            "original_timezone": null,
-            "timezone_status": "unknown"
-          },
-          "milled_url": "https://milled.example/example-power/travel-checklist",
-          "note": "共用档案只有日期，无法判断美国当地是否仍为 1 月。邮件未明确适用市场，也未指向已收录的促销或新品。"
-        }
-      ]
-    }
+    "milled": {"status": "not_run", "gaps": []}
   }
 }
 </script>
@@ -1373,7 +2210,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       teaser: 'Teaser', announcement: 'Announcement', pre_order: 'Pre-order',
       early_bird: 'Early bird', official_launch: 'Launch'
     };
-    const palette = ['#245bd5', '#0c826f', '#b94c23', '#56659e'];
+    const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
     const panel = byId('panel');
     const tip = byId('tip');
     const mobile = matchMedia('(max-width: 740px)');
@@ -1507,6 +2344,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         bar.classList.add('undated');
         return;
       }
+      if (end > to) bar.classList.add('continues');
       if (mobile.matches) return;
       title.style.whiteSpace = 'nowrap';
       const required = title.scrollWidth + range.offsetWidth + 42;
@@ -1601,13 +2439,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function render() {
       hideTip();
       const ct = drawAxis('campaigns'), rt = drawAxis('releases');
-      campaigns.filter(visible).sort(dateOrder).forEach(c => drawCampaign(ct,c));
+      const active = campaigns.filter(visible).sort(dateOrder);
+      ct.classList.toggle('compact',active.length >= 5);
+      active.forEach(c => drawCampaign(ct,c));
       for (const r of data.new_releases.slice().sort(dateOrder)) {
         const stages = r.stages.filter(visible).sort(dateOrder);
         if (visible(r) || stages.length) drawRelease(rt,r,stages);
       }
       if (!ct.querySelector('.lane')) el('p',ct,'no-entries','No campaigns');
-      if (!rt.querySelector('.lane')) el('p',rt,'no-entries','No releases');
+      if (!rt.querySelector('.lane')) el('p',rt,'no-entries','—').setAttribute('aria-label','No release dates');
       if (data.emails.length && !document.querySelector('.lane')) {
         trigger(el('button',ct,'mail-switch','All emails (' + data.emails.length + ')'),null);
       }
@@ -1719,13 +2559,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           }
         }
       }
-      function quote(container, name, o) {
+      function quote(container, product, o, terms = o.conditions) {
+        const {name, url} = product;
         const amount = (o.is_from ? 'from ' : '') + cash(o.sale_price);
         const extras = o.bundle_items.filter(item => !name.toLowerCase().includes(item.toLowerCase()));
-        const a = link(container,[name,...extras].join(' + '),o.evidence_id,'offer');
+        const label = [name,...extras].join(' + ');
+        const a = url ? external(container,label,url,'offer') : link(container,label,o.evidence_id,'offer');
         el('strong',a,'',' ' + amount);
         a.dataset.offer = o.evidence_id;
-        conditions(container, o.conditions);
+        conditions(container, terms);
       }
       // Combine placements by section and item, keeping each dated offer and its own link.
       for (const owner of [campaign,...children]) {
@@ -1759,32 +2601,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const group of groups) {
           const box = el('details',parent,'placement');
           box.open = group.open;
-          el('summary',box,'',group.section.name || 'Section ' + group.section.position);
+          const entries = [...group.products.values()];
+          const flashOnly = entries.every(item => item.offers.size &&
+            [...item.offers].every(entry => entry.offer.price_type === 'flash'));
+          const title = group.section.name || (flashOnly ? 'Flash Sale' : 'Section ' + group.section.position);
+          const summary = el('summary',box,'',title);
+          el('span',summary,'item-count',entries.length);
           const rounds = new Map();
-          for (const {product,sourceId,offers} of group.products.values()) {
+          for (const {product,sourceId,offers} of entries) {
             if (!offers.size) {
               const minimum = regular.get(product.item_id);
-              if (minimum) quote(box,product.name,minimum);
+              if (minimum) quote(box,product,minimum);
               else link(box,product.name,sourceId,'link product');
             }
             for (const {owner:origin,offer,date,mechanic} of offers) {
               const time = date ? spanText(date,date) : origin !== campaign ? dates(origin) : '';
               const caption = [time,offer.round_id].filter(Boolean).join(' · ');
               if (!caption && offer.price_type !== 'flash') {
-                quote(box,product.name,offer);
+                quote(box,product,offer);
                 continue;
               }
               const key = JSON.stringify([origin.id,mechanic,date,offer.round_id]);
               if (!rounds.has(key)) rounds.set(key,{caption:caption || 'Flash Sale',items:[]});
-              rounds.get(key).items.push({name:product.name,offer});
+              rounds.get(key).items.push({product,offer});
             }
           }
           for (const {caption,items} of rounds.values()) {
             el('p',box,'round',caption);
-            for (const item of items) quote(box,item.name,item.offer);
+            const shared = (items[0].offer.conditions || []).filter(term =>
+              items.every(item => item.offer.conditions?.includes(term)));
+            conditions(box,shared);
+            for (const {product,offer} of items) {
+              quote(box,product,offer,offer.conditions?.filter(term => !shared.includes(term)));
+            }
           }
         }
       }
+      const boxes = [...parent.querySelectorAll('details.placement')];
+      if (boxes.length < 2) return;
+      const head = el('div',null,'products-head');
+      parent.prepend(head);
+      head.append(parent.querySelector('h3'));
+      const all = el('button',head);
+      const update = () => {
+        all.textContent = boxes.every(box => box.open) ? 'Collapse all' : 'Expand all';
+      };
+      boxes.forEach((box,i) => {
+        box.open = i === 0;
+        box.ontoggle = update;
+      });
+      all.onclick = () => {
+        const open = boxes.some(box => !box.open);
+        for (const box of boxes) box.open = open;
+        update();
+      };
+      update();
     }
 
     function campaignCard(c) {

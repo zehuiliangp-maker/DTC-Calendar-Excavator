@@ -48,7 +48,6 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn(self.data["metadata"]["brand"], self.template)
         self.assertNotIn(render.MARKER, report)
         self.assertEqual(report, REPORT.read_text(encoding="utf-8"))
-        # Also covers nested offers, rounds, dates, email associations and evidence.
         self.assertEqual(embedded_result(report), self.data)
         self.assertNotRegex(report, r'(?i)<(?:script|img|link)\b[^>]*\b(?:src|href)\s*=')
         self.assertNotRegex(report, r'(?i)url\(\s*["\x27]?(?:https?:)?//')
@@ -56,8 +55,8 @@ class RenderTests(unittest.TestCase):
     def test_special_characters_cannot_close_data_script(self):
         title = '品牌 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
         self.data["metadata"]["brand"] = title
-        self.data["emails"][0]["subject"] = title + render.MARKER + render.LOGO_MARKER
-        self.data["evidence"][0]["url"] = "https://example.org/?a=1&b=2"
+        self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER
+        self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)
         html = render.render_html(raw, self.template)
         self.assertEqual(html.lower().count("</script>"), self.template.lower().count("</script>"))
@@ -82,20 +81,35 @@ class RenderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "BRAND_LOGO"):
             render.render_html(self.source, self.template.replace(render.LOGO_MARKER, ""))
 
-    def test_brand_logos_embedded_by_name(self):
-        for brand, filename, mime in [
-            ("Example Power", "Example Power.svg", "image/svg+xml"),
-            ("ecoflow", "EcoFlow.png", "image/png"),
-        ]:
-            with self.subTest(brand=brand):
-                self.data["metadata"]["brand"] = brand
-                report = render.render_html(json.dumps(self.data), self.template)
-                asset = (render.LOGOS / filename).read_bytes()
-                if filename.endswith(".svg"):
-                    asset = asset.replace(b"\r\n", b"\n")
-                uri = f"data:{mime};base64,{b64encode(asset).decode('ascii')}"
-                self.assertIn(f'data-image="{uri}"', report)
-                self.assertEqual(embedded_result(report), self.data)
+    def test_brand_logo_embedded_by_name(self):
+        self.data["metadata"]["brand"] = "ecoflow"
+        report = render.render_html(json.dumps(self.data), self.template)
+        asset = (render.LOGOS / "EcoFlow.png").read_bytes()
+        uri = f"data:image/png;base64,{b64encode(asset).decode('ascii')}"
+        self.assertIn(f'data-image="{uri}"', report)
+        self.assertEqual(embedded_result(report), self.data)
+
+    def test_ecoflow_example_matches_archived_sample(self):
+        fixture = ROOT / "tests/fixtures/ecoflow-us-2026-01.json"
+        sample = json.loads(fixture.read_text(encoding="utf-8"))
+        meta = self.data["metadata"]
+        self.assertEqual((meta["brand"], meta["market"]), ("EcoFlow", "US"))
+        self.assertEqual(meta["period"], {"start": sample["from"], "end": sample["to"]})
+        snapshots = {pair[k] for pair in sample["expected_homepage_links"]
+                     for k in ("homepage_snapshot", "landing_snapshot")}
+        self.assertEqual({e["snapshot_url"] for e in self.data["evidence"]}, snapshots)
+        self.assertEqual(self.data["coverage"]["wayback"]["status"], "partial")
+        self.assertEqual(self.data["coverage"]["milled"], {"status": "not_run", "gaps": []})
+        self.assertEqual(self.data["emails"], [])
+        self.assertEqual(self.data["new_releases"], [])
+        campaigns = self.data["campaigns"]
+        self.assertEqual(sum(c["level"] == "L1" for c in campaigns), 6)
+        self.assertEqual(sum(c["level"] == "L2" for c in campaigns), 4)
+        sections = [s for c in campaigns for s in c["sections"]]
+        self.assertEqual(len(sections), 42)
+        products = [p for s in sections for p in s["products"]]
+        self.assertEqual(len(products), 262)
+        self.assertEqual(sum("url" in p for p in products), 250)
 
     def test_missing_logo_does_not_use_brand_as_path(self):
         for brand in ("Other Brand", "../logos/EcoFlow"):

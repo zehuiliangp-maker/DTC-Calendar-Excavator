@@ -2,6 +2,12 @@
 
 对比不同品牌在独立站的促销档期，追溯活动日期、优惠和适用范围的证据。
 
+**EcoFlow 美国站 · 2026 年 1 月**　[HTML 交互报告](examples/report.html) · [原始结果 JSON](examples/result.json) · [历史快照来源](tests/fixtures/ecoflow-us-2026-01.json)
+
+下载 HTML 后用浏览器打开。点击 EcoFlow New Year Sale 查看子活动，展开 Benefits 阅读条款，点击 Products 查看商品和价格。商品链接优先使用官网商品卡上的详情页地址，其余链接指向报价所在的活动快照。
+
+本示例使用[六组历史样本](tests/ecoflow-us-2026-01.md)中的 6 份首页和 6 份活动页快照，含 6 个主活动、4 个子活动和 42 个商品板块。仅覆盖所选快照，未进行全月独立调研。样本中没有可核实的新品阶段日期，邮件未采集。品牌图标来自 [EcoFlow 美国站](https://us.ecoflow.com/cdn/shop/files/favicon_2_256x256_e534c0f6-6b74-4130-a8f5-654518529a56.webp?v=1741692068)。
+
 **当前进度 · 按指南调研，使用 Python 生成离线报告**
 
 从 [Skill 入口](skills/marketing-calendar/SKILL.md) 开始。Agent 根据 [Wayback 取证指南](skills/marketing-calendar/references/wayback-guide.md) 选择可用的浏览器、HTTP 工具或临时脚本，查询并核对官网历史快照。取证无需安装项目的 Python 依赖或运行内置采集脚本。无法取得的证据须标明缺口。
@@ -29,17 +35,11 @@ python3 skills/marketing-calendar/scripts/render.py examples/result.json
 
 页头在品牌名左侧显示 Logo。渲染器按品牌名匹配[内置图标](skills/marketing-calendar/assets/logos/)，忽略大小写。可追加 `--logo runs/brand.png` 指定本地 PNG、SVG、JPEG 或 WebP 图片，建议使用方形图标。图片内嵌到报告，离线也可查看。未匹配到图标时显示品牌名首字。
 
-下载[报告示例](examples/report.html)后用浏览器打开。点击活动条、新品名或阶段节点查看详情，展开 Benefits 阅读条款。右侧卡片底部列出关联邮件，点击顶部的邮件封数可直接跳转，选择 All emails 可查看全部正式邮件。报告内嵌字体和完整输入 JSON，分享前请检查其中的证据与取舍记录。查看外部来源需要联网。
+输入包含新品或邮件时，可点击新品名或阶段节点查看详情，在右侧卡片底部查看关联邮件，选择 All emails 查看全部正式邮件。报告内嵌字体和完整输入 JSON，分享前请检查其中的证据与取舍记录。查看外部来源需要联网。
 
 运行渲染测试可用 `python3 -m unittest discover -s tests -p 'test_render.py'`。
 
-## 示例数据
-
-[结果示例](examples/result.json) 使用虚构数据，可配合[校验案例](tests/validation-cases.md)逐项复核。当前版本 `0.6.0-draft` 要求每个 L3 玩法提供 `periods`，所有秒杀报价提供 `round_id`。从 `0.5.0-draft` 迁移时按指南 Q225 核对来源并转换字段。
-
-上述报告中的 Example Power 和示例网址均为虚构，蓝色图标为示例设计。EcoFlow 使用[美国站官方图标](https://us.ecoflow.com/cdn/shop/files/favicon_2_256x256_e534c0f6-6b74-4130-a8f5-654518529a56.webp?v=1741692068)。
-
-[EcoFlow 美国站 2026 年 1 月试排](examples/ecoflow-us-2026-01.html) 取自[六组历史样本](tests/ecoflow-us-2026-01.md)中的 6 份首页和 6 份活动页回放。点击活动名称可查看当时的活动页，商品行优先链接到样本中的官网商品页。页面内嵌的是本次试排用的数据，未执行全月独立调研或邮件采集。样本没有可核实的新品发布日期。
+当前版本 `0.6.0-draft` 要求每个 L3 玩法提供 `periods`，所有秒杀报价提供 `round_id`。从 `0.5.0-draft` 迁移时按指南 Q225 核对来源并转换字段，另见[校验案例](tests/validation-cases.md)。
 
 ## 优先完善的三份文件
 
@@ -54,7 +54,7 @@ python3 skills/marketing-calendar/scripts/render.py examples/result.json
 | 目录 | 用途 |
 | --- | --- |
 | [skills/marketing-calendar/](skills/marketing-calendar/) | Skill 入口、调研规则、数据规范、脚本和模板 |
-| [examples/](examples/) | JSON 示例、生成的双时间轴报告和 EcoFlow 历史试排 |
+| [examples/](examples/) | EcoFlow 美国站 2026 年 1 月的 JSON 及其生成的 HTML 报告 |
 | [tests/](tests/) | 历史样本、判断案例和渲染测试 |
 
 用户的调研结果建议保存到本地 `runs/`，与公开示例分开。仓库的许可协议待选定。

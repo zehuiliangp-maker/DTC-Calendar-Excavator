@@ -1,6 +1,6 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-24**　P05 [正式模板](skills/marketing-calendar/assets/report-template.html)在品牌名左侧显示 Logo。P06 [render.py](skills/marketing-calendar/scripts/render.py) 支持匹配内置品牌图标或用 `--logo` 嵌入本地图片，已更新[离线报告](examples/report.html)与 [EcoFlow 试排](examples/ecoflow-us-2026-01.html)。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。渲染前仍需按指南校验，自动跨记录校验尚未实现。
+**更新于 2026-12-24**　唯一演示数据为 EcoFlow 美国站 2026 年 1 月的[结果 JSON](examples/result.json)，用 [render.py](skills/marketing-calendar/scripts/render.py) 和[正式模板](skills/marketing-calendar/assets/report-template.html)生成[离线报告](examples/report.html)。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。渲染前仍需按指南校验，自动跨记录校验尚未实现。
 
 ## 下次从这里继续
 
@@ -8,7 +8,7 @@
 
 **复现报告**　在仓库根目录运行 `python3 skills/marketing-calendar/scripts/render.py examples/result.json`，输出为 `examples/report.html`。用 `python3 -m unittest discover -s tests -p 'test_render.py'` 复核模板、输入和生成文件。报告内嵌完整 JSON 和字体，可离线交互。
 
-**历史样本范围**　按仓库[六组对照链接](tests/fixtures/ecoflow-us-2026-01.json)读取成对的首页和落地页。仅作版式试排，内嵌数据按展示需要整理，未生成符合正式规范的 `result.json`。安装补贴按 Q2 以样本中首次可确认有效的 1 月 10 日首页推定起点，明示截止日为 2 月 15 日。Power Up the New Year 按该活动页条款取 1 月 31 日，保留 Banner 的 2 月 1 日候选值。新品没有可核实的阶段日期，邮件未采集。本次未执行 P08 的独立发现测试。
+**历史样本范围**　[六组对照链接](tests/fixtures/ecoflow-us-2026-01.json)包含 6 份首页和 6 份活动页快照。示例已转换为正式结果结构，官网覆盖为 `partial`。安装补贴按 Q2 以样本中首次可确认有效的 1 月 10 日首页推定起点，明示截止日为 2 月 15 日。Power Up the New Year 按该活动页条款取 1 月 31 日，保留 Banner 的 2 月 1 日候选值。新品没有可核实的阶段日期，邮件未采集。本次未执行 P08 的独立发现测试。
 
 ### P05 定稿版式与展示字段
 
@@ -24,7 +24,7 @@
 
 页面直接显示已采纳的数据，不在数据旁添加备注、推定说明或候选值。保留活动、子活动、新品、商品及邮件的链接，统一去掉外链箭头。证据、取舍和覆盖缺口继续保留在 JSON 中。
 
-**当前模板行为**　主活动上图，子活动在卡片中展示。新品阶段使用区间内的开始日或已知结束日标点。卡片底部显示关联邮件，All emails 可查看包括无关联邮件在内的全部正式邮件。主布局的商品板块默认展开，补充布局只在同名板块唯一时合并，其余单独折叠。无本板块报价时仅复用同场次同组合的最低非秒杀价。商品链接优先指向报价证据快照，再用官网原页，无价商品使用布局来源。
+**当前模板行为**　主活动上图，子活动在卡片中展示。新品阶段使用区间内的开始日或已知结束日标点。卡片底部显示关联邮件，All emails 可查看包括无关联邮件在内的全部正式邮件。多个商品板块默认展开首个，可一键展开或收起全部。补充布局只在同名板块唯一时合并。无本板块报价时仅复用同场次同组合的最低非秒杀价。商品卡有 `url` 时直达官网详情页，缺失时使用报价证据，无价商品使用布局来源。
 
 **现行边界**　Q126 保留[证据采纳规则 Q43](skills/marketing-calendar/references/decision-rules.md)。官网活动与新品独立取证，邮件不补写官网字段。Q152 取消 Q116 的邮件摘要要求。只在 `emails` 中保存正式邮件，待确认线索进入 `coverage.milled.gaps`，不分配邮件 ID。
 
@@ -39,7 +39,7 @@
 | P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 邮件结构已完成，已在 `0.6.0-draft` 回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。新版示例通过，旧版和错误结构被拒绝。 |
 | P04 | [跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)和[人工验收案例](tests/validation-cases.md) | 规则已完成，自动校验未实现 | 先检查 Schema，再核对 ID、证据、层级、时间、布局与价格、邮件和缺口。V01–V35 确认错误、警告、通过和跳过的范围。 |
 | P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 已确认版式并提取正式模板 | [示例报告](examples/report.html)保留确认版的双时间轴和卡片，关联邮件与全部邮件均已按要求移除简介。 |
-| P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 已完成，11 项测试通过 | 用 Python 标准库将已校验的 JSON 和 Logo 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。已核对品牌图标、日期、报价、邮件关联和证据链接。 |
+| P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 已完成，12 项测试通过 | 用 Python 标准库将已校验的 JSON 和 Logo 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。已核对 EcoFlow 样本、日期、报价、链接与空列表。 |
 | P07 | 完善 [SKILL.md](skills/marketing-calendar/SKILL.md) | 待集成 | 明确触发条件、三个输入问题、规则读取顺序、Wayback 与 Milled 采集、工具选择、缓存与上下文管理、失败处理、校验、渲染和交付。将 Q80–Q94 中仍适用的方法整理进对应指南。 |
 | P08 | [真实数据端到端测试](tests/) | 待测试 | 完成下列三轮实测，记录调研准确率、邮件关联准确率、上下文消耗、执行时间及 JSON 和 HTML 报告质量。 |
 | P09 | 完善 [README.md](README.md) 并准备 GitHub 发布 | 待准备 | 写清安装用法、支持的 Agent 和环境、Python 依赖与缺失时的处理办法、示例、文件大小及上下文开销。确认许可、使用统计与隐私边界。 |
@@ -62,7 +62,7 @@
 - [x] Q74、Q77–Q79 明确补充布局、跨快照取价、无价商品及消失板块的保留方式。
 - [x] 取证流程不依赖固定的 Python 采集脚本。V0.1–V0.3 的实现与实测保留在 Git 历史中。
 - [x] Q95–Q126 规定邮件采集、分类、去重、双时间轴关联和取证边界，见 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)及 M01–M06。
-- [x] Q127–Q174 将邮件、时间、主次分类、CTA、市场、单封完整性和三类缺口纳入新版 Schema，示例展示四封邮件和一条待确认线索。
+- [x] Q127–Q174 将邮件、时间、主次分类、CTA、市场、单封完整性和三类缺口纳入新版 Schema。现有样本的邮件状态为 `not_run`，其他情形见[校验案例](tests/validation-cases.md)。
 - [x] Q175–Q225 定义跨记录校验、L3 多段日期和秒杀轮次。Q175–Q208 按逐题选择，Q209 起按用户授权采用推荐方案。校验发现错误时暂停交付，警告提示复核，缺少日期端点时只跳过无法判断的比较。
 - [x] P05–P06 完成正式模板和渲染，示例可重现，桌面与手机已验证双时间轴和卡片交互。
 - [ ] 按指南完成官网独立取证、Milled 采集与关联实测，并与 Schema 联调。
@@ -106,7 +106,6 @@
 
 | 关联步骤 | 需确认的内容 |
 | --- | --- |
-| 数据规范 · 商品 | 是否在后续版本增加商品详情页 URL 字段，以支持 [EcoFlow 试排](examples/ecoflow-us-2026-01.html)中的商品直链？现有规范只提供证据链接。 |
 | P07 · 运行环境 | 缺少 Python 时如何处理报告生成？用户已提供某项输入时是否跳过相应问题？ |
 | P09 · 发布 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
 
@@ -116,13 +115,14 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
-| 2026-12-24 | P05–P06 · 品牌名左侧增加 Logo，Example Power 使用示例图标，EcoFlow 使用美国站官方图标。支持本地 `--logo`，无匹配图标时显示品牌名首字，未修改 JSON 规范 | 11 项渲染测试通过。浏览器覆盖 320–1440 像素间 8 种宽度，验证两份报告的页头布局、离线图片、缺图回退及活动和新品卡片。其他品牌需提供对应素材 | P07 完善 Skill 流程和失败处理 |
+| 2026-12-24 | 按用户要求将 EcoFlow 美国站 2026 年 1 月设为唯一演示，统一使用 [result.json](examples/result.json) 与 [report.html](examples/report.html)，移除虚构数据、旧图标及重复试排。商品可选 `url` 保留样本已有直链，校验案例脱离原虚构数据 | Schema 和 12 项渲染测试通过。核对 6 个主活动、4 个子活动、42 个商品板块、262 个价格位置。桌面和手机的名称、价格、起价标记、250 条商品链接与 12 个快照链接均与原样本一致。未逐一访问外链，官网仅覆盖选定快照，邮件未采集 | P07 完善 Skill 流程，P08 单独验收全月发现与邮件 |
+| 2026-12-24 | P05–P06 · 品牌名左侧增加 Logo，原虚构品牌使用示例图标，EcoFlow 使用美国站官方图标。支持本地 `--logo`，无匹配图标时显示品牌名首字，未修改 JSON 规范 | 11 项渲染测试通过。浏览器覆盖 320–1440 像素间 8 种宽度，验证两份报告的页头布局、离线图片、缺图回退及活动和新品卡片。其他品牌需提供对应素材 | P07 完善 Skill 流程和失败处理 |
 | 2026-12-24 | P05–P06 · 按用户截图移除邮件标题下方的简介及其样式，重新生成示例报告，清理 EcoFlow 试排中的同一段代码 | 8 项渲染测试通过。桌面与手机核对活动、新品的关联邮件及全部邮件，标题、分类、时间和已有链接保留，简介不显示。原始 JSON 未改动 | P07 完善 Skill 流程和失败处理 |
-| 2026-12-24 | P05–P06 · 按用户确认的版式提取单一数据占位模板，用 Python 标准库生成 [Example Power 示例报告](examples/report.html)，补充使用说明和回归测试 | 示例通过 Draft 2020-12 Schema 校验，8 项渲染测试通过。临时浏览器测试核对桌面及手机交互、11 条不同报价、10 个阶段节点、4 封邮件和外链地址。四个桌面视图与确认版截图一致。未访问虚构外链，真实数据验收留至 P08 | P07 补全 Skill 流程和失败处理 |
+| 2026-12-24 | P05–P06 · 按用户确认的版式提取单一数据占位模板，用 Python 标准库生成 当时的虚构示例报告，补充使用说明和回归测试 | 示例通过 Draft 2020-12 Schema 校验，8 项渲染测试通过。临时浏览器测试核对桌面及手机交互、11 条不同报价、10 个阶段节点、4 封邮件和外链地址。四个桌面视图与确认版截图一致。未访问虚构外链，真实数据验收留至 P08 | P07 补全 Skill 流程和失败处理 |
 | 2026-12-24 | P05 · 两份 HTML 同步移除外链箭头、补充快照入口和周月筛选，改用完整采集范围及逐项折叠的 Benefits | 临时浏览器检查覆盖 320、390、768、1024、1440 像素及单日、跨月和跨年区间。核对 54 项权益、EcoFlow 262 个报价位置、虚构示例 11 条不同报价、商品与邮件链接及新品节点。两份内嵌数据均未改动 | 核对新版卡片与商品分组，版式确认后提取模板 |
-| 2026-12-24 | P05 · 用 6 组指定的 EcoFlow 历史快照输出[美国站 1 月试排](examples/ecoflow-us-2026-01.html)，保留原有虚构示例 | 12 份回放可读。临时脚本核对 6 个主活动、4 条子活动、42 个板块、262 个报价位置，250 个商品直链和 12 个活动快照回退链接。320、390、768、1024、1440 像素下卡片、折叠、报价和周月切换通过。未逐个访问当前商品页，未核验全月覆盖，不计 P08 | 对照两个版本确认长列表、商品链接和空时间轴的处理 |
-| 2026-12-24 | P05 · Q226 确定邮件放在右侧窗口下方。[原型](examples/report.html) 试排分层活动卡片、纵向新品阶段和关联邮件，可切换全部邮件 | 临时浏览器测试通过 320、390、768、1024、1440 像素宽度。核对 3 个主活动、2 个新品、10 个阶段、11 条报价、4 封邮件的关联和链接，以及缺失值、空列表、跳转、折叠、周月切换。邮件价格未混入官网字段。示例外链为虚构地址，未测试真实页面 | 确认卡片层级、邮件字段和全部邮件入口，继续核对商品链接 |
-| 2026-12-24 | P05 · 记录首批字段选择，以 Taste Skill 2.6 制作离线[甘特图原型](examples/report.html)，内嵌示例 JSON 和 Instrument Sans 字体及许可 | 临时浏览器检查覆盖 320、390、768、1024、1440 像素及周、月切换，10 个阶段均能定位。桌面和手机核对 3 个主活动、2 个新品、2 个子活动、11 条报价及证据地址。虚构外链未实测，未开发正式模板和 Python 脚本 | 确认卡片版式、商品链接和邮件范围 |
+| 2026-12-24 | P05 · 用 6 组指定的 EcoFlow 历史快照输出美国站 1 月试排，保留原有虚构示例 | 12 份回放可读。临时脚本核对 6 个主活动、4 条子活动、42 个板块、262 个报价位置，250 个商品直链和 12 个活动快照回退链接。320、390、768、1024、1440 像素下卡片、折叠、报价和周月切换通过。未逐个访问当前商品页，未核验全月覆盖，不计 P08 | 对照两个版本确认长列表、商品链接和空时间轴的处理 |
+| 2026-12-24 | P05 · Q226 确定邮件放在右侧窗口下方。原型试排分层活动卡片、纵向新品阶段和关联邮件，可切换全部邮件 | 临时浏览器测试通过 320、390、768、1024、1440 像素宽度。核对 3 个主活动、2 个新品、10 个阶段、11 条报价、4 封邮件的关联和链接，以及缺失值、空列表、跳转、折叠、周月切换。邮件价格未混入官网字段。示例外链为虚构地址，未测试真实页面 | 确认卡片层级、邮件字段和全部邮件入口，继续核对商品链接 |
+| 2026-12-24 | P05 · 记录首批字段选择，以 Taste Skill 2.6 制作离线甘特图原型，内嵌示例 JSON 和 Instrument Sans 字体及许可 | 临时浏览器检查覆盖 320、390、768、1024、1440 像素及周、月切换，10 个阶段均能定位。桌面和手机核对 3 个主活动、2 个新品、2 个子活动、11 条报价及证据地址。虚构外链未实测，未开发正式模板和 Python 脚本 | 确认卡片版式、商品链接和邮件范围 |
 | 2026-12-24 | P04 · Q175–Q225。新增[校验指南](skills/marketing-calendar/references/validation-rules.md)和[案例](tests/validation-cases.md)，更新 `0.6.0-draft` 结构、示例及相关指南 | 临时用 Ajv 8 验证结构，91 个正例通过，231 个反例被拒绝。复核 161 个跨记录场景和 V01–V35 的预期。旧版仅改版本号被拒，转换后通过。示例 11 条报价与来源一致，5 项日期比较因缺端点跳过。未开发项目脚本，真实采集留待 P08 | P05 · Q226 确定邮件展示位置 |
 | 2026-12-24 | Q127–Q174。结果格式更新至 `0.5.0-draft`，增加邮件和分来源覆盖，取消邮件摘要。同步示例、指南及入口 | 临时使用 Ajv 8 和 ajv-formats 按 Draft 2020-12 核对，60 个结构正例通过，168 个反例被拒绝。复核示例关联、时区、排序、缺口与官网数据。未改项目脚本，未联网实测邮件 | P04 · 讨论跨记录校验 |
 | 2026-12-24 | 将 Q95–Q126 写入 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)，确认 Q43 继续生效 | 核对 32 项决定、M01–M06、文档链接及两份规则、Wayback 指南和 Skill 入口。仅更新文档，未实测 Milled，未改数据结构或脚本 | P03 · Q127 讨论邮件存放位置 |
@@ -130,8 +130,8 @@
 | 2026-12-23 | 删除 `wayback.py` 和 `milled.py` 两个占位文件，保留取证指南与邮件边界规则 | 检查仓库引用和文档链接。未改校验、渲染脚本及 HTML，尚无可运行的校验与渲染测试 | 04 · 按指南复核 EcoFlow 样本 |
 | 2026-12-23 | 取消固定采集脚本依赖，按[首次加入版本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/3650f3257cf059638e5159b208437c6e2700a63a/skills/marketing-calendar/scripts/wayback.py)恢复占位文件。移除专用依赖和测试，保留历史对照样本 | 核对占位文件与初版一致，检查入口、命令引用和文档链接。未重跑在线调研 | 04 · 按指南复核 EcoFlow 样本 |
 | 2026-12-23 | 按 Q80–Q85 实现 [wayback.py](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/10486e7e41bd4957f93c185e8f2dad0774b74819/skills/marketing-calendar/scripts/wayback.py) V0.1–V0.3，加入依赖、命令、精简样本和[实测记录](tests/ecoflow-us-2026-01.md) | 19 项离线测试通过。EcoFlow 美国站 1 月 125 条有效首页回放覆盖 26 天。10 个候选页，6 个对照全命中。目录与站点地图仍有缺口，未改 HTML | 04 · V0.4 取证并复查目录缺口 |
-| 2026-12-23 | 将 Q68–Q79 写入[取证指南](skills/marketing-calendar/references/wayback-guide.md)，更新 Schema 和[示例](examples/result.json)，增加可选补充布局 | 本地 Test-Json 通过 17 个正例并拒绝 54 个反例。示例另通过 340 项检查，8 个错误变体均检出。未实测官网采集，未改 HTML | 04 · 实现并验证 wayback.py |
-| 2026-12-23 | 用 Q44–Q67 更新[结果规范](skills/marketing-calendar/schemas/result.schema.json)与[示例](examples/result.json)，两条时间轴共用证据索引 | 本地 Test-Json 通过 12 个正例并拒绝 42 个反例。另对示例做了 241 项检查。仓库校验脚本仍待实现，未改 HTML | 04 · 官网历史快照取证 |
+| 2026-12-23 | 将 Q68–Q79 写入[取证指南](skills/marketing-calendar/references/wayback-guide.md)，更新 Schema 和当时的示例，增加可选补充布局 | 本地 Test-Json 通过 17 个正例并拒绝 54 个反例。示例另通过 340 项检查，8 个错误变体均检出。未实测官网采集，未改 HTML | 04 · 实现并验证 wayback.py |
+| 2026-12-23 | 用 Q44–Q67 更新[结果规范](skills/marketing-calendar/schemas/result.schema.json)与当时的示例，两条时间轴共用证据索引 | 本地 Test-Json 通过 12 个正例并拒绝 42 个反例。另对示例做了 241 项检查。仓库校验脚本仍待实现，未改 HTML | 04 · 官网历史快照取证 |
 | 2026-12-23 | 记录 Q25–Q43 的[字段采纳规则](skills/marketing-calendar/references/decision-rules.md)，同步官网取证范围，更新 S08，新增 F01–F22 | 核对 19 项决定及 22 个新增案例，共 61 例。仅更新文档，未运行功能测试 | 03 · JSON Schema |
 | 2026-12-23 | 将 Q17–Q24 写入[证据采纳规则](skills/marketing-calendar/references/decision-rules.md)，同步活动规则、C03 及 D01–D10 | 核对日期推定、缺证标记、版本与延期案例，共 39 个文档案例。未运行功能测试 | 02 · 非日期字段的采纳优先级 |
 | 2026-12-23 | 将 Q10–Q16 写入[活动识别规则](skills/marketing-calendar/references/campaign-rules.md)，增加 [S04–S12](tests/decision-cases.md) | 核对 9 个新增案例的层级和计数，保留原有 20 例。仅更新文档，未运行功能测试 | 02 · 证据采纳 |

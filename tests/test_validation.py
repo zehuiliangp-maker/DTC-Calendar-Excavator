@@ -204,7 +204,8 @@ class ValidationTests(unittest.TestCase):
         self.data["coverage"]["wayback"]["gaps"][0]["note"] = "未覆盖"
         self.assertFalse([f for f in validate(self.data) if f.level == "error"])
 
-    def test_report_text_checks_release_but_ignores_archived_email_copy(self):
+    def test_report_text_checks_release_and_preserves_linked_email_subject(self):
+        self.data["metadata"]["rules_revision"] = "Q1-Q328"
         stage = dict(type="pre_order", name="预售", product_ids=["P001"],
                      start=point("2026-01-07"), end=UNKNOWN)
         self.data["new_releases"].append(dict(
@@ -217,7 +218,7 @@ class ValidationTests(unittest.TestCase):
                     original_timezone="世界时", timezone_status="confirmed")
         self.data["emails"].append(dict(
             id="M001", subject="冬日优惠", preheader="简介", sent_at=sent, cta=None, screenshot=None,
-            campaign_id=None, new_release_id=None, market_scope="single_market", collection_status="complete",
+            campaign_id="C03", new_release_id=None, market_scope="single_market", collection_status="complete",
             email_type={"primary": "brand_marketing", "secondary": []}, milled_url="https://milled.example/1"))
         self.assertCountEqual([f.path for f in validate(self.data) if f.level == "error"], [
             "new_releases[0].name", "new_releases[0].products[1].name",
@@ -231,6 +232,17 @@ class ValidationTests(unittest.TestCase):
         for depth in ("standard", "deep"):
             with self.subTest(depth=depth):
                 self.assertFalse([f for f in validate(self.data, depth=depth) if f.level == "error"])
+
+    def test_limited_history_requires_dates_and_cannot_be_reported_as_no_matches(self):
+        self.data["metadata"]["rules_revision"] = "Q1-Q328"
+        gap = dict(scope="archive", reason="history_limited", source_url=None,
+                   start_date="2025-12-25", end_date="2026-01-10", note="History starts Jan 11.")
+        coverage = self.data["coverage"]["milled"] = dict(status="partial", gaps=[gap])
+        self.assertFalse([f for f in validate(self.data) if f.level == "error"])
+        coverage["status"] = "no_matches"
+        self.check("schema")
+        coverage.update(status="access_restricted", gaps=[])
+        self.check("Q223")
 
     def test_schema_before_relationships(self):
         self.c["C04"]["offers"][0].pop("round_id")

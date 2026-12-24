@@ -99,22 +99,6 @@ class RenderTests(unittest.TestCase):
                 self.assertNotIn("Drag to scroll", html)
                 self.assertNotIn("Outside research period", html)
 
-    def test_card_disclosures_start_closed(self):
-        for kind in ("mechanic", "placement"):
-            self.assertIn(f"el('details',parent,'{kind}')", self.template)
-        self.assertIn("el('details',item)", self.template)
-        self.assertNotIn("box.open = group.open", self.template)
-        self.assertNotIn("box.open = i === 0", self.template)
-        self.assertIn("for (const box of boxes) box.open = open", self.template)
-
-    def test_milled_search_replaces_lists_and_preserves_old_email_data(self):
-        self.data["emails"] = [{"id": "M001", "subject": "冬日优惠", "campaign_id": "C03"}]
-        html = render.render_html(json.dumps(self.data), self.template)
-        self.assertEqual(embedded_result(html)["emails"], self.data["emails"])
-        self.assertEqual(self.template.count("View Emails on Milled"), 1)
-        for previous in ("All emails", "Related emails", "data.emails", "mail-switch"):
-            self.assertNotIn(previous, self.template)
-
     @contextmanager
     def offline_page(self, width=1280):
         from playwright.sync_api import sync_playwright
@@ -128,8 +112,10 @@ class RenderTests(unittest.TestCase):
             page.on("request", lambda request: requests.append(request.url))
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.set_content(render.render_html(json.dumps(self.data), self.template))
-            yield page
-            browser.close()
+            try:
+                yield page
+            finally:
+                browser.close()
             self.assertFalse(errors)
             self.assertFalse(requests)
 
@@ -140,9 +126,33 @@ class RenderTests(unittest.TestCase):
             metadata=dict(schema_version=version, brand="Sample", market="US", currency="USD",
                           timezone="America/New_York", period=dict(start="2026-01-01", end="2026-01-31")),
             campaigns=[campaign], new_releases=[], emails=[], decisions=[], evidence=[],
-            coverage=dict(wayback={}, milled={}),
+            coverage=dict(wayback={}, milled=dict(status="not_run", gaps=[])),
         )
         return campaign
+
+    @browser_test
+    def test_independent_card_sections_and_shortcuts_reset_on_reopen(self):
+        with self.offline_page(width=375) as page:
+            campaign = page.locator('.campaign[data-id="C01"]')
+            campaign.click()
+            sections = page.locator("#record > details:is(.benefits,.products,.emails)")
+            self.assertEqual(sections.locator(":scope > summary").all_text_contents(),
+                             ["Benefits", "Products", "Emails"])
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
+            page.locator("#record > .benefits > summary").click()
+            for label in ("Products", "Emails"):
+                page.locator("#panel-tools").get_by_role("button", name=label, exact=True).click()
+                summary = page.locator(f"#record > .{label.lower()}[open] > summary")
+                self.assertTrue(summary.evaluate("s => s === document.activeElement"))
+            self.assertEqual(page.locator("#record > details[open]").count(), 3)
+            self.assertTrue(page.locator(".emails .milled-link").is_visible())
+            page.locator("#record > .emails > summary").click()
+            self.assertFalse(page.locator(".emails .milled-link").is_visible())
+            self.assertEqual(page.locator("#record > details[open]").count(), 2)
+            page.locator("#record > .emails > summary").click()
+            page.locator("#close").click()
+            campaign.click()
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
 
     @browser_test
     def test_grouped_benefits_and_separate_coupon_terms(self):
@@ -179,6 +189,7 @@ class RenderTests(unittest.TestCase):
                 "Referral code", "Free shipping",
             ])
             self.assertEqual(page.locator("#record details[open]").count(), 0)
+            page.locator(".benefits > summary").click()
             items.first.locator("summary").click()
             self.assertEqual(items.first.locator("p").all_text_contents(), [
                 "Two prize types.", "Eligibility Adults only.", "Applies to Select items.",
@@ -225,6 +236,7 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(page.locator(".subcampaigns .coupon-terms").count(), 1)
             self.assertEqual(page.locator("#record > .coupon-terms").count(), 1)
             self.assertEqual(page.locator(".products .bulk-prices[open]").count(), 0)
+            page.locator(".products > summary").click()
             page.get_by_role("button", name="Expand all").click()
             rows = page.locator(".products .bulk-price")
             self.assertEqual(rows.all_text_contents(), [
@@ -235,7 +247,8 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(page.locator(".products .offer").all_text_contents(), ["Main product $20"])
             self.assertEqual(page.locator(".bulk-prices[open]").count(), 2)
             page.get_by_role("button", name="Collapse all").click()
-            self.assertEqual(page.locator("#record details[open]").count(), 0)
+            self.assertEqual(page.locator(".products details[open]").count(), 0)
+            self.assertEqual(page.locator("#record > .products[open]").count(), 1)
 
     @browser_test
     def test_legacy_benefits_retain_titles_and_order(self):
@@ -251,6 +264,100 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(page.locator(".benefit-heading, .coupon-terms, .bulk-prices").count(), 0)
             self.assertEqual(page.locator(".mechanic p").all_text_contents(),
                              ["Price adjustment.", "Save $15."])
+
+    @browser_test
+    def test_only_explicit_email_links_appear_on_campaign_and_release_cards(self):
+        campaign = self.card_fixture()
+        self.data["metadata"].update(timezone="America/Los_Angeles",
+                                     period=dict(start="2026-12-15", end="2026-12-22"))
+        campaign.update(name="Holiday", start={"date": "2026-12-15"}, end={"date": "2026-12-22"})
+        self.data["campaigns"].append(dict(campaign, id="C2"))
+        stage = dict(type="official_launch", start={"date": "2026-12-17"},
+                     end={"date": None}, product_ids=[])
+        self.data["new_releases"] = [dict(id="R1", name="Holiday", stages=[stage], products=[],
+                                          start=campaign["start"], end=campaign["end"])]
+        self.data["coverage"]["milled"]["status"] = "complete"
+
+        def mail(number, subject, campaign_id=None, new_release_id=None):
+            return dict(id=f"M{number:03}", subject=subject, preheader="Hidden preview",
+                        campaign_id=campaign_id, new_release_id=new_release_id,
+                        milled_url=f"https://milled.com/example/mail-{number}",
+                        sent_at=dict(local=f"2026-12-17T09:0{number}:00-08:00"))
+
+        shared = '冬日优惠 ⚡ <b>5% OFF</b> & </script><img src="bad">'
+        self.data["emails"] = [
+            mail(1, "Z campaign", "C1"), mail(2, shared, "C1", "R1"),
+            mail(3, "A release", new_release_id="R1"), mail(4, "Same date, no association"),
+        ]
+        with self.offline_page(width=320) as page:
+            emails = page.locator("#record > details.emails")
+            for selector, numbers in [
+                ('.campaign[data-id="C1"]', [1, 2]),
+                ('.stage-dot[data-release="R1"]', [2, 3]),
+                ('.campaign[data-id="C2"]', []),
+            ]:
+                with self.subTest(selector=selector):
+                    page.locator(selector).click()
+                    self.assertEqual(page.locator("#panel-tools button").all_text_contents(), ["Emails"])
+                    emails.locator("summary").click()
+                    self.assertEqual(emails.locator("b, img, script, .milled-link").count(), 0)
+                    times = [f"Dec 17 · 09:0{n} PST" for n in numbers]
+                    self.assertEqual(emails.locator("time").all_inner_texts(), times)
+                    links = emails.locator("a")
+                    expected = [self.data["emails"][n - 1] for n in numbers]
+                    self.assertEqual(links.all_inner_texts(), [e["subject"] for e in expected])
+                    for link, email in zip(links.all(), expected):
+                        self.assertEqual(link.get_attribute("href"), email["milled_url"])
+                        self.assertEqual(link.get_attribute("target"), "_blank")
+                        self.assertIn("noopener", link.get_attribute("rel").split())
+                    rows = [f"{time} {email['subject']}" for time, email in zip(times, expected)]
+                    body = " ".join(rows) if rows else "No Record on Milled"
+                    self.assertEqual(" ".join(emails.inner_text().split()), "Emails " + body)
+                    self.assertTrue(page.locator("#record").evaluate("r => r.scrollWidth <= r.clientWidth"))
+                    page.locator("#close").click()
+
+    @browser_test
+    def test_partial_email_fields_show_only_known_times_and_destinations(self):
+        self.card_fixture("0.6.0-draft")
+        self.data["coverage"]["milled"]["status"] = "partial"
+        self.data["emails"] = [
+            dict(id="M001", campaign_id="C1", subject="Preview", milled_url=None,
+                 sent_at=dict(local="2025-12-30T23:45:00-05:00")),
+            dict(id="M002", campaign_id="C1", subject="Original date", milled_url=None,
+                 sent_at=dict(local=None, original="2026-01-10", original_timezone="UTC")),
+            dict(id="M003", campaign_id="C1", subject="Unknown zone", milled_url=None,
+                 sent_at=dict(local=None, original="2026-01-18T14:37", original_timezone=None)),
+            dict(id="M004", campaign_id="C1", subject=None, milled_url=None,
+                 sent_at=dict(local=None, original=None, original_timezone=None)),
+        ]
+        with self.offline_page() as page:
+            page.locator(".campaign").click()
+            emails = page.locator("#record > .emails")
+            emails.locator("summary").click()
+            self.assertEqual(emails.locator("a").count(), 0)
+            self.assertEqual(emails.locator("time").all_inner_texts(), [
+                "Dec 30, 2025 · 23:45 EST", "2026-01-10 UTC", "2026-01-18T14:37",
+            ])
+            text = emails.inner_text()
+            for label in ("Original date", "Unknown zone", "Untitled email"):
+                self.assertIn(label, text)
+            self.assertNotRegex(text, r"No Record|View Emails|undefined|null")
+
+    @browser_test
+    def test_no_matches_requires_complete_archive_search(self):
+        self.card_fixture()
+        with self.offline_page() as page:
+            for status in ("no_matches", "partial", "archive_not_found", "access_restricted", "failed"):
+                with self.subTest(status=status):
+                    self.data["coverage"]["milled"]["status"] = status
+                    page.goto("about:blank")
+                    page.set_content(render.render_html(json.dumps(self.data), self.template))
+                    page.locator(".campaign").click()
+                    emails = page.locator("#record > .emails")
+                    emails.locator("summary").click()
+                    expected = "No Record on Milled" if status == "no_matches" else "View Emails on Milled"
+                    self.assertEqual(" ".join(emails.inner_text().split()), "Emails " + expected)
+                    self.assertEqual(emails.locator("a.milled-link").count(), int(status != "no_matches"))
 
     @browser_test
     def test_milled_links_use_market_and_full_record_dates_offline(self):
@@ -277,7 +384,9 @@ class RenderTests(unittest.TestCase):
             ]:
                 with self.subTest(selector=selector):
                     page.locator(selector).click()
-                    link = page.locator("#record > a:last-child")
+                    self.assertEqual(page.locator("#record details[open]").count(), 0)
+                    page.locator("#record > .emails > summary").click()
+                    link = page.locator("#record > .emails .milled-link")
                     self.assertEqual(link.inner_text(), "View Emails on Milled")
                     self.assertEqual(link.get_attribute("target"), "_blank")
                     self.assertIn("noopener", link.get_attribute("rel").split())
@@ -424,6 +533,8 @@ class RenderTests(unittest.TestCase):
         for version in ("0.6.0-draft", "0.7.0-draft"):
             with self.subTest(version=version):
                 self.card_fixture(version)
+                self.data["emails"] = [dict(id="M001", subject="冬日优惠", campaign_id="C1")]
+                self.data["coverage"]["milled"]["status"] = "complete"
                 html = render.render_html(json.dumps(self.data), self.template)
                 self.assertEqual(embedded_result(html), self.data)
 

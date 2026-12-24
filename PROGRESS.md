@@ -12,18 +12,18 @@
 
 | 位置 | 来源 | 展示要求 |
 | --- | --- | --- |
-| 页头 | `metadata.brand`、`market`、`period`、本地 Logo 素材 | 品牌名左侧放 Logo，保留市场和采集起止日期。两条时间轴共用完整采集范围，移除周月筛选和翻页。 |
-| Campaign Timeline | `campaigns[].name`、`start.date`、`end.date` | 甘特条标活动名，点击打开右侧活动卡片。 |
+| 页头 | `metadata.brand`、`market`、`period`、本地 Logo 素材 | 品牌名左侧放 Logo，保留市场和采集起止日期。两条时间轴共用调研期及滚动位置。跨月时在 Campaign Timeline 右上角选择月份。调研期外的日期整列置灰。 |
+| Campaign Timeline | `campaigns[].name`、`start.date`、`end.date` | 活动条只绘制调研期内的部分，保留原始档期与活动名。拖动可横向滚动，点击打开右侧活动卡片。 |
 | 活动卡片 | `parent_id`、`max_discount`、`mechanics[]` | 列出子活动名称链接和起止日期，隐藏子活动条件段。Benefits 每项为独立折叠框，标题显示权益名称，展开后在下方左对齐显示适用范围、门槛、时段与条件。 |
 | 商品板块 | `sections[].products[]`、`supplemental_layouts[]`、场次及每日轮换的 `offers[]` | 按板块列商品名称和价格，附超链接。补充快照只提供数据，界面不展示快照入口及抓取时间。Flash Sale 隐藏日期、时长与报价截止时间，子活动保留原名和档期。保留起价、套装、轮次及限购等条件。 |
 | New Release | `new_releases[].name`、`stages[]` | 时间轴写新品名称，以点标阶段。点击打开右侧新品卡片。 |
-| 新品卡片 | `stages[].name`、`type`、`start.date`、`end.date`、`product_ids` | 分阶段显示适用型号与日期范围。只知开售日时只显示该日。 |
+| 新品卡片 | `stages[].name`、`type`、`start.date`、`end.date`、`product_ids` | 各阶段默认收起，标题保留阶段名与日期，展开查看适用型号。点击时间轴节点后高亮对应阶段。只知开售日时只显示该日。 |
 | 页脚 | `render.py` 中的 GitHub 链接 | 在 New Release 下方居中显示 Powered by DTC Calendar Excavator \| Zehui Liang。项目名链接到代码仓库，作者名链接到 GitHub 个人主页。 |
 | 右侧卡片底部（Q319） | `emails[]`、`campaign_id`、`new_release_id` | 活动和新品分别按各自 ID 关联，同一封邮件只保存一次。关联邮件和全部邮件仅展示主分类、发送时间和标题，有链接时可点击标题。保留 JSON 中的 `preheader`，页面不显示邮件简介。 |
 
 预览及交付的 HTML 均只用英文。按 [Q322](skills/marketing-calendar/references/data-management.md#q322) 在生成 JSON 时写好展示文字，阶段 10 校验并复核，阶段 11 仅填充正式模板的占位符，禁止二次加工或自行增加页面元素。每项折扣只显示一次，主活动及子活动的 `conditions[]` 只保存在 JSON 中。页面直接显示已采纳的数据，不在数据旁添加备注、推定说明或候选值。保留活动、子活动、新品、商品及邮件的链接，统一去掉外链箭头。证据、取舍和覆盖缺口继续保留在 JSON 中。
 
-**当前模板行为**　主活动上图，子活动在卡片中展示。新品阶段使用区间内的开始日或已知结束日标点。卡片底部显示关联邮件，All emails 可查看包括无关联邮件在内的全部正式邮件。多个商品板块默认展开首个，可一键展开或收起全部。补充布局只在同名板块唯一时合并。无本板块报价时仅复用同场次同组合的最低非秒杀价。商品卡有 `url` 时直达官网详情页，缺失时使用报价证据，无价商品使用布局来源。
+**当前模板行为**　主活动上图，子活动在卡片中展示。新品阶段使用区间内的开始日或已知结束日标点。卡片底部显示关联邮件，All emails 可查看包括无关联邮件在内的全部正式邮件。每次打开卡片时，权益、商品板块和新品阶段均默认收起。多个商品板块可一键展开或收起全部。补充布局只在同名板块唯一时合并。无本板块报价时仅复用同场次同组合的最低非秒杀价。商品卡有 `url` 时直达官网详情页，缺失时使用报价证据，无价商品使用布局来源。
 
 **现行边界**　Q126 保留[证据采纳规则 Q43](skills/marketing-calendar/references/decision-rules.md)。官网活动与新品独立取证，邮件不补写官网字段。Q152 取消 Q116 的邮件摘要要求。只在 `emails` 中保存正式邮件，待确认线索进入 `coverage.milled.gaps`，不分配邮件 ID。
 
@@ -37,8 +37,8 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 | P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已核对文档案例，真实邮件待验 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
 | P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 邮件结构已完成，已在 `0.6.0-draft` 回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。EcoFlow 样本通过结构核对。邮件非空时的检查见历史校验案例，真实邮件待验。 |
 | P04 | [跨记录校验](skills/marketing-calendar/references/validation-rules.md)及[校验脚本](skills/marketing-calendar/scripts/validate.py) | 确定性规则已自动化 | 完整 Schema、ID、证据引用、时间、层级、商品、邮件和覆盖检查，人工复核原文和语义。V01–V35 按预期通过、警告或拦截 |
-| P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 已定稿 | 全英文双时间轴和右侧卡片，仅允许既有模板元素。保留品牌标识、页脚和商品链接，缺口与取舍留在 JSON 中 |
-| P06 | [render.py](skills/marketing-calendar/scripts/render.py) 与[测试](tests/test_render.py) | 已完成 | 原样嵌入验收后的数据，不检查语言或改写文案，重复渲染结果一致 |
+| P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 已接入跨月时间轴与默认收起的卡片 | 全英文双时间轴和右侧卡片，仅允许既有模板元素。保留品牌标识、页脚和商品链接，缺口与取舍留在 JSON 中 |
+| P06 | [render.py](skills/marketing-calendar/scripts/render.py) 与[测试](tests/test_render.py) | 已完成 | 原样嵌入验收后的数据，按调研期计算每个自然月的天数，不检查语言或改写文案，重复渲染结果一致 |
 | P07 | [SKILL.md](skills/marketing-calendar/SKILL.md) 与执行指南 | 已整合 | 新调研、断点恢复和已有 JSON 三种入口，阶段 09 完成英文展示字段，阶段 10 校验并复核后再渲染 |
 | P08 | [真实数据端到端测试](tests/ecoflow-us-2026-01-p08.md) | 首轮官网、JSON、HTML 和 ZIP 已验收 | 待补真实邮件和新品，完成第二、三轮。记录准确率、覆盖、上下文消耗、执行时间及两份交付物质量 |
 | P09 | 完善 [README.md](README.md) 并准备发布 | 待准备 | 补足安装用法、支持的环境、可用工具及替代办法、实测示例、文件大小和上下文开销。确认许可、使用统计与隐私边界。 |
@@ -121,8 +121,10 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-24 | P05–P06 · 接入月份菜单、双时间轴拖动与期外灰色列，去掉两处提示。权益、商品板块和新品阶段默认收起。重渲染[实测报告](examples/report.html)，其 JSON 未改。[跨月界面示意](prototypes/campaign-timeline/index.html)采用历史提交 `e3eb1f5` 的六场主促，调研期仅为演示改至 2 月 5 日 | 51 项测试通过。Chromium 验证 18 种宽度、跨年、闰年 2 月、键盘、触控和拖动。检查活动卡片和临时新品数据的展开、重新打开与阶段定位。实测样本校验 0 错误，保留 2 项 Q209 警告 | P08 用真实新品与邮件复核卡片 |
 | 2026-12-24 | Q322 · [Skill](skills/marketing-calendar/SKILL.md) 及规则明确英文在阶段 09 定稿，字符检查移入阶段 10。移除子活动条件段并重渲染[示例](examples/report.html)，JSON 未改 | 49 项测试通过。已验证非英文展示字段按路径报错。桌面与手机核对 6 个子活动，8 条说明保留在 JSON，40 项权益、317 行报价及链接不变。ZIP 试解压一致。实测校验 0 错误，原有 2 项 Q209 警告和人工 Q179 复核项仍保留 | P08 补验真实邮件和新品，重点核对标题原文及英文展示 |
 | 2026-12-24 | Q321 · 按用户截图纠正英文展示。移除重复折扣说明及主活动独立条款，保留简短子活动限制。更新 [Skill](skills/marketing-calendar/SKILL.md)、渲染前检查与[报告](examples/report.html) | 46 项离线测试通过。桌面及手机检查 7 张活动卡、6 场子促、40 个权益和 317 行价格链接。381 条证据、288 条报价不变，ZIP 试解压及重渲染一致。自动校验 0 错误、2 个既有 Q209 警告，另保留 Q179 人工警告 | P08 补验真实邮件和新品，复核原始字段及英文展示 |
+| 2026-12-24 | P05–P06 · 按截图制作[跨月时间轴示意](prototypes/campaign-timeline/index.html)，正式模板、渲染脚本与实测样本未改动 | Chromium 核对 20 种宽度下的标签、拖动与点击区分、触控滑动、键盘切月、23 列灰色日期与跨月活动边界。14 项现有渲染测试通过 | 等用户确认示意，再修改正式模板与渲染器并补充回归测试 |
 | 2026-12-24 | P05–P07 · Q319–Q320。将 12 阶段指南、确定性校验、正式模板与渲染器整合。用 [EcoFlow 实测 JSON](examples/result.json) 核对 18 个历史布局，补入 368 个官网链接并生成[报告](examples/report.html) | 43 项离线测试及 V01–V35 符合预期。实测数据自动检查 0 错误、2 个 Q209 警告，人工保留 Q179 警告。桌面、手机核对 317 行报价和链接，ZIP 解压一致。未补采受限邮件或虚构新品 | P08 补验真实邮件、新品，再验证其他品牌与行业 |
 | 2026-12-24 | Q318 选 B。将 [EcoFlow 实测数据](examples/result.json) 设为唯一报告样本，更新取证和验收示例，历史案例固定到原提交 | 与已验收 JSON 一致，结构与引用复核通过，保留 Q179、Q209 共 3 项警告。未加入模拟新品或邮件，未改脚本或模板 | Q319 讨论报告首屏，真实新品及邮件待补验 |
 | 2026-12-24 | P08 · Q317 选 A。[EcoFlow 美国站 2026 年 1 月首测](tests/ecoflow-us-2026-01-p08.md)独立命中 6/6，核对 381 条证据、288 条报价。仅新增测试记录并更新进度 | JSON 校验 0 错误、3 警告，部分 ZIP 试解压一致。未确认新品发布。Milled 要求注册，邮件数量和关联准确率未知。未生成 HTML | Q318 确认邮件补测与模板设计的先后 |

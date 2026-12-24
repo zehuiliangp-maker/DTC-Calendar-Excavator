@@ -23,6 +23,125 @@ def point(day, basis="explicit", evidence="E001"):
 UNKNOWN = point(None, "unknown", None)
 
 
+class BenefitTests(unittest.TestCase):
+    def setUp(self):
+        self.period = dict(period_type="redemption", start=point("2026-01-08"), end=point("2026-01-15"))
+        self.benefit = dict(type="sample_pack", group="purchase", title="Free sample pack",
+                            evidence_ids=["E001"], periods=[self.period])
+        self.terms = dict(conditions=["One code per order."], evidence_ids=["E001"], periods=[])
+        self.price = dict(item_id="P001", price=10, evidence_ids=["E001"])
+        self.campaign = dict(
+            id="C01", level="L1", parent_id=None, name="Winter Sale", name_source="official_title",
+            name_evidence_id="E001", start=point("2026-01-01"), end=point("2026-01-10"), max_discount=None,
+            sections=[], offers=[], mechanics=[self.benefit], new_release_ids=[])
+        self.data = dict(
+            metadata=dict(schema_version="0.7.0-draft", rules_revision="Q1-Q327", is_example=True,
+                          brand="Sample", market="US", currency="USD", timezone="America/Los_Angeles",
+                          period=dict(start="2026-01-01", end="2026-01-31")),
+            campaigns=[self.campaign], new_releases=[], emails=[], decisions=[],
+            evidence=[dict(id=key, type="campaign_terms", url="https://example.org/sale", snapshot_url=None,
+                           captured_at="2026-01-02T12:00:00Z", excerpt="Winter Sale") for key in ("E001", "E002")],
+            coverage=dict(wayback=dict(status="complete", gaps=[]), milled=dict(status="not_run", gaps=[])))
+
+    def assertInvalidShape(self):
+        self.assertEqual({f.rule for f in validate(self.data)}, {"schema"})
+
+    def test_version_selects_one_contract_for_all_campaigns(self):
+        legacy = dict(type="赠品", scope="Face masks", reward="One free sample", evidence_id="E001",
+                      periods=[self.period])
+        self.assertEqual(validate(self.data), [])
+        self.data["metadata"]["schema_version"] = "0.6.0-draft"
+        self.assertInvalidShape()
+        self.campaign["mechanics"] = [legacy]
+        self.assertEqual(validate(self.data), [])  # Old type was hidden when scope and reward were both present.
+        del legacy["scope"]
+        self.assertEqual([f.rule for f in validate(self.data)], ["Q322"])
+        legacy["type"] = "gift"
+        for field, value in (("coupon_terms", self.terms), ("bulk_prices", [self.price])):
+            self.campaign[field] = value
+            self.assertInvalidShape()
+            del self.campaign[field]
+        self.period["label"] = "Sample"
+        self.assertInvalidShape()
+        del self.period["label"]
+        self.data["metadata"]["schema_version"] = "0.7.0-draft"
+        self.assertInvalidShape()
+        self.data["campaigns"].append(dict(self.campaign, id="C02", mechanics=[self.benefit]))
+        self.assertInvalidShape()
+
+    def test_required_fields_type_and_special_mechanics(self):
+        for key in ("type", "title", "group", "evidence_ids", "periods"):
+            with self.subTest(missing=key):
+                value = self.benefit.pop(key)
+                self.assertInvalidShape()
+                self.benefit[key] = value
+        for changes in [
+            dict(title=" "), dict(group="misc"), dict(eligibility=""), dict(action=False), dict(conditions=[{}]),
+            dict(evidence_id="E001"), dict(evidence_ids=[]), dict(evidence_ids=["E001", "E001"]),
+            dict(type="Flash Sale"), dict(type="gift__pack"), dict(type="gift\n"), dict(type="flash_sale"),
+            dict(type="tiered_gift"), dict(type="daily_flash_sale"), dict(type="category_discount"),
+        ]:
+            with self.subTest(changes=changes):
+                self.campaign["mechanics"] = [dict(self.benefit, **changes)]
+                self.assertInvalidShape()
+
+    def test_empty_or_incomplete_coupon_and_bulk_records(self):
+        for changes in [
+            dict(coupon_terms={}), dict(coupon_terms=dict(self.terms, conditions=[])),
+            dict(coupon_terms=dict(self.terms, evidence_ids=["E001", "E001"])),
+            dict(bulk_prices=[]), dict(bulk_prices=[dict(self.price, price=-1)]),
+            dict(bulk_prices=[dict(self.price, evidence_ids=[])]),
+        ]:
+            with self.subTest(changes=changes):
+                self.data["campaigns"] = [dict(self.campaign, **changes)]
+                self.assertInvalidShape()
+
+    def test_all_sources_are_checked_including_secondary_and_period_endpoints(self):
+        self.campaign.update(coupon_terms=self.terms, bulk_prices=[self.price])
+        for entry in (self.benefit, self.terms, self.price):
+            entry["evidence_ids"].append("missing")
+        self.period["end"]["evidence_id"] = "missing"
+        self.assertCountEqual([f.path for f in validate(self.data) if f.rule == "Q212"], [
+            "campaigns[0].mechanics[0].evidence_ids[1]", "campaigns[0].mechanics[0].periods[0].end.evidence_id",
+            "campaigns[0].coupon_terms.evidence_ids[1]", "campaigns[0].bulk_prices[0].evidence_ids[1]",
+        ])
+
+    def test_duplicate_content_ignores_sources_within_one_campaign_only(self):
+        other = deepcopy(self.benefit)
+        other["evidence_ids"] = ["E002"]
+        other["periods"][0]["start"]["evidence_id"] = "E002"
+        self.data["campaigns"].append(dict(self.campaign, id="C02", mechanics=[other]))
+        self.assertEqual(validate(self.data), [])
+        self.campaign["mechanics"].append(other)
+        self.assertEqual([(f.level, f.rule) for f in validate(self.data)], [("error", "Q324")])
+        other["eligibility"] = "New customers only."
+        before = deepcopy(self.data)
+        self.assertEqual([(f.level, f.rule) for f in validate(self.data)], [("warning", "Q324")])
+        self.assertEqual(self.data, before)
+
+    def test_likely_truncated_title_prompts_source_review(self):
+        for title in ("Free sample pack for…", "Free sample pack for... "):
+            with self.subTest(title=title):
+                self.benefit["title"] = title
+                self.assertEqual([(f.level, f.rule, f.path) for f in validate(self.data)], [
+                    ("warning", "Q327", "campaigns[0].mechanics[0].title"),
+                ])
+                self.assertEqual(self.benefit["title"], title)
+
+    def test_labeled_windows_and_coupon_dates(self):
+        self.period["label"] = "Voucher"
+        self.benefit["periods"].append(dict(self.period, label="Gift card"))
+        self.terms["periods"] = [dict(self.period)]
+        self.campaign["coupon_terms"] = self.terms
+        self.assertEqual(validate(self.data), [])  # Redemption may continue after the sale.
+        self.benefit["periods"][1]["label"] = "Voucher"
+        self.terms["periods"][0]["period_type"] = "participation"
+        self.assertCountEqual([(f.rule, f.path) for f in validate(self.data)], [
+            ("Q199", "campaigns[0].mechanics[0].periods[1]"),
+            ("Q192", "campaigns[0].coupon_terms.periods[0].end"),
+        ])
+
+
 class ValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -45,33 +164,40 @@ class ValidationTests(unittest.TestCase):
     def test_report_text_reports_each_path_without_changing_data(self):
         self.data["metadata"]["market"] = "美国"
         self.c["C04"]["name"] = "新年闪购"
-        self.c["C04"]["mechanics"].append(dict(type="赠品", evidence_id="E129", periods=[],
+        self.c["C04"]["mechanics"].append(dict(type="gift", title="赠品", group="purchase",
+                                               evidence_ids=["E129"], periods=[],
+                                               eligibility="限会员", action="加入购物车",
                                                reward="获得积分", conditions=["会员专享"]))
+        self.c["C02"]["coupon_terms"]["conditions"][0] = "不可叠加"
+        self.c["C02"]["coupon_terms"]["periods"][0]["label"] = "折扣码"
+        self.c["C03"]["mechanics"][0]["periods"][0]["label"] = "配件券"
         self.c["C08"]["mechanics"][0]["tiers"][0].update(reward="免费赠品", conditions=["每单一件"])
         self.c["C01"]["supplemental_layouts"][0]["sections"][0]["products"][0]["name"] = "电池"
         self.c["C01"]["offers"][0]["conditions"] = ["不含运费"]
         offer = dict(self.c["C04"]["offers"][0], conditions=["每人限购两件"])
         self.c["C03"]["mechanics"].append(dict(
-            type="daily_flash_sale", evidence_id="E129", periods=[],
+            type="daily_flash_sale", title="Daily Flash Sale", group="highlights", evidence_ids=["E129"], periods=[],
             daily_offers=[{"date": "2026-01-05", "offers": [offer]}]))
         before = deepcopy(self.data)
         errors = [f for f in validate(self.data) if f.level == "error"]
         self.assertEqual(self.data, before)
         self.assertEqual({f.rule for f in errors}, {"Q322"})
         self.assertCountEqual([f.path for f in errors], [
-            "metadata.market", "campaigns[3].name", "campaigns[3].mechanics[0].type",
+            "metadata.market", "campaigns[3].name", "campaigns[3].mechanics[0].title",
+            "campaigns[3].mechanics[0].eligibility", "campaigns[3].mechanics[0].action",
+            "campaigns[1].coupon_terms.conditions[0]", "campaigns[1].coupon_terms.periods[0].label",
+            "campaigns[2].mechanics[0].periods[0].label",
             "campaigns[3].mechanics[0].reward", "campaigns[3].mechanics[0].conditions[0]",
             "campaigns[7].mechanics[0].tiers[0].reward", "campaigns[7].mechanics[0].tiers[0].conditions[0]",
             "campaigns[0].supplemental_layouts[0].sections[0].products[0].name",
             "campaigns[0].offers[0].conditions[0]",
-            "campaigns[2].mechanics[10].daily_offers[0].offers[0].conditions[0]",
+            "campaigns[2].mechanics[9].daily_offers[0].offers[0].conditions[0]",
         ])
 
     def test_report_text_allows_hidden_copy_and_latin_names(self):
         self.c["C01"]["conditions"] = ["购买资格"]
         self.c["C04"]["conditions"] = ["仅限两件"]
         self.c["C01"]["sections"][0]["name"] = "空白横幅"
-        self.c["C03"]["mechanics"][0]["type"] = "签到"
         self.c["C03"]["name"] = "Café · 25 µm / 20 μm / 5 Ω 🔥"
         self.data["evidence"][0]["excerpt"] = "原文"
         self.data["decisions"][0]["reason"] = "内部说明"
@@ -186,7 +312,7 @@ class ValidationTests(unittest.TestCase):
         c = self.c["C03"]
         period = dict(period_type="participation", start=point("2026-01-04"), end=point("2026-01-05"))
         daily = {"date": "2026-01-09", "offers": [self.c["C04"]["offers"][0]]}
-        mechanic = dict(type="daily_flash_sale", evidence_id="E129",
+        mechanic = dict(type="daily_flash_sale", title="Daily Flash Sale", group="highlights", evidence_ids=["E129"],
                         daily_offers=[daily], periods=[period])
         c["mechanics"].append(mechanic)
         self.check("Q203")
@@ -213,6 +339,20 @@ class ValidationTests(unittest.TestCase):
         stage["product_ids"] = ["invalid"]
         self.check("Q182")
         self.check("Q181", "warning")
+
+    def test_bulk_prices_share_item_ids_but_not_regular_price_uniqueness_or_other_layouts(self):
+        # P004 is on the main layout, P085 only on the supplemental layout for C03.
+        prices = [dict(item_id=item, price=0, evidence_ids=["E141"]) for item in ("P004", "P085")]
+        self.c["C03"]["bulk_prices"] = prices
+        self.c["C04"]["bulk_prices"] = deepcopy(prices)
+        self.assertFalse([f for f in validate(self.data) if f.level == "error"])
+        prices.append(dict(prices[0], price=100))
+        self.c["C04"]["bulk_prices"].append(dict(prices[0], item_id="P044"))  # Only on C01.
+        self.assertCountEqual([f.path for f in validate(self.data) if f.rule == "Q326"], [
+            "campaigns[2].bulk_prices[2].item_id", "campaigns[3].bulk_prices[2].item_id",
+        ])
+        prices[0]["evidence_ids"] = ["E052"]  # Homepage banner.
+        self.check("Q215")
 
     def test_source_failure_is_distinct_from_no_matches(self):
         for key in ("campaigns", "new_releases", "evidence", "decisions"):

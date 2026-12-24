@@ -253,7 +253,7 @@
       padding-bottom: 32px;
     }
     .record section { padding: 20px var(--pad) }
-    .record section + section { border-top: 7px solid #f3f5f8 }
+    .record section + section, .record > .coupon-terms + section { border-top: 7px solid #f3f5f8 }
     .record h3 { gap: 9px; font-size: 19px; font-weight: 665; letter-spacing: -.025em; margin-bottom: 12px }
     .record h3 svg { color: var(--accent) }
     .record h4 { font-size: 15px; font-weight: 610 }
@@ -280,7 +280,7 @@
     .record > .terms { margin: 12px var(--pad) 0; padding: 0 }
     .placement { margin-top: 12px }
     .placement .terms { padding-inline: 12px }
-    .item-count { margin-left: auto; font-size: 13px; color: #526277; font-weight: 520 }
+    .item-count { margin-left: auto; flex: none; font-size: 13px; color: #526277; font-weight: 520 }
     .products-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
     .products-head h3 { margin: 0 }
     .products-head button { color: var(--blue); font-size: 14px; font-weight: 575; min-height: 34px }
@@ -307,9 +307,14 @@
       transform: rotate(45deg);
     }
     .placement[open] > summary::after, .publication details[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
-    .mechanic { border: 1px solid #dfe5ed; border-radius: 9px; background: white }
-    .mechanic + .mechanic { margin-top: 7px }
-    .record .mechanic > summary {
+    .record .benefit-heading { color: #526277; font-size: 14px; margin: 18px 0 7px }
+    .benefits h3 + .benefit-heading { margin-top: 0 }
+    .mechanic, .coupon-terms { border: 1px solid #dfe5ed; border-radius: 9px; background: white }
+    p.mechanic { padding: 10px 14px; font-weight: 565 }
+    .mechanic + .mechanic, .subcampaigns .coupon-terms { margin-top: 7px }
+    .record > .coupon-terms { margin: 20px var(--pad) }
+    .record section + .coupon-terms { margin-top: 0 }
+    .record :is(.mechanic,.coupon-terms) > summary {
       min-height: 44px;
       justify-content: space-between;
       padding: 10px 14px;
@@ -317,23 +322,24 @@
       font-weight: 565;
       background: transparent;
     }
-    .record .mechanic > summary:hover { background: #f6f8fb }
-    .mechanic > summary::after {
+    .record .coupon-terms > summary { color: #46586e; background: #f6f8fb }
+    .record :is(.mechanic,.coupon-terms) > summary:hover { background: #f2f5f9 }
+    :is(.mechanic,.coupon-terms) > summary::after {
       content: "";
       width: 14px; height: 14px; flex: none;
       color: #5e7087;
       background: linear-gradient(currentColor 0 0) center / 12px 1.5px no-repeat,
                   linear-gradient(currentColor 0 0) center / 1.5px 12px no-repeat;
     }
-    .mechanic[open] { border-color: color-mix(in srgb, var(--accent) 30%, white) }
-    .record .mechanic[open] > summary { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, white); border-radius: 8px 8px 0 0 }
-    .mechanic[open] > summary::after { color: inherit; background-size: 12px 1.5px, 0 0 }
+    :is(.mechanic,.coupon-terms)[open] { border-color: color-mix(in srgb, var(--accent) 30%, white) }
+    .record :is(.mechanic,.coupon-terms)[open] > summary { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, white); border-radius: 8px 8px 0 0 }
+    :is(.mechanic,.coupon-terms)[open] > summary::after { color: inherit; background-size: 12px 1.5px, 0 0 }
     .benefit-terms { padding: 11px 14px 13px; color: #46586e; text-align: left; font-size: 14px; line-height: 1.55 }
     .benefit-terms p + p { margin-top: 6px }
     .benefit-terms strong { font-weight: 600; color: var(--ink); margin-right: 6px }
     .offer, .product { padding: 10px 12px; width: 100%; align-items: center; font-size: 14.5px }
-    .offer + .offer, .product + .offer, .offer + .product { border-top: 1px solid #edf0f4 }
-    .offer strong { margin-left: auto; padding-left: 6px; color: var(--accent); font-size: 15px; font-weight: 650; flex-shrink: 0; max-width: 46%; text-align: right }
+    .offer + .offer, .product + .offer, .offer + .product, .bulk-price + .bulk-price { border-top: 1px solid #edf0f4 }
+    .offer strong, .bulk-price strong { margin-left: auto; padding-left: 6px; color: var(--accent); font-size: 15px; font-weight: 650; flex-shrink: 0; max-width: 46%; text-align: right }
     .offer span, .link span { min-width: 0 }
     .layout-date { font-weight: 600; margin-top: 20px; color: #536478; font-size: 14px }
     .round { color: #526277; padding: 10px 12px 0; font-size: 13px; font-weight: 520 }
@@ -369,7 +375,7 @@
       .record section { padding-block: 17px }
       .saving { padding-inline: 14px }
       .offer, .product { padding-inline: 6px }
-      .offer strong { padding-left: 0 }
+      .offer strong, .bulk-price strong { padding-left: 0 }
       .publication { gap: 13px }
     }
     @media (max-width: 900px) {
@@ -1120,40 +1126,69 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (discount.percent) saving('Up to', discount.percent.value + '% off');
       if (discount.amount) saving('Save up to', cash(discount.amount.value));
     }
-    function benefits(parent, c) {
+    const benefitGroups = [
+      ['highlights','Campaign Highlights'], ['purchase','Purchase Benefits'],
+      ['membership','Member Benefits'], ['referral_subscription','Referral & Subscription'],
+      ['services','Service Benefits']
+    ];
+    function legacyTitle(m) {
+      // 0.6 reports have no dedicated title. Retain their original collapsed labels.
+      if (m.reward && m.scope) return m.scope;
       const kinds = {category_discount:'Category discount',tiered_gift:'Gifts with purchase',
         coupon:'Coupon', rebate:'Rebate', daily_flash_sale:'Daily Flash Sale'};
+      return Object.hasOwn(kinds,m.type) ? kinds[m.type] :
+        m.type.replaceAll('_',' ').replace(/^./,s => s.toUpperCase());
+    }
+    function detailLine(body, label, value) {
+      const line = el('p',body);
+      if (label) el('strong',line,'',label);
+      line.append((label ? ' ' : '') + value);
+    }
+    function datesAndConditions(body, item) {
       const purposes = {participation:'Participation', redemption:'Redeem', claim:'Claim', unknown:'Dates'};
-      for (const m of c.mechanics) {
-        const box = el('details',parent,'mechanic');
-        const kind = Object.hasOwn(kinds,m.type) ? kinds[m.type] :
-          m.type.replaceAll('_',' ').replace(/^./,s => s.toUpperCase());
-        // Keep long rewards (e.g. a full bulk price list) inside the disclosure.
-        const title = m.reward && m.scope ? m.scope : kind;
-        const summary = el('summary',box,'',title);
-        const body = el('div',box,'benefit-terms');
-        if (m.reward && m.reward !== title) el('p',body,'',m.reward);
-        if (m.scope && m.scope !== title) el('p',body,'',m.scope);
-        for (const tier of m.tiers || []) {
-          const line = el('p',body);
-          el('strong',line,'',(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold));
-          line.append(' ' + tier.reward);
-          for (const condition of tier.conditions || []) el('p',body,'',condition);
-        }
-        const intervals = new Map();
-        for (const interval of m.periods) {
-          const key = interval.period_type;
-          if (!intervals.has(key)) intervals.set(key,[]);
-          intervals.get(key).push(dates(interval));
-        }
-        for (const [kind,ranges] of intervals) {
-          const line = el('p',body);
-          el('strong',line,'',purposes[kind]);
-          line.append(' ' + ranges.join(', '));
-        }
-        for (const condition of m.conditions || []) el('p',body,'',condition);
-        if (!body.childElementCount) box.replaceWith(el('p',null,'line-item',summary.textContent));
+      const intervals = new Map();
+      for (const interval of item.periods) {
+        // Two prizes can have the same purpose but different redemption windows.
+        const key = [interval.label,purposes[interval.period_type]].filter(Boolean).join(' · ');
+        if (!intervals.has(key)) intervals.set(key,[]);
+        intervals.get(key).push(dates(interval));
       }
+      for (const [label,ranges] of intervals) detailLine(body,label,ranges.join(', '));
+      for (const condition of item.conditions || []) el('p',body,'',condition);
+    }
+    function benefit(parent, m) {
+      const title = m.title || legacyTitle(m);
+      const box = el('details',parent,'mechanic');
+      el('summary',box,'',title);
+      const body = el('div',box,'benefit-terms');
+      if (m.reward && m.reward !== title) el('p',body,'',m.reward);
+      if (m.eligibility) detailLine(body,'Eligibility',m.eligibility);
+      if (m.scope && m.scope !== title) detailLine(body,m.title ? 'Applies to' : '',m.scope);
+      if (m.action) detailLine(body,'How it works',m.action);
+      for (const tier of m.tiers || []) {
+        detailLine(body,(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold),tier.reward);
+        for (const condition of tier.conditions || []) el('p',body,'',condition);
+      }
+      datesAndConditions(body,m);
+      if (!body.childElementCount) box.replaceWith(el('p',null,m.title ? 'mechanic' : 'line-item',title));
+    }
+    function benefits(parent, c) {
+      const groups = benefitGroups.filter(([key]) => c.mechanics.some(m => m.group === key));
+      if (groups.length < 2) {
+        // Also preserves the original order of ungrouped 0.6 data.
+        for (const m of c.mechanics) benefit(parent,m);
+        return;
+      }
+      for (const [key,heading] of groups) {
+        el('h4',parent,'benefit-heading',heading);
+        for (const m of c.mechanics) if (m.group === key) benefit(parent,m);
+      }
+    }
+    function couponTerms(parent, terms) {
+      if (!terms) return;
+      const box = el('details',parent,'coupon-terms');
+      el('summary',box,'','Coupon Terms');
+      datesAndConditions(el('div',box,'benefit-terms'),terms);
     }
 
     // Some source pages include a standalone deadline in the offer conditions.
@@ -1163,6 +1198,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b/i.test(when) ||
         /^(?:\d{4}-\d{1,2}-\d{1,2}\b|\d{1,2}:\d{2}\b|\d{1,2}\s*(?:am|pm)\b)/i.test(when) ||
         /^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?(?=\s*(?:$|[–-]|\())/.test(when);
+    }
+    function bulkPrices(parent, prices, cards, parentCards) {
+      const box = el('details',parent,'placement bulk-prices');
+      const summary = el('summary',box,'','Bulk prices');
+      el('span',summary,'item-count',prices.length);
+      for (const price of prices) {
+        const card = cards.get(price.item_id) || parentCards.get(price.item_id);
+        const cls = 'link product bulk-price';
+        const row = card.url ? external(box,card.name,card.url,cls) :
+          link(box,card.name,price.evidence_ids[0],cls);
+        el('strong',row,'',' from ' + cash(price.price));
+      }
     }
     function products(parent, campaign, children) {
       const placements = new Map();
@@ -1189,8 +1236,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         a.dataset.offer = o.evidence_id;
         conditions(container, terms);
       }
+      // A subcampaign may refer to its parent's cards, never to a sibling's.
+      const parentCards = new Map();
       // Combine placements by section and item, keeping each dated offer and its own link.
       for (const owner of [campaign,...children]) {
+        const cards = owner === campaign ? parentCards : new Map();
         const regular = new Map(owner.offers.filter(o => o.price_type === 'regular_min').map(o => [o.item_id,o]));
         const groups = [];
         for (const source of [owner,...(owner.supplemental_layouts || [])]) {
@@ -1207,6 +1257,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const entries = placements.get(section.section_id) || [];
             for (const product of section.products) {
               const id = product.item_id || product;
+              if (product.item_id && !cards.has(id)) cards.set(id,product);
               if (!group.products.has(id)) group.products.set(id,{
                 product, sourceId:source.layout_evidence_id, offers:new Map()
               });
@@ -1220,7 +1271,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
           }
         }
-        if (owner !== campaign && groups.length) el('p',parent,'layout-date',owner.name);
+        if (owner !== campaign && (groups.length || owner.bulk_prices?.length)) {
+          el('p',parent,'layout-date',owner.name);
+        }
         for (const group of groups) {
           const box = el('details',parent,'placement');
           const entries = [...group.products.values()];
@@ -1260,6 +1313,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             }
           }
         }
+        if (owner.bulk_prices?.length) bulkPrices(parent,owner.bulk_prices,cards,parentCards);
       }
       const boxes = [...parent.querySelectorAll('details.placement')];
       if (boxes.length < 2) return;
@@ -1290,9 +1344,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (child.start.date || child.end.date) el('time',row,'',dates(child));
           discounts(main,child.max_discount);
           benefits(main,child);
+          couponTerms(main,child.coupon_terms);
         }
       }
       if (c.mechanics.length) benefits(block('Benefits','benefits'),c);
+      couponTerms(record,c.coupon_terms);
       if ([c,...children].some(owner => [owner,...(owner.supplemental_layouts || [])]
         .some(source => source.sections.some(s => s.products.length)))) {
         const section = block('Product sections','products');

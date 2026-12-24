@@ -88,7 +88,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
   "market": "US",
   "date_range": {"start": "2026-01-04", "end": "2026-01-04"},
   "created_at": "2026-03-01T10:05:00Z",
-  "rules_revision": "Q1-Q323",
+  "rules_revision": "Q1-Q327",
   "source_refs": ["cache/ExamplePower/US/wayback/snapshots/20260104180000-terms.html"],
   "records": [{
     "temp_id": "EVD-B001-001",
@@ -112,7 +112,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
   "market": "US",
   "date_range": {"start": "2026-01-04", "end": "2026-01-04"},
   "created_at": "2026-03-01T10:10:00Z",
-  "rules_revision": "Q1-Q323",
+  "rules_revision": "Q1-Q327",
   "source_refs": ["cache/ExamplePower/US/wayback/snapshots/20260104180000-terms.html"],
   "records": [{
     "temp_id": "CAM-B001-001",
@@ -154,6 +154,12 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
 - **拆分。** 官网条款明确将 Early Access 与正式促销列为独立营销阶段时，同一临时编号可有多行 `split`，每行一个目标和对应依据。逐项重判商品、价格、玩法和邮件的归属，禁止整批复制。可选关联无法确定时按 Schema 留空，必填关联待复核，未解决不得交付。
 - **替换。** 仅更新待校验副本。重建父子、延期、阶段、双向新品关系、商品与取价位置、日期及证据、决策、单向邮件关联和缺口引用。单封邮件按最终排序编号，同步核对截图名。逐批组装七个正式字段，确认没有临时 ID 或内部路径，执行[全量校验](validation-rules.md)。校验及[交付](delivery-guide.md)通过后归档全部工作文件。
 
+### Q324–Q327 · 合并同场权益
+
+按[权益整理指南 B08–B12](benefit-guide.md)逐场核对所有有效批次。先统一玩法类型，再对照其他场次查漏，最后定稿英文标题及分组。合并、拆分、移出或排除时，在工作底稿注明原候选、去向、事实依据和理由。重排后核对 `decisions[].field` 的路径仍指向正确记录。
+
+在 `0.7.0-draft` 中，玩法、通用券条款和批量起价的 `evidence_ids` 首项放主证据，随后放其余采纳依据，替换为正式编号后去重。日期端点及 `offers[]` 仍逐项使用 `evidence_id`。被否决的冲突值和依据按 Q51 留在 `decisions[]`。
+
 ### Q322
 
 **在阶段 09 写好英文展示字段。** 组装 `result.json` 时，逐项对照[正式模板](../assets/report-template.html)。所有能被读者看到的文字一律用英文，包括默认收起、点击或悬浮后才出现的内容。与用户沟通的语言不影响报告语言。
@@ -161,8 +167,9 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
 | 展示范围 | 生成 JSON 时核对的字段 |
 | --- | --- |
 | 页头与双时间轴 | `metadata.brand`、`market`、主促与子促的 `name`、新品名称、型号名和阶段名 |
-| Benefits | `mechanics[]` 的 `scope`、`reward`、`conditions[]`、各档 `tiers[]` 的奖励与条件。用于标题的 `type` 采用英文标识 |
-| Product sections | 主布局和补充布局的商品板块名、商品名，普通报价、秒杀及每日轮换中的套装组成、轮次标识和报价条件 |
+| Benefits | `mechanics[]` 的独立标题 `title`、`reward`、`eligibility`、`scope`、`action`、`conditions[]`、`periods[].label`、各档 `tiers[]` 的奖励与条件。分类用 `type`，排序分组用 `group` |
+| Coupon Terms | `coupon_terms.conditions[]` 和 `coupon_terms.periods[].label`。仅单项权益适用的条款跟随该项 |
+| Product sections | 主布局和补充布局的商品板块名、商品名（含 `bulk_prices[]` 引用的型号），普通报价、秒杀及每日轮换中的套装组成、轮次标识和报价条件 |
 | View Emails on Milled | `metadata.brand` 用作搜索关键词。国家市场的 `metadata.market` 使用 ISO 3166-1 两位国家代码，如 `US`、`GB`。日期取活动或新品自己的档期 |
 
 优先使用经核实的英文原文。玩法、奖励及适用条件等可整理的文字由 Agent 依据证据直接写成简明英文，保留数量、门槛、时限、例外和适用范围。日期、货币、数字和枚举仍按 Schema 存储。保留品牌、型号、优惠码、URL 及证据引用的准确性。不得编造内容填补缺失值。
@@ -180,7 +187,8 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
 | 变化 | 至少回查 |
 | --- | --- |
 | 活动改期、拆分或合并 | 子活动、玩法、报价、新品、邮件、相关 ID 和全部引用 |
-| 价格或条件 | 普通最低价、秒杀轮次、取价证据和取舍 |
+| 价格或条件 | 普通最低价、批量起价、秒杀轮次、取价证据和取舍 |
+| 权益或通用用券规则 | 归属和拆合、标题、门槛、对应奖励及时段、多证据引用、受影响的字段路径 |
 | 新品阶段 | 型号归属、整体日期、促销关系 |
 | 邮件内容 | 身份、收录、分类、CTA、关联、排序和截图 |
 | 原始证据 | 使用该证据的所有字段及直接和间接判断 |

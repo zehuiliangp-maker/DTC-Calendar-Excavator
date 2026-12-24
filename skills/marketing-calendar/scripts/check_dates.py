@@ -48,8 +48,7 @@ def _overlap(a, b):
     return False
 
 
-def _mechanic(mechanic, campaign, path, report):
-    periods = mechanic["periods"]
+def _check_periods(periods, campaign, path, report):
     for i, period in enumerate(periods):
         here = f"{path}.periods[{i}]"
         _ordered(period, here, report)
@@ -58,11 +57,15 @@ def _mechanic(mechanic, campaign, path, report):
             _bounds(period, campaign, here, report, "Q192" if kind == "participation" else "Q197")
 
     for (i, a), (j, b) in combinations(enumerate(periods), 2):
-        if a["period_type"] == b["period_type"] and _overlap(a, b):
+        if a["period_type"] == b["period_type"] and a.get("label") == b.get("label") and _overlap(a, b):
             duplicate = all(_dates(a)) and _dates(a) == _dates(b)
             report("error" if duplicate else "warning", "Q199", f"{path}.periods[{j}]",
-                   f"与同用途时段 [{i}] " + ("完全重复" if duplicate else "日期重叠"))
+                   f"与同用途、同标签时段 [{i}] " + ("完全重复" if duplicate else "日期重叠"))
 
+
+def _mechanic(mechanic, campaign, path, report):
+    periods = mechanic["periods"]
+    _check_periods(periods, campaign, path, report)
     windows = [p for p in periods if p["period_type"] == "participation"]
     seen = set()
     for i, daily in enumerate(mechanic.get("daily_offers", [])):
@@ -137,6 +140,8 @@ def check_dates(data, campaigns, report):
         parent = campaigns.get(campaign["parent_id"])
         if parent and parent["level"] == "L1":
             _bounds(campaign, parent, path, report)
+        if "coupon_terms" in campaign:
+            _check_periods(campaign["coupon_terms"]["periods"], campaign, path + ".coupon_terms", report)
         for j, mechanic in enumerate(campaign["mechanics"]):
             _mechanic(mechanic, campaign, f"{path}.mechanics[{j}]", report)
     for i, release in enumerate(data["new_releases"]):

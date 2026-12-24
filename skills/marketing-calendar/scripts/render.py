@@ -25,7 +25,7 @@ FOOTER_LINKS = {
     "{{REPOSITORY_URL}}": f"{GITHUB_PROFILE}/DTC-Calendar-Excavator",
     "{{PROFILE_URL}}": GITHUB_PROFILE,
 }
-VERSION = "0.6.0-draft"
+SUPPORTED_VERSIONS = ("0.6.0-draft", "0.7.0-draft")
 
 
 def _object(pairs):
@@ -47,8 +47,8 @@ def _check_input(data):
     if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
         raise ValueError("缺少 metadata 对象")
     meta = data["metadata"]
-    if meta.get("schema_version") != VERSION:
-        raise ValueError(f"metadata.schema_version 必须为 {VERSION}")
+    if meta.get("schema_version") not in SUPPORTED_VERSIONS:
+        raise ValueError("metadata.schema_version 必须为 " + " 或 ".join(SUPPORTED_VERSIONS))
     for key in ("brand", "market", "timezone", "currency"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"metadata.{key} 必须是非空字符串")

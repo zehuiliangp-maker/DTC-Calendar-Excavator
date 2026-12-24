@@ -1,4 +1,4 @@
-"""Layout ownership, item identity and scoped price checks (Q176–179, Q205–217)."""
+"""Layout ownership, item identity and scoped price checks (Q176–179, Q205–217, Q326)."""
 
 from collections import defaultdict
 from itertools import combinations
@@ -88,6 +88,18 @@ def check_products(data, evidence, root, report):
     ids, combinations_by_id = {}, {}
     for i, campaign in enumerate(data["campaigns"]):
         owners = {campaign["id"], campaign["parent_id"]}
+        bulk_items = set()
+        for j, price in enumerate(campaign.get("bulk_prices", [])):
+            here = f"campaigns[{i}].bulk_prices[{j}]"
+            item = price["item_id"]
+            if item in bulk_items:
+                report("error", "Q326", here + ".item_id", f"{item} 在同场有多条批量起价")
+            bulk_items.add(item)
+            if not any(owner in owners and item in items for owner, items in sections.values()):
+                report("error", "Q326", here + ".item_id", f"在本场或直接父活动的布局中找不到 {item}")
+            source = evidence.get(price["evidence_ids"][0])
+            if source and not source["type"].startswith("campaign_"):
+                report("error", "Q215", here + ".evidence_ids[0]", f"批量起价来源 {source['id']} 不是活动页")
         for path, group in _offer_sets(campaign, f"campaigns[{i}]"):
             _check_rounds(group, path, report)
             for j, offer in enumerate(group):

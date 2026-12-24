@@ -1,6 +1,6 @@
 # 营销日历跨记录校验指南
 
-适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[EcoFlow 实测样本](../../../examples/result.json)和[历史校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)、[官网取证](wayback-guide.md)和[邮件采集](milled-guide.md)规则核实。
+适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[EcoFlow 实测样本](../../../examples/result.json)和[历史校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)和[官网取证](wayback-guide.md)规则核实。仅启用邮件采集时另读[邮件指南](milled-guide.md)。
 
 ## 自动检查与原文复核
 
@@ -96,6 +96,8 @@
 - **Q213 · 决策可追溯。** `decisions[].target_id` 唯一指向活动或新品，`field` 能定位对应字段。指定 `item_id` 时，能在目标的商品或报价中找到该组合。采纳依据和各候选依据均须存在。推定、计算、冲突和特殊取舍应说明规则、原值、采纳依据及原因。若有多轮同品报价，在字段路径或理由中标明相应日期、轮次及条件。无依据不可填入虚构的采纳值。
 
 ## 6. 邮件与覆盖情况
+
+**Q323 · 默认跳过 07、08。** 新调研核对 `emails: []` 和 `coverage.milled: {"status":"not_run","gaps":[]}` 即可。无需访问 Milled、查邮件指南或补邮件截图。已有邮件和缺口仍按下表检查，邮件原文不再参与 Q322 展示文字校验。
 
 | 规则 | 核对步骤 |
 | --- | --- |

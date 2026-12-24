@@ -78,7 +78,7 @@ class ValidationTests(unittest.TestCase):
         self.data["coverage"]["wayback"]["gaps"][0]["note"] = "未覆盖"
         self.assertFalse([f for f in validate(self.data) if f.level == "error"])
 
-    def test_report_text_checks_release_and_visible_mail_only(self):
+    def test_report_text_checks_release_but_ignores_archived_email_copy(self):
         stage = dict(type="pre_order", name="预售", product_ids=["P001"],
                      start=point("2026-01-07"), end=UNKNOWN)
         self.data["new_releases"].append(dict(
@@ -95,11 +95,16 @@ class ValidationTests(unittest.TestCase):
             email_type={"primary": "brand_marketing", "secondary": []}, milled_url="https://milled.example/1"))
         self.assertCountEqual([f.path for f in validate(self.data) if f.level == "error"], [
             "new_releases[0].name", "new_releases[0].products[1].name",
-            "new_releases[0].stages[0].name", "emails[0].subject",
+            "new_releases[0].stages[0].name",
         ])
         sent.update(local=None, original="2026-01-07")
-        self.assertIn("emails[0].sent_at.original_timezone",
-                      [f.path for f in validate(self.data) if f.rule == "Q322"])
+        self.assertFalse([f for f in validate(self.data) if f.rule == "Q322" and f.path.startswith("emails")])
+
+    def test_skipped_mail_does_not_block_website_research(self):
+        self.data["coverage"]["milled"] = {"status": "not_run", "gaps": []}
+        for depth in ("standard", "deep"):
+            with self.subTest(depth=depth):
+                self.assertFalse([f for f in validate(self.data, depth=depth) if f.level == "error"])
 
     def test_schema_before_relationships(self):
         self.c["C04"]["offers"][0].pop("round_id")

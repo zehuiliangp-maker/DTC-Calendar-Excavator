@@ -134,7 +134,7 @@
     .days .off b { color: #606e81 }
     .split .days + .days > div:first-child { box-shadow: inset 2px 0 #a9bde5 }
     .split .days + .days > div:first-child span { color: var(--blue); font-weight: 640 }
-    .track > :is(.lane, .no-entries, .mail-switch) { position: sticky; left: 0; width: var(--view) }
+    .track > :is(.lane, .no-entries) { position: sticky; left: 0; width: var(--view) }
     .days > div { color: var(--muted); text-align: center; font-size: 12px; font-weight: 490; padding-top: 11px }
     .days > div + div { border-left: 1px solid #edf0f4 }
     .days > div.off { border-color: #dce1e9 }
@@ -234,16 +234,16 @@
     .panel-head h2 { font-size: 27px; font-weight: 665; letter-spacing: -.035em; line-height: 1.17 }
     .close { background: #f2f4f7; border-radius: 50% }
     .close:hover { background: #e7ebf1 }
-    .panel-tools, .panel-tools button, .record h3, .mail-meta, .mail-heading {
+    .panel-tools, .panel-tools button, .record h3, .milled-link {
       display: flex;
       align-items: center;
     }
     .panel-tools { grid-column: 1 / -1; gap: 6px 14px; flex-wrap: wrap; font-size: 14px }
     #record-period { margin-right: auto; color: #526277; font-weight: 500 }
-    .panel-tools button, .mail-switch {
+    .panel-tools button {
       gap: 6px; min-height: 32px; color: var(--blue); font-size: 14px; font-weight: 590;
     }
-    .panel-tools button:hover, .mail-switch:hover { text-decoration: underline; text-underline-offset: 4px }
+    .panel-tools button:hover { text-decoration: underline; text-underline-offset: 4px }
     .panel-tools button svg { width: 16px; height: 16px }
     .record {
       overflow-y: auto;
@@ -272,11 +272,10 @@
     .saving { min-width: 0; flex: 1; padding: 0 20px; font-size: 14px; font-weight: 535 }
     .saving + .saving { border-left: 1px solid color-mix(in srgb, var(--accent) 18%, transparent) }
     .saving strong { display: block; font-size: clamp(23px, 4vw, 30px); line-height: 1.22; letter-spacing: -.035em; font-weight: 675 }
-    .line-item, .stage-meta, .mail-meta { gap: 14px; align-items: baseline; justify-content: space-between }
+    .line-item, .stage-meta { gap: 14px; align-items: baseline; justify-content: space-between }
     .line-item { align-items: center; min-height: 42px; font-weight: 555 }
-    .line-item + .line-item, .mail + .mail { border-top: 1px solid var(--line) }
+    .line-item + .line-item { border-top: 1px solid var(--line) }
     .line-item time, .stage-meta time { text-align: right; color: #53637a; flex-shrink: 0; max-width: 48%; font-size: 14px }
-    .mail:last-child { padding-bottom: 0 }
     .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
     .record > .terms { margin: 12px var(--pad) 0; padding: 0 }
     .placement { margin-top: 12px }
@@ -350,15 +349,17 @@
     .publication time { font-weight: 500 }
     .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
     .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
-    .mail-heading { justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px }
-    .mail-heading h3 { margin: 0 }
-    .mail { padding: 15px 0 }
-    .mail-meta { flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-weight: 520; color: #596b80 }
-    .mail-meta .category { color: #295797; font-weight: 590 }
-    .mail h4 { margin-top: 5px; font-size: 16px; line-height: 1.35 }
-    .mail h4 a { min-height: 26px }
-    .record > .mail-switch { margin: 20px var(--pad) 0 }
-    #campaigns > .mail-switch { display: block; margin: 0 auto 16px }
+    .milled-link {
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      margin: 12px var(--pad) 0;
+      border-radius: 8px;
+      color: var(--blue);
+      background: #edf4ff;
+      font-weight: 600;
+    }
+    .milled-link:is(:hover,:focus-visible) { background: #dfeaff }
     @media (max-width: 520px) {
       dialog { --pad: 19px }
       .panel-head { padding-block: 18px 12px }
@@ -11920,9 +11921,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (track === rt) empty.setAttribute('aria-label','No release dates');
         rows.push(() => { empty.hidden = !!track.querySelector('.lane:not([hidden])') });
       }
-      if (data.emails.length && !document.querySelector('.lane')) {
-        trigger(el('button',ct,'mail-switch','All emails (' + data.emails.length + ')'),null);
-      }
       moveTo(Math.round(anchor.left+anchor.width*fraction),true);
     }
     function link(parent, text, sourceId, className) {
@@ -11951,22 +11949,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
       emails: 'M2 5h20v14H2z M3 6l9 7 9-7'
     };
-    function titleWithIcon(node, kind, title) {
-      node.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' + paths[kind] + '"/></svg>';
-      node.append(title);
+    function prependIcon(node, kind) {
+      node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' + paths[kind] + '"/></svg>');
     }
     function block(title, kind) {
       const section = el('section',record,kind);
       section.tabIndex = -1;
-      titleWithIcon(el('h3',section),kind,title);
+      prependIcon(el('h3',section,'',title),kind);
       return section;
     }
-    function shortcut(section, text, reset) {
-      const button = el('button',panelTools);
+    function shortcut(section, text) {
+      const button = el('button',panelTools,'',text);
       button.type = 'button';
-      titleWithIcon(button,section.className,text);
+      prependIcon(button,section.className);
       button.onclick = () => {
-        reset?.();
         section.focus({preventScroll:true});
         section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
       };
@@ -12177,60 +12173,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         el('p',body,'',models(r,stage));
       }
     }
-    function mailRow(parent, mail) {
-      const article = el('article',parent,'mail');
-      article.dataset.id = mail.id;
-      const meta = el('div',article,'mail-meta');
-      const type = mail.email_type.primary?.replaceAll('_',' ');
-      if (type) el('span',meta,'category',type[0].toUpperCase() + type.slice(1));
-      const {local, original, original_timezone} = mail.sent_at;
-      if (local) {
-        const day = local.slice(0,10);
-        el('time',meta,'',spanText(day,day) + ' · ' + local.slice(11,16)).dateTime = local;
-      } else if (original) {
-        el('time',meta,'',[original,original_timezone].filter(Boolean).join(' · ')).dateTime = original;
-      }
-      const heading = el('h4',article);
-      if (mail.milled_url) external(heading,mail.subject || 'Milled',mail.milled_url);
-      else heading.textContent = mail.subject || mail.id;
-    }
-    function emailSection(item) {
-      const emails = data.emails;
-      if (!emails.length) return;
-      const key = item.stages ? 'new_release_id' : 'campaign_id';
-      const related = emails.filter(mail => mail[key] === item.id);
-      const allLabel = 'All emails (' + emails.length + ')';
-      const relatedLabel = related.length + (related.length === 1 ? ' email' : ' emails');
-      const showAll = el('button',null,'mail-switch',allLabel);
-      showAll.type = 'button';
-      const section = el('section',null,'emails');
-      section.tabIndex = -1;
-      const head = el('div',section,'mail-heading');
-      const heading = el('h3',head);
-      const list = el('div',section);
-      let all = false;
-      function display(showEverything) {
-        all = showEverything;
-        list.replaceChildren();
-        if (!related.length && !all) {
-          section.remove();
-          record.append(showAll);
-          showAll.textContent = allLabel;
-          return;
+    function countryCode(value) {
+      const key = value.trim().toLowerCase();
+      if (key === 'usa' || key === 'united states of america') return 'us';
+      // Canonicalize aliases such as UK → GB and DD → DE before linking.
+      const canonical = code => new Intl.Locale('und-' + code).region.toLowerCase();
+      if (/^[a-z]{2}$/.test(key)) return canonical(key);
+      // Older reports can use an English country name instead of a two-letter code.
+      const regions = new Intl.DisplayNames('en', {type:'region',fallback:'none'});
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (const a of letters) {
+        for (const b of letters) {
+          if (regions.of(a+b)?.toLowerCase() === key) return canonical(a+b);
         }
-        if (!section.isConnected) record.append(section);
-        titleWithIcon(heading,'emails',all ? 'All emails' : 'Related emails');
-        if (emails.length > related.length) head.append(showAll);
-        showAll.textContent = all ? (related.length ? 'Related emails' : 'Hide emails') : allLabel;
-        for (const mail of all ? emails : related) mailRow(list,mail);
       }
-      showAll.onclick = () => {
-        display(!all);
-        showAll.focus({preventScroll:true});
-        (section.isConnected ? section : showAll).scrollIntoView({block:'start'});
-      };
-      display(false);
-      if (related.length) shortcut(section,relatedLabel,() => { if (all) display(false) });
+      return null;
+    }
+    const country = countryCode(market);
+    function milledSearchUrl(item) {
+      // Use the full record across months, even when opened from a single release stage.
+      const known = [item,...(item.stages || [])]
+        .flatMap(row => [row.start.date,row.end.date]).filter(Boolean).sort();
+      const start = item.start.date || known[0] || period.start;
+      const end = item.end.date || known.at(-1) || period.end;
+      const params = new URLSearchParams({q:brand.trim()});
+      if (country) params.set('countries[]',country);
+      params.set('dt_mode','range');
+      params.set('dt_start',start);
+      params.set('dt_end',end);
+      return 'https://milled.com/search?' + params;
     }
     let opener;
     function openPanel(button, item, stage) {
@@ -12240,20 +12211,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       opener.setAttribute('aria-expanded','true');
       const heading = byId('record-name');
       heading.replaceChildren();
-      if (item) link(heading,item.name,item.name_evidence_id || item.evidence_id);
-      else heading.textContent = 'All emails';
-      byId('record-period').textContent = item ? dates(item,true) : range;
+      link(heading,item.name,item.name_evidence_id || item.evidence_id);
+      byId('record-period').textContent = dates(item,true);
       panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
       panelTools.replaceChildren(byId('record-period'));
       record.replaceChildren();
-      if (item) {
-        if (item.stages) releaseCard(item,stage);
-        else campaignCard(item);
-        emailSection(item);
-      } else {
-        const list = el('section',record,'emails');
-        for (const mail of data.emails) mailRow(list,mail);
-      }
+      if (item.stages) releaseCard(item,stage);
+      else campaignCard(item);
+      const search = external(record,'View Emails on Milled',milledSearchUrl(item),'milled-link');
+      prependIcon(search,'emails');
       panel.showModal();
       record.scrollTop = 0;
       record.querySelector('.selected')?.scrollIntoView({block:'nearest'});

@@ -1,4 +1,4 @@
-"""离线渲染回归测试，只使用 Python 标准库。"""
+"""离线渲染回归测试。浏览器交互测试仅在已有 Playwright 和 Chromium 时运行。"""
 
 from base64 import b64encode
 from collections import Counter
@@ -6,11 +6,12 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +101,62 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("box.open = group.open", self.template)
         self.assertNotIn("box.open = i === 0", self.template)
         self.assertIn("for (const box of boxes) box.open = open", self.template)
+
+    def test_milled_search_replaces_lists_and_preserves_old_email_data(self):
+        self.data["emails"] = [{"id": "M001", "subject": "冬日优惠", "campaign_id": "C03"}]
+        html = render.render_html(json.dumps(self.data), self.template)
+        self.assertEqual(embedded_result(html)["emails"], self.data["emails"])
+        self.assertEqual(self.template.count("View Emails on Milled"), 1)
+        for previous in ("All emails", "Related emails", "data.emails", "mail-switch"):
+            self.assertNotIn(previous, self.template)
+
+    @unittest.skipUnless(importlib.util.find_spec("playwright") and shutil.which("chromium"),
+                         "optional browser check requires Playwright and Chromium")
+    def test_milled_links_use_market_and_full_record_dates_offline(self):
+        from playwright.sync_api import sync_playwright
+
+        brand = "A&B + Café #1"
+        self.data["metadata"].update(brand=brand, market="Germany")
+        self.data["coverage"]["milled"] = {"status": "not_run", "gaps": []}
+        stage = dict(type="official_launch", start={"date": "2026-01-10"},
+                     end={"date": None}, product_ids=[])
+        self.data["new_releases"] = [
+            dict(id="R1", name="Winter", start={"date": "2025-12-30"}, end={"date": "2026-02-02"},
+                 stages=[stage], products=[]),
+            dict(id="R2", name="Launch", start=stage["start"], end=stage["end"],
+                 stages=[stage], products=[]),
+            dict(id="R3", name="Undated", start={"date": None}, end={"date": None},
+                 stages=[], products=[]),
+        ]
+        with sync_playwright() as runner:
+            browser = runner.chromium.launch(executable_path=shutil.which("chromium"))
+            page = browser.new_page(reduced_motion="reduce", offline=True)
+            page.set_default_timeout(4000)
+            requests = []
+            page.on("request", lambda request: requests.append(request.url))
+            page.set_content(render.render_html(json.dumps(self.data), self.template))
+            for selector, start, end in [
+                ('.campaign[data-id="C03"]', "2026-01-04", "2026-01-15"),
+                ('.campaign[data-id="C06"]', "2026-01-09", "2026-02-15"),
+                ('.stage-dot[data-release="R1"]', "2025-12-30", "2026-02-02"),
+                ('.release[data-id="R2"]', "2026-01-10", "2026-01-10"),
+                ('.release[data-id="R3"]', "2026-01-01", "2026-01-31"),
+            ]:
+                with self.subTest(selector=selector):
+                    page.locator(selector).click()
+                    link = page.locator("#record > a:last-child")
+                    self.assertEqual(link.inner_text(), "View Emails on Milled")
+                    self.assertEqual(link.get_attribute("target"), "_blank")
+                    self.assertIn("noopener", link.get_attribute("rel").split())
+                    url = urlsplit(link.get_attribute("href"))
+                    self.assertEqual((url.scheme, url.netloc, url.path), ("https", "milled.com", "/search"))
+                    self.assertEqual(parse_qs(url.query), {
+                        "q": [brand], "countries[]": ["de"], "dt_mode": ["range"],
+                        "dt_start": [start], "dt_end": [end],
+                    })
+                    page.locator("#close").click()
+            self.assertFalse(requests)
+            browser.close()
 
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation

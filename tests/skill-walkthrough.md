@@ -1,8 +1,21 @@
-# Skill 0.1.0-alpha.1 验收记录
+# Skill 验收记录
+
+## 0.1.0-alpha.6 · Q323 默认跳过邮件采集与关联
+
+按[入口](../skills/marketing-calendar/SKILL.md)、[进度示例](../skills/marketing-calendar/references/task-management.md)和[合并规则](../skills/marketing-calendar/references/data-management.md)核对以下场景。下方 alpha.1 的邮件处理仅记录当时的行为。
+
+| 场景 | 预期 |
+| --- | --- |
+| 常规、深度或从常规升级为深度 | 无需询问是否采集邮件或要求登录。02 不探测 Milled，07、08 为 `skipped`，不读取邮件指南、请求档案或保存邮件长截图。05、06 后直接进入 09，写 `emails: []`、`coverage.milled: {"status":"not_run","gaps":[]}`，发送量未知，不影响校验交付 |
+| 旧任务下一步为自动重试 Milled 或等待登录 | 续调时移除过期待办，保留已有邮件、访问受限记录及缺口，不重试。仅重渲染已验收 JSON 时也不采集或重写数据 |
+| 活动、新品卡片 | 无论有无邮件记录，底部只显示 `View Emails on Milled`，离线核对品牌关键词、市场及记录自身档期。用户点击才打开查询页，不将同期结果认作已关联的邮件 |
+| 用户明确要求采集邮件 | 按官网独立取证、07 采集、08 关联的原顺序执行，沿用邮件指南和访问限制。未执行与查无匹配、访问受限分别记录 |
+
+## 0.1.0-alpha.1 · 历史验收
 
 **2026-12-24 · Q316**　按[12 阶段入口](../skills/marketing-calendar/SKILL.md)检查指南，使用虚构品牌 Example Power 演练。下表记录人工推演的输入、检查点和实际判断。JSON 示例、引用、数字及同轮冲突另用临时离线工具复核。没有访问品牌、Wayback 或 Milled，未制作真实报告、截图或交付包。阶段 11、12 的完整交付仅为模拟条件。
 
-## 静态检查
+### 静态检查
 
 | 范围 | 核对结果 |
 | --- | --- |
@@ -13,7 +26,7 @@
 | Q226–Q316 | 91 个编号均能在四份执行指南和[变更记录](../skills/marketing-calendar/references/changelog.md)定位。核对入口版本、分阶段必读文档、相对链接、状态枚举、依赖条件及五段工作 JSON，不改变正式 Schema |
 | 执行顺序 | 01 与 02 可并行，05、06 先处理 04 的已知批次，07 须等官网独立判断。08 有条件跳过，09 合并，10 不可免验，11 失败仍可在 12 部分交付。恢复时只读交接列出的必要材料 |
 
-## 十个独立场景
+### 十个独立场景
 
 按 [任务管理](../skills/marketing-calendar/references/task-management.md)、[数据管理](../skills/marketing-calendar/references/data-management.md)、[工具策略](../skills/marketing-calendar/references/tool-strategy.md)和[验收与交付](../skills/marketing-calendar/references/delivery-guide.md)核对。每行从独立副本开始。实操时用真实证据替换虚构输入。
 

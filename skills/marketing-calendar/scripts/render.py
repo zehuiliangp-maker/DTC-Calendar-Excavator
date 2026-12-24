@@ -18,6 +18,11 @@ IMAGE_TYPES = {
 }
 MARKER = "{{RESULT_JSON}}"
 LOGO_MARKER = "{{BRAND_LOGO}}"
+GITHUB_PROFILE = "https://github.com/zehuiliangp-maker"
+FOOTER_LINKS = {
+    "{{REPOSITORY_URL}}": f"{GITHUB_PROFILE}/DTC-Calendar-Excavator",
+    "{{PROFILE_URL}}": GITHUB_PROFILE,
+}
 VERSION = "0.6.0-draft"
 
 
@@ -95,7 +100,7 @@ def _logo_uri(brand: str, logo: Optional[Path]) -> str:
 
 def render_html(result_json: str, template: str, logo: Optional[Path] = None) -> str:
     """只替换一次数据占位符，保留原始 JSON 中的数值精度和字段顺序。"""
-    for marker in (MARKER, LOGO_MARKER):
+    for marker in (MARKER, LOGO_MARKER, *FOOTER_LINKS):
         if template.count(marker) != 1:
             raise ValueError(f"模板中必须恰好有一个 {marker}")
     data = json.loads(result_json, object_pairs_hook=_object, parse_constant=_invalid_number)
@@ -105,6 +110,9 @@ def render_html(result_json: str, template: str, logo: Optional[Path] = None) ->
         "<": r"\u003c", ">": r"\u003e", "&": r"\u0026",
     }))
     uri = _logo_uri(data["metadata"]["brand"], logo)
+    # 先替换页脚地址，避免改写原始字段中出现的同名占位符。
+    for marker, url in FOOTER_LINKS.items():
+        template = template.replace(marker, url)
     return template.replace(LOGO_MARKER, uri).replace(MARKER, safe)
 
 

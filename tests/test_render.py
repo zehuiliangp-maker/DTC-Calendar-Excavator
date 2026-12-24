@@ -52,10 +52,21 @@ class RenderTests(unittest.TestCase):
         self.assertNotRegex(report, r'(?i)<(?:script|img|link)\b[^>]*\b(?:src|href)\s*=')
         self.assertNotRegex(report, r'(?i)url\(\s*["\x27]?(?:https?:)?//')
 
+    def test_footer_links_follow_release_timeline(self):
+        report = render.render_html(self.source, self.template)
+        (footer,) = re.findall(r'<footer\b[^>]*>(.*?)</footer>', report, re.DOTALL)
+        self.assertGreater(report.index("<footer"), report.index('id="releases"'))
+        text = " ".join(re.sub(r"<[^>]*>", "", footer).split())
+        self.assertEqual(text, "Powered by DTC Calendar Excavator | Zehui Liang")
+        self.assertEqual(re.findall(r'<a href="([^"]+)"', footer), [
+            "https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator",
+            "https://github.com/zehuiliangp-maker",
+        ])
+
     def test_special_characters_cannot_close_data_script(self):
         title = '品牌 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
         self.data["metadata"]["brand"] = title
-        self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER
+        self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + "".join(render.FOOTER_LINKS)
         self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)
         html = render.render_html(raw, self.template)
@@ -78,8 +89,9 @@ class RenderTests(unittest.TestCase):
         for broken in ("<html></html>", self.template * 2):
             with self.assertRaisesRegex(ValueError, "RESULT_JSON"):
                 render.render_html(self.source, broken)
-        with self.assertRaisesRegex(ValueError, "BRAND_LOGO"):
-            render.render_html(self.source, self.template.replace(render.LOGO_MARKER, ""))
+        for marker in (render.LOGO_MARKER, *render.FOOTER_LINKS):
+            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, re.escape(marker)):
+                render.render_html(self.source, self.template.replace(marker, ""))
 
     def test_brand_logo_embedded_by_name(self):
         self.data["metadata"]["brand"] = "ecoflow"

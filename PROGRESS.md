@@ -1,6 +1,6 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-24**　唯一演示数据为 EcoFlow 美国站 2026 年 1 月的[结果 JSON](examples/result.json)，用 [render.py](skills/marketing-calendar/scripts/render.py) 和[正式模板](skills/marketing-calendar/assets/report-template.html)生成[离线报告](examples/report.html)。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。渲染前仍需按指南校验，自动跨记录校验尚未实现。
+**更新于 2026-12-24**　唯一演示数据为 EcoFlow 美国站 2026 年 1 月的[结果 JSON](examples/result.json)，用 [render.py](skills/marketing-calendar/scripts/render.py) 和[正式模板](skills/marketing-calendar/assets/report-template.html)生成[离线报告](examples/report.html)。报告已加上项目和作者链接，商品板块不再显示秒杀时间。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。渲染前仍需按指南校验，自动跨记录校验尚未实现。
 
 ## 下次从这里继续
 
@@ -17,9 +17,10 @@
 | 页头 | `metadata.brand`、`market`、`period`、本地 Logo 素材 | 品牌名左侧放 Logo，保留市场和采集起止日期。两条时间轴共用完整采集范围，移除周月筛选和翻页。 |
 | Campaign Timeline | `campaigns[].name`、`start.date`、`end.date` | 甘特条标活动名，点击打开右侧活动卡片。 |
 | 活动卡片 | `parent_id`、`max_discount`、`mechanics[]` | 列出子活动名称和起止日期。Benefits 每项为独立折叠框，标题显示权益名称，展开后在下方左对齐显示适用范围、门槛、时段与条件。 |
-| 商品板块 | `sections[].products[]`、`supplemental_layouts[]`、场次及每日轮换的 `offers[]` | 按板块列商品名称和价格，附超链接。补充快照只提供数据，界面不展示快照入口及抓取时间。保留起价、套装和同日多轮报价。 |
+| 商品板块 | `sections[].products[]`、`supplemental_layouts[]`、场次及每日轮换的 `offers[]` | 按板块列商品名称和价格，附超链接。补充快照只提供数据，界面不展示快照入口及抓取时间。Flash Sale 隐藏日期、时长与报价截止时间，子活动保留原名和档期。保留起价、套装、轮次及限购等条件。 |
 | New Release | `new_releases[].name`、`stages[]` | 时间轴写新品名称，以点标阶段。点击打开右侧新品卡片。 |
 | 新品卡片 | `stages[].name`、`type`、`start.date`、`end.date`、`product_ids` | 分阶段显示适用型号与日期范围。只知开售日时只显示该日。 |
+| 页脚 | `render.py` 中的 GitHub 链接 | 在 New Release 下方居中显示 Powered by DTC Calendar Excavator \| Zehui Liang。项目名链接到代码仓库，作者名链接到 GitHub 个人主页。 |
 | 右侧卡片底部（Q226） | `emails[]`、`campaign_id`、`new_release_id` | 活动和新品分别按各自 ID 关联，同一封邮件只保存一次。关联邮件和全部邮件仅展示主分类、发送时间和标题，有链接时可点击标题。保留 JSON 中的 `preheader`，页面不显示邮件简介。 |
 
 页面直接显示已采纳的数据，不在数据旁添加备注、推定说明或候选值。保留活动、子活动、新品、商品及邮件的链接，统一去掉外链箭头。证据、取舍和覆盖缺口继续保留在 JSON 中。
@@ -38,8 +39,8 @@
 | P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已确认，已核对文档案例 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
 | P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 邮件结构已完成，已在 `0.6.0-draft` 回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。新版示例通过，旧版和错误结构被拒绝。 |
 | P04 | [跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)和[人工验收案例](tests/validation-cases.md) | 规则已完成，自动校验未实现 | 先检查 Schema，再核对 ID、证据、层级、时间、布局与价格、邮件和缺口。V01–V35 确认错误、警告、通过和跳过的范围。 |
-| P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 已确认版式并提取正式模板 | [示例报告](examples/report.html)保留确认版的双时间轴和卡片，关联邮件与全部邮件均已按要求移除简介。 |
-| P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 已完成，12 项测试通过 | 用 Python 标准库将已校验的 JSON 和 Logo 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。已核对 EcoFlow 样本、日期、报价、链接与空列表。 |
+| P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 已确认版式并提取正式模板 | [示例报告](examples/report.html)保留双时间轴和卡片，邮件不展示简介，商品区隐藏秒杀时间，页脚提供项目和作者链接。 |
+| P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 已完成，13 项测试通过 | 用 Python 标准库将已校验的 JSON 和 Logo 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。已核对 EcoFlow 样本、日期、报价、链接与空列表。 |
 | P07 | 完善 [SKILL.md](skills/marketing-calendar/SKILL.md) | 待集成 | 明确触发条件、三个输入问题、规则读取顺序、Wayback 与 Milled 采集、工具选择、缓存与上下文管理、失败处理、校验、渲染和交付。将 Q80–Q94 中仍适用的方法整理进对应指南。 |
 | P08 | [真实数据端到端测试](tests/) | 待测试 | 完成下列三轮实测，记录调研准确率、邮件关联准确率、上下文消耗、执行时间及 JSON 和 HTML 报告质量。 |
 | P09 | 完善 [README.md](README.md) 并准备 GitHub 发布 | 待准备 | 写清安装用法、支持的 Agent 和环境、Python 依赖与缺失时的处理办法、示例、文件大小及上下文开销。确认许可、使用统计与隐私边界。 |
@@ -115,6 +116,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-24 | P05–P06 · 按用户截图在 New Release 下方新增项目与作者署名链接，商品区隐藏 Flash Sale 时间，重新生成 EcoFlow 示例，原始 JSON 未改动 | 13 项测试通过。桌面和手机核对页脚、4 条子活动档期与 262 行商品名称、价格及链接，确认截图中的两行时间已隐藏。另验证多轮报价与非时间条件保留 | P07 完善 Skill 流程和失败处理 |
 | 2026-12-24 | 按用户要求将 EcoFlow 美国站 2026 年 1 月设为唯一演示，统一使用 [result.json](examples/result.json) 与 [report.html](examples/report.html)，移除虚构数据、旧图标及重复试排。商品可选 `url` 保留样本已有直链，校验案例脱离原虚构数据 | Schema 和 12 项渲染测试通过。核对 6 个主活动、4 个子活动、42 个商品板块、262 个价格位置。桌面和手机的名称、价格、起价标记、250 条商品链接与 12 个快照链接均与原样本一致。未逐一访问外链，官网仅覆盖选定快照，邮件未采集 | P07 完善 Skill 流程，P08 单独验收全月发现与邮件 |
 | 2026-12-24 | P05–P06 · 品牌名左侧增加 Logo，原虚构品牌使用示例图标，EcoFlow 使用美国站官方图标。支持本地 `--logo`，无匹配图标时显示品牌名首字，未修改 JSON 规范 | 11 项渲染测试通过。浏览器覆盖 320–1440 像素间 8 种宽度，验证两份报告的页头布局、离线图片、缺图回退及活动和新品卡片。其他品牌需提供对应素材 | P07 完善 Skill 流程和失败处理 |
 | 2026-12-24 | P05–P06 · 按用户截图移除邮件标题下方的简介及其样式，重新生成示例报告，清理 EcoFlow 试排中的同一段代码 | 8 项渲染测试通过。桌面与手机核对活动、新品的关联邮件及全部邮件，标题、分类、时间和已有链接保留，简介不显示。原始 JSON 未改动 | P07 完善 Skill 流程和失败处理 |

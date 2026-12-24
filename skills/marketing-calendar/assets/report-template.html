@@ -34,7 +34,14 @@
     svg { display: block; flex: none }
     [hidden] { display: none !important }
     body { margin: 0 }
-    main { max-width: 1760px; margin: 0 auto; padding: 0 var(--gutter) 60px }
+    main { max-width: 1760px; margin: 0 auto; padding: 0 var(--gutter) 22px }
+    .credits {
+      margin-top: 18px; text-align: center; color: var(--muted);
+      font-size: clamp(.75rem, 3.5vw, .875rem); line-height: 1.6;
+    }
+    .credits a { font-weight: 560; white-space: nowrap }
+    .credits a:is(:hover,:focus-visible) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px }
+    .credits span { margin: 0 .25em; color: #a2adbb }
     .header, .identity, .heading, .legend, .legend span, .period,
     .link, .close, .discounts, .publication, .line-item, .offer, .stage-meta {
       display: flex;
@@ -492,6 +499,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div id="releases" class="chart"></div>
     </section>
+    <footer class="credits">
+      Powered by <a href="{{REPOSITORY_URL}}" target="_blank" rel="noopener noreferrer">DTC Calendar Excavator</a>
+      <span aria-hidden="true">|</span>
+      <a href="{{PROFILE_URL}}" target="_blank" rel="noopener noreferrer">Zehui Liang</a>
+    </footer>
   </main>
   <div id="tip" role="tooltip" hidden></div>
   <dialog id="panel" aria-labelledby="record-name">
@@ -852,6 +864,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
 
+    // Some source pages include a standalone deadline in the offer conditions.
+    // Keep purchase restrictions and price qualifiers such as "Starts at $99".
+    function isFlashSchedule(line) {
+      const when = line.trim().replace(/^(?:(?:offer|flash sale|sale|deal|price)\s+)?(?:starts?|ends?|expires?|valid|until|through|from)\b\s*:?\s*(?:(?:on|at|from|until|through)\s+)?/i,'');
+      return /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b/i.test(when) ||
+        /^(?:\d{4}-\d{1,2}-\d{1,2}\b|\d{1,2}:\d{2}\b|\d{1,2}\s*(?:am|pm)\b)/i.test(when) ||
+        /^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?(?=\s*(?:$|[–-]|\())/.test(when);
+    }
     function products(parent, campaign, children) {
       const placements = new Map();
       const add = (owner, offer, date, mechanic) => {
@@ -912,7 +932,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const entries = [...group.products.values()];
           const flashOnly = entries.every(item => item.offers.size &&
             [...item.offers].every(entry => entry.offer.price_type === 'flash'));
-          const title = group.section.name || (flashOnly ? 'Flash Sale' : 'Section ' + group.section.position);
+          const name = group.section.name || (flashOnly ? 'Flash Sale' : 'Section ' + group.section.position);
+          const title = flashOnly ? name.replace(/^\d+\s*[-–]?\s*(?:hrs?|hours?)\s+(?=flash sale\b)/i,'') : name;
           const summary = el('summary',box,'',title);
           el('span',summary,'item-count',entries.length);
           const rounds = new Map();
@@ -923,24 +944,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               else link(box,product.name,sourceId,'link product');
             }
             for (const {owner:origin,offer,date,mechanic} of offers) {
-              const time = date ? spanText(date,date) : origin !== campaign ? dates(origin) : '';
-              const caption = [time,offer.round_id].filter(Boolean).join(' · ');
-              if (!caption && offer.price_type !== 'flash') {
+              if (offer.price_type !== 'flash') {
                 quote(box,product,offer);
                 continue;
               }
+              // Distinct days and rounds remain separate even when the date is hidden.
               const key = JSON.stringify([origin.id,mechanic,date,offer.round_id]);
-              if (!rounds.has(key)) rounds.set(key,{caption:caption || 'Flash Sale',items:[]});
-              rounds.get(key).items.push({product,offer});
+              const caption = [flashOnly ? '' : 'Flash Sale',offer.round_id].filter(Boolean).join(' · ');
+              if (!rounds.has(key)) rounds.set(key,{caption,items:[]});
+              const terms = (offer.conditions || []).filter(term => !isFlashSchedule(term));
+              rounds.get(key).items.push({product,offer,terms});
             }
           }
           for (const {caption,items} of rounds.values()) {
-            el('p',box,'round',caption);
-            const shared = (items[0].offer.conditions || []).filter(term =>
-              items.every(item => item.offer.conditions?.includes(term)));
+            if (caption) el('p',box,'round',caption);
+            const shared = items[0].terms.filter(term => items.every(item => item.terms.includes(term)));
             conditions(box,shared);
-            for (const {product,offer} of items) {
-              quote(box,product,offer,offer.conditions?.filter(term => !shared.includes(term)));
+            for (const {product,offer,terms} of items) {
+              quote(box,product,offer,terms.filter(term => !shared.includes(term)));
             }
           }
         }

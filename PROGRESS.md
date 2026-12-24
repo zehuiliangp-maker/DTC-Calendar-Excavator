@@ -1,6 +1,6 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-24**　P05 [正式模板](skills/marketing-calendar/assets/report-template.html)已移除邮件简介。P06 已用 [render.py](skills/marketing-calendar/scripts/render.py) 将 [result.json](examples/result.json) 重新生成[离线报告](examples/report.html)。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。渲染前仍需按指南校验，自动跨记录校验尚未实现。
+**更新于 2026-12-24**　P05 [正式模板](skills/marketing-calendar/assets/report-template.html)在品牌名左侧显示 Logo。P06 [render.py](skills/marketing-calendar/scripts/render.py) 支持匹配内置品牌图标或用 `--logo` 嵌入本地图片，已更新[离线报告](examples/report.html)与 [EcoFlow 试排](examples/ecoflow-us-2026-01.html)。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。渲染前仍需按指南校验，自动跨记录校验尚未实现。
 
 ## 下次从这里继续
 
@@ -14,7 +14,7 @@
 
 | 位置 | 来源 | 展示要求 |
 | --- | --- | --- |
-| 页头 | `metadata.brand`、`market`、`period` | 品牌、市场和采集起止日期。两条时间轴共用完整采集范围，移除周月筛选和翻页。 |
+| 页头 | `metadata.brand`、`market`、`period`、本地 Logo 素材 | 品牌名左侧放 Logo，保留市场和采集起止日期。两条时间轴共用完整采集范围，移除周月筛选和翻页。 |
 | Campaign Timeline | `campaigns[].name`、`start.date`、`end.date` | 甘特条标活动名，点击打开右侧活动卡片。 |
 | 活动卡片 | `parent_id`、`max_discount`、`mechanics[]` | 列出子活动名称和起止日期。Benefits 每项为独立折叠框，标题显示权益名称，展开后在下方左对齐显示适用范围、门槛、时段与条件。 |
 | 商品板块 | `sections[].products[]`、`supplemental_layouts[]`、场次及每日轮换的 `offers[]` | 按板块列商品名称和价格，附超链接。补充快照只提供数据，界面不展示快照入口及抓取时间。保留起价、套装和同日多轮报价。 |
@@ -39,7 +39,7 @@
 | P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 邮件结构已完成，已在 `0.6.0-draft` 回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。新版示例通过，旧版和错误结构被拒绝。 |
 | P04 | [跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)和[人工验收案例](tests/validation-cases.md) | 规则已完成，自动校验未实现 | 先检查 Schema，再核对 ID、证据、层级、时间、布局与价格、邮件和缺口。V01–V35 确认错误、警告、通过和跳过的范围。 |
 | P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 已确认版式并提取正式模板 | [示例报告](examples/report.html)保留确认版的双时间轴和卡片，关联邮件与全部邮件均已按要求移除简介。 |
-| P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 已完成，8 项测试通过 | 用 Python 标准库将已校验的 JSON 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。已核对日期、报价、邮件关联和证据链接。 |
+| P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 已完成，11 项测试通过 | 用 Python 标准库将已校验的 JSON 和 Logo 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。已核对品牌图标、日期、报价、邮件关联和证据链接。 |
 | P07 | 完善 [SKILL.md](skills/marketing-calendar/SKILL.md) | 待集成 | 明确触发条件、三个输入问题、规则读取顺序、Wayback 与 Milled 采集、工具选择、缓存与上下文管理、失败处理、校验、渲染和交付。将 Q80–Q94 中仍适用的方法整理进对应指南。 |
 | P08 | [真实数据端到端测试](tests/) | 待测试 | 完成下列三轮实测，记录调研准确率、邮件关联准确率、上下文消耗、执行时间及 JSON 和 HTML 报告质量。 |
 | P09 | 完善 [README.md](README.md) 并准备 GitHub 发布 | 待准备 | 写清安装用法、支持的 Agent 和环境、Python 依赖与缺失时的处理办法、示例、文件大小及上下文开销。确认许可、使用统计与隐私边界。 |
@@ -116,6 +116,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-24 | P05–P06 · 品牌名左侧增加 Logo，Example Power 使用示例图标，EcoFlow 使用美国站官方图标。支持本地 `--logo`，无匹配图标时显示品牌名首字，未修改 JSON 规范 | 11 项渲染测试通过。浏览器覆盖 320–1440 像素间 8 种宽度，验证两份报告的页头布局、离线图片、缺图回退及活动和新品卡片。其他品牌需提供对应素材 | P07 完善 Skill 流程和失败处理 |
 | 2026-12-24 | P05–P06 · 按用户截图移除邮件标题下方的简介及其样式，重新生成示例报告，清理 EcoFlow 试排中的同一段代码 | 8 项渲染测试通过。桌面与手机核对活动、新品的关联邮件及全部邮件，标题、分类、时间和已有链接保留，简介不显示。原始 JSON 未改动 | P07 完善 Skill 流程和失败处理 |
 | 2026-12-24 | P05–P06 · 按用户确认的版式提取单一数据占位模板，用 Python 标准库生成 [Example Power 示例报告](examples/report.html)，补充使用说明和回归测试 | 示例通过 Draft 2020-12 Schema 校验，8 项渲染测试通过。临时浏览器测试核对桌面及手机交互、11 条不同报价、10 个阶段节点、4 封邮件和外链地址。四个桌面视图与确认版截图一致。未访问虚构外链，真实数据验收留至 P08 | P07 补全 Skill 流程和失败处理 |
 | 2026-12-24 | P05 · 两份 HTML 同步移除外链箭头、补充快照入口和周月筛选，改用完整采集范围及逐项折叠的 Benefits | 临时浏览器检查覆盖 320、390、768、1024、1440 像素及单日、跨月和跨年区间。核对 54 项权益、EcoFlow 262 个报价位置、虚构示例 11 条不同报价、商品与邮件链接及新品节点。两份内嵌数据均未改动 | 核对新版卡片与商品分组，版式确认后提取模板 |

@@ -1,6 +1,7 @@
 """将已按结果规范和跨记录指南校验的 result.json 渲染为离线 HTML。"""
 
 import argparse
+from base64 import b64encode
 from datetime import date
 import json
 from pathlib import Path
@@ -10,7 +11,13 @@ from typing import Optional
 
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "report-template.html"
+LOGOS = TEMPLATE.parent / "logos"
+IMAGE_TYPES = {
+    ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg", ".webp": "image/webp",
+}
 MARKER = "{{RESULT_JSON}}"
+LOGO_MARKER = "{{BRAND_LOGO}}"
 VERSION = "0.6.0-draft"
 
 
@@ -65,27 +72,53 @@ def _check_input(data):
         raise ValueError("缺少 coverage.wayback 或 coverage.milled 对象")
 
 
-def render_html(result_json: str, template: str) -> str:
+def _logo_uri(brand: str, logo: Optional[Path]) -> str:
+    """只嵌入本地图片。品牌名只用于匹配已有文件，不用作路径。"""
+    if logo is None:
+        key = brand.strip().casefold()
+        for path in sorted(LOGOS.glob("*")):
+            if path.stem.casefold() == key and path.suffix.lower() in IMAGE_TYPES and path.is_file():
+                logo = path
+                break
+        else:
+            return ""
+    mime = IMAGE_TYPES.get(logo.suffix.lower())
+    if not mime:
+        raise ValueError("Logo 仅支持 PNG、SVG、JPEG 或 WebP 图片")
+    image = logo.read_bytes()
+    if not image:
+        raise ValueError("Logo 文件为空")
+    if mime == "image/svg+xml":
+        image = image.replace(b"\r\n", b"\n")
+    return f"data:{mime};base64,{b64encode(image).decode('ascii')}"
+
+
+def render_html(result_json: str, template: str, logo: Optional[Path] = None) -> str:
     """只替换一次数据占位符，保留原始 JSON 中的数值精度和字段顺序。"""
-    if template.count(MARKER) != 1:
-        raise ValueError(f"模板中必须恰好有一个 {MARKER}")
+    for marker in (MARKER, LOGO_MARKER):
+        if template.count(marker) != 1:
+            raise ValueError(f"模板中必须恰好有一个 {marker}")
     data = json.loads(result_json, object_pairs_hook=_object, parse_constant=_invalid_number)
     _check_input(data)
     # HTML 解析器也会识别 application/json 内的结束标签。用 JSON 转义保留原文。
     safe = result_json.strip().translate(str.maketrans({
         "<": r"\u003c", ">": r"\u003e", "&": r"\u0026",
     }))
-    return template.replace(MARKER, safe)
+    uri = _logo_uri(data["metadata"]["brand"], logo)
+    return template.replace(LOGO_MARKER, uri).replace(MARKER, safe)
 
 
-def render_file(source: Path, output: Optional[Path] = None) -> Path:
+def render_file(source: Path, output: Optional[Path] = None, logo: Optional[Path] = None) -> Path:
     """先在目标目录完整写出临时文件，再替换报告。"""
     source = Path(source)
     output = source.with_name("report.html") if output is None else Path(output)
-    if output.resolve() in (source.resolve(), TEMPLATE.resolve()):
+    target = output.resolve()
+    if target in (source.resolve(), TEMPLATE.resolve()):
         raise ValueError("输出路径不能覆盖输入 JSON 或报告模板")
+    if (logo and target == logo.resolve()) or (target.parent == LOGOS.resolve() and target.exists()):
+        raise ValueError("输出路径不能覆盖 Logo 素材")
     html = render_html(
-        source.read_text(encoding="utf-8-sig"), TEMPLATE.read_text(encoding="utf-8")
+        source.read_text(encoding="utf-8-sig"), TEMPLATE.read_text(encoding="utf-8"), logo
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as folder:
@@ -98,10 +131,11 @@ def render_file(source: Path, output: Optional[Path] = None) -> Path:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="已校验的 result.json 路径")
+    parser.add_argument("--logo", type=Path, help="品牌 Logo 图片路径，默认按品牌名匹配内置图标")
     parser.add_argument("-o", "--output", type=Path, help="输出路径，默认写入输入文件同目录的 report.html")
     args = parser.parse_args()
     try:
-        output = render_file(args.input, args.output)
+        output = render_file(args.input, args.output, args.logo)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(output)

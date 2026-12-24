@@ -1,5 +1,6 @@
 """离线渲染回归测试，只使用 Python 标准库。"""
 
+from base64 import b64encode
 import importlib.util
 import json
 from pathlib import Path
@@ -55,7 +56,7 @@ class RenderTests(unittest.TestCase):
     def test_special_characters_cannot_close_data_script(self):
         title = '品牌 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
         self.data["metadata"]["brand"] = title
-        self.data["emails"][0]["subject"] = title + render.MARKER
+        self.data["emails"][0]["subject"] = title + render.MARKER + render.LOGO_MARKER
         self.data["evidence"][0]["url"] = "https://example.org/?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)
         html = render.render_html(raw, self.template)
@@ -78,6 +79,46 @@ class RenderTests(unittest.TestCase):
         for broken in ("<html></html>", self.template * 2):
             with self.assertRaisesRegex(ValueError, "RESULT_JSON"):
                 render.render_html(self.source, broken)
+        with self.assertRaisesRegex(ValueError, "BRAND_LOGO"):
+            render.render_html(self.source, self.template.replace(render.LOGO_MARKER, ""))
+
+    def test_brand_logos_embedded_by_name(self):
+        for brand, filename, mime in [
+            ("Example Power", "Example Power.svg", "image/svg+xml"),
+            ("ecoflow", "EcoFlow.png", "image/png"),
+        ]:
+            with self.subTest(brand=brand):
+                self.data["metadata"]["brand"] = brand
+                report = render.render_html(json.dumps(self.data), self.template)
+                asset = (render.LOGOS / filename).read_bytes()
+                if filename.endswith(".svg"):
+                    asset = asset.replace(b"\r\n", b"\n")
+                uri = f"data:{mime};base64,{b64encode(asset).decode('ascii')}"
+                self.assertIn(f'data-image="{uri}"', report)
+                self.assertEqual(embedded_result(report), self.data)
+
+    def test_missing_logo_does_not_use_brand_as_path(self):
+        for brand in ("Other Brand", "../logos/EcoFlow"):
+            self.data["metadata"]["brand"] = brand
+            report = render.render_html(json.dumps(self.data), self.template)
+            self.assertIn('data-image=""', report)
+            self.assertNotIn(render.LOGO_MARKER, report)
+
+    def test_cli_logo_override_preserves_local_file(self):
+        logo = self.folder / "品牌.svg"
+        asset = b'<svg xmlns="http://www.w3.org/2000/svg"><circle r="2"/></svg>'
+        logo.write_bytes(asset)
+        output = self.folder / "report.html"
+        result = self.cli(EXAMPLE, "--logo", logo, "-o", output)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = output.read_text(encoding="utf-8")
+        self.assertIn("data:image/svg+xml;base64," + b64encode(asset).decode("ascii"), report)
+        self.assertNotIn(str(logo), report)
+        self.assertNotEqual(self.cli(EXAMPLE, "--logo", logo, "-o", logo).returncode, 0)
+        self.assertEqual(logo.read_bytes(), asset)
+        for invalid in (EXAMPLE, self.folder / "missing.png"):
+            self.assertNotEqual(self.cli(EXAMPLE, "--logo", invalid, "-o", output).returncode, 0)
+            self.assertEqual(output.read_text(encoding="utf-8"), report)
 
     def test_reject_bad_json_and_unsupported_version(self):
         for raw in ("{", "[]", '{"id":1,"id":2}', '{"value":NaN}',

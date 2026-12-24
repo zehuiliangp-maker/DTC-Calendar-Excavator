@@ -1,10 +1,10 @@
 # DTC Calendar Excavator
 
-按品牌、市场和日期还原独立站的历史促销档期、新品发布和邮件触达。每场活动都能追溯到官网存档，Milled 邮件用于核对触达时间和关联对象。
+按品牌、市场和日期还原独立站的历史促销档期和新品发布。每场活动都能追溯到官网存档，也可从卡片跳转至 Milled 查询同期邮件。
 
 **[下载交互报告](examples/report.html) · [查看原始数据](examples/result.json) · [使用 Skill](skills/marketing-calendar/SKILL.md)**
 
-当前版本为 `0.1.0-alpha.5`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
+当前版本为 `0.1.0-alpha.6`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
 
 ## 报告样本
 
@@ -19,7 +19,9 @@
 
 跨月报告可在 Campaign Timeline 右上角选择月份，也可拖动任一时间轴同步查看两条时间轴。灰色列表示调研期之外的日期，活动标签保留完整档期。
 
-每次打开卡片时，权益、商品板块和新品阶段均默认收起。点击新品名或阶段节点后，展开对应阶段查看型号。卡片底部列关联邮件，All emails 包含未关联的正式邮件。两项仍待真实记录补验。
+每次打开卡片时，权益、商品板块和新品阶段均默认收起。点击新品名或阶段节点后，展开对应阶段查看型号。
+
+点击活动或新品卡片底部的 **View Emails on Milled**，在新标签页按品牌关键词、市场和完整档期查询。比如 EcoFlow New Year Sale 对应美国市场 2026 年 1 月 4–15 日。打开报告和卡片时不会请求 Milled。搜索结果可能包含同期其他活动的邮件，登录后请核对筛选条件。可查看的历史范围取决于 [Milled 账户权限](https://milled.com/pricing)。
 
 ## 开始一次调研
 
@@ -27,10 +29,10 @@
 
 > 还原 EcoFlow 美国站 2026 年 1 月的营销日历，采用常规调研。
 
-将品牌、市场、日期范围和调研深度换成你的目标。已提供的信息不必重复确认。常规调研优先看每日首尾和变化快照，深度调研查看相关页面的全部不同版本并保存收录邮件的长截图。
+将品牌、市场、日期范围和调研深度换成你的目标。已提供的信息不必重复确认。常规调研优先看每日首尾和变化快照，深度调研查看相关页面的全部不同版本。
 
 1. 先按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md)查官网历史快照，按[活动识别](skills/marketing-calendar/references/campaign-rules.md)与[证据采纳](skills/marketing-calendar/references/decision-rules.md)规则核对两条时间轴、玩法和价格。
-2. 再按 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)核实目标市场，独立匹配主促和新品。邮件不补写官网字段。
+2. 两种深度均默认跳过 07 邮件采集和 08 邮件关联，新结果写地区对应的两位国家码、`emails: []` 和 `coverage.milled.status: "not_run"`。仅在明确要求采集邮件时使用 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)。已有邮件保存在 JSON 中，不补写官网字段。
 3. 按[结果规范](skills/marketing-calendar/schemas/result.schema.json)和[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)复核。[实测样本](examples/result.json)使用 `Q1-Q316` 和 `0.6.0-draft`。另有[35 个历史校验案例](tests/validation-cases.md)和[十项模拟演练](tests/skill-walkthrough.md)可供复查。
 4. 逐个品牌和市场交付 `result.json`、离线 `report.html`，另提供含所引截图的完整 ZIP。渲染受阻时先交付已验收的 JSON 和所引截图，标明 HTML 待补。必要校验未完成时不得将草稿作为正式结果。
 

@@ -20,12 +20,12 @@ from render import _invalid_number, _object
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "result.schema.json"
 
-# Q322. Follow only report copy, including collapsed benefits and daily offers.
+# Q322–Q323. Follow visible copy, including collapsed sections. Mail stays in JSON.
 REPORT_FIELDS = {
     "metadata", "campaigns", "mechanics", "tiers", "daily_offers", "offers",
     "supplemental_layouts", "sections", "products", "new_releases", "stages",
-    "emails", "sent_at", "brand", "market", "name", "type", "scope", "reward",
-    "conditions", "bundle_items", "round_id", "subject", "original", "original_timezone",
+    "brand", "market", "name", "type", "scope", "reward",
+    "conditions", "bundle_items", "round_id",
 }
 
 
@@ -80,8 +80,6 @@ def _check_report_text(value, report, path=""):
                 for i, model in enumerate(item):
                     if model["id"] in models:
                         _check_report_text(model, report, f"{path}.products[{i}]")
-                continue
-            if key in ("original", "original_timezone") and value.get("local"):
                 continue
             _check_report_text(item, report, f"{path}.{key}" if path else key)
     elif isinstance(value, list):

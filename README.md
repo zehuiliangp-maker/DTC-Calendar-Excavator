@@ -18,6 +18,8 @@
 
 [结果示例](examples/result.json) 使用虚构数据，可配合[校验案例](tests/validation-cases.md)逐项复核。当前版本 `0.6.0-draft` 要求每个 L3 玩法提供 `periods`，所有秒杀报价提供 `round_id`。从 `0.5.0-draft` 迁移时按指南 Q225 核对来源并转换字段。
 
+[甘特图交互原型](examples/report.html) 内嵌了上述示例。下载后用浏览器打开，点击活动条、新品名或阶段节点查看详情。示例中的网址使用虚构域名。正式模板和自动渲染仍待完成。
+
 ## 优先完善的三份文件
 
 | 文件 | 要解决的问题 |
@@ -31,7 +33,7 @@
 | 目录 | 用途 |
 | --- | --- |
 | [skills/marketing-calendar/](skills/marketing-calendar/) | Skill 入口、调研规则、数据规范、脚本和模板 |
-| [examples/](examples/) | JSON 示例与待生成的 HTML 示例 |
+| [examples/](examples/) | JSON 示例与双时间轴 HTML 原型 |
 | [tests/](tests/) | 预留测试素材、判断案例和校验测试 |
 
 用户的调研结果建议保存到本地 `runs/`，与公开示例分开。仓库的许可协议待选定。

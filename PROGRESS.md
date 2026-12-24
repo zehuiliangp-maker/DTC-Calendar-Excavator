@@ -1,10 +1,23 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-24**　P04 的[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)和[人工验收案例](tests/validation-cases.md)已完成。Q175–Q225 共 51 项。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`，[示例](examples/result.json)使用虚构数据。自动校验和报告渲染脚本仍为占位文件。
+**更新于 2026-12-24**　P05 已选定首批展示字段，并用虚构的 [result.json](examples/result.json) 制作了[甘特图交互原型](examples/report.html)，待确认版式。当前[结果规范](skills/marketing-calendar/schemas/result.schema.json)只接受 `0.6.0-draft`。正式模板、自动校验和报告渲染脚本仍为占位文件。
 
 ## 下次从这里继续
 
-**P05 · Q226 起讨论报告版式**　下一步确定邮件的展示位置，特别是两侧关联均为空的期内邮件和同时关联两条时间轴的邮件。用示例核对双时间轴、玩法的多个时段、同日多轮报价、取舍依据及缺口。本轮范围限于指南、结构规范与示例，不开发 Python 脚本。
+**P05 · 确认甘特图和右侧卡片**　用浏览器打开[交互原型](examples/report.html)，核对下表与待定问题。版式确认后再提取正式模板，P06 实现渲染脚本和测试。
+
+### P05 已选展示字段
+
+| 位置 | 来源 | 展示要求 |
+| --- | --- | --- |
+| 页头 | `metadata.brand`、`market` | 品牌、市场。时间轴按 `period` 显示市场当地日期。 |
+| Campaign Timeline | `campaigns[].name`、`start.date`、`end.date` | 甘特条标活动名，点击打开右侧活动卡片。 |
+| 活动卡片 | `parent_id`、`max_discount`、`mechanics[]` | 列出子活动名称、起止日期及活动权益。 |
+| 商品板块 | `sections[].products[]`、`supplemental_layouts[]`、场次及每日轮换的 `offers[]` | 按板块列商品名称和价格，附超链接。保留起价、套装和同日多轮报价。 |
+| New Release | `new_releases[].name`、`stages[]` | 时间轴写新品名称，以点标阶段。点击打开右侧新品卡片。 |
+| 新品卡片 | `stages[].name`、`type`、`start.date`、`end.date`、`product_ids` | 分阶段显示适用型号与日期范围。只知开售日时只显示该日。 |
+
+页面直接显示已采纳的数据，不在数据旁添加备注、推定说明或候选值。证据、取舍和覆盖缺口继续保留在 JSON 中。
 
 **现行边界**　Q126 保留[证据采纳规则 Q43](skills/marketing-calendar/references/decision-rules.md)。官网活动与新品独立取证，邮件不补写官网字段。Q152 取消 Q116 的邮件摘要要求。只在 `emails` 中保存正式邮件，待确认线索进入 `coverage.milled.gaps`，不分配邮件 ID。
 
@@ -18,7 +31,7 @@
 | P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已确认，已核对文档案例 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
 | P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 邮件结构已完成，已在 `0.6.0-draft` 回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。新版示例通过，旧版和错误结构被拒绝。 |
 | P04 | [跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)和[人工验收案例](tests/validation-cases.md) | 规则已完成，自动校验未实现 | 先检查 Schema，再核对 ID、证据、层级、时间、布局与价格、邮件和缺口。V01–V35 确认错误、警告、通过和跳过的范围。 |
-| P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 待设计 | 用户提供或确认版式。用示例核对促销与新品双时间轴、活动详情、新品阶段、邮件关联、板块、商品及价格、玩法、证据、缺口与冲突展示。 |
+| P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 已有[交互原型](examples/report.html)，待确认 | 核对双时间轴、右侧卡片、板块商品、价格与链接。确认待定项后再定稿。 |
 | P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 待开发 | 将已校验的 JSON 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。无需 Node.js 或 Playwright，核对报告与 JSON 的日期、价格、邮件关系和证据链接一致。 |
 | P07 | 完善 [SKILL.md](skills/marketing-calendar/SKILL.md) | 待集成 | 明确触发条件、三个输入问题、规则读取顺序、Wayback 与 Milled 采集、工具选择、缓存与上下文管理、失败处理、校验、渲染和交付。将 Q80–Q94 中仍适用的方法整理进对应指南。 |
 | P08 | [真实数据端到端测试](tests/) | 待测试 | 完成下列三轮实测，记录调研准确率、邮件关联准确率、上下文消耗、执行时间及 JSON 和 HTML 报告质量。 |
@@ -78,14 +91,16 @@
 | 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 规则文档已完成 | Q17–Q43 均有对应判断案例，功能验证另计 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | `0.6.0-draft` 已验证 | Draft 2020-12 约束字段类型、必填项和空值，接受有效示例并拒绝错误结构 |
 | 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 指南已保留，独立取证验收见 P08 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按 [Q43](skills/marketing-calendar/references/decision-rules.md) 和 [Q126](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
-| 05 | [校验规则](skills/marketing-calendar/references/validation-rules.md)与[报告模板](skills/marketing-calendar/assets/report-template.html) | 规则已验收，[自动校验](skills/marketing-calendar/scripts/validate.py)、[测试](tests/test_validation.py)、[渲染](skills/marketing-calendar/scripts/render.py)及模板仍为占位文件 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
+| 05 | [校验规则](skills/marketing-calendar/references/validation-rules.md)与[报告模板](skills/marketing-calendar/assets/report-template.html) | 规则已验收，双时间轴已有交互原型。[自动校验](skills/marketing-calendar/scripts/validate.py)、[测试](tests/test_validation.py)、[渲染](skills/marketing-calendar/scripts/render.py)及正式模板仍为占位文件 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md) 与 [端到端测试](tests/) | 待集成 | 从需求确认跑到两份交付物，提供可复核的[示例](examples/)及测试结果 |
 
 ## 待定问题
 
 | 关联步骤 | 需确认的内容 |
 | --- | --- |
-| P05 · 展示 | Q226 起确定邮件展示位置，确保已关联与未关联的邮件均可查看且不重复计数。新品只有节点时如何展示区间？ |
+| P05 · 版式 | 原型支持月、周切换，主活动上图，子活动进卡片。阶段点优先取开始日，同日错开。是否沿用这些交互？ |
+| P05 · 商品 | 现有结构不含商品详情页 URL。原型使用报价快照，缺快照时用官网原页，无价商品链接到布局来源。是否需要另采商品直链？同组合跨板块出现且没有本板块报价时，是否沿用本场最低非秒杀价？ |
+| P05 · 邮件 | Q226 邮件位置仍待确认。本版仅显示两条官网时间轴，未在界面列出邮件。若展示邮件，需兼顾双关联和无关联记录且不重复计数。 |
 | P06–P07 · 运行环境 | 报告生成端能否依赖 Python？缺少 Python 时如何处理？用户已提供某项输入时是否跳过相应问题？ |
 | P09 · 发布 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
 
@@ -95,6 +110,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-24 | P05 · 记录首批字段选择，以 Taste Skill 2.6 制作离线[甘特图原型](examples/report.html)，内嵌示例 JSON 和 Instrument Sans 字体及许可 | 临时浏览器检查覆盖 320、390、768、1024、1440 像素及周、月切换，10 个阶段均能定位。桌面和手机核对 3 个主活动、2 个新品、2 个子活动、11 条报价及证据地址。虚构外链未实测，未开发正式模板和 Python 脚本 | 确认卡片版式、商品链接和邮件范围 |
 | 2026-12-24 | P04 · Q175–Q225。新增[校验指南](skills/marketing-calendar/references/validation-rules.md)和[案例](tests/validation-cases.md)，更新 `0.6.0-draft` 结构、示例及相关指南 | 临时用 Ajv 8 验证结构，91 个正例通过，231 个反例被拒绝。复核 161 个跨记录场景和 V01–V35 的预期。旧版仅改版本号被拒，转换后通过。示例 11 条报价与来源一致，5 项日期比较因缺端点跳过。未开发项目脚本，真实采集留待 P08 | P05 · Q226 确定邮件展示位置 |
 | 2026-12-24 | Q127–Q174。结果格式更新至 `0.5.0-draft`，增加邮件和分来源覆盖，取消邮件摘要。同步示例、指南及入口 | 临时使用 Ajv 8 和 ajv-formats 按 Draft 2020-12 核对，60 个结构正例通过，168 个反例被拒绝。复核示例关联、时区、排序、缺口与官网数据。未改项目脚本，未联网实测邮件 | P04 · 讨论跨记录校验 |
 | 2026-12-24 | 将 Q95–Q126 写入 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)，确认 Q43 继续生效 | 核对 32 项决定、M01–M06、文档链接及两份规则、Wayback 指南和 Skill 入口。仅更新文档，未实测 Milled，未改数据结构或脚本 | P03 · Q127 讨论邮件存放位置 |

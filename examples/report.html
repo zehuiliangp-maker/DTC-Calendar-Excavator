@@ -269,7 +269,6 @@
     .mail-meta .category { color: #295797; font-weight: 590 }
     .mail h4 { margin-top: 5px; font-size: 16px; line-height: 1.35 }
     .mail h4 a { min-height: 26px }
-    .mail p { color: #55647a; margin-top: 4px; font-size: 14px }
     .record > .mail-switch { margin: 20px var(--pad) 0 }
     #campaigns > .mail-switch { display: block; margin: 0 auto 16px }
     @media (max-width: 520px) {
@@ -1814,7 +1813,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const heading = el('h4',article);
       if (mail.milled_url) external(heading,mail.subject || 'Milled',mail.milled_url);
       else heading.textContent = mail.subject || mail.id;
-      if (mail.preheader) el('p',article,'',mail.preheader);
     }
     function emailSection(item) {
       const emails = data.emails;

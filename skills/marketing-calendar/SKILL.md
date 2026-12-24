@@ -1,25 +1,73 @@
 ---
 name: marketing-calendar
-description: 调研品牌独立站历史营销日历，按目标市场和日期核对官网存档中的活动、新品发布与商品价格，关联 Milled 营销邮件。
+description: 调研或还原 DTC 品牌独立站的历史营销日历、促销档期、黑五活动、新品发布或营销节奏。按市场核对 Wayback 官网快照，关联 Milled 邮件。也可继续已有调研、校验 result.json 或生成离线 HTML 报告。
 ---
 
 # 品牌营销日历调研
 
-**开发状态**　Agent 按指南取证与校验。使用 [render.py](scripts/render.py) 和[报告模板](assets/report-template.html)生成离线单文件报告。自动跨记录校验仍待实现。
+| skill_version | schema_version | rules_revision |
+| --- | --- | --- |
+| `0.1.0-alpha.3` | `0.6.0-draft` | `Q1-Q320` |
 
-## 先明确三项输入
+## 选择起点
 
-1. 品牌与目标市场
-2. 调研时间范围
-3. 调研深度
+- **新调研** 从 01 开始。提取品牌与目标市场、日期范围、调研深度，已知项直接采用。一次问清缺失或有歧义的项，不默认深度。常规调研看每日首尾、变化和档期边界，深度调研看全部相关不同版本并保存收录邮件的长截图。用户要求“还原 EcoFlow 美国站 2026 年 1 月的营销节奏”只需补问深度。
+- **继续或更新** 先读[任务管理](references/task-management.md)和本次运行的 `working/progress.json`。核对参数和文件后从断点继续，用户取消的任务须明确要求恢复。已有完整任务时按指示复用、增量更新或全量重调。版本有变化时查[变更记录](references/changelog.md)。
+- **已有 JSON** 只需校验或生成报告时，检查本地能力后从 10 开始。读文件内的品牌、市场和日期，深度未知时注明未做的截图检查。只校验则止于 10，只生成报告则核对 11 后交付所需文件。可追溯到同版已验收 JSON 且仅改版式时直接从 11 开始。不要重复采集或静默改写输入。
 
-## 调研流程
+**取证边界。** 按市场当地日期处理。独立完成官网促销和新品判断后再查邮件。禁用邮件补官网事实。每封邮件最多指向一个 L1 和一个新品，期内两者可都为空。保留原文、来源和缺口。价格只取官网活动页明示值，不推算到手价。
 
-- 按 [Wayback 取证指南](references/wayback-guide.md) 查询并回放品牌官网快照。根据当前环境选用浏览器、HTTP 工具或临时脚本。无需安装项目依赖或运行仓库中的采集脚本。
-- 核对市场、实际归档时间和页面内容。记录证据出处及缺口，区分查询失败与无存档。不得用邮件补充官网日历。
-- 活动归并见 [活动识别规则](references/campaign-rules.md)。
-- 逐字段遵循 [证据采纳规则](references/decision-rules.md)。商品价格只摘录活动页明示值，不逐个 SKU 核价或推算到手价。
-- 官网场次确定后，按 [Milled 指南](references/milled-guide.md) 采集并关联邮件。每封只存入 `emails` 一次，指向至多一个 L1 和一个新品发布。官网与邮件覆盖情况分别写入 `coverage.wayback` 和 `coverage.milled`。未查邮件时仍写 `emails: []`，邮件覆盖状态用 `not_run`。
-- 按 [JSON Schema](schemas/result.schema.json) 核对 `0.6.0-draft` 的结构，再执行[跨记录校验](references/validation-rules.md)。按[校验案例](../../tests/validation-cases.md)区分错误、警告与无法比较的项目。有 Error 时先回查来源并复核。
-- 清除错误后，在本 Skill 目录运行 `python3 scripts/render.py /path/to/result.json`，将路径换成实际文件位置。渲染器按品牌名匹配[内置图标](assets/logos/)。有用户指定的 Logo 或需补充新品牌时，用 `--logo /path/to/logo.png` 传入用户提供或从该品牌官网取得的本地图片。无图标时页头使用品牌名首字。
-- 核对页头品牌标识、时间轴、卡片、报价和邮件关联，交付同目录的 `result.json` 与 `report.html`。报告内嵌 Logo 和完整 JSON。
+**执行边界。** 每份结果只含一个品牌和市场。按用户指定组合拆任务，可并行时独立执行，单项故障仅影响依赖项。按市场当地日将官网和邮件初始检索范围各向两端扩 7 天，跨界定向追溯，结果仍用原调研期。技术失败、未执行、查无匹配分别记录。
+
+## 如何执行
+
+只读当前步骤所需的指南和字段。原始页面及索引缓存在本地，每批结束、阶段转换或中断前更新进度与恢复点。上下文不足时缩小批次，保持检索范围。邮件默认常规每批 10 封，深度每批 5 封。
+
+### 确认任务
+
+| 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
+| --- | --- | --- | --- |
+| 01 需求确认 | 收到调研请求，读[任务管理](references/task-management.md)的输入规则 | 提取已知项，确认日期、品牌和市场组合、深度 | 三项明确。冲突只阻塞相关任务 |
+| 02 环境检查 | 可与 01 并行，读[工具策略](references/tool-strategy.md) | 轻量检查访问、存储、验证与协作能力，记录可用方案 | 必要能力可用或已标出缺口。安装依赖前先获同意 |
+| 03 任务初始化 | 01、02 就绪，读[任务管理](references/task-management.md)及[数据管理](references/data-management.md) | 核实历史官网和时区，核对旧任务，分配任务、缓存和工作目录 | 每项有明确范围、执行者与恢复点。已有完整结果时按用户选择处理 |
+
+### 先官网，后邮件
+
+| 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
+| --- | --- | --- | --- |
+| 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)和[工具策略](references/tool-strategy.md) | 查询扩展窗口，筛选、回放快照，逐批保存原文与证据 | 规定范围已查或缺口已定位。失败与无存档分开记 |
+| 05 促销分析 | 04 已核实的批次可先处理，读[活动识别](references/campaign-rules.md)和[证据采纳](references/decision-rules.md) | 识别 L1、L2、L3，整理档期、布局、报价及取舍 | 04 收尾且各场依据可追溯。冲突保留候选 |
+| 06 新品分析 | 同样依赖 04，可与 05 并行，读[活动识别](references/campaign-rules.md)和[结果规范](schemas/result.schema.json) | 按系列、型号和阶段整理发布，核对配套促销 | 官网分析结束，双向关联已核对。查无新品也记录空结果 |
+| 07 邮件采集 | 05、06 官网判断均已完成，读[Milled](references/milled-guide.md)及[工具策略](references/tool-strategy.md) | 查档案、筛市场、分批提取邮件及截图 | 记录档案状态、单封缺口及待核线索。官网无活动也要查 |
+| 08 邮件关联 | 05、06、07，读[Milled](references/milled-guide.md)的关联与收录规则 | 分别匹配两条时间轴，核对边界邮件，保存关联批次 | 每封均有收录或排除依据。不强配，无匹配邮件可按条件跳过本阶段 |
+
+### 组装、验收与交付
+
+| 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
+| --- | --- | --- | --- |
+| 09 数据合并 | 05–08 已满足，读[数据管理](references/data-management.md)及[结果规范](schemas/result.schema.json) | 只读有效批次，查重、拆分、编号，更新映射和引用，组装候选 JSON | 七个顶层字段齐备，临时 ID 只留在工作文件。冲突回查来源 |
+| 10 校验与复核 | 09 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)及[验收要求](references/delivery-guide.md) | 核对截图，运行 [validate.py](scripts/validate.py)，按指南复查来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
+| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML | 核对页面、交互和数据。生成失败时按 Q290 处理 |
+| 12 交付归档 | 10 通过，11 有结果，读[交付指南](references/delivery-guide.md) | 核对资源及入口，按任务打包、汇报、归档 | 两份正式文件和配套资源验收完成才结案。HTML 失败时只交合格 JSON 及配套证据，继续记录未交项 |
+
+### 本地执行
+
+在本 Skill 目录运行。替换为本次交付目录中的实际路径。按实际深度选择 `standard` 或 `deep`，读取来源不明的现有文件时可省略该选项。
+
+```sh
+python3 scripts/validate.py /path/to/result.json --depth standard
+```
+
+自动校验只处理确定性规则。依[验收指南](references/delivery-guide.md)复核原文及警告后再运行以下命令。
+
+```sh
+python3 scripts/render.py /path/to/result.json
+```
+
+渲染只用 Python 标准库，默认生成同目录的 `report.html`。校验依赖见[工具策略](references/tool-strategy.md)。两源均无法取得有效结果时保存断点并说明原因，暂缓正式报告。单源受限可保留已核实数据，明确告知缺口。已验收的 JSON 若仅缺渲染能力，先交 JSON 与所引截图，标明部分交付并保留补生成任务。
+
+## 交接与纠错
+
+- 每个任务跟踪执行、校验、交付三种状态，数据源覆盖另记。只安装 Skill 时，仓库根目录下的示例和测试案例可选读，不影响执行。阶段间的依赖、暂停、跳过和回退见[任务管理](references/task-management.md)。
+- 只在关键节点和重大异常汇报。报实际完成量与已知总量，不估算整体百分比。用户预览时标出暂定判断，默认继续。
+- 调整范围或修订证据后，按[数据管理](references/data-management.md)追踪影响。处理受影响的批次，再做全量校验。保留旧版正式结果。

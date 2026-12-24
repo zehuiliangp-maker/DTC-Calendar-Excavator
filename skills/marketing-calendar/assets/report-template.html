@@ -827,7 +827,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function saving(title, value, scope) {
         const cell = el('div',row,'saving',title);
         el('strong',cell,'',' ' + value);
-        if (scope) el('span',cell,'',scope);
+        if (scope && scope.trim().toLowerCase() !== cell.textContent.toLowerCase()) {
+          el('span',cell,'',scope);
+        }
       }
       if (discount.percent) saving('Up to', discount.percent.value + '% off', discount.percent.scope);
       if (discount.amount) saving('Save up to', cash(discount.amount.value), discount.amount.scope);
@@ -838,10 +840,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const purposes = {participation:'Participation', redemption:'Redeem', claim:'Claim', unknown:'Dates'};
       for (const m of c.mechanics) {
         const box = el('details',parent,'mechanic');
-        const title = m.reward || (Object.hasOwn(kinds,m.type) ? kinds[m.type] : m.type.replaceAll('_',' '));
+        const kind = Object.hasOwn(kinds,m.type) ? kinds[m.type] :
+          m.type.replaceAll('_',' ').replace(/^./,s => s.toUpperCase());
+        // Keep long rewards (e.g. a full bulk price list) inside the disclosure.
+        const title = m.reward && m.scope ? m.scope : kind;
         const summary = el('summary',box,'',title);
         const body = el('div',box,'benefit-terms');
-        if (m.scope) el('p',body,'',m.scope);
+        if (m.reward && m.reward !== title) el('p',body,'',m.reward);
+        if (m.scope && m.scope !== title) el('p',body,'',m.scope);
         for (const tier of m.tiers || []) {
           const line = el('p',body);
           el('strong',line,'',(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold));
@@ -890,8 +896,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function quote(container, product, o, terms = o.conditions) {
         const {name, url} = product;
         const amount = (o.is_from ? 'from ' : '') + cash(o.sale_price);
-        const extras = o.bundle_items.filter(item => !name.toLowerCase().includes(item.toLowerCase()));
-        const label = [name,...extras].join(' + ');
+        // A card may already describe the bundle using shorter or different wording.
+        const label = name === o.product ? [name,...o.bundle_items].join(' + ') : name;
         const a = url ? external(container,label,url,'offer') : link(container,label,o.evidence_id,'offer');
         el('strong',a,'',' ' + amount);
         a.dataset.offer = o.evidence_id;
@@ -916,11 +922,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             for (const product of section.products) {
               const id = product.item_id || product;
               if (!group.products.has(id)) group.products.set(id,{
-                product, sourceId:source.layout_evidence_id, offers:new Set()
+                product, sourceId:source.layout_evidence_id, offers:new Map()
               });
               const item = group.products.get(id);
               for (const entry of entries) {
-                if (entry.offer.item_id === product.item_id) item.offers.add(entry);
+                // Retain the matching card (including its URL) when combining snapshots.
+                if (entry.offer.item_id === product.item_id && !item.offers.has(entry)) {
+                  item.offers.set(entry,product);
+                }
               }
             }
           }
@@ -931,7 +940,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           box.open = group.open;
           const entries = [...group.products.values()];
           const flashOnly = entries.every(item => item.offers.size &&
-            [...item.offers].every(entry => entry.offer.price_type === 'flash'));
+            [...item.offers.keys()].every(entry => entry.offer.price_type === 'flash'));
           const name = group.section.name || (flashOnly ? 'Flash Sale' : 'Section ' + group.section.position);
           const title = flashOnly ? name.replace(/^\d+\s*[-–]?\s*(?:hrs?|hours?)\s+(?=flash sale\b)/i,'') : name;
           const summary = el('summary',box,'',title);
@@ -943,17 +952,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               if (minimum) quote(box,product,minimum);
               else link(box,product.name,sourceId,'link product');
             }
-            for (const {owner:origin,offer,date,mechanic} of offers) {
+            for (const [{owner:origin,offer,date,mechanic},card] of offers) {
               if (offer.price_type !== 'flash') {
-                quote(box,product,offer);
+                quote(box,card,offer);
                 continue;
               }
               // Distinct days and rounds remain separate even when the date is hidden.
               const key = JSON.stringify([origin.id,mechanic,date,offer.round_id]);
-              const caption = [flashOnly ? '' : 'Flash Sale',offer.round_id].filter(Boolean).join(' · ');
+              const heading = origin === campaign || /flash sale/i.test(origin.name) ? 'Flash Sale' : origin.name;
+              const caption = [flashOnly ? '' : heading,offer.round_id].filter(Boolean).join(' · ');
               if (!rounds.has(key)) rounds.set(key,{caption,items:[]});
               const terms = (offer.conditions || []).filter(term => !isFlashSchedule(term));
-              rounds.get(key).items.push({product,offer,terms});
+              rounds.get(key).items.push({product:card,offer,terms});
             }
           }
           for (const {caption,items} of rounds.values()) {
@@ -996,7 +1006,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const child of children) {
           const row = el('div',main,'line-item');
           link(row,child.name,child.name_evidence_id);
-          el('time',row,'',dates(child));
+          if (child.start.date || child.end.date) el('time',row,'',dates(child));
           discounts(main,child.max_discount);
           conditions(main,child.conditions);
           benefits(main,child);

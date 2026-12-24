@@ -1,6 +1,6 @@
 # Wayback Machine 取证指南
 
-适用范围为单品牌、单市场、一个调研期。先查询索引，再按需回放。把能核实的官网内容写入 [result.json](../../../examples/result.json)。场次划分遵循[活动识别规则](campaign-rules.md)，字段取舍遵循[证据采纳规则](decision-rules.md)，字段格式见 [JSON Schema](../schemas/result.schema.json)。
+适用范围为单品牌、单市场、一个调研期。先查询索引，再按需回放。把能核实的官网内容存为[取证批次](data-management.md)，合并后写入本任务的 `result.json`。场次划分遵循[活动识别规则](campaign-rules.md)，字段取舍遵循[证据采纳规则](decision-rules.md)，字段格式见 [JSON Schema](../schemas/result.schema.json)。
 
 每次回放分开判断三个问题。索引里是否有记录？页面能证明哪些字段？该场优惠在观察时是否仍然有效？只有最后一项能用于推定活动起止日。
 
@@ -18,11 +18,11 @@
 | 回放 | `https://web.archive.org/web/{timestamp}/{original}` | 使用索引返回的完整 14 位时间戳和原网址，核对最终回放的归档时间、网址和页面正文 |
 | 邻近补查 | [Availability API](https://archive.org/help/wayback_api.php) | 向 `https://archive.org/wayback/available` 传 `url` 与 `timestamp`。核查 `archived_snapshots.closest` 的实际时间与可用性。返回空对象时仍须检查索引查询是否成功 |
 
-以下参数以 EcoFlow 美国站 2026 年 1 月为例。请求时对 `url` 值做 URL 编码，保留影响页面内容、市场和资格的查询参数。
+以下参数使用虚构域名。请求时对 `url` 值做 URL 编码，保留影响页面内容、市场和资格的查询参数。
 
 ```text
 GET https://web.archive.org/cdx/search/cdx
-url=https://us.ecoflow.com/
+url=https://power.example/
 matchType=exact
 from=20251225080000
 to=20260208075959
@@ -69,9 +69,13 @@ showResumeKey=true
 
 核对每条 `offers[]` 的 `section_id` 能定位到对应 `item_id`，且 `evidence_id` 能证明该位置的页面价。子活动可引用父活动页面。布局和价格证据可以是同一快照的不同片段。按 `item_id` 识别同一组合，不能把补充的取价位置再算一款商品。
 
-[EcoFlow 1 月示例](../../../examples/result.json)中，C02 的主布局来自活动页 L02，子活动 C02a 引用父活动的 48hrs Flash Sale 板块。有价商品若保留了商品卡上的官网详情页直链，可写入 `sections[].products[].url`，保留商品选项参数。没有直链时省略，报告会链接到取价证据。仍只用活动页明示价格。
+[EcoFlow 实测样本](../../../examples/result.json)中，C03 新年促销以 E129 为主布局。P004 的普通最低价为 1,699 美元，取自补充布局 E141 的 S037，价格证据为 E151。子活动 C04 同一组合的两条闪购报价分别来自主布局 S026 和补充布局 S043，价格证据为 E195 和 E204。两条报价的轮次均未确认，`round_id` 保留 `null`。普通价与闪购价即使数值相同也分别记录。
+
+**Q319 · 商品链接。** 对有 `item_id` 和 `position` 的商品，核对同一归档、同一板块、同一位置的名称和已选配置。有可确认的官网详情页时写入可选的 `products[].url`，还原为绝对地址并保留影响型号的参数。不得借用其他日期的同名商品链接。仅有结账或购物车按钮时省略该字段。报价仍须引用活动页的实际价格证据。
 
 ## 6. 证据、失败与恢复
+
+对本次请求的重试、限流和恢复统一按[工具策略](tool-strategy.md)执行。区分历史原站与本次访问的状态，主、子 Agent 共享同一请求的重试次数。
 
 成功取证时，`evidence[]` 记录原网址、实际快照网址、带时区的归档观察时间、页面来源类型和原文片段。推定、冲突、计算及特殊取舍写入 `decisions[]`。请求失败不生成虚构证据。未解决的缺口写入 `coverage.wayback.gaps[]`，用 `start` 和 `end` 标明受影响的日期，`reason` 记录原因，`note` 说明网址和字段。没有已识别的活动时省略 `campaign_id`。
 

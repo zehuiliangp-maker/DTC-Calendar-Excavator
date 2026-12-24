@@ -1,6 +1,7 @@
 """离线渲染回归测试，只使用 Python 标准库。"""
 
 from base64 import b64encode
+from collections import Counter
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +10,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,27 +103,51 @@ class RenderTests(unittest.TestCase):
         self.assertIn(f'data-image="{uri}"', report)
         self.assertEqual(embedded_result(report), self.data)
 
-    def test_ecoflow_example_matches_archived_sample(self):
+    def test_ecoflow_report_uses_the_january_field_test(self):
         fixture = ROOT / "tests/fixtures/ecoflow-us-2026-01.json"
         sample = json.loads(fixture.read_text(encoding="utf-8"))
         meta = self.data["metadata"]
         self.assertEqual((meta["brand"], meta["market"]), ("EcoFlow", "US"))
         self.assertEqual(meta["period"], {"start": sample["from"], "end": sample["to"]})
-        snapshots = {pair[k] for pair in sample["expected_homepage_links"]
-                     for k in ("homepage_snapshot", "landing_snapshot")}
-        self.assertEqual({e["snapshot_url"] for e in self.data["evidence"]}, snapshots)
+        self.assertFalse(meta["is_example"])
+        # P08 independently captured these pages, sometimes on different dates.
+        paths = {urlsplit(e["url"]).path for e in self.data["evidence"]}
+        self.assertTrue({p["path"] for p in sample["expected_homepage_links"]} <= paths)
         self.assertEqual(self.data["coverage"]["wayback"]["status"], "partial")
-        self.assertEqual(self.data["coverage"]["milled"], {"status": "not_run", "gaps": []})
+        milled = self.data["coverage"]["milled"]
+        self.assertEqual(milled["status"], "access_restricted")
+        self.assertTrue(any(g["scope"] == "archive" for g in milled["gaps"]))
         self.assertEqual(self.data["emails"], [])
         self.assertEqual(self.data["new_releases"], [])
         campaigns = self.data["campaigns"]
-        self.assertEqual(sum(c["level"] == "L1" for c in campaigns), 6)
-        self.assertEqual(sum(c["level"] == "L2" for c in campaigns), 4)
-        sections = [s for c in campaigns for s in c["sections"]]
-        self.assertEqual(len(sections), 42)
-        products = [p for s in sections for p in s["products"]]
-        self.assertEqual(len(products), 262)
-        self.assertEqual(sum("url" in p for p in products), 250)
+        self.assertEqual(Counter(c["level"] for c in campaigns), {"L1": 7, "L2": 6})
+        self.assertEqual(sum(len(c["mechanics"]) for c in campaigns), 40)
+
+    def test_ecoflow_offer_sources_in_main_and_supplemental_layouts(self):
+        data = embedded_result(render.render_html(self.source, self.template))
+        campaigns = data["campaigns"]
+        evidence = {e["id"]: e for e in data["evidence"]}
+        layouts = [layout for c in campaigns for layout in [c, *c.get("supplemental_layouts", [])]]
+        sections = {s["section_id"]: s for layout in layouts for s in layout["sections"]}
+        self.assertEqual(len(sections), 77)
+        cards = [p for section in sections.values() for p in section["products"]]
+        self.assertEqual(len(cards), 397)
+        links = [p["url"] for p in cards if "url" in p]
+        self.assertEqual(len(links), 368)
+        self.assertEqual(sum("?variant=" in url for url in links), 163)
+        self.assertTrue(all(urlsplit(url).hostname == "us.ecoflow.com" for url in links))
+        offers = [o for c in campaigns for o in c["offers"]]
+        self.assertEqual(Counter(o["price_type"] for o in offers), {"regular_min": 253, "flash": 35})
+        for offer in offers:
+            section = sections[offer["section_id"]]
+            self.assertIn(offer["item_id"], [p["item_id"] for p in section["products"]])
+            self.assertTrue(evidence[offer["evidence_id"]]["snapshot_url"])
+        # Q209. Two pairs of differing flash prices have no confirmed round.
+        flash = next(c for c in campaigns if c["id"] == "C04")
+        for item, prices in (("P004", [1599, 1699]), ("P071", [3999, 4099])):
+            pair = [o for o in flash["offers"] if o["item_id"] == item]
+            self.assertEqual(sorted(o["sale_price"] for o in pair), prices)
+            self.assertTrue(all(o["round_id"] is None for o in pair))
 
     def test_missing_logo_does_not_use_brand_as_path(self):
         for brand in ("Other Brand", "../logos/EcoFlow"):

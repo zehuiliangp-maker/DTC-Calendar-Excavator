@@ -1,5 +1,6 @@
 # Local research runs and downloaded material
 /runs/
+/cache/
 /.cache/
 /outputs/
 /tmp/

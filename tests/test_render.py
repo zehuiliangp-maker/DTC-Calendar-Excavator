@@ -67,7 +67,6 @@ class RenderTests(unittest.TestCase):
 
     def test_example_only_fills_the_english_template(self):
         report = REPORT.read_text(encoding="utf-8")
-        self.assertIsNone(re.search(r"[\u3400-\u9fff]", report))
         # Removing the payload, logo and two URLs must recover the exact template.
         payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
         self.assertIsNotNone(payload)
@@ -76,29 +75,28 @@ class RenderTests(unittest.TestCase):
         for marker, url in render.FOOTER_LINKS.items():
             restored = restored.replace(url, marker)
         self.assertEqual(restored, self.template)
+        # Raw evidence in the embedded JSON may use the source language.
+        self.assertNotRegex(restored, r"[\u3400-\u9fff]")
 
-    def test_non_english_card_text_cannot_overwrite_a_report(self):
-        source = self.folder / "result.json"
-        output = self.folder / "report.html"
-        output.write_text("previous report", encoding="utf-8")
+    def test_render_only_embeds_supplied_copy(self):
+        # Bypass validation deliberately. Only the JSON production and validation
+        # stages handle language, even when the source is a legacy report.
         self.data["campaigns"][2]["mechanics"][0]["conditions"].append("会员专享")
-        source.write_text(json.dumps(self.data), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, r"campaigns\[2\]\.mechanics\[0\]\.conditions\[\d+\].*English"):
-            render.render_file(source)
-        self.assertEqual(output.read_text(encoding="utf-8"), "previous report")
+        source = self.folder / "result.json"
+        raw = json.dumps(self.data, ensure_ascii=False).encode("utf-8")
+        source.write_bytes(raw)
+        report = render.render_file(source).read_text(encoding="utf-8")
+        self.assertEqual(source.read_bytes(), raw)
+        self.assertEqual(embedded_result(report), self.data)
 
-    def test_english_check_includes_collapsed_and_linked_content(self):
-        for key, record in [
-            ("campaigns", {"name": "新年促销"}),
-            ("campaigns", {"level": "L2", "conditions": ["仅限两件"]}),
-            ("campaigns", {"mechanics": [{"reward": "获得积分"}]}),
-            ("campaigns", {"offers": [{"conditions": ["不含运费"]}]}),
-            ("campaigns", {"supplemental_layouts": [{"sections": [{"products": [{"name": "电池"}]}]}]}),
-            ("new_releases", {"stages": [{"name": "预售"}]}),
-            ("emails", {"subject": "冬日优惠"}),
-        ]:
-            with self.subTest(record=record), self.assertRaisesRegex(ValueError, "English"):
-                render.render_html(json.dumps({**self.data, key: [record]}), self.template)
+    def test_subcampaign_conditions_stay_in_json_only(self):
+        data = embedded_result(render.render_html(self.source, self.template))
+        children = [c for c in data["campaigns"] if c["level"] == "L2"]
+        self.assertEqual(sum(len(c.get("conditions", [])) for c in children), 8)
+        card = self.template.split("function campaignCard(c) {", 1)[1].split("function releaseCard", 1)[0]
+        self.assertNotIn("child.conditions", card)
+        self.assertIn("child.name_evidence_id", card)
+        self.assertIn("dates(child)", card)
 
     def test_special_characters_cannot_close_data_script(self):
         title = 'Café 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'

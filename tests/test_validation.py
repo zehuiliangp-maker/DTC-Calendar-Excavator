@@ -42,6 +42,65 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual([f.rule for f in findings if f.level != "skip"], ["Q209", "Q209"])
         self.assertTrue(all(f.level != "error" for f in findings))
 
+    def test_report_text_reports_each_path_without_changing_data(self):
+        self.data["metadata"]["market"] = "美国"
+        self.c["C04"]["name"] = "新年闪购"
+        self.c["C04"]["mechanics"].append(dict(type="赠品", evidence_id="E129", periods=[],
+                                               reward="获得积分", conditions=["会员专享"]))
+        self.c["C08"]["mechanics"][0]["tiers"][0].update(reward="免费赠品", conditions=["每单一件"])
+        self.c["C01"]["supplemental_layouts"][0]["sections"][0]["products"][0]["name"] = "电池"
+        self.c["C01"]["offers"][0]["conditions"] = ["不含运费"]
+        offer = dict(self.c["C04"]["offers"][0], conditions=["每人限购两件"])
+        self.c["C03"]["mechanics"].append(dict(
+            type="daily_flash_sale", evidence_id="E129", periods=[],
+            daily_offers=[{"date": "2026-01-05", "offers": [offer]}]))
+        before = deepcopy(self.data)
+        errors = [f for f in validate(self.data) if f.level == "error"]
+        self.assertEqual(self.data, before)
+        self.assertEqual({f.rule for f in errors}, {"Q322"})
+        self.assertCountEqual([f.path for f in errors], [
+            "metadata.market", "campaigns[3].name", "campaigns[3].mechanics[0].type",
+            "campaigns[3].mechanics[0].reward", "campaigns[3].mechanics[0].conditions[0]",
+            "campaigns[7].mechanics[0].tiers[0].reward", "campaigns[7].mechanics[0].tiers[0].conditions[0]",
+            "campaigns[0].supplemental_layouts[0].sections[0].products[0].name",
+            "campaigns[0].offers[0].conditions[0]",
+            "campaigns[2].mechanics[10].daily_offers[0].offers[0].conditions[0]",
+        ])
+
+    def test_report_text_allows_hidden_copy_and_latin_names(self):
+        self.c["C01"]["conditions"] = ["购买资格"]
+        self.c["C04"]["conditions"] = ["仅限两件"]
+        self.c["C01"]["sections"][0]["name"] = "空白横幅"
+        self.c["C03"]["mechanics"][0]["type"] = "签到"
+        self.c["C03"]["name"] = "Café · 25 µm / 20 μm / 5 Ω 🔥"
+        self.data["evidence"][0]["excerpt"] = "原文"
+        self.data["decisions"][0]["reason"] = "内部说明"
+        self.data["coverage"]["wayback"]["gaps"][0]["note"] = "未覆盖"
+        self.assertFalse([f for f in validate(self.data) if f.level == "error"])
+
+    def test_report_text_checks_release_and_visible_mail_only(self):
+        stage = dict(type="pre_order", name="预售", product_ids=["P001"],
+                     start=point("2026-01-07"), end=UNKNOWN)
+        self.data["new_releases"].append(dict(
+            id="R1", name="新品", name_source="official_title", series="系列",
+            products=[{"id": "P000", "name": "未关联型号"}, {"id": "P001", "name": "型号"}],
+            stages=[stage], campaign_ids=[],
+            start=point("2026-01-07", "calculated"), end=UNKNOWN, evidence_id="E001"))
+        self.data["coverage"]["milled"] = {"status": "complete", "gaps": []}
+        sent = dict(local="2026-01-07T09:00:00-08:00", original="2026-01-07T17:00:00Z",
+                    original_timezone="世界时", timezone_status="confirmed")
+        self.data["emails"].append(dict(
+            id="M001", subject="冬日优惠", preheader="简介", sent_at=sent, cta=None, screenshot=None,
+            campaign_id=None, new_release_id=None, market_scope="single_market", collection_status="complete",
+            email_type={"primary": "brand_marketing", "secondary": []}, milled_url="https://milled.example/1"))
+        self.assertCountEqual([f.path for f in validate(self.data) if f.level == "error"], [
+            "new_releases[0].name", "new_releases[0].products[1].name",
+            "new_releases[0].stages[0].name", "emails[0].subject",
+        ])
+        sent.update(local=None, original="2026-01-07")
+        self.assertIn("emails[0].sent_at.original_timezone",
+                      [f.path for f in validate(self.data) if f.rule == "Q322"])
+
     def test_schema_before_relationships(self):
         self.c["C04"]["offers"][0].pop("round_id")
         self.check("schema")

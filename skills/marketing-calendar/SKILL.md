@@ -7,13 +7,13 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | skill_version | schema_version | rules_revision |
 | --- | --- | --- |
-| `0.1.0-alpha.4` | `0.6.0-draft` | `Q1-Q321` |
+| `0.1.0-alpha.5` | `0.6.0-draft` | `Q1-Q322` |
 
 ## 选择起点
 
 - **新调研** 从 01 开始。提取品牌与目标市场、日期范围、调研深度，已知项直接采用。一次问清缺失或有歧义的项，不默认深度。常规调研看每日首尾、变化和档期边界，深度调研看全部相关不同版本并保存收录邮件的长截图。用户要求“还原 EcoFlow 美国站 2026 年 1 月的营销节奏”只需补问深度。
 - **继续或更新** 先读[任务管理](references/task-management.md)和本次运行的 `working/progress.json`。核对参数和文件后从断点继续，用户取消的任务须明确要求恢复。已有完整任务时按指示复用、增量更新或全量重调。版本有变化时查[变更记录](references/changelog.md)。
-- **已有 JSON** 只需校验或生成报告时，检查本地能力后从 10 开始。读文件内的品牌、市场和日期，深度未知时注明未做的截图检查。只校验则止于 10，只生成报告则核对 11 后交付所需文件。可追溯到同版已验收 JSON 且仅改版式时直接从 11 开始。不要重复采集或静默改写输入。
+- **已有 JSON** 只需校验或生成报告时，检查本地能力后从 10 开始。读文件内的品牌、市场和日期，深度未知时注明未做的截图检查。只校验则止于 10，只生成报告则核对 11 后交付所需文件。同一份 JSON 已通过含 Q322 的验收且仅改版式时可从 11 开始。不要重复采集或静默改写输入。
 
 **取证边界。** 按市场当地日期处理。独立完成官网促销和新品判断后再查邮件。禁用邮件补官网事实。每封邮件最多指向一个 L1 和一个新品，期内两者可都为空。保留原文、来源和缺口。价格只取官网活动页明示值，不推算到手价。
 
@@ -43,11 +43,13 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 ### 组装、验收与交付
 
+**Q322 · 生成 `result.json` 时定稿英文。** 所有会在 HTML 中出现的文字都要用英文，包括折叠内容、链接文字和悬浮提示。按[展示字段规则](references/data-management.md#q322)在阶段 09 写好，阶段 10 逐项复核。发现问题回到数据阶段修正。`render.py` 只负责渲染，不翻译、不总结、不改写或补充文案。原始证据及不展示的内部记录保留原文。
+
 | 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
 | --- | --- | --- | --- |
-| 09 数据合并 | 05–08 已满足，读[数据管理](references/data-management.md)及[结果规范](schemas/result.schema.json) | 只读有效批次，查重、拆分、编号，更新映射和引用，组装候选 JSON | 七个顶层字段齐备，临时 ID 只留在工作文件。冲突回查来源 |
-| 10 校验与复核 | 09 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)及[验收要求](references/delivery-guide.md) | 核对截图，运行 [validate.py](scripts/validate.py)，按指南复查来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
-| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成英文离线 HTML，禁止自行增加页面元素 | 按 Q321 展开各卡片复核英文、版式和数据。生成失败时按 Q290 处理 |
+| 09 数据合并 | 05–08 已满足，读[数据管理](references/data-management.md)及[结果规范](schemas/result.schema.json) | 只读有效批次，查重、拆分、编号，更新映射和引用，组装候选 JSON | 七个顶层字段齐备，展示文字已用英文定稿，临时 ID 只留在工作文件。冲突回查来源 |
+| 10 校验与复核 | 09 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)及[验收要求](references/delivery-guide.md) | 核对截图，运行 [validate.py](scripts/validate.py)，复查展示文字、来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
+| 11 报告生成 | 10 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML，禁止自行增加页面元素 | 按 Q321、Q322 展开卡片，核对英文和版式。Subcampaigns 保留子活动名称、链接和档期，不展示子活动条件段。生成失败时按 Q290 处理 |
 | 12 交付归档 | 10 通过，11 有结果，读[交付指南](references/delivery-guide.md) | 核对资源及入口，按任务打包、汇报、归档 | 两份正式文件和配套资源验收完成才结案。HTML 失败时只交合格 JSON 及配套证据，继续记录未交项 |
 
 ### 本地执行

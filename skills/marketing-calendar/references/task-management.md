@@ -54,7 +54,7 @@
 
 **执行、覆盖和验收分别判定。** 例如已查完可访问的页面，但档案中间一页始终受限，已记清范围且无待执行步骤，07 可为 `completed`，`coverage.milled.status` 为 `partial`。只缺单封详情且档案查全时，单封可为 `partial` 而档案为 `complete`。是否有校验警告由实际检查决定。
 
-**Q308 · 跳过要有依据。** 记明原因、证据及对后续工作的影响，只有前置成果已经可用或本项确实无需执行，下游才可继续。查无新品意味着已完成 06 并留下空结果。档案完整检索无匹配时 07 完成、08 可跳过。没有官网活动仍查邮件。补生成报告可复用同一份验收过的 JSON。访问失败和缺少必要的校验能力不得伪装成 `skipped`。
+**Q308 · 跳过要有依据。** 记明原因、证据及对后续工作的影响，只有前置成果已经可用或本项确实无需执行，下游才可继续。查无新品意味着已完成 06 并留下空结果。档案完整检索无匹配时 07 完成、08 可跳过。没有官网活动仍查邮件。补生成报告可复用同一份通过 [Q322](data-management.md#q322) 及其余必要检查的 JSON。访问失败和缺少必要的校验能力不得伪装成 `skipped`。
 
 **Q309 · 修订回退。** 依[批次依赖](data-management.md)把受影响的步骤重置为 `pending`，开始修订后改为 `in_progress`。保留旧状态、文件、回退原因和新版本引用。使旧版校验和交付结论对新结果失效。例如，05 拆分一场活动，先重查相关新品和邮件关联，仅当取证或收录范围变化时补跑 04 或 07。重新完成 09 和全量 10，再更新 11、12。无法界定影响范围就扩大重查。
 
@@ -87,8 +87,8 @@
   "timezone": "America/Los_Angeles",
   "period": {"start": "2026-01-01", "end": "2026-01-31"},
   "depth": "standard",
-  "original_versions": {"skill_version": "0.1.0-alpha.4", "schema_version": "0.6.0-draft", "rules_revision": "Q1-Q321"},
-  "versions": {"skill_version": "0.1.0-alpha.4", "schema_version": "0.6.0-draft", "rules_revision": "Q1-Q321"},
+  "original_versions": {"skill_version": "0.1.0-alpha.5", "schema_version": "0.6.0-draft", "rules_revision": "Q1-Q322"},
+  "versions": {"skill_version": "0.1.0-alpha.5", "schema_version": "0.6.0-draft", "rules_revision": "Q1-Q322"},
   "task_status": "in_progress",
   "validation_status": "pending",
   "delivery_status": "pending",

@@ -1004,7 +1004,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           link(row,child.name,child.name_evidence_id);
           if (child.start.date || child.end.date) el('time',row,'',dates(child));
           discounts(main,child.max_discount);
-          conditions(main,child.conditions);
           benefits(main,child);
         }
       }

@@ -69,4 +69,10 @@ The January sample now uses English copy and keeps review notes in the JSON. All
 
 Offline Chromium checks at 390 and 1440 pixels covered all seven campaign cards, six subcampaigns, 40 benefits and 317 price links. Each discount appeared once in its box. No campaign eligibility paragraphs appeared above Subcampaigns. The checks included expanded content, accessible labels and tooltips. Both files extracted from the ZIP matched the originals. Rendering again produced identical HTML.
 
+## Q322 · 英文数据与子活动展示
+
+样本 JSON 与 `9ccb5e9` 逐字节一致。阶段 10 自动检查 0 错误，原有两项 Q209 警告不变。在临时副本的签到条件中插入中文，`validate.py` 报告 Q322 和具体字段路径，输入未被修改。原样本重复渲染结果一致，解压后的 JSON 和 HTML 与仓库文件一致。
+
+390 和 1440 像素离线核对 6 个子活动名称和链接、5 个已知档期。未知日期未补写。8 条子活动条件保留在 JSON，页面不显示这些段落。40 项权益、28 条商品条件和 317 行报价链接均与修改前一致。
+
 真实新品和邮件仍待补验。优先在可访问的档案中恢复阶段 07–08，再重做 09–12。未核实的发送量保持未知。

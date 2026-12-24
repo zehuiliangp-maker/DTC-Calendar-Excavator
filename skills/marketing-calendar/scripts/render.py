@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 from typing import Optional
-import unicodedata
 
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "report-template.html"
@@ -25,38 +24,6 @@ FOOTER_LINKS = {
     "{{PROFILE_URL}}": GITHUB_PROFILE,
 }
 VERSION = "0.6.0-draft"
-
-# Only follow fields the template can display. Source excerpts, internal notes,
-# URLs, email previews and campaign-wide eligibility rules stay in the JSON.
-REPORT_FIELDS = {
-    "brand", "market", "name", "type", "scope", "reward", "conditions",
-    "bundle_items", "round_id", "subject", "original", "original_timezone",
-}
-REPORT_GROUPS = {
-    "metadata", "campaigns", "mechanics", "tiers", "daily_offers", "offers",
-    "supplemental_layouts", "sections", "products", "new_releases", "stages",
-    "emails", "sent_at",
-}
-
-
-def _check_report_text(value, path=""):
-    """Catch non-Latin copy before rendering. English wording still needs review."""
-    if isinstance(value, dict):
-        for key, item in value.items():
-            if key not in REPORT_FIELDS and key not in REPORT_GROUPS:
-                continue
-            if key == "conditions" and value.get("level") == "L1":
-                continue
-            if key in ("original", "original_timezone") and value.get("local"):
-                continue
-            _check_report_text(item, f"{path}.{key}" if path else key)
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            _check_report_text(item, f"{path}[{index}]")
-    elif isinstance(value, str) and not value.isascii():
-        for char in value:
-            if char.isalpha() and char not in "µμΩ" and not unicodedata.name(char, "").startswith("LATIN "):
-                raise ValueError(f"{path} contains non-Latin text. Review the English report copy.")
 
 
 def _object(pairs):
@@ -108,7 +75,6 @@ def _check_input(data):
         isinstance(coverage.get(k), dict) for k in ("wayback", "milled")
     ):
         raise ValueError("缺少 coverage.wayback 或 coverage.milled 对象")
-    _check_report_text(data)
 
 
 def _logo_uri(brand: str, logo: Optional[Path]) -> str:

@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoFlow · US · January 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182332;
+      --muted: #617083;
+      --line: #e6eaf0;
+      --blue: #255bd7;
+      --gutter: clamp(24px, 5vw, 100px);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: #fff;
+    }
+    * { box-sizing: border-box }
+    h1, h2, h3, h4, p { margin: 0 }
+    button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+    button {
+      border: 0;
+      padding: 0;
+      color: inherit;
+      background: none;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled { color: #a2abb7; cursor: default }
+    :focus-visible { outline: 3px solid #195ed7; outline-offset: 3px }
+    a { color: inherit; text-decoration: none }
+    a:hover { color: var(--blue) }
+    svg { display: block; flex: none }
+    [hidden] { display: none !important }
+    body { margin: 0 }
+    main { max-width: 1760px; margin: 0 auto; padding: 0 var(--gutter) 60px }
+    .header, .row, .identity, .tools, .view, .heading, .legend, .legend span, .date-nav,
+    .link, .close, .discounts, .publication, .line-item, .offer, .stage-meta {
+      display: flex;
+      align-items: center;
+    }
+    .header, .heading, .row, .line-item, .offer { justify-content: space-between }
+    .header { padding: 35px 0 29px; gap: 24px; border-bottom: 1px solid var(--line) }
+    .identity { gap: 21px; min-width: 0 }
+    h1 { font-size: clamp(1.7rem, 2.5vw, 2.25rem); font-weight: 660; letter-spacing: -.045em; line-height: 1.15; overflow-wrap:anywhere }
+    .market { border-left: 1px solid #d4dae2; padding-left: 20px; display:flex; align-items:center; gap: 8px; font-weight: 540; color:#465569; font-size: 17px }
+    .tools { gap: 24px; flex-shrink: 0 }
+    .date-nav { gap: 9px; font-size: 16px; font-weight: 570 }
+    .date-nav > svg { color:var(--muted) }
+    .date-nav button, .close { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center }
+    .view { padding: 4px; background: #eff2f6; border-radius: 10px; gap: 2px }
+    .view button { padding: 7px 16px; border-radius: 7px; font-weight: 550; color: #576478; font-size: 14px }
+    .view button[aria-pressed="true"] { background: white; color: var(--ink); box-shadow: 0 1px 4px #18233220, 0 0 0 1px #18233206 }
+    .view button:hover { color: var(--blue) }
+    .calendar { margin-top: clamp(30px, 4.4vh, 54px) }
+    .calendar + .calendar { margin-top: clamp(36px, 5.4vh, 62px) }
+    .heading { gap: 14px; margin-bottom: 18px; flex-wrap: wrap }
+    .heading h2 { display: flex; gap: 11px; align-items: center; letter-spacing: -.025em; font-weight: 620; font-size: 23px }
+    .heading h2 svg { color: var(--blue) }
+    .legend { gap: 8px 19px; flex-wrap: wrap }
+    .legend span { gap: 7px; font-size: 13px; font-weight: 510; color: #526073 }
+    .chart { border-radius: 14px; border: 1px solid #dce2ea; isolation: isolate; position: relative; overflow: hidden; background: #fff }
+    .days { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); position: absolute; inset: 0; z-index: -1 }
+    .days > div { color: var(--muted); text-align: center; font-size: 12px; font-weight: 490; padding-top: 11px }
+    .days > div + div { border-left: 1px solid #edf0f4 }
+    .days b { display: block; font-weight: 570; font-size: 15px; margin-top: 4px; color: #364254 }
+    .days .weekend { background: #f6f8fb }
+    .days .weekend b { color: #617186 }
+    .days .hovered { background: #eaf1ff }
+    .days .hovered b { color: #164abb }
+    .chart { padding-top: 60px }
+    .lane { min-height: clamp(70px, 8.6vh, 92px); position: relative; border-top: 1px solid var(--line); display: flex; align-items: center }
+    .campaign, .release { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
+    .campaign {
+      display:flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 40px;
+      left: var(--start);
+      width: var(--duration);
+      padding: 0 14px;
+      box-shadow: inset 0 0 0 1px #1721310b;
+      color: white;
+      background: var(--color);
+      gap: 8px;
+      transition: box-shadow .18s, transform .18s;
+    }
+    .campaign:hover, .campaign[aria-expanded="true"] { box-shadow: 0 3px 8px #1823321a, 0 0 0 3px color-mix(in srgb, var(--color) 15%, transparent); transform: translateY(-1px) }
+    .campaign .dates { white-space: nowrap; font-weight: 510; font-size: 13px; margin-left:auto }
+    .campaign.short { justify-content: center; padding: 0 }
+    .campaign.short .dates { margin: 0 }
+    .outside, .release { color: var(--ink); padding: 0 5px; overflow-wrap: anywhere }
+    .outside { position: absolute; display: block; width: max-content; text-align: inherit }
+    .campaign:hover .outside, .release:hover { color: var(--blue) }
+    .campaign.undated { position: static; background:none; color:var(--ink); box-shadow:none }
+    .release:focus-visible, .campaign:focus-visible { outline-offset: -2px; outline-color: #182332 }
+    .connector { position:absolute; z-index:-1; height: 2px; background: #b4bfcd; pointer-events:none }
+    .dot, .stage-dot::before { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--stage-color); flex-shrink: 0 }
+    .stage-dot {
+      display:grid;
+      place-items: center;
+      position: absolute;
+      width: min(32px, 100% / var(--days));
+      height: 26px;
+      transform: translate(-50%, -50%);
+      border-radius: 12px;
+    }
+    .stage-dot::before { content: ""; width: 13px; height: 13px; box-shadow: 0 0 0 3px white; transition: transform .16s }
+    .stage-dot:is(:hover,:focus-visible)::before { transform: scale(1.24) }
+    .stage-dot:is(:hover,:focus-visible) { z-index: 1 }
+    .release { display: flex; align-items: center; width: max-content }
+    .release[aria-expanded="true"] { color: var(--blue) }
+    #tip { position: fixed; padding: 9px 13px; pointer-events: none; background: #172435; color: #fff; font-size: 13px; line-height: 1.55; max-width: min(310px, 90vw); white-space: pre-line; overflow-wrap: anywhere; border-radius: 8px; z-index: 2 }
+    .no-entries { border-top: 1px solid var(--line); padding: 25px; text-align: center; color: var(--muted) }
+    .teaser { --stage-color: #8795a9 }
+    .announcement { --stage-color: #436ce7 }
+    .pre_order { --stage-color: #9862bc }
+    .early_bird { --stage-color: #dc791e }
+    .official_launch { --stage-color: #078267 }
+    html:has(dialog[open]) { overflow:hidden }
+    dialog {
+      margin: 0 0 0 auto;
+      width: min(528px, 100%);
+      height: 100%;
+      max-height: 100%;
+      max-width: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      overflow-wrap: anywhere;
+      overscroll-behavior: contain;
+      box-shadow: -12px 0 40px #192a4214;
+      --pad: clamp(22px, 3vw, 30px);
+      --accent: var(--blue);
+    }
+    dialog::backdrop { background: rgb(18 32 56 / 19%) }
+    dialog[open] { display: flex; flex-direction: column; animation: slide .24s cubic-bezier(.2,.72,.25,1) }
+    dialog[open]::backdrop { animation: fade .2s ease-out }
+    @keyframes slide { from { transform: translateX(100%) } }
+    @keyframes fade { from { opacity: 0 } }
+    .panel-head {
+      display: grid;
+      flex: none;
+      grid-template-columns: minmax(0,1fr) auto;
+      gap: 9px 14px;
+      padding: 23px var(--pad) 17px;
+      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 4px var(--accent);
+    }
+    .panel-head h2 { font-size: 27px; font-weight: 665; letter-spacing: -.035em; line-height: 1.17 }
+    .panel-head h2 svg { width: 16px; height: 16px }
+    .close { background: #f2f4f7; border-radius: 50% }
+    .date-nav button:not(:disabled):hover, .close:hover { background: #e7ebf1 }
+    .panel-tools, .panel-tools button, .record h3, .mail-meta, .mail-heading {
+      display: flex;
+      align-items: center;
+    }
+    .panel-tools { grid-column: 1 / -1; gap: 6px 14px; flex-wrap: wrap; font-size: 14px }
+    #record-period { margin-right: auto; color: #526277; font-weight: 500 }
+    .panel-tools button, .mail-switch {
+      gap: 6px; min-height: 32px; color: var(--blue); font-size: 14px; font-weight: 590;
+    }
+    .panel-tools button:hover, .mail-switch:hover { text-decoration: underline; text-underline-offset: 4px }
+    .panel-tools button svg { width: 16px; height: 16px }
+    .record {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      line-height: 1.45;
+      font-size: 15px;
+      padding-bottom: 32px;
+    }
+    .record section { padding: 20px var(--pad) }
+    .record section + section { border-top: 7px solid #f3f5f8 }
+    .record h3 { gap: 9px; font-size: 19px; font-weight: 665; letter-spacing: -.025em; margin-bottom: 12px }
+    .record h3 svg { color: var(--accent) }
+    .record h4 { font-size: 15px; font-weight: 610 }
+    .record section:focus { outline: none }
+    .link, .offer { max-width: 100%; gap: 8px; min-height: 30px }
+    .link { width: fit-content }
+    .link svg, .offer svg { color: #748399; align-self: center }
+    .link:hover svg, .offer:hover svg { color: var(--blue) }
+    a.link:hover span, a.offer:hover span { text-decoration: underline; text-underline-offset: 3px }
+    .discounts {
+      margin: 20px var(--pad) 0;
+      padding: 17px 0;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 7%, white);
+      border-radius: 12px;
+      align-items: stretch;
+    }
+    .saving { min-width: 0; flex: 1; padding: 0 20px; font-size: 14px; font-weight: 535 }
+    .saving + .saving { border-left: 1px solid color-mix(in srgb, var(--accent) 18%, transparent) }
+    .saving strong { display: block; font-size: clamp(23px, 4vw, 30px); line-height: 1.22; letter-spacing: -.035em; font-weight: 675 }
+    .row, .line-item, .stage-meta, .mail-meta { gap: 14px; align-items: baseline; justify-content: space-between }
+    .line-item { align-items: center; min-height: 42px; font-weight: 555 }
+    .line-item + .line-item, .mechanic + .mechanic, .mail + .mail { border-top: 1px solid var(--line) }
+    .row > :last-child, .line-item time, .stage-meta time { text-align: right; color: #53637a; flex-shrink: 0; max-width: 48%; font-size: 14px }
+    .mechanic { padding: 10px 0 }
+    .mechanic:last-child, .mail:last-child { padding-bottom: 0 }
+    h3 + .mechanic { padding-top: 3px }
+    .mechanic .row:first-child > :first-child { font-weight: 580 }
+    .mechanic .row + .row { margin-top: 5px; padding-left: 14px; border-left: 2px solid #d9e1ec; font-size: 14px; color: #526277 }
+    .mechanic .row span:last-child { max-width: 58% }
+    .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
+    .placement { margin-top: 12px }
+    .record summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f2f5f9;
+      font-weight: 615;
+    }
+    .record summary::-webkit-details-marker { display: none }
+    .record summary:hover { background: #e9eff7 }
+    .record summary::after {
+      content: "";
+      height: 7px; width: 7px; flex: none;
+      border-right: 1.6px solid #526277; border-bottom: 1.6px solid #526277;
+      margin: 0 5px 3px 0;
+      transform: rotate(45deg);
+    }
+    .record details[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
+    .offer, .product { padding: 10px 12px; width: 100%; align-items: center; font-size: 14.5px }
+    .offer + .offer, .product + .offer, .offer + .product { border-top: 1px solid #edf0f4 }
+    .offer strong { margin-left: auto; padding-left: 6px; color: var(--accent); font-size: 15px; font-weight: 650; flex-shrink: 0; max-width: 46%; text-align: right }
+    .offer span, .link span { min-width: 0 }
+    .layout-date { font-weight: 600; margin-top: 20px; color: #536478; font-size: 14px }
+    .archive { margin-top: 12px }
+    .archive > summary { border: 1px solid #dce2eb; background: white; color: #43556d }
+    .round { color: #526277; padding: 10px 12px 0; font-size: 13px; font-weight: 520 }
+    .publication { position: relative; gap: 16px; align-items: flex-start; padding: 10px 0; scroll-margin: 16px }
+    .publication:not(:last-child)::before {
+      content: "";
+      position: absolute; top: 22px; bottom: -22px; left: 5px;
+      border-left: 2px solid #dfe5ee;
+    }
+    .publication .dot { width: 12px; height: 12px; margin-top: 6px; z-index: 1; box-shadow: 0 0 0 4px #fff }
+    .publication > div { min-width: 0; flex: 1 }
+    .publication h4 { font-size: 16px }
+    .publication p { color: #53637a; font-size: 14px; margin-top: 3px }
+    .publication.selected > div { border-radius: 4px; background: #edf4ff; box-shadow: 0 0 0 8px #edf4ff }
+    .publication.selected h4 { color: #1b51bc }
+    .mail-heading { justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px }
+    .mail-heading h3 { margin: 0 }
+    .mail { padding: 15px 0 }
+    .mail-meta { flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-weight: 520; color: #596b80 }
+    .mail-meta .category { color: #295797; font-weight: 590 }
+    .mail h4 { margin-top: 5px; font-size: 16px; line-height: 1.35 }
+    .mail h4 a { display: flex; justify-content: space-between; width: 100%; min-height: 26px }
+    .mail p { color: #55647a; margin: 4px 24px 0 0; font-size: 14px }
+    .record > .mail-switch { margin: 20px var(--pad) 0 }
+    @media (max-width: 520px) {
+      dialog { --pad: 19px }
+      .panel-head { padding-block: 18px 12px }
+      .panel-head h2 { font-size: 23px }
+      .panel-tools { font-size: 13px; gap: 4px 12px }
+      .panel-tools button { font-size: 13px; min-height: 34px }
+      .record section { padding-block: 17px }
+      .saving { padding-inline: 14px }
+      .offer, .product { padding-inline: 6px }
+      .offer strong { padding-left: 0 }
+      .publication { gap: 13px }
+      .mail p { margin-right: 0 }
+    }
+    @media (max-width: 900px) {
+      .header { padding: 26px 0 22px }
+      .tools { gap: 16px }
+      .legend { gap: 8px 14px }
+      .days > div { font-size: 11px }
+    }
+    @media (max-width: 740px) {
+      :root { --gutter: 18px }
+      main { padding-bottom: 30px }
+      .header { align-items: stretch; flex-direction: column; gap: 20px; padding-bottom: 17px }
+      .tools { justify-content: space-between; flex-wrap: wrap; gap: 6px }
+      .view button { padding: 7px 12px; font-size: 13px }
+      .date-nav { font-size: 15px; gap: 5px }
+      .date-nav button { width: 28px }
+      .identity { gap: 14px }
+      .market { padding-left: 14px; font-size: 15px }
+      .heading h2 { font-size: 20px }
+      .calendar, .calendar + .calendar { margin-top: 28px }
+      .heading { margin-bottom: 14px }
+      .legend { font-size: 12px; gap: 6px 12px }
+      .legend span { font-size: 12px; gap: 5px }
+      .legend .dot { width: 8px; height: 8px }
+      .lane { min-height: 80px }
+      .chart { border-radius: 10px }
+      .lane { flex-direction: column; align-items: stretch; justify-content: flex-start }
+      .campaign {
+        align-items: baseline; text-align: left; width: 100%; min-height: 79px; font-size: 14px; font-weight: 610;
+        padding: 9px 11px 51px; overflow-wrap:anywhere; position:relative; left:0; background:none; color:var(--ink); box-shadow:none;
+      }
+      .campaign .dates { font-size:12px; color: var(--muted); font-weight: 510; flex-shrink: 0; max-width: 45%; white-space: normal; text-align:right }
+      .campaign:not(.undated)::after {
+        content:''; position:absolute; bottom:19px; left:var(--start); width:var(--duration);
+        height:18px; border-radius:5px; background:var(--color)
+      }
+      .campaign:hover { transform: none; box-shadow:none }
+      .campaign:hover::after { filter: brightness(.96) }
+      .release { display: flex; position: static; padding: 10px 11px; width: 100%; font-size: 14px; min-height: 38px }
+      .stage-dot::before { width: 10px; height: 10px; box-shadow: 0 0 0 1.5px white }
+      .chart.dense { padding-top: 36px }
+      .dense .days > div { padding-top: 0 }
+      .dense .days b { font-size: 12px; margin-top: 10px; position: absolute; transform: translateX(-50%) }
+      .dense .days div { display:flex; justify-content:center; position:relative }
+      .dense .days > div:not(.weekend) { border-color: transparent }
+      .dense .days span, .dense .days div:not(.tick) b { display: none }
+      .dense .days b { transform: none; z-index: 1 }
+      .dense .days div:last-child b { right: 3px }
+      .dense .stage-dot { min-width: 9px }
+      .dense .stage-dot::before { width: 8px; height: 8px; box-shadow: 0 0 0 1px white }
+    }
+    @media (max-width: 400px) {
+      .tools .date-nav > svg { display:none }
+      .tools .date-nav { gap: 1px; font-size:14px }
+      .view button { padding:7px 9px }
+      .days > div { font-size: 10px }
+      .stage-meta { flex-wrap: wrap; gap: 2px 10px }
+    }
+    .lane { min-height: clamp(58px,7.15vh,81px) }
+    .campaign.continues { border-radius: 8px 0 0 8px }
+    .record .mechanic .row { align-items: baseline }
+    .record .mechanic .row > :first-child { flex: 1; min-width: 0 }
+    .record .mechanic .row > :last-child { flex: 0 1 56%; min-width: 0 }
+    .record .mechanic .row.long { flex-direction: column; gap: 3px; align-items: stretch }
+    .record .mechanic .row.long span:last-child { max-width: none; text-align: left }
+    .record summary .item-count { margin-left: auto; font-size: 13px; color: #526277; font-weight: 520 }
+    .record summary { justify-content: flex-start }
+    .record summary:focus-visible { outline-offset: 1px }
+    .record h3 { font-size: 18.5px }
+    .products-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+    .products-head h3 { margin: 0 }
+    .products-head button, .more-benefits { font-weight: 575; font-size: 14px; color: var(--blue); min-height: 34px }
+    .products-head button:hover, .more-benefits:hover { text-decoration: underline; text-underline-offset: 4px }
+    .more-benefits { margin-top: 4px }
+    .record .saving { display: flex; flex-direction: column; gap: 3px }
+    .record .saving strong { font-size: clamp(24px, 3.1vw, 30px) }
+    .record .saving strong.feature { font-size: 21px }
+    .record .offer { padding-block: 12px }
+    .record .offer span { hyphens: auto }
+    .record .offer strong { white-space: nowrap; max-width: none }
+    .terms { padding-inline: 12px }
+    .no-entries { padding: 17px }
+    @media (max-width: 740px) {
+      .lane { min-height: 80px }
+      .record .mechanic .row { flex-direction: column; align-items: stretch; gap: 3px }
+      .record .mechanic .row span:last-child { max-width: none; text-align: left }
+      .record .offer { gap: 6px }
+      .record .offer, .record .offer strong { font-size: 14px }
+      .record summary { gap: 7px }
+      .record .offer strong { white-space: normal; max-width: 35% }
+      .record .offer strong { overflow-wrap: normal }
+      .record h3 { font-size: 18px; gap: 7px }
+      .products-head button { font-size: 13px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important }
+    }
+    @font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("data:font/woff2;base64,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") format("woff2");
+}
+
+/* Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="identity">
+        <h1 id="brand"></h1>
+        <span class="market">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M2.5 12h19"/>
+          </svg>
+          <span id="market"></span>
+        </span>
+      </div>
+      <div class="tools">
+        <div class="date-nav">
+          <button id="back" aria-label="Previous period" hidden>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
+          </button>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+          <span id="period" aria-live="polite"></span>
+          <button id="next" aria-label="Next period" hidden>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="view" role="group" aria-label="Time scale">
+          <button id="month" aria-pressed="true">Month</button>
+          <button id="week" aria-pressed="false">Week</button>
+        </div>
+      </div>
+    </header>
+    <section class="calendar" aria-labelledby="campaign-title">
+      <div class="heading">
+        <h2 id="campaign-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h9M8 12h13M5 19h10"/></svg>
+          Campaign Timeline
+        </h2>
+      </div>
+      <div id="campaigns" class="chart"></div>
+    </section>
+    <section class="calendar" aria-labelledby="release-title">
+      <div class="heading">
+        <h2 id="release-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16"/><circle cx="4" cy="12" r="2.5" fill="white"/><circle cx="20" cy="12" r="2.5" fill="white"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+          New Release
+        </h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="releases" class="chart"></div>
+    </section>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <dialog id="panel" aria-labelledby="record-name">
+    <header class="panel-head">
+      <h2 id="record-name"></h2>
+      <button type="button" class="close" id="close" autofocus aria-label="Close details">
+        <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+      <div class="panel-tools" id="panel-tools"><p id="record-period"></p></div>
+    </header>
+    <div class="record" id="record"></div>
+  </dialog>
+  <script id="sample" type="application/json">
+  {
+    "metadata": {"brand":"EcoFlow","market":"US","currency":"USD","timezone":"America/Los_Angeles","period":{"start":"2026-01-01","end":"2026-01-31"},"source":"tests/fixtures/ecoflow-us-2026-01.json","scope":"Six paired archive captures for layout review"},
+    "campaigns": [
+      {"id":"C01","level":"L1","name":"EcoFlow Backup Power Deals","name_evidence_id":"L01","start":{"date":"2026-01-01","basis":"terms","evidence_id":"L01"},"end":{"date":"2026-01-03","basis":"terms","evidence_id":"L01"},"max_discount":{"percent":{"value":65,"evidence_id":"H01"}},"mechanics":[{"reward":"500 EcoCredits","scope":"First registration and login","periods":[],"evidence_id":"L01"},{"reward":"Redeem EcoCredits for up to 5% off","scope":"Cannot be combined with coupons or gift offers","periods":[],"evidence_id":"L01"},{"reward":"Subscriber coupon pack","scope":"5% off and over $1,000 off orders above $10,000 · Codes cannot be combined","periods":[],"evidence_id":"L01"},{"reward":"Coupon redemption · Jan 1–31","scope":"One code per order · Exclusions apply","periods":[],"evidence_id":"L01"},{"reward":"Free expedited shipping","scope":"Eligible ZIP codes and in-stock items only","periods":[],"evidence_id":"L01"},{"reward":"100 EcoCredits + 5% cash back","scope":"Referred first order over $299 within 30 days · Up to $500 per order","periods":[],"evidence_id":"L01"},{"reward":"5% off for referred friends","scope":"Selected products","periods":[],"evidence_id":"L01"}],"sections":[{"name":"Hot Deals","position":1,"products":[
+        {"name":"DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel","sale_price":939,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=54715275477065","is_from":false},
+        {"name":"DELTA Pro 3 + 400W Portable Solar Panel","sale_price":2799,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721069641","is_from":false},
+        {"name":"DELTA Pro Ultra (1 × Inverter + 1 × Battery)","sale_price":4099,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830071881","is_from":false},
+        {"name":"DELTA 3 Max Plus + DELTA 3 Max Plus Smart Extra Battery","sale_price":1899,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718700093513","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"Whole-Home Backup","position":2,"products":[
+        {"name":"DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor","sale_price":5499,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281","is_from":false},
+        {"name":"DELTA Pro + 2 x 220W Solar Panel + Free DELTA Pro Bag","sale_price":1799,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=41646325661769","is_from":false},
+        {"name":"DELTA Pro 3 Portable Power Station","sale_price":2299,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station","is_from":false},
+        {"name":"DELTA Pro Portable Power Station","sale_price":1399,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station","is_from":false},
+        {"name":"DELTA Pro 3 + Extra Battery","sale_price":3599,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station","is_from":false},
+        {"name":"DELTA Pro + DELTA Pro Smart Extra Battery","sale_price":2499,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station","is_from":false},
+        {"name":"DELTA 3 Ultra Plus Portable Power Station","sale_price":1499,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station","is_from":false},
+        {"name":"DELTA Pro Ultra + DELTA Pro Ultra Extra Battery (1 × Inverter + 2 × Batteries)","sale_price":5999,"url":"https://us.ecoflow.com/products/delta-pro-ultra","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"Portable Power","position":3,"products":[
+        {"name":"EcoFlow DELTA 3 Max Series Portable Power Station (2048Wh)","sale_price":899,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162764873","is_from":false},
+        {"name":"EcoFlow DELTA 2 Portable Power Station","sale_price":419,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553","is_from":false},
+        {"name":"DELTA 2 Max + 2 x 220W NextGen Bifacial Solar Panels","sale_price":1249,"url":"https://us.ecoflow.com/products/delta-2-max-portable-power-station?variant=41751970021449","is_from":false},
+        {"name":"DELTA 3 Plus Portable Power Station","sale_price":699,"url":"https://us.ecoflow.com/products/delta-3-plus-portable-power-station?variant=41826182496329","is_from":false},
+        {"name":"RIVER 2 Pro Portable Power Station","sale_price":339,"url":"https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985","is_from":false},
+        {"name":"WAVE 3 + Add-on Battery","sale_price":1359,"url":"https://us.ecoflow.com/products/ecoflow-wave-3-portable-air-conditioner-with-heater?variant=54335533842505","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"New Arrivals","position":4,"products":[
+        {"name":"DELTA Pro Ultra X + Smart Home Panel 3","sale_price":10899,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x","is_from":false},
+        {"name":"EcoFlow DELTA Pro Ultra X Whole-Home Backup Power","sale_price":7999,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"EcoFlow RAPID Power Bank Deals","position":5,"products":[
+        {"name":"EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)","sale_price":269.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321","is_from":false},
+        {"name":"EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)","sale_price":69.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank?variant=54815759859785","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"Add-Ons & Accessories · Extra Batteries","position":6,"products":[
+        {"name":"DELTA Pro Ultra Smart Extra Battery","sale_price":2099,"url":"https://us.ecoflow.com/products/delta-pro-ultra-battery","is_from":false},
+        {"name":"DELTA Pro 3 Extra Battery","sale_price":1899,"url":"https://us.ecoflow.com/products/delta-pro-3-extra-battery","is_from":false},
+        {"name":"DELTA Pro Smart Extra Battery","sale_price":1199,"url":"https://us.ecoflow.com/products/delta-pro-smart-extra-battery","is_from":false},
+        {"name":"DELTA 3 Max Plus (2048Wh) Smart Extra Battery","sale_price":799,"url":"https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery","is_from":false},
+        {"name":"DELTA 2 Max Smart Extra Battery","sale_price":749,"url":"https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales","is_from":false},
+        {"name":"DELTA 3 Series Smart Extra Battery","sale_price":409,"url":"https://us.ecoflow.com/products/delta-3-series-smart-extra-battery","is_from":false},
+        {"name":"DELTA 2 Smart Extra Battery","sale_price":409,"url":"https://us.ecoflow.com/products/delta-2-smart-extra-battery","is_from":false},
+        {"name":"WAVE 3 Add-on Battery","sale_price":649,"url":"https://us.ecoflow.com/products/ecoflow-wave-3-add-on-battery","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"Add-Ons & Accessories · Solar Panels","position":7,"products":[
+        {"name":"220W Portable Solar Panel x 1","sale_price":399,"url":"https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294454857","is_from":false},
+        {"name":"400W Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/400w-portable-solar-panel?variant=39998021697609","is_from":false},
+        {"name":"160W Portable Solar Panel","sale_price":219,"url":"https://us.ecoflow.com/products/nextgen-160w-portable-solar-panel?variant=41682906218569","is_from":false},
+        {"name":"110W Portable Solar Panel","sale_price":169,"url":"https://us.ecoflow.com/products/110w-portable-solar-panel?variant=39998109941833","is_from":false},
+        {"name":"2 x EcoFlow 220W Bifacial Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294422089","is_from":false},
+        {"name":"EcoFlow 4*125W Bifacial Modular Solar Panel","sale_price":659,"url":"https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel?variant=41838060404809","is_from":false},
+        {"name":"175W Rigid Solar Panel","sale_price":169,"url":"https://us.ecoflow.com/products/175w-rigid-solar-panel?variant=41362064179273","is_from":false},
+        {"name":"2 x 100W Rigid Solar Panel","sale_price":179,"url":"https://us.ecoflow.com/products/100w-rigid-solar-panel?variant=54781687758921","is_from":false}],"layout_evidence_id":"L01"},
+        {"name":"Add-Ons & Accessories · Other","position":8,"products":[
+        {"name":"800W Alternator Charger","sale_price":289,"url":"https://us.ecoflow.com/products/800w-alternator-charger?variant=41064248836169","is_from":false},
+        {"name":"500W Alternator Charger","sale_price":199,"url":"https://us.ecoflow.com/products/ecoflow-500w-alternator-charger?variant=54348224954441","is_from":false},
+        {"name":"EcoFlow Smart Home Panel 2","sale_price":1599,"url":"https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369","is_from":false},
+        {"name":"Smart Generator 3000 (Dual Fuel)","sale_price":749,"url":"https://us.ecoflow.com/products/smart-generator-3000-dual-fuel?variant=41631793250377","is_from":false},
+        {"name":"Smart Generator 4000 (Dual Fuel)","sale_price":1259,"url":"https://us.ecoflow.com/products/smart-generator-4000-dual-fuel?variant=41434656637001","is_from":false}],"layout_evidence_id":"L01"}]},
+      {"id":"C02","level":"L1","name":"EcoFlow New Year Sale","name_evidence_id":"L02","start":{"date":"2026-01-04","basis":"terms","evidence_id":"L02"},"end":{"date":"2026-01-15","basis":"terms","evidence_id":"L02"},"max_discount":{"percent":{"value":65,"evidence_id":"H02"}},"mechanics":[{"reward":"New Year Surprise Calendar","scope":"Check in daily for up to 5 days for points and up to 8% off. One make-up check-in.","periods":[],"evidence_id":"L02"},{"reward":"Check-in vouchers & codes","scope":"Redeem by Jan 31 unless the voucher specifies another date","periods":[],"evidence_id":"L02"},{"reward":"Accessory savings","scope":"8% off two eligible accessories. Cannot be combined with other offers.","periods":[],"evidence_id":"L02"},{"reward":"EcoCredits Spin-to-Win","scope":"500 EcoCredits per spin, up to two spins per email per day","periods":[],"evidence_id":"L02"},{"reward":"Flash sale","scope":"Up to two units per participant, while supplies last","periods":[],"evidence_id":"L02"},{"reward":"Limited-time Member Prices","scope":"Selected items · Excluded from the 30-day price match","periods":[],"evidence_id":"L02"},{"reward":"500 EcoCredits","scope":"First registration and sign-in","periods":[],"evidence_id":"L02"},{"reward":"Up to 5% off with EcoCredits","scope":"Cannot be combined with coupons","periods":[],"evidence_id":"L02"},{"reward":"Subscriber coupons","scope":"5% off and over $1,000 off orders over $10,000. Codes cannot be combined.","periods":[],"evidence_id":"L02"},{"reward":"Free expedited shipping","scope":"Eligible ZIP codes and in-stock items only","periods":[],"evidence_id":"L02"},{"reward":"30-day price match","scope":"Eligible orders only. Excludes flash and member-only prices.","periods":[],"evidence_id":"L02"},{"reward":"Referral rewards","scope":"100 EcoCredits and 5% cash back on eligible first orders over $299, up to $500 per referral","periods":[],"evidence_id":"L02"}],"sections":[{"name":"48hrs Flash Sale","position":1,"products":[
+        {"name":"DELTA 2 + Extra Battery + Free Bag","sale_price":769,"url":null,"is_from":false},
+        {"name":"NextGen 220W Bifacial Portable Solar Panel","sale_price":229,"url":null,"is_from":false},
+        {"name":"DELTA 3 Ultra Plus Portable Power Station (3072Wh)","sale_price":1359,"url":null,"is_from":false},
+        {"name":"DELTA 3 Max Plus (2048Wh) + 400W Solar Panel","sale_price":1059,"url":null,"is_from":false}],"layout_evidence_id":"L02","range":"Jan 4 – 5"},
+        {"name":"New Year Power Selections","position":2,"products":[
+        {"name":"DELTA 3 Max Plus + DELTA 3 Max Plus Smart Extra Battery (non-member price)","sale_price":1699,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station","is_from":false},
+        {"name":"2 x DELTA 3 Portable Power Station (member price)","sale_price":979,"url":"https://us.ecoflow.com/products/delta-3-portable-power-station","is_from":false},
+        {"name":"DELTA 3 Ultra Plus + 400W Solar Panel","sale_price":1699,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station","is_from":false},
+        {"name":"(Members-only) DELTA Pro + DELTA Pro Smart Extra Battery","sale_price":2449,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station","is_from":false}],"layout_evidence_id":"L02"},
+        {"name":"Home Power Upgrades","position":3,"products":[
+        {"name":"EcoFlow DELTA Pro 3 + Extra Battery + 400W Solar Panel + Free Transfer Switch","sale_price":4099,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=54592238846025","is_from":false},
+        {"name":"DELTA Pro Ultra + DELTA Pro Ultra Extra Battery (1 x Inverter + 2 x Batteries) + Free Trolley","sale_price":5999,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=41748275626057","is_from":false},
+        {"name":"DELTA Pro + Free DELTA Pro Bag","sale_price":1399,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station","is_from":false},
+        {"name":"DELTA Pro 3 Portable Power Station","sale_price":2299,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station","is_from":false},
+        {"name":"DELTA Pro Ultra + 400W Portable Solar Panel","sale_price":4399,"url":"https://us.ecoflow.com/products/ecoflow-delta-pro-ultra-400w-portable-solar-panel","is_from":false},
+        {"name":"DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3","sale_price":10899,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x","is_from":false}],"layout_evidence_id":"L02"},
+        {"name":"Portable Power for Every Moment","position":4,"products":[
+        {"name":"DELTA 3 Max Plus (2048Wh)","sale_price":1049,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718699962441","is_from":false},
+        {"name":"DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel","sale_price":929,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=54715275477065","is_from":false},
+        {"name":"DELTA 3 Max Plus + 4x125W Solar Panel","sale_price":1599,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station","is_from":false},
+        {"name":"DELTA 3 Max Series Portable Power Station (2048Wh)","sale_price":749,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station","is_from":false},
+        {"name":"DELTA 2 Portable Power Station","sale_price":399,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station","is_from":false},
+        {"name":"DELTA 3 Plus + 220W Portable Solar Panel","sale_price":899,"url":"https://us.ecoflow.com/products/delta-3-plus-portable-power-station","is_from":false},
+        {"name":"DELTA 3 Portable Power Station","sale_price":499,"url":"https://us.ecoflow.com/products/delta-3-portable-power-station","is_from":false},
+        {"name":"WAVE 3 + Add-on Battery","sale_price":1688,"url":"https://us.ecoflow.com/products/ecoflow-wave-3-portable-air-conditioner-with-heater","is_from":false},
+        {"name":"RIVER 3 Plus + 45W Solar Panel","sale_price":337,"url":"https://us.ecoflow.com/products/river-3-plus-portable-power-station","is_from":false}],"layout_evidence_id":"L02"},
+        {"name":"EcoFlow RAPID Power Bank Deals","position":5,"products":[
+        {"name":"EcoFlow RAPID Pro X Power Bank","sale_price":269.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321","is_from":false},
+        {"name":"EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)","sale_price":169.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable?variant=54593876000841","is_from":false},
+        {"name":"EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank","sale_price":85.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable?variant=54815758450761","is_from":false},
+        {"name":"EcoFlow RAPID Mag Power Bank","sale_price":49.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging?variant=54593884684361","is_from":false},
+        {"name":"EcoFlow RAPID Power Bank (with 100W Built-In and Retractable Cables) - Black","sale_price":99.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable?variant=54593881374793","is_from":false},
+        {"name":"EcoFlow RAPID Power Bank (25,000mAh, 170W) - Silver","sale_price":85.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w?variant=54593882161225","is_from":false},
+        {"name":"EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)","sale_price":89.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w?variant=54593877606473","is_from":false},
+        {"name":"RAPID Pro 20K","sale_price":149.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable?variant=54627329474633","is_from":false}],"layout_evidence_id":"L02"},
+        {"name":"Accessory Savings: Buy Two, Save 8%","position":6,"products":[
+        {"name":"DELTA 2 Max Smart Extra Battery","sale_price":599,"url":"https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales","is_from":false},
+        {"name":"DELTA 3 Max Plus (2048Wh) Smart Extra Battery","sale_price":749,"url":"https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery","is_from":false},
+        {"name":"DELTA Pro Ultra Smart Extra Battery","sale_price":2099,"url":"https://us.ecoflow.com/products/delta-pro-ultra-battery","is_from":false},
+        {"name":"DELTA Pro Smart Extra Battery","sale_price":1199,"url":"https://us.ecoflow.com/products/delta-pro-smart-extra-battery","is_from":false},
+        {"name":"220W Portable Solar Panel x 1","sale_price":399,"url":"https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle","is_from":false},
+        {"name":"400W Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/400w-portable-solar-panel","is_from":false},
+        {"name":"EcoFlow 4*125W Bifacial Modular Solar Panel","sale_price":659,"url":"https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel","is_from":false},
+        {"name":"110W Portable Solar Panel","sale_price":169,"url":"https://us.ecoflow.com/products/110w-portable-solar-panel","is_from":false}],"layout_evidence_id":"L02"},
+        {"name":"Refurbished with Care","position":7,"products":[
+        {"name":"RIVER 2 Portable Power Station (Refurbished)","sale_price":177.89,"url":"https://us.ecoflow.com/products/river-2-portable-power-station-refurbished","is_from":false},
+        {"name":"DELTA Pro Portable Power Station (Refurbished)","sale_price":1699,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station-refurbished","is_from":false},
+        {"name":"DELTA Pro 3 Portable Power Station (Refurbished)","sale_price":1911,"url":"https://us.ecoflow.com/products/ecoflow-delta-pro-3-portable-power-station-2","is_from":false},
+        {"name":"110W Portable Solar Panel (Refurbished)","sale_price":134,"url":"https://us.ecoflow.com/products/110w-portable-solar-panel-refurbished","is_from":false}],"layout_evidence_id":"L02"}]},
+      {"id":"C02a","level":"L2","parent_id":"C02","name":"48hrs Flash Sale","name_evidence_id":"L02","start":{"date":"2026-01-04"},"end":{"date":"2026-01-05"},"mechanics":[],"sections":[]},
+      {"id":"C03","level":"L1","name":"Save $500 on Installation","name_evidence_id":"L03","start":{"date":"2026-01-10","basis":"inferred","evidence_id":"H03"},"end":{"date":"2026-02-15","basis":"terms","evidence_id":"L03"},"max_discount":{"amount":{"value":500,"evidence_id":"H03"}},"mechanics":[{"reward":"Eligible systems","scope":"Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway","periods":[],"evidence_id":"L03"},{"reward":"Automatic discount","scope":"Add eligible installation at checkout","periods":[],"evidence_id":"L03"},{"reward":"Turnkey installation","scope":"Includes up to 2 ft of wiring and removal of the existing subpanel on upgrade","periods":[],"evidence_id":"L03"}],"sections":[{"name":"Smart Energy, Smart Savings","position":1,"products":[
+        {"name":"EcoFlow DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor + Free Trolley","sale_price":5599.0,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281","is_from":false,"condition":"Installation package required"},
+        {"name":"DELTA Pro Ultra + Smart Home Panel 2 + Free Trolley + Free Monitor","sale_price":4999.0,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830104649","is_from":false},
+        {"name":"DELTA Pro Ultra X (1 x Inverter + 2 x Batteries)","sale_price":7999.0,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781171785","is_from":false},
+        {"name":"DELTA Pro Ultra X + Smart Home Panel 3","sale_price":10899.0,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781204553","is_from":false},
+        {"name":"Smart Home Panel 3 (32 Circuits)","sale_price":2999.0,"url":"https://us.ecoflow.com/products/smart-home-panel-3?variant=54714805551177","is_from":false},
+        {"name":"EcoFlow Smart Home Panel 2","sale_price":1599.0,"url":"https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369","is_from":false},
+        {"name":"Installation Service without permit for Smart Home Panel 2","sale_price":1500.0,"url":"https://us.ecoflow.com/products/installation-service?variant=54527686869065","is_from":false}],"layout_evidence_id":"L03"},
+        {"name":"Installation-Free Backup Options","position":2,"products":[
+        {"name":"DELTA Pro 3 Portable Power Station","sale_price":1999.0,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721004105","is_from":false},
+        {"name":"DELTA 3 Ultra Plus Portable Power Station","sale_price":1499.0,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705008713","is_from":false},
+        {"name":"DELTA Pro + 2 x 220W Portable Solar Panel + Free DELTA Pro Bag","sale_price":1899.0,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=41646325661769","is_from":false},
+        {"name":"DELTA Pro Portable Power Station","sale_price":1599.0,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=40516140138569","is_from":false},
+        {"name":"DELTA Pro 3 + Extra Battery","sale_price":3499.0,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721036873","is_from":false},
+        {"name":"DELTA 3 Ultra Plus (3072Wh) + DELTA 3 Max Plus Extra Battery","sale_price":1999.0,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705107017","is_from":false}],"layout_evidence_id":"L03"}]},
+      {"id":"C04","level":"L1","name":"Power Up the New Year","name_evidence_id":"L04","start":{"date":"2026-01-12","basis":"terms","evidence_id":"L04"},"end":{"date":"2026-01-31","basis":"terms","evidence_id":"L04"},"max_discount":{},"mechanics":[{"reward":"Eligible RAPID products","scope":"Add three eligible items to the cart","periods":[],"evidence_id":"L04"},{"reward":"Automatic discount","scope":"Applied at checkout, no stacking","periods":[],"evidence_id":"L04"},{"reward":"Full refund","scope":"Return all three items together","periods":[],"evidence_id":"L04"}],"sections":[{"name":"Hot Deals · Buy 3, Get the Cheapest Item Free","position":1,"products":[
+        {"name":"EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)","sale_price":279.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w","is_from":true},
+        {"name":"EcoFlow RAPID Power Bank (25,000mAh, 170W)","sale_price":99.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25000mah-170w","is_from":false},
+        {"name":"EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)","sale_price":79.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank","is_from":false},
+        {"name":"EcoFlow RAPID 65W GaN Charger with 100W Cable","sale_price":45.99,"url":"https://us.ecoflow.com/collections/power-bank/products/rapid-65w-gan-charger-with-100w-cable","is_from":false},
+        {"name":"EcoFlow RAPID Pro Power Bank(20,000mAh, 230W, 100W Built-in Cable)","sale_price":169.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable","is_from":true},
+        {"name":"EcoFlow RAPID Mag Power Bank (5,000mAh, 7.5W)","sale_price":44.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-5000mah-7-5w-magnetic-charging","is_from":false},
+        {"name":"EcoFlow RAPID 30W GaN Charger with 60W Cable","sale_price":25.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-30w-gan-charger-with-60w-cable","is_from":false},
+        {"name":"EcoFlow RAPID Pro USB-C to USB-C Cable (240W, Nylon)","sale_price":24.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-usb-c-to-usb-c-cable-240w-nylon","is_from":false}],"layout_evidence_id":"L04"},
+        {"name":"Hot Deals · Up to 50% Off","position":2,"products":[
+        {"name":"EcoFlow RAPID Mag Qi2.2 Wireless Charging Station (3-in-1 Foldable)","sale_price":94.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-wireless-charging-station-3-in-1-foldable","is_from":false},
+        {"name":"EcoFlow RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)","sale_price":33.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging","is_from":true},
+        {"name":"EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank (10,000mAh, 25W, Built-in USB-C Cable)","sale_price":69.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable","is_from":false},
+        {"name":"EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)","sale_price":179.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable","is_from":true},
+        {"name":"EcoFlow RAPID Power Bank (25,000mAh, 170W, 100W Built-In and Retractable Cables)","sale_price":99.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable","is_from":false},
+        {"name":"EcoFlow RAPID Magnetic Power Bank (10000mAh)","sale_price":69.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-magnetic-power-bank-10000mah","is_from":true},
+        {"name":"EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)","sale_price":89.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w","is_from":false},
+        {"name":"EcoFlow RAPID Magnetic Power Bank (5000mAh)","sale_price":49.99,"url":"https://us.ecoflow.com/collections/power-bank/products/rapid-magnetic-power-bank-5000mah","is_from":true},
+        {"name":"EcoFlow RAPID Pro Charger (140W, 4 Ports, GaN)","sale_price":75.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-140w-4-ports-gan","is_from":false},
+        {"name":"EcoFlow RAPID Pro Charger (100W, 3 Ports, GaN)","sale_price":59.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-100w-3-ports-gan","is_from":false},
+        {"name":"EcoFlow RAPID Charger (45W, Retractable Cable, GaN)","sale_price":34.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-charger-45w-retractable-calble-gan","is_from":false}],"layout_evidence_id":"L04"},
+        {"name":"EcoFlow RAPID Pro","position":3,"products":[
+        {"name":"RAPID Pro X Power Bank (27K, 300W)","sale_price":279.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w","is_from":true},
+        {"name":"RAPID Pro Power Bank (27K, 300W)","sale_price":179.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable","is_from":true},
+        {"name":"RAPID Pro Power Bank (20K, 230W)","sale_price":169.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable","is_from":true},
+        {"name":"RAPID Pro 3-in-1 Power Bank (10K, 67W)","sale_price":89.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w","is_from":false}],"layout_evidence_id":"L04"},
+        {"name":"EcoFlow RAPID Mag","position":4,"products":[
+        {"name":"RAPID Mag Power Bank (10K, 25W, Qi2.2)","sale_price":69.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable","is_from":false},
+        {"name":"RAPID Mag Power Bank (10K, 15W, Qi2)","sale_price":79.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank","is_from":false},
+        {"name":"RAPID Mag Power Bank (5K, 7.5W)","sale_price":44.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-5000mah-7-5w-magnetic-charging","is_from":false},
+        {"name":"RAPID Mag Power Bank (10K, 7.5W)","sale_price":33.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging","is_from":true}],"layout_evidence_id":"L04"},
+        {"name":"EcoFlow RAPID","position":5,"products":[
+        {"name":"RAPID Power Bank (25K, 170W, with Built-In Cables)","sale_price":99.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable","is_from":false},
+        {"name":"RAPID Power Bank (25K, 170W)","sale_price":99.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w","is_from":false}],"layout_evidence_id":"L04"},
+        {"name":"Shop By Scenarios","position":6,"products":[
+        {"name":"EcoFlow RAPID Mag Qi2.2 Magnetic Power Bank (10,000mAh, 25W, Built-in USB-C Cable)","sale_price":69.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-built-in-usb-c-cable","is_from":false},
+        {"name":"EcoFlow RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)","sale_price":79.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank","is_from":false},
+        {"name":"EcoFlow RAPID Pro X Power Bank (27,650mAh, 300W)","sale_price":279.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w","is_from":true},
+        {"name":"EcoFlow RAPID Pro Power Bank (27,650mAh, 300W, 140W Built-in Cable)","sale_price":179.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-27650mah-300w-140w-built-in-cable","is_from":true},
+        {"name":"EcoFlow RAPID Power Bank (25,000mAh, 170W, 100W Built-In and Retractable Cables)","sale_price":99.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25-000mah-170w-100w-built-in-and-retractable","is_from":false},
+        {"name":"EcoFlow RAPID Power Bank (25,000mAh, 170W)","sale_price":99.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-power-bank-25000mah-170w","is_from":false},
+        {"name":"EcoFlow RAPID Pro Power Bank(20,000mAh, 230W, 100W Built-in Cable)","sale_price":169.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable","is_from":true},
+        {"name":"EcoFlow RAPID Pro 3-in-1 Power Bank (10,000mAh, 67W)","sale_price":89.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-3-in-1-power-bank-10000mah-67w","is_from":false},
+        {"name":"EcoFlow RAPID Mag Power Bank (5,000mAh, 7.5W)","sale_price":44.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-5000mah-7-5w-magnetic-charging","is_from":false},
+        {"name":"EcoFlow RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)","sale_price":33.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging","is_from":true},
+        {"name":"EcoFlow RAPID Magnetic Power Bank (10000mAh)","sale_price":69.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-magnetic-power-bank-10000mah","is_from":true},
+        {"name":"EcoFlow RAPID Magnetic Power Bank (5000mAh)","sale_price":49.99,"url":"https://us.ecoflow.com/collections/power-bank/products/rapid-magnetic-power-bank-5000mah","is_from":true},
+        {"name":"EcoFlow RAPID Mag Qi2.2 Wireless Charging Station (3-in-1 Foldable)","sale_price":94.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-mag-wireless-charging-station-3-in-1-foldable","is_from":false}],"layout_evidence_id":"L04"},
+        {"name":"Accessories","position":7,"products":[
+        {"name":"EcoFlow RAPID 65W GaN Charger with 100W Cable","sale_price":45.99,"url":"https://us.ecoflow.com/collections/power-bank/products/rapid-65w-gan-charger-with-100w-cable","is_from":false},
+        {"name":"EcoFlow RAPID 20W GaN Charger with 60W Cable","sale_price":15.99,"url":"https://us.ecoflow.com/collections/power-bank/products/rapid-charger-20w","is_from":false},
+        {"name":"EcoFlow RAPID Pro USB-C to USB-C Cable (240W, Nylon)","sale_price":24.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-usb-c-to-usb-c-cable-240w-nylon","is_from":false},
+        {"name":"EcoFlow RAPID 30W GaN Charger with 60W Cable","sale_price":25.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-30w-gan-charger-with-60w-cable","is_from":false},
+        {"name":"EcoFlow RAPID Pro Charger (140W, 4 Ports, GaN)","sale_price":75.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-140w-4-ports-gan","is_from":false},
+        {"name":"EcoFlow RAPID Charger (65W, Retractable Cable, GaN)","sale_price":44.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-charger-65w-retractable-calble-gan","is_from":false},
+        {"name":"EcoFlow RAPID Charger (45W, Retractable Cable, GaN)","sale_price":34.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-charger-45w-retractable-calble-gan","is_from":false},
+        {"name":"EcoFlow RAPID Pro Charger (100W, 3 Ports, GaN)","sale_price":59.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-charger-100w-3-ports-gan","is_from":false},
+        {"name":"Ecoflow RAPID Pro X Power Bank Case","sale_price":19.99,"url":"https://us.ecoflow.com/collections/power-bank/products/ecoflow-rapid-pro-x-case","is_from":false}],"layout_evidence_id":"L04"}],"headline":"Buy 3, Get the Cheapest Item Free","category":"RAPID Power Banks"},
+      {"id":"C05","level":"L1","name":"EcoFlow Winter Storm Sale","name_evidence_id":"L05","start":{"date":"2026-01-16","basis":"terms","evidence_id":"L05"},"end":{"date":"2026-01-28","basis":"terms","evidence_id":"L05"},"max_discount":{"percent":{"value":65,"evidence_id":"H05"}},"mechanics":[{"reward":"Free 220W bifacial portable solar panel","scope":"Eligible orders over $2,500 before tax, one gift per person and address while supplies last","periods":[],"evidence_id":"L05"},{"reward":"Spin & Win","scope":"One free spin per verified subscriber for a chance to win hardware or a $100 or $200 e-gift card","periods":[],"evidence_id":"L05"},{"reward":"Spin & Win prize coupons","scope":"Redeem by Feb 28","periods":[],"evidence_id":"L05"},{"reward":"Prize Quiz","scope":"50 EcoCredits per correct answer, up to 500. One round per member.","periods":[],"evidence_id":"L05"},{"reward":"$500 off installation","scope":"Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway","periods":[],"evidence_id":"L05"},{"reward":"RAPID: Buy 3, get the cheapest item free","scope":"Select items, Jan 12–31. Cannot be combined with other offers.","periods":[],"evidence_id":"L05"},{"reward":"Flash sale","scope":"Up to two units per participant, while supplies last","periods":[],"evidence_id":"L05"},{"reward":"Limited-time Member Prices","scope":"Selected items · Excluded from the 30-day price match","periods":[],"evidence_id":"L05"},{"reward":"500 EcoCredits","scope":"First registration and sign-in","periods":[],"evidence_id":"L05"},{"reward":"Up to 5% off with EcoCredits","scope":"Cannot be combined with coupons","periods":[],"evidence_id":"L05"},{"reward":"Subscriber coupons","scope":"5% off and over $1,000 off orders over $10,000. Codes cannot be combined.","periods":[],"evidence_id":"L05"},{"reward":"Free expedited shipping","scope":"Eligible ZIP codes and in-stock items only","periods":[],"evidence_id":"L05"},{"reward":"30-day price match","scope":"Eligible orders only. Excludes flash and member-only prices.","periods":[],"evidence_id":"L05"},{"reward":"Referral rewards","scope":"100 EcoCredits and 5% cash back on eligible first orders over $299, up to $500 per referral","periods":[],"evidence_id":"L05"}],"sections":[{"name":null,"position":1,"products":[
+        {"name":"2 x DELTA Pro 3 Extra Battery","sale_price":2599,"url":null,"is_from":false},
+        {"name":"DELTA 3 Classic Portable Power Station (1024Wh)","sale_price":399,"url":null,"is_from":false},
+        {"name":"DELTA 3 Max (2048Wh) + 2 × 220W Solar Panel","sale_price":1249,"url":null,"is_from":false},
+        {"name":"NextGen 220W Bifacial Portable Solar Panel","sale_price":229,"url":null,"is_from":false}],"layout_evidence_id":"L05","heading":"Flash Sale","range":"Until Jan 17"},
+        {"name":"First Choice Backup","position":2,"products":[
+        {"name":"DELTA Pro 3 Portable Power Station","sale_price":1999,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721004105","is_from":false},
+        {"name":"2 x DELTA 3 Max Portable Power Station (2048Wh)","sale_price":1449,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=55406699839561","is_from":false},
+        {"name":"DELTA 3 Ultra Plus (3072Wh) + 500W Solar Panel","sale_price":1799,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705074249","is_from":false},
+        {"name":"DELTA 3 Plus Portable Power Station","sale_price":649,"url":"https://us.ecoflow.com/products/delta-3-plus-portable-power-station?variant=41826182496329","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"Smart Backup Power","position":3,"products":[
+        {"name":"DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor + Free Trolley","sale_price":5599,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281","is_from":false},
+        {"name":"DELTA Pro Ultra + Free Trolley","sale_price":4099,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830071881","is_from":false},
+        {"name":"DELTA Pro Ultra + Smart Home Panel 2 + Free Monitor + Free Trolley","sale_price":4999,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830104649","is_from":false},
+        {"name":"DELTA Pro Ultra X Whole-Home Backup Power","sale_price":7999,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781171785","is_from":false},
+        {"name":"DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3","sale_price":10899,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781204553","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"Keep Home Running","position":4,"products":[
+        {"name":"DELTA Pro 3 + DELTA Pro 3 Extra Battery","sale_price":3499,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station","is_from":false},
+        {"name":"DELTA 3 Ultra Plus (3072Wh) Portable Power Station","sale_price":1499,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705008713","is_from":false},
+        {"name":"DELTA Pro + 2 x 220W Portable Solar Panel + Free Bag","sale_price":1899,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station?variant=41646325661769","is_from":false},
+        {"name":"DELTA Pro 3 + 2 × 220W Solar Panels","sale_price":2799,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=54633017606217","is_from":false},
+        {"name":"DELTA Pro 3 + Smart Generator 4000 (Dual Fuel)","sale_price":4099,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=42073596100681","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"Power for Essentials","position":5,"products":[
+        {"name":"DELTA 3 Max Plus Portable Power Station (2048Wh)","sale_price":1049,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718699962441","is_from":false},
+        {"name":"DELTA 2 Portable Power Station","sale_price":419,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553","is_from":false},
+        {"name":"DELTA 2 Portable Power Station · Bulk orders","sale_price":377,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553","is_from":true},
+        {"name":"DELTA 3 Max (2048Wh) + 500W Solar Panel","sale_price":1299,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162895945","is_from":false},
+        {"name":"DELTA 3 Portable Power Station","sale_price":499,"url":"https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937","is_from":false},
+        {"name":"DELTA 3 Portable Power Station · Bulk orders","sale_price":449,"url":"https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937","is_from":true},
+        {"name":"DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel","sale_price":919,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=54715275477065","is_from":false},
+        {"name":"RIVER 2 Pro Portable Power Station","sale_price":339,"url":"https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"RAPID Power Bank Deals","position":6,"products":[
+        {"name":"RAPID Pro X Power Bank","sale_price":279.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321","is_from":false},
+        {"name":"RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)","sale_price":79.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank?variant=54815759859785","is_from":false},
+        {"name":"RAPID Mag Power Bank (10,000mAh, 7.5W, Magnetic Charging)","sale_price":55.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank-10-000mah-7-5w-magnetic-charging?variant=54593884651593","is_from":false},
+        {"name":"RAPID Power Bank (25,000mAh, 170W)","sale_price":99.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w?variant=54593882161225","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"Add-Ons & Accessories · Extra Batteries","position":7,"products":[
+        {"name":"DELTA Pro Ultra Battery","sale_price":2199,"url":"https://us.ecoflow.com/products/delta-pro-ultra-battery?variant=41446274465865","is_from":false},
+        {"name":"DELTA Pro Ultra X Smart Extra Battery","sale_price":2199,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x-smart-extra-battery?variant=54732348719177","is_from":false},
+        {"name":"DELTA Pro 3 Smart Extra Battery","sale_price":1899,"url":"https://us.ecoflow.com/products/delta-pro-3-extra-battery?variant=41385808199753","is_from":false},
+        {"name":"DELTA Pro Smart Extra Battery","sale_price":1199,"url":"https://us.ecoflow.com/products/delta-pro-smart-extra-battery?variant=40558805385289","is_from":false},
+        {"name":"DELTA 3 Max Plus Smart Extra Battery","sale_price":749,"url":"https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery?variant=55069632790601","is_from":false},
+        {"name":"DELTA 2 Max Smart Extra Battery","sale_price":699,"url":"https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales?variant=40573812310089","is_from":false},
+        {"name":"DELTA 3 Smart Extra Battery","sale_price":389,"url":"https://us.ecoflow.com/products/delta-3-series-smart-extra-battery?variant=41631849971785","is_from":false},
+        {"name":"DELTA 2 Smart Extra Battery","sale_price":379,"url":"https://us.ecoflow.com/products/delta-2-smart-extra-battery?variant=40573812408393","is_from":false},
+        {"name":"WAVE 3 Add-on Battery","sale_price":649,"url":"https://us.ecoflow.com/products/ecoflow-wave-3-add-on-battery?variant=54386591006793","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"Add-Ons & Accessories · Solar Panels","position":8,"products":[
+        {"name":"NextGen 220W Bifacial Portable Solar Panel","sale_price":399,"url":"https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294454857","is_from":false},
+        {"name":"400W Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/400w-portable-solar-panel?variant=39998021697609","is_from":false},
+        {"name":"NextGen 160W Portable Solar Panel","sale_price":219,"url":"https://us.ecoflow.com/products/nextgen-160w-portable-solar-panel?variant=41682906218569","is_from":false},
+        {"name":"110W Portable Solar Panel","sale_price":169,"url":"https://us.ecoflow.com/products/110w-portable-solar-panel?variant=39998109941833","is_from":false},
+        {"name":"2 x NextGen 220W Bifacial Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/nextgen-220w-bifacial-portable-solar-panel?variant=54553987547209","is_from":false},
+        {"name":"4 × 125W Bifacial Modular Solar Panel","sale_price":659,"url":"https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel?variant=41838060404809","is_from":false},
+        {"name":"2 x 100W Rigid Solar Panel","sale_price":179,"url":"https://us.ecoflow.com/products/100w-rigid-solar-panel?variant=40133459640393","is_from":false}],"layout_evidence_id":"L05"},
+        {"name":"Add-Ons & Accessories · Others","position":9,"products":[
+        {"name":"800W Alternator Charger","sale_price":289,"url":"https://us.ecoflow.com/products/800w-alternator-charger?variant=41064248836169","is_from":false},
+        {"name":"500W Alternator Charger","sale_price":199,"url":"https://us.ecoflow.com/products/ecoflow-500w-alternator-charger?variant=54348224954441","is_from":false},
+        {"name":"Smart Home Panel 2","sale_price":1599,"url":"https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369","is_from":false},
+        {"name":"Smart Home Panel 3","sale_price":2999,"url":"https://us.ecoflow.com/products/smart-home-panel-3?variant=54714805551177","is_from":false},
+        {"name":"Smart Gateway (200A)","sale_price":1999,"url":"https://us.ecoflow.com/products/smart-gateway?variant=54714810073161","is_from":false},
+        {"name":"Smart Generator 3000 (Dual Fuel)","sale_price":749,"url":"https://us.ecoflow.com/products/smart-generator-3000-dual-fuel?variant=41631793250377","is_from":false},
+        {"name":"Smart Generator 4000 (Dual Fuel)","sale_price":1259,"url":"https://us.ecoflow.com/products/smart-generator-4000-dual-fuel?variant=41434656637001","is_from":false}],"layout_evidence_id":"L05"}]},
+      {"id":"C05a","level":"L2","parent_id":"C05","name":"Limited-Time Flash Sale on Selected Products","name_evidence_id":"L05","start":{"date":"2026-01-16"},"end":{"date":"2026-01-28"},"mechanics":[],"sections":[]},
+      {"id":"C06","level":"L1","name":"EcoCredits Monthly Madness","name_evidence_id":"L06","start":{"date":"2026-01-29","basis":"terms","evidence_id":"L06"},"end":{"date":"2026-02-01","basis":"terms","evidence_id":"L06"},"max_discount":{"percent":{"value":68,"evidence_id":"H06"}},"mechanics":[{"reward":"1,000 EcoCredits for $2","scope":"9 AM PST · 50 per drop day · One purchase per member","periods":[],"evidence_id":"L06"},{"reward":"3× EcoCredits for PLUS, 2× for members","scope":"Excludes flash sales and recommended products","periods":[],"evidence_id":"L06"},{"reward":"50 EcoCredits per daily check-in","scope":"Sign in on the EcoCredits page","periods":[],"evidence_id":"L06"},{"reward":"Half the usual EcoCredits","scope":"Selected rewards and coupons","periods":[],"evidence_id":"L06"},{"reward":"$500 off installation","scope":"Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway","periods":[],"evidence_id":"L06"},{"reward":"7% off 5+ · 9% off 11+ · 10% off 20+","scope":"Same eligible item in one order · Cannot be combined","periods":[],"evidence_id":"L06"},{"reward":"Extra 5% off refurbished units","scope":"Use REF5 · Jan 29–Feb 1","periods":[],"evidence_id":"L06"},{"reward":"Buy 3, get the cheapest item free","scope":"Selected RAPID products · Cannot be combined","periods":[],"evidence_id":"L06"},{"reward":"10% off 2+ accessories","scope":"Eligible items in one order · Cannot be combined","periods":[],"evidence_id":"L06"},{"reward":"100 EcoCredits per referral sign-up","scope":"5% cash back on the first purchase","periods":[],"evidence_id":"L06"}],"sections":[{"name":"Flash Sale · Feb 1","position":1,"products":[
+        {"name":"NextGen 220W Bifacial Portable Solar Panel","sale_price":269,"url":null,"is_from":false},
+        {"name":"DELTA Pro Smart Extra Battery","sale_price":999,"url":null,"is_from":false},
+        {"name":"DELTA 2 + 220W Solar Panel","sale_price":599,"url":null,"is_from":false},
+        {"name":"(Members-only) 1000 EcoCredits - One Purchase Per User","sale_price":2,"url":null,"is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"Prime Choice","position":2,"products":[
+        {"name":"DELTA Pro Ultra + Smart Home Panel 2 + 400W Portable Solar Panel + Free Monitor + Free Trolley","sale_price":5499,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=54740208222281","is_from":false},
+        {"name":"DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3 + Free PowerInsight 2","sale_price":10899,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=55367797211209","is_from":false},
+        {"name":"DELTA Pro Ultra + 2 × 400W Rigid Solar Panels","sale_price":4799,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=41963464360009","is_from":false},
+        {"name":"DELTA Pro Ultra + Smart Home Panel 2 + Free Monitor + Free Trolley","sale_price":4999,"url":"https://us.ecoflow.com/products/delta-pro-ultra?variant=40758830104649","is_from":false},
+        {"name":"DELTA Pro Ultra X Whole-Home Backup Power","sale_price":7999,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781171785","is_from":false},
+        {"name":"DELTA Pro Ultra X (1 x Inverter + 2 x Batteries) + Smart Home Panel 3","sale_price":10899,"url":"https://us.ecoflow.com/products/delta-pro-ultra-x?variant=54714781204553","is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"Best Sellers","position":3,"products":[
+        {"name":"DELTA 2 + DELTA 2 Smart Extra Battery + 2 x 110W Solar Panel","sale_price":919,"url":"https://us.ecoflow.com/products/ecoflow-delta-2-portable-power-station?variant=54328312987721","is_from":false},
+        {"name":"DELTA 3 Max Plus Portable Power Station (2048Wh)","sale_price":1049,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54718699962441","is_from":false},
+        {"name":"DELTA Pro 3 Portable Power Station","sale_price":1999,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721004105","is_from":false},
+        {"name":"DELTA 3 Ultra Plus Portable Power Station (3072Wh)","sale_price":1499,"url":"https://us.ecoflow.com/products/delta-3-ultra-series-portable-power-station?variant=54718705008713","is_from":false},
+        {"name":"DELTA Pro 3 + DELTA Pro 3 Extra Battery","sale_price":3499,"url":"https://us.ecoflow.com/products/delta-pro-3-portable-power-station?variant=41385721036873","is_from":false},
+        {"name":"DELTA 3 Plus Portable Power Station","sale_price":599,"url":"https://us.ecoflow.com/products/delta-3-plus-portable-power-station?variant=41826182496329","is_from":false},
+        {"name":"DELTA 3 Max Series Portable Power Station (2048Wh)","sale_price":799,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162764873","is_from":false},
+        {"name":"DELTA 2 Portable Power Station","sale_price":399,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553","is_from":false},
+        {"name":"DELTA 2 Portable Power Station · Bulk orders","sale_price":359,"url":"https://us.ecoflow.com/products/delta-2-portable-power-station?variant=41719074324553","is_from":true},
+        {"name":"DELTA 3 1000 Air (10ms UPS) Portable Power Station","sale_price":309,"url":"https://us.ecoflow.com/products/delta-3-1000-air-10ms-ups-portable-power-station?variant=54810612793417","is_from":false},
+        {"name":"RIVER 2 Pro Portable Power Station","sale_price":339,"url":"https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985","is_from":false},
+        {"name":"WAVE 3 + Add-on Battery","sale_price":1459,"url":"https://us.ecoflow.com/products/ecoflow-wave-3-portable-air-conditioner-with-heater?variant=54335533842505","is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"Buy Bulk, Save Big","position":4,"products":[
+        {"name":"DELTA 3 Classic (1024Wh)","sale_price":449,"url":"https://us.ecoflow.com/products/delta-3-classic-portable-power-station?variant=54691871227977","is_from":false},
+        {"name":"DELTA 3 Classic (1024Wh) · Bulk orders","sale_price":386,"url":"https://us.ecoflow.com/products/delta-3-classic-portable-power-station?variant=54691871227977","is_from":true},
+        {"name":"DELTA 3 Portable Power Station","sale_price":499,"url":"https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937","is_from":false},
+        {"name":"DELTA 3 Portable Power Station · Bulk orders","sale_price":449,"url":"https://us.ecoflow.com/products/delta-3-portable-power-station?variant=42015827492937","is_from":true},
+        {"name":"DELTA 3 Max Series Portable Power Station (2048Wh)","sale_price":799,"url":"https://us.ecoflow.com/products/delta-3-max-series-portable-power-station?variant=54692162764873","is_from":false},
+        {"name":"RIVER 2 Pro Portable Power Station","sale_price":339,"url":"https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985","is_from":false},
+        {"name":"RIVER 2 Pro Portable Power Station · Bulk orders","sale_price":377,"url":"https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985","is_from":true}],"layout_evidence_id":"L06"},
+        {"name":"Refurbished Units-Renewed & Ready","position":5,"products":[
+        {"name":"DELTA Pro Portable Power Station (Refurbished)","sale_price":1119,"url":"https://us.ecoflow.com/products/delta-pro-portable-power-station-refurbished?variant=40563656523849","is_from":false},
+        {"name":"DELTA Pro 3 Portable Power Station (Refurbished)","sale_price":1649,"url":"https://us.ecoflow.com/products/ecoflow-delta-pro-3-portable-power-station-2?variant=54532233789513","is_from":false},
+        {"name":"RIVER 2 Portable Power Station (Refurbished)","sale_price":175,"url":"https://us.ecoflow.com/products/river-2-portable-power-station-refurbished?variant=40563657605193","is_from":false},
+        {"name":"160W Portable Solar Panel (Refurbished)","sale_price":175,"url":"https://us.ecoflow.com/products/160w-portable-solar-panel-refurbished?variant=40563657867337","is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"RAPID Power Bank Deals","position":6,"products":[
+        {"name":"RAPID Pro X Power Bank","sale_price":279.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-x-power-bank-27650mah-300w?variant=54593875509321","is_from":false},
+        {"name":"RAPID Power Bank (25,000mAh, 170W)","sale_price":99.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-power-bank-25000mah-170w?variant=54593882161225","is_from":false},
+        {"name":"RAPID Mag Qi2 Magnetic Power Bank (10,000mAh, 15W)","sale_price":79.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-mag-power-bank?variant=54815759859785","is_from":false},
+        {"name":"RAPID Pro USB-C to USB-C Cable (240W, Nylon)","sale_price":24.99,"url":"https://us.ecoflow.com/products/ecoflow-rapid-pro-usb-c-to-usb-c-cable-240w-nylon?variant=54593880064073","is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"Get 2+ items for 10% off instantly! · Extra Batteries","position":7,"products":[
+        {"name":"DELTA Pro Ultra Battery","sale_price":2199,"url":"https://us.ecoflow.com/products/delta-pro-ultra-battery?variant=41446274465865","is_from":false},
+        {"name":"DELTA Pro 3 Smart Extra Battery","sale_price":1899,"url":"https://us.ecoflow.com/products/delta-pro-3-extra-battery?variant=41385808199753","is_from":false},
+        {"name":"DELTA Pro Smart Extra Battery","sale_price":1199,"url":"https://us.ecoflow.com/products/delta-pro-smart-extra-battery?variant=40558805385289","is_from":false},
+        {"name":"DELTA 3 Max Plus Smart Extra Battery","sale_price":749,"url":"https://us.ecoflow.com/products/delta-3-max-plus-smart-extra-battery?variant=55069632790601","is_from":false},
+        {"name":"DELTA 2 Max Smart Extra Battery","sale_price":699,"url":"https://us.ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales?variant=40573812310089","is_from":false},
+        {"name":"DELTA 3 Smart Extra Battery","sale_price":389,"url":"https://us.ecoflow.com/products/delta-3-series-smart-extra-battery?variant=41631849971785","is_from":false},
+        {"name":"DELTA 2 Smart Extra Battery","sale_price":379,"url":"https://us.ecoflow.com/products/delta-2-smart-extra-battery?variant=40573812408393","is_from":false},
+        {"name":"WAVE 3 Add-on Battery","sale_price":649,"url":"https://us.ecoflow.com/products/ecoflow-wave-3-add-on-battery?variant=54386591006793","is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"Get 2+ items for 10% off instantly! · Solar Panels","position":8,"products":[
+        {"name":"NextGen 220W Bifacial Portable Solar Panel","sale_price":399,"url":"https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294454857","is_from":false},
+        {"name":"400W Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/400w-portable-solar-panel?variant=39998021697609","is_from":false},
+        {"name":"NextGen 160W Portable Solar Panel","sale_price":219,"url":"https://us.ecoflow.com/products/nextgen-160w-portable-solar-panel?variant=41682906218569","is_from":false},
+        {"name":"110W Portable Solar Panel","sale_price":169,"url":"https://us.ecoflow.com/products/110w-portable-solar-panel?variant=39998109941833","is_from":false},
+        {"name":"2 × 220W Bifacial Portable Solar Panel","sale_price":599,"url":"https://us.ecoflow.com/products/220w-bifacial-portable-solar-panel-bundle?variant=39993294422089","is_from":false},
+        {"name":"4 × 125W Bifacial Modular Solar Panel","sale_price":659,"url":"https://us.ecoflow.com/products/125w-bifacial-modular-solar-panel?variant=41838060404809","is_from":false},
+        {"name":"175W Rigid Solar Panel","sale_price":169,"url":"https://us.ecoflow.com/products/175w-rigid-solar-panel?variant=41362064179273","is_from":false},
+        {"name":"EcoFlow 45W Portable Solar Panel","sale_price":79,"url":"https://us.ecoflow.com/products/45w-portable-solar-panel?variant=41731341353033","is_from":false}],"layout_evidence_id":"L06"},
+        {"name":"Get 2+ items for 10% off instantly! · Others","position":9,"products":[
+        {"name":"2 x 100W Rigid Solar Panel","sale_price":179,"url":"https://us.ecoflow.com/products/100w-rigid-solar-panel?variant=40133459640393","is_from":false},
+        {"name":"800W Alternator Charger","sale_price":289,"url":"https://us.ecoflow.com/products/800w-alternator-charger?variant=41064248836169","is_from":false},
+        {"name":"500W Alternator Charger","sale_price":199,"url":"https://us.ecoflow.com/products/ecoflow-500w-alternator-charger?variant=54348224954441","is_from":false},
+        {"name":"Smart Home Panel 2","sale_price":1599,"url":"https://us.ecoflow.com/products/smart-home-panel-2?variant=40767883575369","is_from":false},
+        {"name":"Smart Generator 3000 (Dual Fuel)","sale_price":749,"url":"https://us.ecoflow.com/products/smart-generator-3000-dual-fuel?variant=41631793250377","is_from":false},
+        {"name":"Smart Generator 4000 (Dual Fuel)","sale_price":1259,"url":"https://us.ecoflow.com/products/smart-generator-4000-dual-fuel?variant=41434656637001","is_from":false}],"layout_evidence_id":"L06"}]},
+      {"id":"C06a","level":"L2","parent_id":"C06","name":"48-Hr Flash Sale","name_evidence_id":"L06","start":{"date":"2026-01-29"},"end":{"date":"2026-01-30"},"mechanics":[],"sections":[]},
+      {"id":"C06b","level":"L2","parent_id":"C06","name":"24-Hr Flash Sale","name_evidence_id":"L06","start":{"date":"2026-02-01"},"end":{"date":"2026-02-01"},"mechanics":[],"sections":[]}
+    ],
+    "new_releases": [],
+    "emails": [],
+    "evidence": [{"id":"L01","snapshot_url":"https://web.archive.org/web/20260102131204/https://us.ecoflow.com/pages/power-solution-deals","captured_at":"2026-01-02T05:12:04-08:00"},{"id":"H01","snapshot_url":"https://web.archive.org/web/20260101215412/https://us.ecoflow.com/","captured_at":"2026-01-01T13:54:12-08:00"},{"id":"L02","snapshot_url":"https://web.archive.org/web/20260104094134/https://us.ecoflow.com/pages/new-year-sale-2026","captured_at":"2026-01-04T01:41:34-08:00"},{"id":"H02","snapshot_url":"https://web.archive.org/web/20260104130121/https://us.ecoflow.com/","captured_at":"2026-01-04T05:01:21-08:00"},{"id":"L03","snapshot_url":"https://web.archive.org/web/20260119153136/https://us.ecoflow.com/pages/installation-subsidy","captured_at":"2026-01-19T07:31:36-08:00"},{"id":"H03","snapshot_url":"https://web.archive.org/web/20260110182831/https://us.ecoflow.com/","captured_at":"2026-01-10T10:28:31-08:00"},{"id":"L04","snapshot_url":"https://web.archive.org/web/20260129000508/https://us.ecoflow.com/collections/power-bank","captured_at":"2026-01-28T16:05:08-08:00"},{"id":"H04","snapshot_url":"https://web.archive.org/web/20260112203003/https://us.ecoflow.com/","captured_at":"2026-01-12T12:30:03-08:00"},{"id":"L05","snapshot_url":"https://web.archive.org/web/20260117040636/https://us.ecoflow.com/pages/home-backup-sale","captured_at":"2026-01-16T20:06:36-08:00"},{"id":"H05","snapshot_url":"https://web.archive.org/web/20260116201311/https://us.ecoflow.com/","captured_at":"2026-01-16T12:13:11-08:00"},{"id":"L06","snapshot_url":"https://web.archive.org/web/20260201193920/https://us.ecoflow.com/pages/ecocredits-monthly-madness","captured_at":"2026-02-01T11:39:20-08:00"},{"id":"H06","snapshot_url":"https://web.archive.org/web/20260129202433/https://us.ecoflow.com/","captured_at":"2026-01-29T12:24:33-08:00"}],
+    "decisions": [{"campaign_id":"C03","field":"start","basis":"inferred","source":"H03","reason":"First active $500 installation banner in the sample. Actual start not stated."},{"campaign_id":"C04","field":"end","basis":"terms","source":"L04","alternatives":["2026-02-01"],"reason":"Collection terms and January 12 homepage state Jan 31. The collection banner states Feb 1."},{"campaign_id":"C02a","field":"end","basis":"countdown","source":"L02","reason":"48hrs Flash Sale countdown ends Jan 6 at 00:00 PST. Last included date Jan 5."}],
+    "coverage": {"wayback":{"status":"partial","homepages":6,"landing_pages":6},"milled":{"status":"not_run"}}
+  }
+  </script>
+  <script>
+    'use strict';
+    const data = JSON.parse(document.getElementById('sample').textContent);
+    const {brand, market, period, currency, timezone} = data.metadata;
+    const byId = id => document.getElementById(id);
+    const evidence = new Map(data.evidence.map(e => [e.id, e]));
+    const campaigns = data.campaigns.filter(c => c.level === 'L1');
+    const stageLabels = {
+      teaser: 'Teaser', announcement: 'Announcement', pre_order: 'Pre-order',
+      early_bird: 'Early bird', official_launch: 'Launch'
+    };
+    const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
+    const panel = byId('panel');
+    const tip = byId('tip');
+    const mobile = matchMedia('(max-width: 740px)');
+    const day = 86400000;
+    const stamp = iso => iso ? Date.parse(iso + 'T00:00:00Z') : null;
+    const isoDay = n => new Date(n).toISOString().slice(0, 10);
+    const first = stamp(period.start);
+    const last = stamp(period.end);
+    const format = (n, options) => new Date(n).toLocaleDateString('en-US', {timeZone:'UTC', ...options});
+    const dateLabel = n => format(n, {month:'short', day:'numeric'});
+    const cash = n => new Intl.NumberFormat('en-US', {
+      style:'currency', currency, minimumFractionDigits:0, maximumFractionDigits: 8
+    }).format(n);
+
+    function el(tag, parent, cls, text) {
+      const item = document.createElement(tag);
+      if (cls) item.className = cls;
+      if (text != null) item.textContent = text;
+      if (parent) parent.append(item);
+      return item;
+    }
+
+    function spanText(start, end, withYear = false) {
+      if (!start && !end) return '';
+      if (!start) return 'Until ' + spanText(end, end, withYear);
+      const otherYear = end && end.slice(0,4) !== start.slice(0,4);
+      const label = dateLabel(stamp(start));
+      const year = withYear || start.slice(0,4) !== period.start.slice(0,4);
+      if (!end || end === start) return label + (year ? ', ' + start.slice(0,4) : '');
+      const to = start.slice(0,7) === end.slice(0,7) ? Number(end.slice(-2)) : dateLabel(stamp(end));
+      return label + (otherYear ? ', ' + start.slice(0,4) : '') + ' – ' + to +
+        (year || otherYear ? ', ' + end.slice(0,4) : '');
+    }
+    const dates = (obj, year = false) => spanText(obj.start.date, obj.end.date, year);
+    const models = (release, stage) => release.products.filter(p => stage.product_ids.includes(p.id)).map(p => p.name).join(', ');
+    const label = stage => stage.name || stageLabels[stage.type];
+    function dateOrder(a,b) {
+      return (a.start.date || a.end.date || 'z').localeCompare(b.start.date || b.end.date || 'z');
+    }
+
+    byId('brand').textContent = brand;
+    byId('market').textContent = market;
+    document.title = [brand, market, format(first, {month:'long', year:'numeric'})].join(' · ');
+    for (const [type, title] of Object.entries(stageLabels)) {
+      if (!data.new_releases.some(r => r.stages.some(s => s.type === type))) continue;
+      const key = el('span', byId('legend'));
+      el('i', key, 'dot ' + type);
+      key.append(title);
+    }
+
+    let scale = 'month', from = first, to = last, total;
+    function monthOf(n, offset = 0) {
+      const date = new Date(n);
+      return Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1);
+    }
+    function setScale(which) {
+      if (scale === which) return;
+      scale = which;
+      from = Math.max(first, which === 'month' ? monthOf(from) : from - (from-first) % (7*day));
+      render();
+    }
+    byId('month').onclick = () => setScale('month');
+    byId('week').onclick = () => setScale('week');
+    byId('back').onclick = () => {
+      from = Math.max(first, scale === 'week' ? from-7*day : monthOf(from,-1));
+      render();
+    };
+    byId('next').onclick = () => { from = to + day; render() };
+
+    function drawAxis(id) {
+      const chart = byId(id);
+      chart.replaceChildren();
+      chart.style.setProperty('--days', total);
+      chart.classList.toggle('dense', total > 14);
+      const axis = el('div', chart, 'days');
+      axis.setAttribute('aria-hidden','true');
+      for (let i = 0; i < total; i++) {
+        const n = from + day*i;
+        const cell = el('div', axis, [0,6].includes(new Date(n).getUTCDay()) ? 'weekend' : '');
+        el('span', cell, '', format(n, {weekday: total > 16 ? 'narrow' : 'short'}));
+        el('b', cell, '', new Date(n).getUTCDate());
+        if ((i % 5 === 0 && i < total-2) || i === total-1) cell.classList.add('tick');
+      }
+      chart.onpointermove = event => {
+        if (event.pointerType === 'touch') return;
+        const rect = chart.getBoundingClientRect();
+        highlight(Math.floor((event.clientX - rect.left - 1) / chart.clientWidth * total));
+      };
+      chart.onpointerleave = () => highlight(-1);
+      return chart;
+    }
+    function highlight(i) {
+      for (const grid of document.querySelectorAll('.days')) {
+        grid.querySelector('.hovered')?.classList.remove('hovered');
+        grid.children[i]?.classList.add('hovered');
+      }
+    }
+    function visible(record) {
+      const a = stamp(record.start.date), b = stamp(record.end.date);
+      if (a == null && b == null) return from === first;
+      return (a ?? b) <= to && (b ?? a) >= from;
+    }
+    function trigger(button, record, stage) {
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-controls', 'panel');
+      button.setAttribute('aria-expanded', 'false');
+      button.onclick = () => openPanel(button, record, stage);
+    }
+    function positionName(name, x1, x2, width, isBar) {
+      const left = x1 > width - x2;
+      const side = left ? 'right' : 'left';
+      name.style[side] = (isBar ? '100%' : (left ? width-x1 : x2)+'px');
+      name.style[side === 'right' ? 'marginRight' : 'marginLeft'] = '9px';
+      name.style.maxWidth = (Math.max(x1, width-x2)-14)+'px';
+      name.style.textAlign = left ? 'right' : 'left';
+    }
+    function drawCampaign(chart, c) {
+      const lane = el('div', chart, 'lane');
+      const width = lane.clientWidth;
+      const start = stamp(c.start.date), end = stamp(c.end.date);
+      const x1 = Math.max(0, ((start ?? end ?? from)-from)/day) * width/total;
+      const x2 = Math.min(total, ((end ?? start ?? from)-from)/day+1) * width/total;
+      const bar = el('button', lane, 'campaign');
+      bar.dataset.id = c.id;
+      bar.style.setProperty('--color', palette[campaigns.indexOf(c) % palette.length]);
+      bar.style.setProperty('--start',(x1 + 1)+'px');
+      bar.style.setProperty('--duration',Math.max(3, x2-x1-2)+'px');
+      bar.setAttribute('aria-label', [c.name,dates(c)].filter(Boolean).join(', '));
+      trigger(bar,c);
+      const title = el('span', bar, '', c.name);
+      const range = el('span', bar, 'dates', dates(c));
+      if (start == null && end == null) {
+        bar.classList.add('undated');
+        return;
+      }
+      if (end > last) bar.classList.add('continues');
+      if (mobile.matches) return;
+      title.style.whiteSpace = 'nowrap';
+      const required = title.scrollWidth + range.offsetWidth + 42;
+      title.style.whiteSpace = '';
+      if (x2-x1 < required && Math.max(x1, width-x2) > 160) {
+        bar.classList.add('short');
+        title.className = 'outside';
+        positionName(title, x1, x2, width, true);
+        if (range.offsetWidth+14 > x2-x1) {
+          title.append(' · ' + dates(c));
+          range.hidden = true;
+        }
+      } else {
+        title.style.overflowWrap = 'anywhere';
+      }
+      lane.style.minHeight = Math.max(lane.clientHeight, title.offsetHeight+26, bar.offsetHeight+22)+'px';
+    }
+
+    function showTip(button, content) {
+      if (panel.open) return;
+      tip.textContent = content;
+      tip.hidden = false;
+      const rect = button.getBoundingClientRect();
+      tip.style.left = Math.max(6, Math.min(rect.left + rect.width/2 - tip.offsetWidth/2, innerWidth - tip.offsetWidth - 6)) + 'px';
+      tip.style.top = (rect.top > tip.offsetHeight+12 ? rect.top - tip.offsetHeight-7 : rect.bottom+7) + 'px';
+    }
+    function hideTip() { tip.hidden = true }
+    window.addEventListener('scroll', hideTip, {passive: true});
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip() });
+
+    function drawRelease(chart, release, stages) {
+      const lane = el('div', chart, 'lane');
+      const width = lane.clientWidth;
+      const name = el('button', lane, 'release', release.name);
+      name.dataset.id = release.id;
+      trigger(name, release);
+      const groups = new Map();
+      for (const s of stages) {
+        const n = stamp(s.start.date ?? s.end.date);
+        if (n == null || n < from || n > to) continue;
+        if (!groups.has(n)) groups.set(n, []);
+        groups.get(n).push(s);
+      }
+      const x = n => ((n-from)/day + .5)*width/total;
+      const left = groups.size ? x(Math.min(...groups.keys())) : 0;
+      const right = groups.size ? x(Math.max(...groups.keys())) : 0;
+      const depth = Math.max(1,...Array.from(groups.values(), g => g.length));
+      const above = mobile.matches || scale === 'week' || Math.max(left, width-right) < 210;
+      if (above) {
+        name.style.cssText = 'position:static; width:100%; padding:10px 12px;';
+        lane.style.alignItems = 'start';
+      } else {
+        positionName(name, left, right, width, false);
+      }
+      const step = 27;
+      const offset = above ? name.offsetHeight : 0;
+      const height = Math.max(above ? 39 : name.offsetHeight+18, depth*step+12);
+      lane.style.minHeight = Math.max(lane.clientHeight, height + offset)+'px';
+      const center = offset + (lane.clientHeight-offset)/2;
+      const wholeLane = mobile.matches && width/total < 24;
+      if (wholeLane) {
+        name.style.position = 'absolute';
+        name.style.inset = '0';
+        name.style.alignItems = 'start';
+      }
+      if (left < right) {
+        const line = el('div', lane, 'connector');
+        line.style.cssText = 'top:' + (center-1) + 'px;left:' + left + 'px;width:' + (right-left) + 'px';
+      }
+      for (const [when, list] of groups) {
+        list.forEach((s, i) => {
+          // At month scale on a phone the whole release is one touch and keyboard target.
+          const dot = el(wholeLane ? 'span' : 'button', wholeLane ? name : lane, 'stage-dot ' + s.type);
+          dot.dataset.release = release.id;
+          dot.style.top = (center + (i-(list.length-1)/2)*step)+'px';
+          dot.style.left = x(when)+'px';
+          const info = [label(s) + ' · ' + dates(s), models(release,s)].join('\n');
+          if (wholeLane) {
+            dot.setAttribute('aria-hidden','true');
+            dot.onclick = ev => { ev.stopPropagation(); openPanel(name,release,s) };
+            return;
+          }
+          dot.setAttribute('aria-label', info);
+          dot.onpointerenter = ev => { if (ev.pointerType !== 'touch') showTip(dot,info) };
+          dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
+          dot.onblur = dot.onpointerleave = hideTip;
+          trigger(dot, release, s);
+        });
+      }
+    }
+
+    function render() {
+      hideTip();
+      const month = scale === 'month';
+      to = Math.min(last, month ? monthOf(from,1)-day : from+6*day);
+      total = (to-from)/day+1;
+      byId('period').textContent = month ? format(from, {month:'long', year:'numeric'}) : spanText(isoDay(from),isoDay(to),true);
+      byId('back').hidden = byId('next').hidden = from === first && to === last;
+      byId('back').disabled = from === first;
+      byId('next').disabled = to === last;
+      byId('month').setAttribute('aria-pressed', month);
+      byId('week').setAttribute('aria-pressed', !month);
+      const ct = drawAxis('campaigns'), rt = drawAxis('releases');
+      campaigns.filter(visible).sort(dateOrder).forEach(c => drawCampaign(ct,c));
+      for (const r of data.new_releases.slice().sort(dateOrder)) {
+        const stages = r.stages.filter(visible).sort(dateOrder);
+        if (visible(r) || stages.length) drawRelease(rt,r,stages);
+      }
+      if (!ct.querySelector('.lane')) el('p',ct,'no-entries','No campaigns');
+      if (!rt.querySelector('.lane')) el('p',rt,'no-entries','—').setAttribute('aria-label','No release dates in sample');
+    }
+    function link(parent, text, sourceId, className) {
+      const source = evidence.get(sourceId);
+      return external(parent,text,source?.snapshot_url || source?.url,className);
+    }
+    function external(parent, text, url, className = 'link') {
+      if (!/^https?:\/\//i.test(url)) {
+        const plain = el('span',parent,className);
+        el('span',plain,'',text);
+        return plain;
+      }
+      const anchor = el('a',parent,className);
+      anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      el('span',anchor,'',text);
+      anchor.insertAdjacentHTML('beforeend','<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>');
+      return anchor;
+    }
+    const record = byId('record');
+    const panelTools = byId('panel-tools');
+    const paths = {
+      subcampaigns: 'M3 5h12v5H3z M9 14h12v5H9z M5 10v6.5h4',
+      benefits: 'M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C1 9 5 0 9 4q2 2 3 5C23 9 19 0 15 4q-2 2-3 5',
+      products: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+      stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
+      emails: 'M2 5h20v14H2z M3 6l9 7 9-7'
+    };
+    function titleWithIcon(node, kind, title) {
+      node.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' + paths[kind] + '"/></svg>';
+      node.append(title);
+    }
+    function block(title, kind) {
+      const section = el('section',record,kind);
+      section.tabIndex = -1;
+      titleWithIcon(el('h3',section),kind,title);
+      return section;
+    }
+    function shortcut(section, text, reset) {
+      const button = el('button',panelTools);
+      button.type = 'button';
+      titleWithIcon(button,section.className,text);
+      button.onclick = () => {
+        reset?.();
+        section.focus({preventScroll:true});
+        section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      };
+    }
+    function discounts(parent, discount) {
+      if (!discount?.percent && !discount?.amount) return;
+      const row = el('div',parent,'discounts');
+      function saving(title, value, scope) {
+        const cell = el('div',row,'saving',title);
+        el('strong',cell,'',' ' + value);
+        if (scope) el('span',cell,'',scope);
+      }
+      if (discount.percent) saving('Up to', discount.percent.value + '% off', discount.percent.scope);
+      if (discount.amount) saving('Save up to', cash(discount.amount.value), discount.amount.scope);
+    }
+    function benefits(parent, c) {
+      const rows = c.mechanics.map(({reward,scope}) => {
+        const wrapper = el('div',parent,'mechanic');
+        const row = el('div',wrapper,scope.length > 55 ? 'row long' : 'row');
+        el('span',row,'',reward);
+        el('span',row,'',scope);
+        return wrapper;
+      });
+      const rest = rows.slice(4);
+      if (rest.length < 2) return;
+      const control = el('button',parent,'more-benefits');
+      const update = show => {
+        rest.forEach(row => row.hidden = !show);
+        control.textContent = show ? 'Show less' : 'Show ' + rest.length + ' more';
+        control.setAttribute('aria-expanded',show);
+      };
+      control.onclick = () => update(rest[0].hidden);
+      update(false);
+    }
+    function products(parent, campaign) {
+      const head = el('div',parent,'products-head');
+      head.append(parent.querySelector('h3'));
+      const all = el('button',head);
+      const boxes = [];
+      const update = () => {
+        all.textContent = boxes.every(d => d.open) ? 'Collapse all' : 'Expand all';
+      };
+      all.onclick = () => {
+        const open = boxes.some(d => !d.open);
+        for (const box of boxes) box.open = open;
+        update();
+      };
+      for (const section of campaign.sections) {
+        const box = el('details',parent,'placement');
+        boxes.push(box);
+        box.open = boxes.length === 1;
+        box.ontoggle = update;
+        const heading = el('summary',box,'',section.name || section.heading || 'Section ' + section.position);
+        el('span',heading,'item-count',section.products.length);
+        if (section.range) el('p',box,'round',section.range);
+        for (const item of section.products) {
+          const url = item.url || evidence.get(section.layout_evidence_id).snapshot_url;
+          const anchor = external(box,item.name,url,'offer');
+          const price = (item.is_from ? 'from ' : '') + cash(item.sale_price);
+          anchor.insertBefore(el('strong',null,'',' ' + price),anchor.querySelector('svg'));
+          if (item.condition) el('p',box,'terms',item.condition);
+        }
+      }
+      update();
+    }
+    function campaignCard(c) {
+      const children = data.campaigns.filter(child => child.parent_id === c.id).sort(dateOrder);
+      if (c.headline) {
+        const box = el('div',record,'discounts');
+        const cell = el('div',box,'saving',c.category);
+        el('strong',cell,'feature',c.headline);
+      } else if (c.max_discount.amount) {
+        const box = el('div',record,'discounts');
+        const cell = el('div',box,'saving','Installation subsidy');
+        el('strong',cell,'',cash(c.max_discount.amount.value) + ' off');
+      } else discounts(record,c.max_discount);
+      if (children.length) {
+        const main = block('Subcampaigns','subcampaigns');
+        for (const child of children) {
+          const row = el('div',main,'line-item');
+          link(row,child.name,child.name_evidence_id);
+          el('time',row,'',dates(child));
+          discounts(main,child.max_discount);
+          if (child.mechanics.length) benefits(main,child);
+        }
+      }
+      if (c.mechanics.length) benefits(block('Benefits','benefits'),c);
+      if ([c,...children].some(x => x.sections.length || x.supplemental_layouts?.length)) {
+        const section = block('Product sections','products');
+        products(section,c);
+        shortcut(section,'Products');
+      }
+    }
+    function releaseCard(r, selection) {
+      const main = block('Release stages','stages');
+      for (const stage of r.stages.slice().sort(dateOrder)) {
+        const item = el('div',main,'publication');
+        if (stage === selection) item.classList.add('selected');
+        el('i',item,'dot '+stage.type);
+        const body = el('div',item);
+        const head = el('div',body,'stage-meta');
+        el('h4',head,'',label(stage));
+        el('time',head,'',dates(stage));
+        el('p',body,'',models(r,stage));
+      }
+    }
+    function mailRow(parent, mail) {
+      const article = el('article',parent,'mail');
+      article.dataset.id = mail.id;
+      const meta = el('div',article,'mail-meta');
+      const type = mail.email_type.primary?.replaceAll('_',' ');
+      if (type) el('span',meta,'category',type[0].toUpperCase() + type.slice(1));
+      const {local, original, original_timezone} = mail.sent_at;
+      if (local) {
+        const day = local.slice(0,10);
+        el('time',meta,'',spanText(day,day) + ' · ' + local.slice(11,16)).dateTime = local;
+      } else if (original) {
+        el('time',meta,'',[original,original_timezone].filter(Boolean).join(' · ')).dateTime = original;
+      }
+      const heading = el('h4',article);
+      if (mail.milled_url) external(heading,mail.subject || 'Milled',mail.milled_url);
+      else heading.textContent = mail.subject || mail.id;
+      if (mail.preheader) el('p',article,'',mail.preheader);
+    }
+    function emailSection(item) {
+      const emails = data.emails;
+      if (!emails.length) return;
+      const key = item.stages ? 'new_release_id' : 'campaign_id';
+      const related = emails.filter(mail => mail[key] === item.id);
+      const allLabel = 'All emails (' + emails.length + ')';
+      const relatedLabel = related.length + (related.length === 1 ? ' email' : ' emails');
+      const showAll = el('button',null,'mail-switch',allLabel);
+      showAll.type = 'button';
+      const section = el('section',null,'emails');
+      section.tabIndex = -1;
+      const head = el('div',section,'mail-heading');
+      const heading = el('h3',head);
+      const list = el('div',section);
+      let all = false;
+      function display(showEverything) {
+        all = showEverything;
+        list.replaceChildren();
+        if (!related.length && !all) {
+          section.remove();
+          record.append(showAll);
+          showAll.textContent = allLabel;
+          return;
+        }
+        if (!section.isConnected) record.append(section);
+        titleWithIcon(heading,'emails',all ? 'All emails' : 'Related emails');
+        if (emails.length > related.length) head.append(showAll);
+        showAll.textContent = all ? (related.length ? 'Related emails' : 'Hide emails') : allLabel;
+        for (const mail of all ? emails : related) mailRow(list,mail);
+      }
+      showAll.onclick = () => {
+        display(!all);
+        showAll.focus({preventScroll:true});
+        (section.isConnected ? section : showAll).scrollIntoView({block:'start'});
+      };
+      display(false);
+      if (related.length) shortcut(section,relatedLabel,() => { if (all) display(false) });
+    }
+    let opener;
+    function openPanel(button, item, stage) {
+      hideTip();
+      highlight(-1);
+      opener = button;
+      opener.setAttribute('aria-expanded','true');
+      const heading = byId('record-name');
+      heading.replaceChildren();
+      link(heading,item.name,item.name_evidence_id || item.evidence_id);
+      byId('record-period').textContent = dates(item,true);
+      panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
+      panelTools.replaceChildren(byId('record-period'));
+      record.replaceChildren();
+      if (item.stages) releaseCard(item,stage);
+      else campaignCard(item);
+      emailSection(item);
+      panel.showModal();
+      record.scrollTop = 0;
+      record.querySelector('.selected')?.scrollIntoView({block:'nearest'});
+    }
+    byId('close').onclick = () => panel.close();
+    panel.addEventListener('click',e => {
+      if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) panel.close();
+    });
+    panel.addEventListener('close',() => {
+      opener?.setAttribute('aria-expanded','false');
+      opener?.focus({preventScroll:true});
+      hideTip();
+    });
+    render();
+    document.fonts.ready.then(() => { if (!panel.open) render() });
+    let frame;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(render);
+    });
+  </script>
+</body>
+</html>

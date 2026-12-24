@@ -20,7 +20,7 @@ from render import _invalid_number, _object
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "result.schema.json"
 
-# Q322–Q323. Follow visible copy, including collapsed sections. Mail stays in JSON.
+# Q322, Q328. Check collapsed copy too. Email subjects retain the source language.
 REPORT_FIELDS = {
     "metadata", "campaigns", "mechanics", "tiers", "daily_offers", "offers",
     "supplemental_layouts", "sections", "products", "new_releases", "stages",

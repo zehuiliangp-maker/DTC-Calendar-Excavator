@@ -1,12 +1,12 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-23**　九步计划已确认。下一阶段将邮件与促销活动（Campaign）及新品发布（New Release）关联。邮件采集、关联规则和数据结构均待设计。
+**更新于 2026-12-24**　[Milled 指南](skills/marketing-calendar/references/milled-guide.md)已记录 Q95–Q126 的 32 项决定。P01 采集指南与 P02 关联规则已完成文档核对，真实邮件采集和端到端验收待 P08。
 
 ## 下次从这里继续
 
-**Q95 · Milled 邮件采集**　先读 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)和[证据采纳规则](skills/marketing-calendar/references/decision-rules.md)中的 Q43。先讨论如何查找目标品牌、确认市场和筛选营销邮件，再决定采集字段与时间范围。
+**P03 · Q127 待讨论**　先确认邮件记录在 [result.json](examples/result.json) 中的存放位置。以 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)的九项内容和六个复核示例为依据，逐项讨论字段、缺失值和关联表示。当前 [Schema](skills/marketing-calendar/schemas/result.schema.json) 仍为 `0.4.0-draft`，未加入邮件字段。
 
-**现行边界**　新规则确认并同步前，Q43 继续生效。不得用邮件识别官网活动或补写官网字段。Agent 按指南自主采集，无需恢复固定采集脚本。当前 [Schema](skills/marketing-calendar/schemas/result.schema.json) 仍为 `0.4.0-draft`，未加入邮件字段。
+**现行边界**　Q126 保留[证据采纳规则 Q43](skills/marketing-calendar/references/decision-rules.md)。先独立核实官网活动与新品，再关联邮件。邮件独立展示，不建立或改动官网场次，不补写官网字段。Agent 按指南自主采集，邮件资料暂存本地。
 
 ## 后续开发计划
 
@@ -14,9 +14,9 @@
 
 | 步骤 | 工作与交付物 | 状态 | 验收标准 |
 | --- | --- | --- | --- |
-| P01 | 重写 [milled-guide.md](skills/marketing-calendar/references/milled-guide.md) | 下一步 · Q95 | 能按品牌、市场和时间范围查找邮件，说明筛选、去重、缺失、访问失败与上下文控制方法。 |
-| P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 待讨论 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
-| P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 待 P01、P02 确认 | 同步版本号、邮件关联、证据类型、覆盖缺口与冲突记录。示例通过校验，错误结构能被拒绝。 |
+| P01 | 重写 [milled-guide.md](skills/marketing-calendar/references/milled-guide.md) | 指南已完成，待实测 | 能按品牌、市场和时间范围查找邮件，说明筛选、去重、缺失、访问失败与上下文控制方法。 |
+| P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已确认，已核对文档案例 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
+| P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 下一步 · 待讨论数据结构 | 同步版本号、邮件关联、证据类型、覆盖缺口与冲突记录。示例通过校验，错误结构能被拒绝。 |
 | P04 | 开发 [validate.py](skills/marketing-calendar/scripts/validate.py) 和 [test_validation.py](tests/test_validation.py) | 待开发 | 用正反例检查 Schema、ID 唯一性、证据引用、日期顺序、活动层级、新品阶段、商品位置与价格、邮件关联。 |
 | P05 | 确定 [report-template.html](skills/marketing-calendar/assets/report-template.html) | 待设计 | 用户提供或确认版式。用示例核对促销与新品双时间轴、活动详情、新品阶段、邮件关联、板块、商品及价格、玩法、证据、缺口与冲突展示。 |
 | P06 | 开发 [render.py](skills/marketing-calendar/scripts/render.py) 和 [test_render.py](tests/test_render.py) | 待开发 | 将已校验的 JSON 嵌入模板，生成可离线打开的单文件 [report.html](examples/report.html)。无需 Node.js 或 Playwright，核对报告与 JSON 的日期、价格、邮件关系和证据链接一致。 |
@@ -41,7 +41,8 @@
 - [x] Q68–Q73、Q75–Q76 明确检索窗口、调研深度、活动收录范围、异日资源及可见商品的取证口径。
 - [x] Q74、Q77–Q79 明确补充布局、跨快照取价、无价商品及消失板块的保留方式。
 - [x] 取证流程不依赖固定的 Python 采集脚本。V0.1–V0.3 的实现与实测保留在 Git 历史中。
-- [ ] 按指南完成独立取证验收，并与 Schema 联调。
+- [x] Q95–Q126 规定邮件采集、分类、去重、双时间轴关联和取证边界，见 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)及 M01–M06。
+- [ ] 按指南完成官网独立取证、Milled 采集与关联实测，并与 Schema 联调。
 
 **P08 官网取证验收标准**　从实际回放追溯原网址、归档时间和原文。核对主促与券有效期、已结束条款、异日 Banner、跨版本商品布局、秒杀和非秒杀价格。检查不可恢复的页面是否留下明确缺口。
 
@@ -51,6 +52,7 @@
 - Q82、Q83、Q85 常规模式默认检查每日首尾和变化版本，深度模式检查全部相关版本。保留已取得的证据和缺口。Agent 自选取证工具，按规则判定活动并生成最终 JSON。
 - 启动时通过三个问题明确品牌与市场、时间范围、调研深度。
 - 活动划分优先查官网活动条款，缺失时依次查官网 Banner、官网历史快照。保留可追溯的证据，不建 L4 营销触点。邮件可能含社群专属权益，不参与官网日历的划分或字段补充。
+- 邮件按同一市场时区前后各扩 7 天，跨界定向追溯。期内保留所有符合要求的营销邮件，期外只保留关联到本次收录对象的邮件。每封最多关联一个 L1 和一个新品发布，分开判断，均可留空。同一封只记一次。
 - 按市场当地日期在调研期前后各扩 7 天，跨界活动继续定向查证。按深度筛选快照，深度调研读取相关页面的全部不同版本。收录可核实的独立官网活动和公开注册会员活动，排除员工、达人及私域社群专属活动。
 - 促销只保留品牌官方英文活动名，冲突时优先活动页主 Banner，仅有口号时保留官方口号。同期宣传折扣冲突则优先首页 Banner 并保留冲突，全期只记采纳后的最高宣传折扣。类别优惠归 L3。
 - 只取官网活动页写明的价格。单机与套装分开，同一组合的非秒杀价取最低，秒杀价单列。不逐个 SKU 核价，不计算折后价或核查优惠叠加。
@@ -72,7 +74,7 @@
 | 01 | [活动识别](skills/marketing-calendar/references/campaign-rules.md) | 规则文档已完成 | Q1–Q16 均有对应判断案例，功能验证另计 |
 | 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 规则文档已完成 | Q17–Q43 均有对应判断案例，功能验证另计 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | `0.4.0-draft` 已验证 | Draft 2020-12 约束字段类型、必填项和空值，接受有效示例并拒绝错误结构 |
-| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 指南已保留，独立取证验收见 P08 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按现行 [Q43](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录，P02 复核边界 |
+| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 指南已保留，独立取证验收见 P08 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按 [Q43](skills/marketing-calendar/references/decision-rules.md) 和 [Q126](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
 | 05 | [JSON 校验](skills/marketing-calendar/scripts/validate.py)与[报告渲染](skills/marketing-calendar/scripts/render.py) | 两个脚本与 [HTML 模板](skills/marketing-calendar/assets/report-template.html) 均为占位文件 | 能检出日期和引用错误，离线 HTML 与 JSON 内容一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md) 与 [端到端测试](tests/) | 待集成 | 从需求确认跑到两份交付物，提供可复核的[示例](examples/)及测试结果 |
 
@@ -80,10 +82,7 @@
 
 | 关联步骤 | 需确认的内容 |
 | --- | --- |
-| P01 · 采集 | 如何判断品牌与市场、区分营销和非营销邮件？按哪个时区检索、是否向前后扩展日期？每封保留哪些字段及截图？如何识别重发、处理缺失与限制上下文？ |
-| P02 · 关联 | 一封邮件能否关联多场活动，或同时关联促销和新品？仅宣传 Flash Sale 时指向 L1 还是 L2？预热、活动结束后发出的邮件怎么关联？无法匹配的邮件是否保留？ |
-| P02 · Q43 | 邮件仅记录传播关系，还是也有取证作用？若邮件价格与官网不同、只在邮件中出现优惠或缺少官网证据，如何确定优先级与收录范围？ |
-| P03 · 结构 | 是否新增顶层 `emails[]`？`email_id`、`subject`、`sent_at`、`milled_url`、`campaign_ids`、`new_release_ids` 仅为候选字段。关联方向、数量限制及异常表示待定。 |
+| P03 · 结构 | 是否新增顶层 `emails[]`？如何表示每封至多一个 L1 和一个新品发布的关联、无法匹配、时区待确认、部分可读、访问缺口与长截图？字段名和存储方式待定。 |
 | P05 · 展示 | 在活动和新品详情内展示关联邮件，还是增设第三条 Email Timeline？ |
 | P06–P07 · 运行环境 | 报告生成端能否依赖 Python？缺少 Python 时如何处理？用户已提供某项输入时是否跳过相应问题？ |
 | P09 · 发布 | 选择许可协议，确认是否需要使用统计及其隐私边界。 |
@@ -94,6 +93,7 @@
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-24 | 将 Q95–Q126 写入 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)，确认 Q43 继续生效 | 核对 32 项决定、M01–M06、文档链接及两份规则、Wayback 指南和 Skill 入口。仅更新文档，未实测 Milled，未改数据结构或脚本 | P03 · Q127 讨论邮件存放位置 |
 | 2026-12-23 | 确认 P01–P09 开发顺序、验收标准及三轮实测范围。计划将邮件关联到促销与新品发布 | 已核对计划、待定问题及文档链接。仅更新进度，Q43 与现行 Schema 保持不变，未运行功能测试 | P01 · 从 Q95 讨论 Milled 采集规则 |
 | 2026-12-23 | 删除 `wayback.py` 和 `milled.py` 两个占位文件，保留取证指南与邮件边界规则 | 检查仓库引用和文档链接。未改校验、渲染脚本及 HTML，尚无可运行的校验与渲染测试 | 04 · 按指南复核 EcoFlow 样本 |
 | 2026-12-23 | 取消固定采集脚本依赖，按[首次加入版本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/3650f3257cf059638e5159b208437c6e2700a63a/skills/marketing-calendar/scripts/wayback.py)恢复占位文件。移除专用依赖和测试，保留历史对照样本 | 核对占位文件与初版一致，检查入口、命令引用和文档链接。未重跑在线调研 | 04 · 按指南复核 EcoFlow 样本 |

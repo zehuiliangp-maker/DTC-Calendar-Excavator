@@ -4,7 +4,7 @@
 
 **[查看三品牌报告样本](#报告样本) · [使用 Skill](skills/marketing-calendar/SKILL.md) · [校验与复现报告](#校验与复现报告)**
 
-当前版本为 `0.1.0-alpha.8`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
+当前版本为 `0.1.0-alpha.9`，规则为 `Q1-Q329`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
 
 ## 报告样本
 
@@ -46,6 +46,20 @@
 2. 登录后，Agent 按 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)核对品牌官方档案和市场，反馈账号可查日期、实际生效的筛选范围和未覆盖的区间。仅采集权限内的交集。按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md)、[活动识别](skills/marketing-calendar/references/campaign-rules.md)和[权益整理](skills/marketing-calendar/references/benefit-guide.md)独立还原官网活动、新品和价格。再按[证据采纳规则](skills/marketing-calendar/references/decision-rules.md)关联邮件，邮件不补写官网字段。
 3. 按[结果规范](skills/marketing-calendar/schemas/result.schema.json)和[跨记录校验指南](skills/marketing-calendar/references/validation-rules.md)复核。三个品牌的样本均使用 `Q1-Q328` 规则和 `0.7.0-draft` 结构。既有 `0.6.0-draft` 文件仍可原样校验和渲染。另有[35 个历史校验案例](tests/validation-cases.md)和[Skill 模拟演练](tests/skill-walkthrough.md)可供复查。
 4. 逐个品牌和市场交付 `result.json`、离线 `report.html`，另提供含所引截图的完整 ZIP。渲染受阻时先交付已验收的 JSON 和所引截图，标明 HTML 待补。必要校验未完成时不得将草稿作为正式结果。
+
+### 邮件如何去重
+
+启用采集后，Agent 先汇总同一品牌、同一目标市场下所有匹配档案的可查索引，按列表日期和原题分组。每组先查已有证据或一个代表，再逐条核实。同一天同标题也可能发了两次。不同链接要比对发件人、准确发送时间、正文及主要落地页。确认同次发送后才合并来源，重发分别保留。
+
+每次独立发送分别判断主促和新品关联。深度调研对每封收录邮件只保存一张完整长图。暂停后不会自动恢复、登录或重试。
+
+已有工作索引时，可在仓库根目录按[索引格式](skills/marketing-calendar/references/milled-guide.md#离线核验计划)生成本地计划。以下命令只需要 Python 3.10+ 标准库，输入和输出路径请换成本地路径。
+
+```sh
+python3 skills/marketing-calendar/scripts/plan_milled.py milled-index.csv -o plan.json
+```
+
+[P08 离线复核](PROGRESS.md#p08-第二轮实测记录)中，572 条待核索引分为 334 组。35 组有已处理记录可先比对，另外 299 组先核对代表。候选组数不能用于统计实际发送量。
 
 ## 校验与复现报告
 

@@ -102,6 +102,19 @@ class MailTests(unittest.TestCase):
         self.mail["sent_at"] = sent("2026-01-04", "UTC")
         self.assertIn(("error", "Q220"), self.issues())
 
+    def test_milled_display_mode_does_not_change_send_identity(self):
+        url = "https://milled.com/store/promo?id=7"
+        self.mail["milled_url"] = url
+        other = dict(self.mail, id="M002", milled_url=url + "&view=expanded")
+        self.data["emails"].append(other)
+        self.assertIn(("error", "Q220"), self.issues())
+        for variant in ("&variant=2", "&view=other", "&id=8", "&empty="):
+            other["milled_url"] = url + variant
+            self.assertEqual(self.issues(), [])
+        self.mail["milled_url"] = "https://example.org/store/promo"
+        other["milled_url"] = self.mail["milled_url"] + "?view=expanded"
+        self.assertEqual(self.issues(), [])
+
     def test_screenshot_depth_and_filename(self):
         self.assertIn(("skip", "Q221"), self.issues(depth=None))
         self.assertIn(("error", "Q221"), self.issues(depth="deep"))

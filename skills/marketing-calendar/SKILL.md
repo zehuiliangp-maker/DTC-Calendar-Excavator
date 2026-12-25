@@ -7,7 +7,7 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | skill_version | schema_version | rules_revision |
 | --- | --- | --- |
-| `0.1.0-alpha.8` | `0.7.0-draft` | `Q1-Q328` |
+| `0.1.0-alpha.9` | `0.7.0-draft` | `Q1-Q329` |
 
 **Q324–Q327 · 权益整理。** 按[Benefit Guide](references/benefit-guide.md)从完整证据还原每套可独立解释的玩法。同场去重，跨场对照但不借用条件。先确定奖励和限制，再写英文标题。通用用券条款和单纯批量起价另列。
 
@@ -17,6 +17,8 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 - **选择采集时**，按[工具策略](references/tool-strategy.md)复用 Agent 浏览器中的 Milled 会话。未登录时请用户在该浏览器手动登录或选择跳过。登录期间暂停操作该浏览器，官网调研可独立继续。登录后按 [Milled 指南](references/milled-guide.md)反馈品牌市场、账号可查范围、实际筛选结果和未覆盖区间。
 - **选择不采集或跳过登录时**，跳过 07、08，05、06 完成后进入 09。新任务写 `emails: []` 和 `coverage.milled: {"status":"not_run","gaps":[]}`，发送量未知。保留已有邮件和真实覆盖记录。已尝试采集但受限或失败要按实际情况记缺口。
+
+**Q329 · 先汇总各档案索引，再核实独立发送。** 用户暂停邮件采集后保留断点，明确要求恢复前不检查会话、不发起请求。仅用现有文件离线分组不会恢复采集。分组只安排核查顺序，不决定收录、关联或覆盖。
 
 ## 选择起点
 
@@ -37,7 +39,7 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 | 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
 | --- | --- | --- | --- |
 | 01 需求确认 | 收到调研请求，读[任务管理](references/task-management.md)的输入规则 | 提取已知项，确认日期、品牌和市场组合、深度及是否采集邮件 | 按 Q328 记录选择。冲突只阻塞相关任务 |
-| 02 环境检查 | 可与 01 并行，读[工具策略](references/tool-strategy.md) | 轻量检查访问、存储、验证与协作能力，用户同意采集后检查 Milled 登录及权限 | 登录等待只影响邮件工作。安装依赖前先获同意 |
+| 02 环境检查 | 可与 01 并行，读[工具策略](references/tool-strategy.md) | 轻量检查访问、存储、验证与协作能力，用户同意采集且未暂停时检查 Milled 登录及权限 | 登录等待只影响邮件工作。安装依赖前先获同意 |
 | 03 任务初始化 | 01 已确认、02 基础检查完成，读[任务管理](references/task-management.md)及[数据管理](references/data-management.md) | 核实历史官网和时区，核对旧任务，分配任务、缓存和工作目录 | 每项有明确范围、执行者与恢复点。已有完整结果时按用户选择处理 |
 
 ### 官网调研与可选邮件调研
@@ -47,8 +49,8 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 | 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)、[工具策略](references/tool-strategy.md)和[权益 B01–B02](references/benefit-guide.md) | 查询扩展窗口，筛选、回放快照，保存完整规则、残片和逐项证据 | 规定范围已查或缺口已定位。失败与无存档分开记 |
 | 05 促销分析 | 04 已核实的批次可先处理，读[活动识别](references/campaign-rules.md)、[证据采纳](references/decision-rules.md)和[权益 B03–B07](references/benefit-guide.md) | 识别 L1、L2、L3，逐场拆合玩法，整理档期、布局、报价及取舍 | 04 收尾且各场依据可追溯。冲突保留候选 |
 | 06 新品分析 | 同样依赖 04，可与 05 并行，读[活动识别](references/campaign-rules.md)和[结果规范](schemas/result.schema.json) | 按系列、型号和阶段整理发布，核对配套促销 | 官网分析结束，双向关联已核对。查无新品也记录空结果 |
-| 07 邮件采集（可选） | 用户选择采集且 05、06 完成后，读[Milled](references/milled-guide.md)及[工具策略](references/tool-strategy.md) | 登录后复核档案市场和可查日期，分批提取可查范围内的邮件，深度调研保存邮件长截图。访问受限时仅记录核实情况 | 记录档案状态、单封缺口及待核线索。启用采集时即使官网无活动也要查 |
-| 08 邮件关联（可选） | 仅执行 07 后读[Milled](references/milled-guide.md)的关联与收录规则 | 分别匹配两条时间轴，核对边界邮件，保存关联批次 | 每封均有收录或排除依据。不强配，无匹配邮件可按条件跳过本阶段 |
+| 07 邮件采集（可选） | 用户选择采集、未暂停且 05、06 完成，读[Milled 指南](references/milled-guide.md)及[工具策略](references/tool-strategy.md) | 登录后核对市场、可查日期及实际筛选。汇总全部匹配档案的可查索引，按 Q329 在同一品牌和市场内按列表日和原题预分组。先查已有证据或代表，再逐行核实是否同一次发送 | 留存每个来源、判定依据、分页断点和缺口。只读代表不得视为查全。即使官网无活动也要查 |
+| 08 邮件关联与收录（可选） | 07 之后读[Milled 指南](references/milled-guide.md)的关联与收录规则 | 对已确认的每次独立发送分别匹配主促和新品，核对边界并判定收录。深度调研仅为每次收录的发送保存一张完整长图，常规不截图 | 不强配。双关联只计一封。缺图记单封缺口。确无待关联、筛选或补图的记录时可跳过 |
 
 ### 组装、验收与交付
 
@@ -65,7 +67,13 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 ### 本地执行
 
-在本 Skill 目录运行。替换为本次交付目录中的实际路径。按实际深度选择 `standard` 或 `deep`，读取来源不明的现有文件时可省略该选项。
+在本 Skill 目录运行。阶段 07 可按[索引格式](references/milled-guide.md#离线核验计划)用 [plan_milled.py](scripts/plan_milled.py) 生成本地核验计划。离线工具不登录、不改原始索引，分组结果只留在工作区。
+
+```sh
+python3 scripts/plan_milled.py /path/to/milled-index.csv -o /path/to/working/milled/plan.json
+```
+
+校验或渲染时替换为本次交付目录中的实际路径。按实际深度选择 `standard` 或 `deep`，读取来源不明的现有文件时可省略该选项。
 
 ```sh
 python3 scripts/validate.py /path/to/result.json --depth standard

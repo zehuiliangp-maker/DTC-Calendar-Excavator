@@ -19,11 +19,13 @@ _GAP_FIELD = {
 }
 
 
-def _detail_key(url):
-    """忽略片段、跟踪参数和参数顺序，保留标识邮件的路径和查询值。"""
+def detail_key(url):
+    """Q220、Q329 共用详情身份。仅忽略展示、跟踪参数、片段及参数顺序。"""
     parts = urlsplit(url)
+    milled = parts.hostname in {"milled.com", "www.milled.com"}
     query = sorted((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
-                   if not k.lower().startswith("utm_") and k.lower() not in {"gclid", "fbclid"})
+                   if not k.lower().startswith("utm_") and k.lower() not in {"gclid", "fbclid"}
+                   and not (milled and (k, v) == ("view", "expanded")))
     host = parts.netloc.lower().removesuffix(":443" if parts.scheme == "https" else ":80")
     return parts.scheme, host, parts.path.rstrip("/"), tuple(query)
 
@@ -228,7 +230,7 @@ def check_mail(data, report, *, root=None, depth=None):
         if mid != f"M{i + 1:03d}":
             report("error", "Q220", path + ".id", f"按发送顺序应编号为 M{i + 1:03d}。")
         if mail["milled_url"]:
-            key = _detail_key(mail["milled_url"])
+            key = detail_key(mail["milled_url"])
             if key in seen:
                 report("error", "Q220", path + ".milled_url", f"与 {seen[key]} 的详情页链接重复。")
             seen[key] = mid

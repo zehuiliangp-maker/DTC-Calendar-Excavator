@@ -1,10 +1,12 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-25**　当前版本 `0.1.0-alpha.8`，沿用 [12 阶段执行流程](skills/marketing-calendar/SKILL.md)，按 Q328 在新调研时确认是否采集邮件，登录后核对品牌市场和账号可查范围。正式 [Schema](skills/marketing-calendar/schemas/result.schema.json) 采用 `0.7.0-draft`，按 [Q324–Q327](skills/marketing-calendar/references/benefit-guide.md) 整理权益，仍支持校验与渲染 `0.6.0-draft`。唯一实测示例为 EcoFlow 美国站 2026 年 1 月的[原始 JSON](examples/result.json) 与[离线 HTML](examples/report.html)。
+**更新于 2026-12-25**　当前版本 `0.1.0-alpha.8`，沿用 [12 阶段执行流程](skills/marketing-calendar/SKILL.md)，按 Q328 在新调研时确认是否采集邮件，登录后核对品牌市场和账号可查范围。正式 [Schema](skills/marketing-calendar/schemas/result.schema.json) 采用 `0.7.0-draft`，按 [Q324–Q327](skills/marketing-calendar/references/benefit-guide.md) 整理权益，仍支持校验与渲染 `0.6.0-draft`。仓库内唯一的实测示例为 EcoFlow 美国站 2026 年 1 月的[原始 JSON](examples/result.json) 与[离线 HTML](examples/report.html)。
 
 ## 下次从这里继续
 
-**P08 · 验证真实新品与更多品牌。** [EcoFlow 首测](tests/ecoflow-us-2026-01-p08.md)独立命中 6/6 个已知页面，官网仍为部分覆盖。7 场主促、6 场子促销、36 项权益、3 组通用用券规则和 288 条报价，另列 4 个型号的批量起价。保留两项轮次警告及一项商品代际人工复核。首测未确认新品阶段，Milled 访问受限的历史记录保留。下一轮用含真实新品的样本检查阶段、档期和卡片链接，再用 Jackery、BLUETTI 和其他行业样本验证同场拆合、跨场差异及通用条款归属。若用户选择邮件采集，用权限覆盖的档期实测邮件与官网活动或新品的关联。
+**P08 第二轮已部分验收，邮件采集暂停在阶段 07。** 三个美国站已复核 9 张真实新品卡。Jackery 和 EcoFlow 共 31 封邮件关联到 7 场主促，BLUETTI 仅取得索引。尚未确认邮件与新品的直接关联。保留断点，不自动重试登录或采集。详见[第二轮实测记录](#p08-第二轮实测记录)。
+
+**下一步**　可离线复核官网存档缺口和价格警告。仅在用户明确要求恢复后，才在同一 Agent 浏览器复核 Milled 登录、市场及可查日期，按下方清单续采。第三轮跨行业实测仍待开展。
 
 **复现报告**　在仓库根目录按 [README](README.md) 配置校验依赖。先运行 `python3 skills/marketing-calendar/scripts/validate.py examples/result.json --depth standard`，按[验收指南](skills/marketing-calendar/references/delivery-guide.md)复核来源及警告，再运行 `python3 skills/marketing-calendar/scripts/render.py examples/result.json`。使用 `python3 -m unittest discover -s tests -p 'test_*.py'` 复核。仅渲染时只用标准库。
 
@@ -34,20 +36,52 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 | 步骤 | 工作与交付物 | 状态 | 验收标准 |
 | --- | --- | --- | --- |
 | P01 | 重写 [milled-guide.md](skills/marketing-calendar/references/milled-guide.md) | 已实测登录前后差异、同品牌不同市场和日期回退，1 月档案受限 | 能按品牌、市场和时间范围查找邮件，说明筛选、去重、缺失、访问失败与上下文控制方法。 |
-| P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已核对文档案例，真实邮件待验 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
-| P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 权益结构已更新，新旧两版均已回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。EcoFlow 样本通过结构核对。邮件非空时的检查见历史校验案例，真实邮件待验。 |
+| P02 | 确定邮件关联与证据采纳规则，复核 Q43 | 已核实邮件与主促的关联，新品关联待验 | 用具体案例验证邮件如何关联促销和新品、冲突如何处理。同步核对 [活动识别](skills/marketing-calendar/references/campaign-rules.md)、[证据采纳](skills/marketing-calendar/references/decision-rules.md)、两份取证指南和 [Skill 入口](skills/marketing-calendar/SKILL.md)，消除相互矛盾的要求。 |
+| P03 | 更新 [result.schema.json](skills/marketing-calendar/schemas/result.schema.json) 和 [examples/result.json](examples/result.json) | 权益结构已更新，新旧两版均已回归验证 | 七个顶层字段、单向邮件关联和按来源区分的覆盖缺口。官网证据与取舍记录独立保留。EcoFlow 样本通过结构核对。第二轮已用真实邮件核对主促引用、未关联记录和单封缺图。 |
 | P04 | [跨记录校验](skills/marketing-calendar/references/validation-rules.md)及[校验脚本](skills/marketing-calendar/scripts/validate.py) | 确定性规则已自动化 | 完整 Schema、ID、证据引用、时间、层级、商品、邮件和覆盖检查，自动拦截同场完全重复的权益，人工复核原文、截断及同义表达。V01–V35 按预期通过、警告或拦截 |
 | P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 已接入 Q328 三种邮件展示状态，保留分组权益、通用券条款和商品批量起价 | 英文双时间轴和右侧卡片，邮件标题保留原文，仅允许既有模板元素。保留品牌标识、页脚和商品链接，缺口与取舍留在 JSON 中 |
 | P06 | [render.py](skills/marketing-calendar/scripts/render.py) 与[测试](tests/test_render.py) | 已完成 | 原样嵌入验收后的数据，按调研期计算每个自然月的天数，不检查语言或改写文案，重复渲染结果一致 |
 | P07 | [SKILL.md](skills/marketing-calendar/SKILL.md) 与执行指南 | 已整合 | 新调研、断点恢复和已有 JSON 三种入口，按 Q328 核对选择、登录、市场及日期，阶段 04–05 取证并拆合权益，阶段 09 完成英文展示字段，阶段 10 校验并复核后再渲染 |
-| P08 | [真实数据端到端测试](tests/ecoflow-us-2026-01-p08.md) | 首轮官网、JSON、HTML 和 ZIP 已验收 | 待补真实新品，完成第二、三轮。记录准确率、覆盖、上下文消耗、执行时间及两份交付物质量 |
+| P08 | 真实数据端到端测试 | [首轮](tests/ecoflow-us-2026-01-p08.md)已验收，[第二轮](#p08-第二轮实测记录)部分验收，邮件暂停 | 补验新品邮件、去重与完整交付，再做跨行业实测。记录准确率、覆盖、上下文消耗、执行时间及交付物质量 |
 | P09 | 完善 [README.md](README.md) 并准备发布 | 待准备 | 补足安装用法、支持的环境、可用工具及替代办法、实测示例、文件大小和上下文开销。确认许可、使用统计与隐私边界。 |
 
 ### P08 的三轮验收
 
-1. **EcoFlow 美国站，2026 年 1 月。** 先按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md) 独立查找活动页，再与[六组历史样本](tests/ecoflow-us-2026-01.md)对照。记录命中、遗漏、额外发现和无法核实的区间。旧脚本结果仅作对照。离线复核每场主促的 Milled 查询参数。
-2. **Jackery 与 BLUETTI 美国站。** 在不同品牌的页面结构下复核相同规则，检查两份交付物能否一致呈现。
+1. **[EcoFlow 美国站，2026 年 1 月](tests/ecoflow-us-2026-01-p08.md)。** 先按 [Wayback 指南](skills/marketing-calendar/references/wayback-guide.md)独立查找，再与[历史样本](tests/ecoflow-us-2026-01.md)对照。已知页面命中 6/6，官网仍为部分覆盖。现行样本有 7 场主促、6 场子促销、36 项权益、3 组通用用券规则和 288 条报价，另列 4 个型号的批量起价。保留两项轮次警告及一项商品代际人工复核。未确认新品阶段，1 月邮件档案受限。
+2. **Jackery、EcoFlow、BLUETTI 美国站，2026 年 7–11 月。** 跨品牌复核活动划分、权益归属、真实新品、邮件关联及 JSON 与离线报告的一致性。
 3. **其他行业的 DTC 品牌。** 记录跨行业使用时的适用范围、失败案例及需要调整的规则。
+
+### P08 第二轮实测记录
+
+**范围与结果**　2026 年 7 月 1 日至 11 月 30 日，按洛杉矶时间和美元进行深度调研。三家官网和 Milled 均为部分覆盖（`partial`）。官网引用 147 个快照版本、2,363 条证据。新品按发布活动统计，报价含 8 条逐日轮换价。
+
+| 美国站 | 主促 | 子促 | 权益 | 报价 | 新品 | 已收录邮件 | 已关联主促的邮件 | 完整长图 | 待核索引 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Jackery | 19 | 8 | 167 | 550 | 1 | 33 | 30 | 33 | 182 |
+| EcoFlow | 27 | 49 | 65 | 913 | 3 | 1 | 1 | 待补 1 张 | 237 |
+| BLUETTI | 17 | 3 | 64 | 320 | 5 | 仅有索引 | 待核 | 待采 | 153 |
+| **合计（已核实部分）** | **63** | **60** | **296** | **1,783** | **9** | **34** | **31** | **33** | **572** |
+
+**已验证**
+
+- **官网与新品**　Jackery 的 HomePower 1000 Plus V2 早鸟期为 8 月 27 日至 9 月 3 日。EcoFlow 的 TITAN 5000 系列在 11 月 3 日由早鸟转入开售。BLUETTI 的 12 月 6 日存档条款明确写出 Pioneer 5000 预登记从 11 月 30 日开始。上述阶段均有官网依据，邮件未用于补写档期。
+- **邮件归属**　31 封邮件对应 7 场主促，另 3 封 Jackery 邮件保留为未关联。11 月 9 日的 HomePower 产品对比邮件已过早鸟期，缺少新的发布依据。10 月 20 日和 22 日两封同题邮件经核实为不同发送，分别保留。
+- **报告与交付**　69 项回归测试通过。三份 JSON 深度校验均为 0 错误，离线 HTML 内嵌数据与 JSON 一致，ZIP 试解压通过。用 210 张分屏复核了 33 张长图的首尾和拼接。首次阶段打包约用 22 分钟，含并行处理和等待登录，未取得完整上下文用量。
+- **卡片**　在 1440 和 390 像素宽度下分别检查同一批 72 张卡片。双时间轴切月同步，重新打开时各板块默认收起。7 张主促卡列出邮件原题和当地发送时间。其余 56 张主促卡和 9 张新品卡均显示 `View Emails on Milled`，已离线核对品牌、国家码及完整档期参数。
+
+**遇到的问题**
+
+- **档案与权限**　7 个标为 US 的档案共取得 608 条索引。账号当时可手动选择 6 月 25 日至 12 月 24 日，覆盖调研期。前后各扩 7 天的检索窗口为 6 月 24 日至 12 月 7 日，首日仅在默认列表看到部分记录。排除 1 封指向加拿大站的 EcoFlow 加元邮件及 1 封期外无关联的 Jackery 邮件后，已收录 34 封，剩余 572 条待核。跨档案可能重复，无法据此估算完整发送量或关联准确率。
+- **采集中断**　Milled 限流后要求重新登录，恢复时云浏览器未取得有效会话，用户反馈 Cloudflare 验证失败。按用户要求暂停在线采集。7–9 月邮件正文尚未核实，10–11 月仅部分核实。EcoFlow 11 月 30 日的 Cyber Monday 邮件已关联黑五主促，但只取得首屏，长图留空。
+- **条款与跨月边界**　复核后将 Jackery 两场会员活动的双倍积分改回普通积分，补上返场期间适用的三倍积分。EcoFlow 补录了满 900 美元赠品的排除型号，以及计划于 6 月 30 日开播、按默认 24 小时规则延续到 7 月 1 日的直播优惠。32 场直播按排期统计，实际开播情况未知。
+- **官网与价格**　部分日期无快照，会员解锁价和闪购轮次有缺口。EcoFlow C08M 三组会员价无法确认轮次，保留 3 项 Q209 警告。因缺日期端点，Q210 跳过 23 项比较（EcoFlow 5 项、BLUETTI 18 项）。缺少完整对照清单，官网活动召回率未知。
+
+**待验证（在线项保持暂停）**
+
+- [ ] 回查 EcoFlow 会员价轮次、RIVER Gen4 早鸟与预订起止日、Jackery 黑五后段订阅转盘是否继续开放，以及 BLUETTI 闪购边界。无新证据时保留缺口。
+- [ ] 获准恢复后，先补 EcoFlow 已收录邮件的长图，再分批核对 572 条索引的市场、发送时区、正文和主要落地页。按实际发送去重，补齐新增收录的长图。573 项待办中，补图单独计 1 项。
+- [ ] 优先核对 55 条新品线索，按品牌、列表日期和标题分为 29 组（Jackery 2、EcoFlow 20、BLUETTI 7）。逐封独立判断主促与新品归属，验证同封双关联只计一次。候选不计入已关联邮件。
+- [ ] 用真实档案验证登录后查询参数是否生效。只有查全且无关联的卡片才应显示 `No Record on Milled`，本轮仅有离线用例通过。补采后重跑合并、深度校验、双端卡片和解压检查。
 
 ## 已有工作与验收基线
 
@@ -72,9 +106,10 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 - [x] Q321 预览与正式报告只用英文，不新增模板外元素。核对英文样本、主活动折扣、子活动限制、折叠权益及商品报价，完成模板一致性回归测试。
 - [x] Q322 英文要求前移至 JSON 生成和验收，渲染只用已验收的数据。隐藏子活动条件段并保留 JSON 中的条款。已复核权益、报价、子活动名称、链接和日期。
 - [x] Q323（已由 Q328 取代）当时默认跳过邮件采集和关联，保留 [Milled 指南](skills/marketing-calendar/references/milled-guide.md)。卡片底部按品牌关键词、市场和日期生成外链，邮件原文保留在 JSON 内。已核对活动、模拟新品和旧数据的离线行为。
-- [x] Q324–Q327 将[权益整理](skills/marketing-calendar/references/benefit-guide.md)接入 04、05、09、10、11。已用 EcoFlow 样本核对独立标题、多证据、期限、分组及移出内容，跨品牌实测待 P08。
+- [x] Q324–Q327 将[权益整理](skills/marketing-calendar/references/benefit-guide.md)接入 04、05、09、10、11。已用 EcoFlow 样本核对独立标题、多证据、期限、分组及移出内容，P08 第二轮已跨品牌复核积分倍率、赠品门槛与排除条件。
 - [x] Q328 在常规和深度调研中确认是否采集邮件。已验证同一浏览器的登录差异、EcoFlow 美加档案识别和日期权限回退。V3 活动卡片的三个板块同级且默认收起，三种 Emails 展示结果及旧版报告已离线验证。
-- [ ] 用真实新品复核阶段与整场查询日期。用户同意采集且账号权限覆盖时，用同档期真实邮件验证双时间轴关联、去重及交付。
+- [x] P08 第二轮用真实新品复核阶段展示与整场查询日期，验证已关联主促和档案未查全时的邮件展示。
+- [ ] P08 第二轮邮件采集保持暂停。新品关联、跨档案去重、真实空状态和长图补齐见[待验证项](#p08-第二轮实测记录)。
 
 **P08 官网取证验收标准**　从实际回放追溯原网址、归档时间和原文。核对主促与券有效期、已结束条款、异日 Banner、跨版本商品布局、秒杀和非秒杀价格。检查不可恢复的页面是否留下明确缺口。
 
@@ -109,7 +144,7 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | `0.7.0-draft` 与历史 `0.6.0-draft` 均已验证 | Draft 2020-12 约束字段类型、必填项和空值，接受有效示例并拒绝错误结构 |
 | 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 指南已保留，独立取证验收见 P08 | 按 Q68–Q79 从索引回放至字段取证，记录缺口，保留跨快照价格来源。按 [Q43](skills/marketing-calendar/references/decision-rules.md) 和 [Q126](skills/marketing-calendar/references/milled-guide.md) 排除邮件补录 |
 | 05 | [校验](skills/marketing-calendar/scripts/validate.py)和[报告](skills/marketing-calendar/scripts/render.py) | 脚本及回归测试完成 | 结构与确定性规则自动检查，来源语义人工复核。核对离线报告与已验收 JSON 一致 |
-| 06 | [Skill 入口](skills/marketing-calendar/SKILL.md)与[验收](tests/skill-walkthrough.md) | 12 阶段已整合，P08 部分实测 | 补测真实新品、多品牌与跨行业的完整调研 |
+| 06 | [Skill 入口](skills/marketing-calendar/SKILL.md)与[验收](tests/skill-walkthrough.md) | 12 阶段已整合，P08 第二轮部分验收 | 补验邮件与新品关联，完成跨行业调研 |
 
 ## 待定问题
 
@@ -124,6 +159,7 @@ P01–P09 为当前计划，原任务编号 00–06 保留以便追溯。
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-25 | [P08 第二轮](#p08-第二轮实测记录) · 三品牌美国站 7–11 月深度实测，确认 63 场主促、9 项新品 | 72 张卡片双端复核。34 封邮件中 31 封关联主促，33 张完整长图。限流后登录受阻，按用户要求暂停阶段 07 | 保留断点。仅在用户明确要求恢复后补图、核对 572 条索引及其中 29 组新品候选 |
 | 2026-12-25 | Q328 · 按确认的 V3 更新三个同级折叠板块、邮件采集选择、登录交接、品牌市场和日期范围反馈，重渲染示例和旧版原型 | 69 项测试通过。实测样本 0 错误、2 项原有警告、6 项缺端点跳过。四种宽度核对 7 张卡片，新旧报告内嵌数据均未变化。[登录实测](tests/ecoflow-us-2026-01-p08.md)可读取近期美国档案，1 月受限。关联及空状态使用临时数据验证 | P08 在可查档期核对真实关联及新品，继续跨品牌复测 |
 | 2026-12-24 | Q324–Q327 · 将 [Benefit Guide](skills/marketing-calendar/references/benefit-guide.md) 接入既有 Skill，更新 Schema、校验、卡片与 [EcoFlow 样本](tests/ecoflow-us-2026-01-p08.md)。保留 381 条证据和 288 条报价，40 条原玩法整理为 36 项权益、3 组通用券条款和 1 组批量起价 | 66 项测试通过。新版 0 错误、2 项原有 Q209 警告，6 项 Q210 比较缺日期端点。离线核对 4 种宽度、7 张卡片及 317 行报价。旧版可校验和渲染。未新增外部取证 | P08 用真实新品及更多品牌复核档期、同场拆合与跨场差异 |
 | 2026-12-24 | Q323 · 默认跳过 07、08，保留邮件指南和 JSON 兼容性。将活动、新品的邮件列表改为 View Emails on Milled，同步更新[正式报告](examples/report.html)与[跨月示意](prototypes/campaign-timeline/index.html)，内嵌数据未变 | 54 项测试通过。样本 0 错误，保留 2 项 Q209 警告。Chromium 离线检查 5 种宽度、100 次打开详情、35 次新标签请求和 21 组地区输入。新品使用临时数据。未验证登录后筛选 | P08 补验真实新品及更多品牌，另核对 Milled 登录后是否保留查询参数 |

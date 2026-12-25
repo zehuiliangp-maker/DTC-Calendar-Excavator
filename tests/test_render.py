@@ -17,8 +17,12 @@ from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "skills/marketing-calendar/scripts/render.py"
-EXAMPLE = ROOT / "examples/result.json"
-REPORT = ROOT / "examples/report.html"
+EXAMPLES = {
+    brand: ROOT / "examples" / f"{brand.lower()}-us-2026-07_11" / "result.json"
+    for brand in ("Jackery", "EcoFlow", "BLUETTI")
+}
+EXAMPLE = EXAMPLES["EcoFlow"]
+REPORT = EXAMPLE.with_name("report.html")
 spec = importlib.util.spec_from_file_location("render", SCRIPT)
 render = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(render)
@@ -50,15 +54,18 @@ class RenderTests(unittest.TestCase):
             cwd=self.folder, capture_output=True, text=True,
         )
 
-    def test_offline_example_is_reproducible(self):
-        report = render.render_html(self.source, self.template)
+    def test_offline_examples_are_reproducible(self):
         self.assertEqual(self.template.count(render.MARKER), 1)
-        self.assertNotIn(self.data["metadata"]["brand"], self.template)
-        self.assertNotIn(render.MARKER, report)
-        self.assertEqual(report, REPORT.read_text(encoding="utf-8"))
-        self.assertEqual(embedded_result(report), self.data)
-        self.assertNotRegex(report, r'(?i)<(?:script|img|link)\b[^>]*\b(?:src|href)\s*=')
-        self.assertNotRegex(report, r'(?i)url\(\s*["\x27]?(?:https?:)?//')
+        for brand, path in EXAMPLES.items():
+            with self.subTest(brand=brand):
+                source = path.read_text(encoding="utf-8")
+                report = path.with_name("report.html").read_text(encoding="utf-8")
+                self.assertNotIn(brand, self.template)
+                self.assertNotIn(render.MARKER, report)
+                self.assertEqual(render.render_html(source, self.template), report)
+                self.assertEqual(embedded_result(report), json.loads(source))
+                self.assertNotRegex(report, r'(?i)<(?:script|img|link)\b[^>]*\b(?:src|href)\s*=')
+                self.assertNotRegex(report, r'(?i)url\(\s*["\x27]?(?:https?:)?//')
 
     def test_footer_links_follow_release_timeline(self):
         report = render.render_html(self.source, self.template)
@@ -71,19 +78,21 @@ class RenderTests(unittest.TestCase):
             "https://github.com/zehuiliangp-maker",
         ])
 
-    def test_example_only_fills_the_english_template(self):
-        report = REPORT.read_text(encoding="utf-8")
+    def test_examples_only_fill_the_english_template(self):
         # Removing the payload, calendar columns, logo and URLs must recover the exact template.
-        payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
-        self.assertIsNotNone(payload)
-        restored = report[:payload.start(1)] + render.MARKER + report[payload.end(1):]
-        restored = re.sub(r'data-image="data:[^"]+"', 'data-image="{{BRAND_LOGO}}"', restored)
-        restored = restored.replace('data-month-days="31"', 'data-month-days="{{MONTH_DAYS}}"')
-        for marker, url in render.FOOTER_LINKS.items():
-            restored = restored.replace(url, marker)
-        self.assertEqual(restored, self.template)
-        # Raw evidence in the embedded JSON may use the source language.
-        self.assertNotRegex(restored, r"[\u3400-\u9fff]")
+        self.assertNotRegex(self.template, r"[\u3400-\u9fff]")
+        for brand, path in EXAMPLES.items():
+            with self.subTest(brand=brand):
+                report = path.with_name("report.html").read_text(encoding="utf-8")
+                payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
+                self.assertIsNotNone(payload)
+                restored = report[:payload.start(1)] + render.MARKER + report[payload.end(1):]
+                logo = b64encode((render.LOGOS / f"{brand}.png").read_bytes()).decode("ascii")
+                restored = restored.replace(f"data:image/png;base64,{logo}", render.LOGO_MARKER)
+                restored = restored.replace("31,31,30,31,30", render.MONTH_MARKER)
+                for marker, url in render.FOOTER_LINKS.items():
+                    restored = restored.replace(url, marker)
+                self.assertEqual(restored, self.template)
 
     def test_full_month_columns_preserve_original_period(self):
         for start, end, expected in [
@@ -361,9 +370,12 @@ class RenderTests(unittest.TestCase):
 
     @browser_test
     def test_milled_links_use_market_and_full_record_dates_offline(self):
+        campaign = self.card_fixture()
+        campaign.update(start={"date": "2026-01-04"}, end={"date": "2026-01-15"})
+        self.data["campaigns"].append(dict(campaign, id="C2", start={"date": "2026-01-09"},
+                                           end={"date": "2026-02-15"}))
         brand = "A&B + Café #1"
         self.data["metadata"].update(brand=brand, market="Germany")
-        self.data["coverage"]["milled"] = {"status": "not_run", "gaps": []}
         stage = dict(type="official_launch", start={"date": "2026-01-10"},
                      end={"date": None}, product_ids=[])
         self.data["new_releases"] = [
@@ -376,8 +388,8 @@ class RenderTests(unittest.TestCase):
         ]
         with self.offline_page() as page:
             for selector, start, end in [
-                ('.campaign[data-id="C03"]', "2026-01-04", "2026-01-15"),
-                ('.campaign[data-id="C06"]', "2026-01-09", "2026-02-15"),
+                ('.campaign[data-id="C1"]', "2026-01-04", "2026-01-15"),
+                ('.campaign[data-id="C2"]', "2026-01-09", "2026-02-15"),
                 ('.stage-dot[data-release="R1"]', "2025-12-30", "2026-02-02"),
                 ('.release[data-id="R2"]', "2026-01-10", "2026-01-10"),
                 ('.release[data-id="R3"]', "2026-01-01", "2026-01-31"),
@@ -401,7 +413,7 @@ class RenderTests(unittest.TestCase):
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation
         # stages handle language, even when the source is a legacy report.
-        self.data["campaigns"][2]["mechanics"][0]["conditions"].append("会员专享")
+        self.data["campaigns"][0]["mechanics"][0]["conditions"].append("会员专享")
         source = self.folder / "result.json"
         raw = json.dumps(self.data, ensure_ascii=False).encode("utf-8")
         source.write_bytes(raw)
@@ -412,7 +424,7 @@ class RenderTests(unittest.TestCase):
     def test_subcampaign_conditions_stay_in_json_only(self):
         data = embedded_result(render.render_html(self.source, self.template))
         children = [c for c in data["campaigns"] if c["level"] == "L2"]
-        self.assertEqual(sum(len(c.get("conditions", [])) for c in children), 8)
+        self.assertEqual(sum(len(c.get("conditions", [])) for c in children), 67)
         card = self.template.split("function campaignCard(c) {", 1)[1].split("function releaseCard", 1)[0]
         self.assertNotIn("child.conditions", card)
         self.assertIn("child.name_evidence_id", card)
@@ -458,27 +470,31 @@ class RenderTests(unittest.TestCase):
         self.assertIn(f'data-image="{uri}"', report)
         self.assertEqual(embedded_result(report), self.data)
 
-    def test_ecoflow_report_uses_the_january_field_test(self):
-        fixture = ROOT / "tests/fixtures/ecoflow-us-2026-01.json"
-        sample = json.loads(fixture.read_text(encoding="utf-8"))
-        meta = self.data["metadata"]
-        self.assertEqual((meta["brand"], meta["market"]), ("EcoFlow", "US"))
-        self.assertEqual(meta["period"], {"start": sample["from"], "end": sample["to"]})
-        self.assertFalse(meta["is_example"])
-        # P08 independently captured these pages, sometimes on different dates.
-        paths = {urlsplit(e["url"]).path for e in self.data["evidence"]}
-        self.assertTrue({p["path"] for p in sample["expected_homepage_links"]} <= paths)
-        self.assertEqual(self.data["coverage"]["wayback"]["status"], "partial")
-        milled = self.data["coverage"]["milled"]
-        self.assertEqual(milled["status"], "access_restricted")
-        self.assertTrue(any(g["scope"] == "archive" for g in milled["gaps"]))
-        self.assertEqual(self.data["emails"], [])
-        self.assertEqual(self.data["new_releases"], [])
-        campaigns = self.data["campaigns"]
-        self.assertEqual(Counter(c["level"] for c in campaigns), {"L1": 7, "L2": 6})
-        self.assertEqual(sum(len(c["mechanics"]) for c in campaigns), 36)
-        self.assertEqual(sum("coupon_terms" in c for c in campaigns), 3)
-        self.assertEqual(sum(len(c.get("bulk_prices", [])) for c in campaigns), 4)
+    def test_reports_use_the_us_field_samples(self):
+        for brand, main, children, benefits, terms, releases, emails, linked, page in [
+            ("Jackery", 19, 8, 167, 15, 1, 33, 30, "/pages/member-sale"),
+            ("EcoFlow", 27, 49, 65, 12, 3, 1, 1, "/pages/outdoor-sale"),
+            ("BLUETTI", 17, 3, 64, 2, 5, 0, 0, "/pages/bluetti-discount"),
+        ]:
+            with self.subTest(brand=brand):
+                data = json.loads(EXAMPLES[brand].read_text(encoding="utf-8"))
+                meta = data["metadata"]
+                self.assertEqual((meta["brand"], meta["market"]), (brand, "US"))
+                self.assertEqual(meta["period"], {"start": "2026-07-01", "end": "2026-11-30"})
+                self.assertFalse(meta["is_example"])
+                self.assertIn(page, {urlsplit(e["url"]).path for e in data["evidence"]})
+                self.assertEqual(data["coverage"]["wayback"]["status"], "partial")
+                milled = data["coverage"]["milled"]
+                self.assertEqual(milled["status"], "partial")
+                self.assertTrue(any(g["scope"] == "archive" for g in milled["gaps"]))
+                self.assertEqual(len(data["emails"]), emails)
+                self.assertEqual(sum(bool(m["campaign_id"]) for m in data["emails"]), linked)
+                self.assertEqual(len(data["new_releases"]), releases)
+                campaigns = data["campaigns"]
+                self.assertEqual(Counter(c["level"] for c in campaigns), {"L1": main, "L2": children})
+                self.assertEqual(sum(len(c["mechanics"]) for c in campaigns), benefits)
+                self.assertEqual(sum("coupon_terms" in c for c in campaigns), terms)
+                self.assertFalse(any(c.get("bulk_prices") for c in campaigns))
 
     def test_ecoflow_offer_sources_in_main_and_supplemental_layouts(self):
         data = embedded_result(render.render_html(self.source, self.template))
@@ -486,22 +502,34 @@ class RenderTests(unittest.TestCase):
         evidence = {e["id"]: e for e in data["evidence"]}
         layouts = [layout for c in campaigns for layout in [c, *c.get("supplemental_layouts", [])]]
         sections = {s["section_id"]: s for layout in layouts for s in layout["sections"]}
-        self.assertEqual(len(sections), 77)
+        self.assertEqual(len(sections), 185)
         cards = [p for section in sections.values() for p in section["products"]]
-        self.assertEqual(len(cards), 397)
+        self.assertEqual(len(cards), 1078)
         links = [p["url"] for p in cards if "url" in p]
-        self.assertEqual(len(links), 368)
-        self.assertEqual(sum("?variant=" in url for url in links), 163)
+        self.assertEqual(len(links), 1062)
+        self.assertEqual(sum("?variant=" in url for url in links), 933)
         self.assertTrue(all(urlsplit(url).hostname == "us.ecoflow.com" for url in links))
         offers = [o for c in campaigns for o in c["offers"]]
-        self.assertEqual(Counter(o["price_type"] for o in offers), {"regular_min": 253, "flash": 35})
-        for offer in offers:
+        daily = [o for c in campaigns for m in c["mechanics"]
+                 for day in m.get("daily_offers", []) for o in day["offers"]]
+        self.assertEqual(Counter(o["price_type"] for o in offers), {"regular_min": 844, "flash": 61})
+        self.assertEqual(Counter(o["price_type"] for o in daily), {"flash": 8})
+        # The Nov 12 replay URL contained recipient tracking codes.
+        redacted = {f"E{i:04}" for i in range(839, 853)}
+        for offer in offers + daily:
             section = sections[offer["section_id"]]
-            self.assertIn(offer["item_id"], [p["item_id"] for p in section["products"]])
-            self.assertTrue(evidence[offer["evidence_id"]]["snapshot_url"])
-        # Q209. Two pairs of differing flash prices have no confirmed round.
-        flash = next(c for c in campaigns if c["id"] == "C04")
-        for item, prices in (("P004", [1599, 1699]), ("P071", [3999, 4099])):
+            self.assertIn(offer["item_id"], [p.get("item_id") for p in section["products"]])
+            source = evidence[offer["evidence_id"]]
+            if source["id"] in redacted:
+                self.assertIsNone(source["snapshot_url"])
+                self.assertEqual(source["url"], "https://us.ecoflow.com/pages/black-friday")
+                redacted.remove(source["id"])
+            else:
+                self.assertTrue(source["snapshot_url"])
+        self.assertFalse(redacted)
+        # Q209. Three pairs of differing flash prices have no confirmed round.
+        flash = next(c for c in campaigns if c["id"] == "C08M")
+        for item, prices in (("P0101", [3504, 3505]), ("P0083", [2563, 2601]), ("P0029", [474, 948])):
             pair = [o for o in flash["offers"] if o["item_id"] == item]
             self.assertEqual(sorted(o["sale_price"] for o in pair), prices)
             self.assertTrue(all(o["round_id"] is None for o in pair))
@@ -547,7 +575,7 @@ class RenderTests(unittest.TestCase):
 
     def test_bad_period_currency_and_missing_fields(self):
         for path, value in [
-            ("metadata.period.start", "2026-02-01"),
+            ("metadata.period.start", "2026-12-01"),
             ("metadata.period.end", "2026-02-30"),
             ("metadata.currency", "$"),
             ("emails", None),

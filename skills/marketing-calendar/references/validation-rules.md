@@ -1,6 +1,6 @@
 # 营销日历跨记录校验指南
 
-适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[EcoFlow 实测样本](../../../examples/result.json)和[历史校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)和[官网取证](wayback-guide.md)规则核实。仅启用邮件采集时另读[邮件指南](milled-guide.md)。
+适用于单品牌、单市场的一份 `result.json`。先用 [Draft 2020-12 Schema](../schemas/result.schema.json) 核对结构，再按本页核对引用、日期、商品与证据。按[验收指南](delivery-guide.md)复核并决定能否交付。仓库另附[EcoFlow 实测样本](../../../examples/ecoflow-us-2026-07_11/result.json)和[历史校验案例](../../../tests/validation-cases.md)，需要时查阅。涉及内容含义时，回到[活动识别](campaign-rules.md)、[证据采纳](decision-rules.md)和[官网取证](wayback-guide.md)规则核实。仅启用邮件采集时另读[邮件指南](milled-guide.md)。
 
 ## 自动检查与原文复核
 
@@ -130,4 +130,4 @@
 
 从早于 0.6 的格式迁移时还须先查来源，再把 L3 原有的独立日期成对移入 `periods`，不要保留玩法顶层的 `start`、`end`。无独立日期写空数组，已知日期但用途不明用 `unknown`。只有一端有值时按 Q196 补齐未知端。为所有秒杀报价补齐轮次字段，缺证用 `null`。完成上述字段迁移后，将 `metadata.schema_version` 更新为 `0.7.0-draft`，按实际使用的规则更新 `rules_revision`，再从结构到跨记录完整复核。
 
-[EcoFlow 实测样本](../../../examples/result.json)的 C04 中，P004 有 1,699 和 1,599 美元两条报价，P071 有 4,099 和 3,999 美元两条报价。原文无法确认轮次，四条报价的 `round_id` 都是 `null`。按 Q209 分别报告两项 Warning，保留原价与依据。若有证据确认同轮同条件异价且冲突仍未解决，应判 Error 并暂停交付。
+[EcoFlow 实测样本](../../../examples/ecoflow-us-2026-07_11/result.json)的 C08M 中，三组会员价的轮次无法确认。P0101 为 3,504 和 3,505 美元，P0083 为 2,601 和 2,563 美元，P0029 为 948 和 474 美元。各组保留原价与依据，`round_id` 为 `null`，按 Q209 分别报告一项 Warning。若有证据确认同轮同条件异价且冲突仍未解决，应判 Error 并暂停交付。

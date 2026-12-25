@@ -2,11 +2,11 @@
 
 2026-12-24 执行。Q317 选择 A，按 [Skill 入口](../skills/marketing-calendar/SKILL.md) 的常规深度调研。使用 `0.1.0-alpha.1`、`Q1-Q316` 和 [Schema `0.6.0-draft`](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/87be366/skills/marketing-calendar/schemas/result.schema.json)。本次选择只确定测试深度。
 
-**首测当时为部分交付。** 六个已知页面均由 1 月首页独立发现。官网确认 7 场主促、6 场子促销和 40 项玩法。JSON 验收有 3 项警告。Milled 要求注册，未能验证真实邮件关联。[离线 HTML](../examples/report.html) 与 ZIP 的后续验收见文末。
+**首测当时为部分交付。** 六个已知页面均由 1 月首页独立发现。官网确认 7 场主促、6 场子促销和 40 项玩法。JSON 验收有 3 项警告。Milled 要求注册，未能验证真实邮件关联。[离线 HTML](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/5e56272374846878ae95ca269c8c0226713d8e76/examples/report.html) 与 ZIP 的后续验收见文末。
 
-## Q318 · 唯一报告样本
+## Q318 · 首轮报告样本
 
-首测验收文件固定在 [85b44eb](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/85b44eb/examples/result.json)。[Q323 时的样本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/87be366/examples/result.json)在此基础上补入商品卡链接并整理为英文，保留 `metadata.is_example: false`、`Q1-Q316` 和原有缺口。当前[样本](../examples/result.json)的权益重整见文末。后续独立复测仍要先锁定官网发现清单，再打开这份样本对照。
+首测验收文件固定在 [85b44eb](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/85b44eb/examples/result.json)。[Q323 时的样本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/87be366/examples/result.json)在此基础上补入商品卡链接并整理为英文，保留 `metadata.is_example: false`、`Q1-Q316` 和原有缺口。[首轮 JSON](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/5e56272374846878ae95ca269c8c0226713d8e76/examples/result.json) 的权益重整见文末。1 月 JSON 和 HTML 已从当前目录移除，本页固定链接到历史提交。当前样本见 [P08 第二轮三品牌报告](../README.md#报告样本)。后续独立复测仍要先锁定官网发现清单，再打开这份样本对照。
 
 用这份数据核对促销层级、跨月日期、商品位置、报价、证据及缺口。新品和邮件可检查空列表及覆盖状态。Q323 起可使用原有活动核对邮件查询入口，实测 JSON 不填入模拟数据。
 
@@ -95,9 +95,9 @@ Offline Chromium checks at 390 and 1440 pixels covered all seven campaign cards,
 | C08 | 12 | 10 | 单列通用券条款。E303、E304 的 4 个型号批量起价移到商品板块。E226 的赠品门槛为严格大于 $2,500 |
 | C11 | 7 | 7 | 将件数和折扣逐档对应。现有报价已含的起价不重复收录 |
 
-[JSON](../examples/result.json) 自动检查 0 错误。保留 P071、P004 的两项 Q209 轮次警告。6 项 Q210 缺端点，仅跳过区间顺序比较，其中新增一项为 C06。旧版 `0.6.0-draft` 对照样本仍通过，保留原有两项警告和 5 项跳过。
+[JSON](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/5e56272374846878ae95ca269c8c0226713d8e76/examples/result.json) 自动检查 0 错误。保留 P071、P004 的两项 Q209 轮次警告。6 项 Q210 缺端点，仅跳过区间顺序比较，其中新增一项为 C06。旧版 `0.6.0-draft` 对照样本仍通过，保留原有两项警告和 5 项跳过。
 
-[HTML](../examples/report.html) 重复生成结果一致。Chromium 在 320、390、768 和 1440 像素离线打开全部 7 张主活动卡片。逐场核对默认收起、36 项标题和展开内容、3 组通用券条款、4 个额外批量起价、317 行报价及 Milled 入口。未发现横向溢出、脚本报错或外部资源请求。旧版数据在新旧模板中的 7 张活动卡内容一致。其他品牌和真实新品仍待实测。
+[HTML](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/5e56272374846878ae95ca269c8c0226713d8e76/examples/report.html) 重复生成结果一致。Chromium 在 320、390、768 和 1440 像素离线打开全部 7 张主活动卡片。逐场核对默认收起、36 项标题和展开内容、3 组通用券条款、4 个额外批量起价、317 行报价及 Milled 入口。未发现横向溢出、脚本报错或外部资源请求。旧版数据在新旧模板中的 7 张活动卡内容一致。其他品牌和真实新品仍待实测。
 
 ## Q328 · 登录、市场与时间权限
 

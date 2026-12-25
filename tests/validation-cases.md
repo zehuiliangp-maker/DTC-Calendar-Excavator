@@ -1,6 +1,6 @@
 # 跨记录校验人工验收案例
 
-V01–V35 使用当时的虚构编号。复现时，每行从[历史输入文件的独立副本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/03fc27e952eca47c2d98fe5d2ad7ee0b11abbdce/examples/result.json)开始。当前的 [EcoFlow 实测样本](../examples/result.json)使用另一套编号，验收结果见[首测记录](ecoflow-us-2026-01-p08.md)。
+V01–V35 使用当时的虚构编号。复现时，每行从[历史输入文件的独立副本](https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator/blob/03fc27e952eca47c2d98fe5d2ad7ee0b11abbdce/examples/result.json)开始。[三品牌实测样本](../README.md#报告样本)各自独立编号，验收结果见 [P08 第二轮](../PROGRESS.md#p08-第二轮实测记录)。
 
 先用 [Schema](../skills/marketing-calendar/schemas/result.schema.json) 检查结构，再按[跨记录规则](../skills/marketing-calendar/references/validation-rules.md)检查语义。日期简写均指 2026 年洛杉矶当地日期。模拟官网变更时，同步调整对应虚构证据中的内容，保持未提及的条件不变。
 

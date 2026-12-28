@@ -25,7 +25,7 @@ FOOTER_LINKS = {
     "{{REPOSITORY_URL}}": f"{GITHUB_PROFILE}/DTC-Calendar-Excavator",
     "{{PROFILE_URL}}": GITHUB_PROFILE,
 }
-SUPPORTED_VERSIONS = ("0.6.0-draft", "0.7.0-draft")
+SCHEMA_VERSION = "0.8.0-draft"
 
 
 def _object(pairs):
@@ -47,8 +47,8 @@ def _check_input(data):
     if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
         raise ValueError("缺少 metadata 对象")
     meta = data["metadata"]
-    if meta.get("schema_version") not in SUPPORTED_VERSIONS:
-        raise ValueError("metadata.schema_version 必须为 " + " 或 ".join(SUPPORTED_VERSIONS))
+    if meta.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError(f"metadata.schema_version 必须为 {SCHEMA_VERSION}，请先迁移旧版数据")
     for key in ("brand", "market", "timezone", "currency"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"metadata.{key} 必须是非空字符串")
@@ -68,15 +68,18 @@ def _check_input(data):
     if period["start"] > period["end"]:
         raise ValueError("metadata.period.start 不得晚于 end")
 
-    for key in ("campaigns", "new_releases", "emails", "evidence", "decisions"):
+    # 整份 JSON 都会嵌入 HTML，必须拒绝已移除的字段。
+    arrays = ("campaigns", "new_releases", "evidence", "decisions")
+    if set(data) != {"metadata", *arrays, "coverage"}:
+        raise ValueError("顶层字段与当前版本不符，请先校验或迁移数据")
+    for key in arrays:
         rows = data.get(key)
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise ValueError(f"{key} 必须是对象数组")
     coverage = data.get("coverage")
-    if not isinstance(coverage, dict) or not all(
-        isinstance(coverage.get(k), dict) for k in ("wayback", "milled")
-    ):
-        raise ValueError("缺少 coverage.wayback 或 coverage.milled 对象")
+    if (not isinstance(coverage, dict) or set(coverage) != {"wayback"}
+            or not isinstance(coverage["wayback"], dict)):
+        raise ValueError("coverage 必须且仅能包含 wayback 对象")
 
 
 def _logo_uri(brand: str, logo: Optional[Path]) -> str:

@@ -362,18 +362,11 @@
     .publication time { font-weight: 500 }
     .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
     .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
-    .emails > ul { list-style: none; padding: 0; margin: 4px 0 0 }
-    .emails li + li { border-top: 1px solid var(--line); margin-top: 13px; padding-top: 13px }
-    .emails time { display: block; color: #596a7f; font-size: 13px; margin-bottom: 4px }
-    .emails .subject { font-weight: 580; white-space: pre-wrap }
-    .emails a.subject { color: var(--blue) }
-    .emails a.subject:hover { text-decoration: underline; text-underline-offset: 3px }
-    .emails p { margin-top: 4px; font-weight: 500; color: var(--muted) }
     .milled-link {
       justify-content: center;
       gap: 8px;
       min-height: 44px;
-      margin-top: 4px;
+      margin: 16px var(--pad) 0;
       border-radius: 8px;
       color: var(--blue);
       background: #edf4ff;
@@ -619,8 +612,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <script id="result" type="application/json">
 {
   "metadata": {
-    "schema_version": "0.6.0-draft",
-    "rules_revision": "Q1-Q225",
+    "schema_version": "0.8.0-draft",
+    "rules_revision": "Q1-Q330",
     "is_example": true,
     "brand": "EcoFlow",
     "market": "US",
@@ -658,76 +651,75 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "layout_evidence_id": "L01",
       "mechanics": [
         {
-          "type": "registration",
-          "evidence_id": "L01",
-          "periods": [],
-          "reward": "500 EcoCredits",
-          "scope": "First registration and login"
+          "type": "registration_reward",
+          "title": "500 EcoCredits on first registration and login",
+          "group": "membership",
+          "evidence_ids": [
+            "L01"
+          ],
+          "periods": []
         },
         {
           "type": "points_redemption",
-          "evidence_id": "L01",
-          "periods": [],
-          "reward": "Redeem EcoCredits for up to 5% off",
-          "scope": "Cannot be combined with coupons or gift offers"
-        },
-        {
-          "type": "subscriber_coupon",
-          "evidence_id": "L01",
-          "periods": [],
-          "reward": "Subscriber coupon pack",
-          "scope": "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
-        },
-        {
-          "type": "coupon",
-          "evidence_id": "L01",
-          "periods": [
-            {
-              "period_type": "redemption",
-              "start": {
-                "date": "2026-01-01",
-                "basis": "explicit",
-                "evidence_id": "L01"
-              },
-              "end": {
-                "date": "2026-01-31",
-                "basis": "explicit",
-                "evidence_id": "L01"
-              }
-            }
+          "title": "Redeem EcoCredits for up to 5% off",
+          "group": "membership",
+          "evidence_ids": [
+            "L01"
           ],
-          "reward": "Coupon redemption",
-          "scope": "One code per order · Exclusions apply",
+          "periods": [],
           "conditions": [
-            "Flash sale items, Power Kits and recommended accessories are excluded.",
-            "Coupon discounts on RAPID products are capped at 5%.",
-            "Excludes gift cards, app-only products, DELTA Pro Ultra X and DELTA Pro."
+            "Cannot be combined with coupons or gift offers"
+          ]
+        },
+        {
+          "type": "subscription_reward",
+          "title": "Subscriber coupon pack",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L01"
+          ],
+          "periods": [],
+          "conditions": [
+            "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
           ]
         },
         {
           "type": "shipping",
-          "evidence_id": "L01",
+          "title": "Free expedited shipping",
+          "group": "services",
+          "evidence_ids": [
+            "L01"
+          ],
           "periods": [],
-          "reward": "Free expedited shipping",
-          "scope": "Eligible ZIP codes and in-stock items only"
+          "conditions": [
+            "Eligible ZIP codes and in-stock items only"
+          ]
         },
         {
           "type": "referral",
-          "evidence_id": "L01",
+          "title": "Referral rewards · 100 EcoCredits + 5% cash back",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L01"
+          ],
           "periods": [],
-          "reward": "100 EcoCredits + 5% cash back",
-          "scope": "Referred first order over $299 within 30 days · Up to $500 per order",
           "conditions": [
+            "Referred first order over $299 within 30 days · Up to $500 per order",
             "New EcoCredits customers only.",
             "Up to 20 referrals."
           ]
         },
         {
           "type": "referral_coupon",
-          "evidence_id": "L01",
+          "title": "5% off for referred friends",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L01"
+          ],
           "periods": [],
-          "reward": "5% off for referred friends",
-          "scope": "Selected products"
+          "conditions": [
+            "Selected products"
+          ]
         }
       ],
       "sections": [
@@ -1512,7 +1504,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "evidence_id": "L01"
         }
       ],
-      "new_release_ids": []
+      "new_release_ids": [],
+      "coupon_terms": {
+        "conditions": [
+          "One code per order · Exclusions apply",
+          "Flash sale items, Power Kits and recommended accessories are excluded.",
+          "Coupon discounts on RAPID products are capped at 5%.",
+          "Excludes gift cards, app-only products, DELTA Pro Ultra X and DELTA Pro."
+        ],
+        "periods": [
+          {
+            "period_type": "redemption",
+            "start": {
+              "date": "2026-01-01",
+              "basis": "explicit",
+              "evidence_id": "L01"
+            },
+            "end": {
+              "date": "2026-01-31",
+              "basis": "explicit",
+              "evidence_id": "L01"
+            }
+          }
+        ],
+        "evidence_ids": [
+          "L01"
+        ]
+      }
     },
     {
       "id": "C02",
@@ -1540,8 +1558,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "layout_evidence_id": "L02",
       "mechanics": [
         {
-          "type": "daily_check_in",
-          "evidence_id": "L02",
+          "type": "check_in",
+          "title": "New Year Surprise Calendar",
+          "group": "highlights",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -1557,24 +1579,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "New Year Surprise Calendar",
-          "scope": "Check in for up to 5 consecutive days for points and up to 8% off · One make-up check-in",
           "conditions": [
+            "Check in for up to 5 consecutive days for points and up to 8% off · One make-up check-in",
             "Members only.",
             "Redeem accessory vouchers and codes by the stated deadline unless the voucher specifies another date.",
             "Points expire 365 days after issuance."
           ]
         },
         {
-          "type": "multi_buy_discount",
-          "evidence_id": "L02",
+          "type": "quantity_discount",
+          "title": "Accessory savings",
+          "group": "purchase",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [],
-          "reward": "Accessory savings",
-          "scope": "8% off two eligible accessories in one order · Cannot be combined"
+          "conditions": [
+            "8% off two eligible accessories in one order · Cannot be combined"
+          ]
         },
         {
-          "type": "points_prize_draw",
-          "evidence_id": "L02",
+          "type": "spin_to_win",
+          "title": "EcoCredits Spin-to-Win",
+          "group": "highlights",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [
             {
               "period_type": "participation",
@@ -1590,98 +1620,106 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "EcoCredits Spin-to-Win",
-          "scope": "500 EcoCredits per spin · Up to two spins per email per day",
           "conditions": [
+            "500 EcoCredits per spin · Up to two spins per email per day",
             "EcoFlow Points members only.",
             "Winners must respond within 30 days to claim their prize."
           ]
         },
         {
           "type": "member_price",
-          "evidence_id": "L02",
+          "title": "Limited-time Member Prices",
+          "group": "membership",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [],
-          "reward": "Limited-time Member Prices",
-          "scope": "Selected items · Excluded from the 30-day price match"
+          "conditions": [
+            "Selected items · Excluded from the 30-day price match"
+          ]
         },
         {
-          "type": "registration",
-          "evidence_id": "L02",
-          "periods": [],
-          "reward": "500 EcoCredits",
-          "scope": "First registration and login"
+          "type": "registration_reward",
+          "title": "500 EcoCredits on first registration and login",
+          "group": "membership",
+          "evidence_ids": [
+            "L02"
+          ],
+          "periods": []
         },
         {
           "type": "points_redemption",
-          "evidence_id": "L02",
-          "periods": [],
-          "reward": "Redeem EcoCredits for up to 5% off",
-          "scope": "Cannot be combined with coupons or gift offers"
-        },
-        {
-          "type": "subscriber_coupon",
-          "evidence_id": "L02",
-          "periods": [],
-          "reward": "Subscriber coupon pack",
-          "scope": "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
-        },
-        {
-          "type": "coupon",
-          "evidence_id": "L02",
-          "periods": [
-            {
-              "period_type": "redemption",
-              "start": {
-                "date": "2026-01-04",
-                "basis": "explicit",
-                "evidence_id": "L02"
-              },
-              "end": {
-                "date": "2026-01-15",
-                "basis": "explicit",
-                "evidence_id": "L02"
-              }
-            }
+          "title": "Redeem EcoCredits for up to 5% off",
+          "group": "membership",
+          "evidence_ids": [
+            "L02"
           ],
-          "reward": "Coupon redemption",
-          "scope": "One code per order · Exclusions apply",
+          "periods": [],
           "conditions": [
-            "Flash sale items, Power Kits and recommended accessories are excluded.",
-            "Coupon discounts on RAPID products are capped at 5%.",
-            "Excludes gift cards, app-only products, DELTA Pro Ultra X and DELTA Pro."
+            "Cannot be combined with coupons or gift offers"
+          ]
+        },
+        {
+          "type": "subscription_reward",
+          "title": "Subscriber coupon pack",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L02"
+          ],
+          "periods": [],
+          "conditions": [
+            "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
           ]
         },
         {
           "type": "shipping",
-          "evidence_id": "L02",
+          "title": "Free expedited shipping",
+          "group": "services",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [],
-          "reward": "Free expedited shipping",
-          "scope": "Eligible ZIP codes and in-stock items only"
+          "conditions": [
+            "Eligible ZIP codes and in-stock items only"
+          ]
         },
         {
           "type": "price_match",
-          "evidence_id": "L02",
+          "title": "30-day price match",
+          "group": "services",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [],
-          "reward": "30-day price match",
-          "scope": "Eligible orders only · Excludes flash and member-only prices"
+          "conditions": [
+            "Eligible orders only · Excludes flash and member-only prices"
+          ]
         },
         {
           "type": "referral",
-          "evidence_id": "L02",
+          "title": "Referral rewards · 100 EcoCredits + 5% cash back",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [],
-          "reward": "100 EcoCredits + 5% cash back",
-          "scope": "Referred first order over $299 within 30 days · Up to $500 per order",
           "conditions": [
+            "Referred first order over $299 within 30 days · Up to $500 per order",
             "New EcoCredits customers only.",
             "Up to 20 referrals."
           ]
         },
         {
           "type": "referral_coupon",
-          "evidence_id": "L02",
+          "title": "5% off for referred friends",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L02"
+          ],
           "periods": [],
-          "reward": "5% off for referred friends",
-          "scope": "Selected products"
+          "conditions": [
+            "Selected products"
+          ]
         }
       ],
       "sections": [
@@ -2427,7 +2465,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "evidence_id": "L02"
         }
       ],
-      "new_release_ids": []
+      "new_release_ids": [],
+      "coupon_terms": {
+        "conditions": [
+          "One code per order · Exclusions apply",
+          "Flash sale items, Power Kits and recommended accessories are excluded.",
+          "Coupon discounts on RAPID products are capped at 5%.",
+          "Excludes gift cards, app-only products, DELTA Pro Ultra X and DELTA Pro."
+        ],
+        "periods": [
+          {
+            "period_type": "redemption",
+            "start": {
+              "date": "2026-01-04",
+              "basis": "explicit",
+              "evidence_id": "L02"
+            },
+            "end": {
+              "date": "2026-01-15",
+              "basis": "explicit",
+              "evidence_id": "L02"
+            }
+          }
+        ],
+        "evidence_ids": [
+          "L02"
+        ]
+      }
     },
     {
       "id": "C02a",
@@ -2533,17 +2597,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "mechanics": [
         {
           "type": "installation_discount",
-          "evidence_id": "L03",
+          "title": "Automatic installation discount",
+          "group": "services",
+          "evidence_ids": [
+            "L03"
+          ],
           "periods": [],
-          "reward": "Automatic installation discount",
-          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway · Add eligible installation at checkout"
+          "conditions": [
+            "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway · Add eligible installation at checkout"
+          ]
         },
         {
           "type": "installation_service",
-          "evidence_id": "L03",
+          "title": "Turnkey installation",
+          "group": "services",
+          "evidence_ids": [
+            "L03"
+          ],
           "periods": [],
-          "reward": "Turnkey installation",
-          "scope": "Includes up to 2 ft of wiring and removal of the existing subpanel on upgrade"
+          "conditions": [
+            "Includes up to 2 ft of wiring and removal of the existing subpanel on upgrade"
+          ]
         }
       ],
       "sections": [
@@ -2819,7 +2893,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "mechanics": [
         {
           "type": "buy_x_get_y",
-          "evidence_id": "L04",
+          "title": "Buy 3, get the cheapest item free",
+          "group": "purchase",
+          "evidence_ids": [
+            "L04"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -2835,9 +2913,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "Buy 3, get the cheapest item free",
-          "scope": "Selected RAPID products · Applied at checkout · No stacking",
           "conditions": [
+            "Selected RAPID products · Applied at checkout · No stacking",
             "Add three eligible items to the cart.",
             "Return all three items together for a full refund."
           ]
@@ -3458,10 +3535,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "mechanics": [
         {
           "type": "tiered_gift",
-          "evidence_id": "L05",
+          "title": "Free 220W solar panel on eligible orders over $2,500",
+          "group": "purchase",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "scope": "Eligible pre-tax subtotal · One gift per order, person and address",
           "conditions": [
+            "Eligible pre-tax subtotal · One gift per order, person and address",
             "While supplies last.",
             "Excludes flash sale items, recommended accessories, member-only and app-only items, Power Kits, gift cards, DELTA Pro Ultra X, Smart Home Panel 3, Smart Gateway, DELTA Pro, RAPID and Turnkey Installation Service."
           ],
@@ -3474,18 +3555,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           ]
         },
         {
-          "type": "subscriber_prize_draw",
-          "evidence_id": "L05",
-          "periods": [],
-          "reward": "Spin \u0026 Win",
-          "scope": "One free spin per verified subscriber · Hardware, e-gift cards or coupons",
-          "conditions": [
-            "Only the first prize counts."
-          ]
-        },
-        {
-          "type": "prize_coupon",
-          "evidence_id": "L05",
+          "type": "spin_to_win",
+          "title": "Subscriber Spin \u0026 Win",
+          "group": "highlights",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -3498,20 +3573,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 "date": "2026-02-28",
                 "basis": "explicit",
                 "evidence_id": "L05"
-              }
-            }
-          ],
-          "reward": "Spin \u0026 Win prize coupons",
-          "scope": "Hardware redemption codes and discount coupons",
-          "conditions": [
-            "$200 off orders of $3,000 or more or $300 off orders of $5,000 or more.",
-            "No stacking with other discount coupons."
-          ]
-        },
-        {
-          "type": "gift_card",
-          "evidence_id": "L05",
-          "periods": [
+              },
+              "label": "Spin \u0026 Win prize coupons"
+            },
             {
               "period_type": "redemption",
               "start": {
@@ -3523,29 +3587,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 "date": "2027-01-16",
                 "basis": "explicit",
                 "evidence_id": "L05"
-              }
+              },
+              "label": "Spin \u0026 Win e-gift cards"
             }
           ],
-          "reward": "Spin \u0026 Win e-gift cards",
-          "scope": "$100 or $200"
+          "conditions": [
+            "One free spin per verified subscriber · Hardware, e-gift cards or coupons",
+            "Only the first prize counts.",
+            "Spin \u0026 Win prize coupons · Hardware redemption codes and discount coupons",
+            "$200 off orders of $3,000 or more or $300 off orders of $5,000 or more.",
+            "No stacking with other discount coupons.",
+            "Spin \u0026 Win e-gift cards · $100 or $200"
+          ]
         },
         {
           "type": "quiz",
-          "evidence_id": "L05",
+          "title": "Prize Quiz",
+          "group": "highlights",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "Prize Quiz",
-          "scope": "50 EcoCredits per correct answer, up to 500 · One round per member"
+          "conditions": [
+            "50 EcoCredits per correct answer, up to 500 · One round per member"
+          ]
         },
         {
           "type": "installation_discount",
-          "evidence_id": "L05",
+          "title": "$500 off installation",
+          "group": "services",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "$500 off installation",
-          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway"
+          "conditions": [
+            "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway"
+          ]
         },
         {
           "type": "buy_x_get_y",
-          "evidence_id": "L05",
+          "title": "Buy 3, get the cheapest item free",
+          "group": "purchase",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -3561,98 +3646,106 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "Buy 3, get the cheapest item free",
-          "scope": "Selected RAPID products · Applied at checkout · No stacking",
           "conditions": [
+            "Selected RAPID products · Applied at checkout · No stacking",
             "Add three eligible items to the cart.",
             "Return all three items together for a full refund."
           ]
         },
         {
           "type": "member_price",
-          "evidence_id": "L05",
+          "title": "Limited-time Member Prices",
+          "group": "membership",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "Limited-time Member Prices",
-          "scope": "Selected items · Excluded from the 30-day price match"
+          "conditions": [
+            "Selected items · Excluded from the 30-day price match"
+          ]
         },
         {
-          "type": "registration",
-          "evidence_id": "L05",
-          "periods": [],
-          "reward": "500 EcoCredits",
-          "scope": "First registration and login"
+          "type": "registration_reward",
+          "title": "500 EcoCredits on first registration and login",
+          "group": "membership",
+          "evidence_ids": [
+            "L05"
+          ],
+          "periods": []
         },
         {
           "type": "points_redemption",
-          "evidence_id": "L05",
-          "periods": [],
-          "reward": "Redeem EcoCredits for up to 5% off",
-          "scope": "Cannot be combined with coupons or gift offers"
-        },
-        {
-          "type": "subscriber_coupon",
-          "evidence_id": "L05",
-          "periods": [],
-          "reward": "Subscriber coupon pack",
-          "scope": "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
-        },
-        {
-          "type": "coupon",
-          "evidence_id": "L05",
-          "periods": [
-            {
-              "period_type": "redemption",
-              "start": {
-                "date": "2026-01-16",
-                "basis": "explicit",
-                "evidence_id": "L05"
-              },
-              "end": {
-                "date": "2026-01-28",
-                "basis": "explicit",
-                "evidence_id": "L05"
-              }
-            }
+          "title": "Redeem EcoCredits for up to 5% off",
+          "group": "membership",
+          "evidence_ids": [
+            "L05"
           ],
-          "reward": "Coupon redemption",
-          "scope": "One code per order · Exclusions apply",
+          "periods": [],
           "conditions": [
-            "Flash sale items, Power Kits and recommended accessories are excluded.",
-            "Coupon discounts on RAPID products are capped at 5%.",
-            "Excludes member-only and app-only items, gift cards, DELTA Pro Ultra X, Smart Home Panel 3, Smart Gateway, DELTA 2 Max, DELTA Pro and Turnkey Installation Service."
+            "Cannot be combined with coupons or gift offers"
+          ]
+        },
+        {
+          "type": "subscription_reward",
+          "title": "Subscriber coupon pack",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L05"
+          ],
+          "periods": [],
+          "conditions": [
+            "5% off and over $1,000 off orders above $10,000 · Codes cannot be combined"
           ]
         },
         {
           "type": "shipping",
-          "evidence_id": "L05",
+          "title": "Free expedited shipping",
+          "group": "services",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "Free expedited shipping",
-          "scope": "Eligible ZIP codes and in-stock items only"
+          "conditions": [
+            "Eligible ZIP codes and in-stock items only"
+          ]
         },
         {
           "type": "price_match",
-          "evidence_id": "L05",
+          "title": "30-day price match",
+          "group": "services",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "30-day price match",
-          "scope": "Eligible orders only · Excludes flash and member-only prices"
+          "conditions": [
+            "Eligible orders only · Excludes flash and member-only prices"
+          ]
         },
         {
           "type": "referral",
-          "evidence_id": "L05",
+          "title": "Referral rewards · 100 EcoCredits + 5% cash back",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "100 EcoCredits + 5% cash back",
-          "scope": "Referred first order over $299 within 30 days · Up to $500 per order",
           "conditions": [
+            "Referred first order over $299 within 30 days · Up to $500 per order",
             "New EcoCredits customers only.",
             "Up to 20 referrals."
           ]
         },
         {
           "type": "referral_coupon",
-          "evidence_id": "L05",
+          "title": "5% off for referred friends",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L05"
+          ],
           "periods": [],
-          "reward": "5% off for referred friends",
-          "scope": "Selected products"
+          "conditions": [
+            "Selected products"
+          ]
         }
       ],
       "sections": [
@@ -4570,7 +4663,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "evidence_id": "L05"
         }
       ],
-      "new_release_ids": []
+      "new_release_ids": [],
+      "coupon_terms": {
+        "conditions": [
+          "One code per order · Exclusions apply",
+          "Flash sale items, Power Kits and recommended accessories are excluded.",
+          "Coupon discounts on RAPID products are capped at 5%.",
+          "Excludes member-only and app-only items, gift cards, DELTA Pro Ultra X, Smart Home Panel 3, Smart Gateway, DELTA 2 Max, DELTA Pro and Turnkey Installation Service."
+        ],
+        "periods": [
+          {
+            "period_type": "redemption",
+            "start": {
+              "date": "2026-01-16",
+              "basis": "explicit",
+              "evidence_id": "L05"
+            },
+            "end": {
+              "date": "2026-01-28",
+              "basis": "explicit",
+              "evidence_id": "L05"
+            }
+          }
+        ],
+        "evidence_ids": [
+          "L05"
+        ]
+      }
     },
     {
       "id": "C05a",
@@ -4685,7 +4804,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "mechanics": [
         {
           "type": "points_purchase",
-          "evidence_id": "L06",
+          "title": "1,000 EcoCredits for $2",
+          "group": "highlights",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [
             {
               "period_type": "participation",
@@ -4714,54 +4837,80 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "1,000 EcoCredits for $2",
-          "scope": "9 AM PST · 50 per drop day · One purchase per member",
           "conditions": [
+            "9 AM PST · 50 per drop day · One purchase per member",
             "Log in to participate.",
             "No coupon codes."
           ]
         },
         {
           "type": "points_multiplier",
-          "evidence_id": "L06",
+          "title": "3× EcoCredits for PLUS, 2× for members",
+          "group": "highlights",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [],
-          "reward": "3× EcoCredits for PLUS, 2× for members",
-          "scope": "Excludes flash sales and recommended products"
+          "conditions": [
+            "Excludes flash sales and recommended products"
+          ]
         },
         {
-          "type": "daily_check_in",
-          "evidence_id": "L06",
+          "type": "check_in",
+          "title": "50 EcoCredits per daily check-in",
+          "group": "highlights",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [],
-          "reward": "50 EcoCredits per daily check-in",
-          "scope": "Sign in on the EcoCredits page",
           "conditions": [
+            "Sign in on the EcoCredits page",
             "Points expire 365 days after issuance."
           ]
         },
         {
           "type": "points_redemption",
-          "evidence_id": "L06",
+          "title": "Half the usual EcoCredits",
+          "group": "membership",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [],
-          "reward": "Half the usual EcoCredits",
-          "scope": "Selected rewards and coupons"
+          "conditions": [
+            "Selected rewards and coupons"
+          ]
         },
         {
           "type": "installation_discount",
-          "evidence_id": "L06",
+          "title": "$500 off installation",
+          "group": "services",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [],
-          "reward": "$500 off installation",
-          "scope": "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway"
+          "conditions": [
+            "Smart Home Panel 2, Smart Home Panel 3 or Smart Gateway"
+          ]
         },
         {
-          "type": "bulk_discount",
-          "evidence_id": "L06",
+          "type": "quantity_discount",
+          "title": "7% off 5+ · 9% off 11+ · 10% off 20+",
+          "group": "purchase",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [],
-          "reward": "7% off 5+ · 9% off 11+ · 10% off 20+",
-          "scope": "Same eligible item in one order · Cannot be combined"
+          "conditions": [
+            "Same eligible item in one order · Cannot be combined"
+          ]
         },
         {
           "type": "coupon",
-          "evidence_id": "L06",
+          "title": "Extra 5% off refurbished units",
+          "group": "purchase",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -4777,12 +4926,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "Extra 5% off refurbished units",
-          "scope": "Use REF5 at checkout"
+          "conditions": [
+            "Use REF5 at checkout"
+          ]
         },
         {
           "type": "buy_x_get_y",
-          "evidence_id": "L06",
+          "title": "Buy 3, get the cheapest item free",
+          "group": "purchase",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -4798,16 +4952,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "Buy 3, get the cheapest item free",
-          "scope": "Selected RAPID products · Applied at checkout · No stacking",
           "conditions": [
+            "Selected RAPID products · Applied at checkout · No stacking",
             "Add three eligible items to the cart.",
             "Return all three items together for a full refund."
           ]
         },
         {
-          "type": "multi_buy_discount",
-          "evidence_id": "L06",
+          "type": "quantity_discount",
+          "title": "10% off 2+ accessories",
+          "group": "purchase",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [
             {
               "period_type": "redemption",
@@ -4823,15 +4980,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               }
             }
           ],
-          "reward": "10% off 2+ accessories",
-          "scope": "Eligible items in one order · Cannot be combined"
+          "conditions": [
+            "Eligible items in one order · Cannot be combined"
+          ]
         },
         {
           "type": "referral",
-          "evidence_id": "L06",
+          "title": "100 EcoCredits per referral sign-up",
+          "group": "referral_subscription",
+          "evidence_ids": [
+            "L06"
+          ],
           "periods": [],
-          "reward": "100 EcoCredits per referral sign-up",
-          "scope": "5% cash back on the first purchase"
+          "conditions": [
+            "5% cash back on the first purchase"
+          ]
         }
       ],
       "sections": [
@@ -5934,7 +6097,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   ],
   "new_releases": [],
-  "emails": [],
   "evidence": [
     {
       "id": "H01",
@@ -6232,10 +6394,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "note": "The Feb 1 landing page confirms the Jan 29–30 flash sale but does not establish which products and prices were available then."
         }
       ]
-    },
-    "milled": {
-      "status": "not_run",
-      "gaps": []
     }
   }
 }
@@ -6730,7 +6888,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       benefits: 'M3 3h9l10 10-9 9L3 12z M9.6 8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0',
       products: 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
       stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
-      emails: 'M2 5h20v14H2z M3 6l9 7 9-7'
+      envelope: 'M2 5h20v14H2z M3 6l9 7 9-7'
     };
     function prependIcon(node, kind) {
       node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' + paths[kind] + '"/></svg>');
@@ -6773,14 +6931,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ['membership','Member Benefits'], ['referral_subscription','Referral & Subscription'],
       ['services','Service Benefits']
     ];
-    function legacyTitle(m) {
-      // 0.6 reports have no dedicated title. Retain their original collapsed labels.
-      if (m.reward && m.scope) return m.scope;
-      const kinds = {category_discount:'Category discount',tiered_gift:'Gifts with purchase',
-        coupon:'Coupon', rebate:'Rebate', daily_flash_sale:'Daily Flash Sale'};
-      return Object.hasOwn(kinds,m.type) ? kinds[m.type] :
-        m.type.replaceAll('_',' ').replace(/^./,s => s.toUpperCase());
-    }
     function detailLine(body, label, value) {
       const line = el('p',body);
       if (label) el('strong',line,'',label);
@@ -6799,25 +6949,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const condition of item.conditions || []) el('p',body,'',condition);
     }
     function benefit(parent, m) {
-      const title = m.title || legacyTitle(m);
+      const title = m.title;
       const box = el('details',parent,'mechanic');
       el('summary',box,'',title);
       const body = el('div',box,'benefit-terms');
       if (m.reward && m.reward !== title) el('p',body,'',m.reward);
       if (m.eligibility) detailLine(body,'Eligibility',m.eligibility);
-      if (m.scope && m.scope !== title) detailLine(body,m.title ? 'Applies to' : '',m.scope);
+      if (m.scope && m.scope !== title) detailLine(body,'Applies to',m.scope);
       if (m.action) detailLine(body,'How it works',m.action);
       for (const tier of m.tiers || []) {
         detailLine(body,(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold),tier.reward);
         for (const condition of tier.conditions || []) el('p',body,'',condition);
       }
       datesAndConditions(body,m);
-      if (!body.childElementCount) box.replaceWith(el('p',null,m.title ? 'mechanic' : 'line-item',title));
+      if (!body.childElementCount) box.replaceWith(el('p',null,'mechanic',title));
     }
     function benefits(parent, c) {
       const groups = benefitGroups.filter(([key]) => c.mechanics.some(m => m.group === key));
       if (groups.length < 2) {
-        // Also preserves the original order of ungrouped 0.6 data.
         for (const m of c.mechanics) benefit(parent,m);
         return;
       }
@@ -7037,46 +7186,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       params.set('dt_end',end);
       return 'https://milled.com/search?' + params;
     }
-    function emailTime(parent, sent) {
-      if (!sent?.local && !sent?.original) return;
-      const time = el('time',parent);
-      time.dateTime = sent.local || sent.original;
-      if (!sent.local) {
-        // Date-only or unzoned source values must not pick up the viewer's time zone.
-        time.textContent = [sent.original,sent.original_timezone].filter(Boolean).join(' ');
-        return;
-      }
-      const local = sent.local;
-      let zone = local.endsWith('Z') ? 'UTC' : 'UTC' + local.slice(-6);
-      try {
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone:data.metadata.timezone, timeZoneName:'short'
-        }).formatToParts(new Date(local));
-        zone = parts.find(p => p.type === 'timeZoneName')?.value || zone;
-      } catch {
-        // An older browser may not recognise this IANA name. Keep the recorded offset.
-      }
-      time.textContent = spanText(local.slice(0,10)) + ' · ' + local.slice(11,16) + ' ' + zone;
-    }
-    function emailSection(item) {
-      const section = foldout('Emails','emails',true);
-      // Q220 already orders and deduplicates sends. Dates alone do not imply a link.
-      const key = item.stages ? 'new_release_id' : 'campaign_id';
-      const linked = data.emails.filter(mail => mail[key] === item.id);
-      if (linked.length) {
-        const list = el('ul',section);
-        for (const mail of linked) {
-          const row = el('li',list);
-          emailTime(row,mail.sent_at);
-          external(row,mail.subject || 'Untitled email',mail.milled_url,'subject');
-        }
-      } else if (['complete','no_matches'].includes(data.coverage.milled.status)) {
-        el('p',section,'','No Record on Milled');
-      } else {
-        const search = external(section,'View Emails on Milled',milledSearchUrl(item),'milled-link');
-        prependIcon(search,'emails');
-      }
-    }
     let opener;
     function openPanel(button, item, stage) {
       hideTip();
@@ -7092,7 +7201,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       record.replaceChildren();
       if (item.stages) releaseCard(item,stage);
       else campaignCard(item);
-      emailSection(item);
+      const search = external(record,'View Emails on Milled',milledSearchUrl(item),'milled-link');
+      prependIcon(search,'envelope');
       panel.showModal();
       record.scrollTop = 0;
       record.querySelector('.selected')?.scrollIntoView({block:'nearest'});

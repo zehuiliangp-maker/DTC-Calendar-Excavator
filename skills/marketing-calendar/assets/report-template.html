@@ -362,18 +362,11 @@
     .publication time { font-weight: 500 }
     .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
     .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
-    .emails > ul { list-style: none; padding: 0; margin: 4px 0 0 }
-    .emails li + li { border-top: 1px solid var(--line); margin-top: 13px; padding-top: 13px }
-    .emails time { display: block; color: #596a7f; font-size: 13px; margin-bottom: 4px }
-    .emails .subject { font-weight: 580; white-space: pre-wrap }
-    .emails a.subject { color: var(--blue) }
-    .emails a.subject:hover { text-decoration: underline; text-underline-offset: 3px }
-    .emails p { margin-top: 4px; font-weight: 500; color: var(--muted) }
     .milled-link {
       justify-content: center;
       gap: 8px;
       min-height: 44px;
-      margin-top: 4px;
+      margin: 16px var(--pad) 0;
       border-radius: 8px;
       color: var(--blue);
       background: #edf4ff;
@@ -1109,7 +1102,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       benefits: 'M3 3h9l10 10-9 9L3 12z M9.6 8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0',
       products: 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
       stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
-      emails: 'M2 5h20v14H2z M3 6l9 7 9-7'
+      envelope: 'M2 5h20v14H2z M3 6l9 7 9-7'
     };
     function prependIcon(node, kind) {
       node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' + paths[kind] + '"/></svg>');
@@ -1152,14 +1145,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ['membership','Member Benefits'], ['referral_subscription','Referral & Subscription'],
       ['services','Service Benefits']
     ];
-    function legacyTitle(m) {
-      // 0.6 reports have no dedicated title. Retain their original collapsed labels.
-      if (m.reward && m.scope) return m.scope;
-      const kinds = {category_discount:'Category discount',tiered_gift:'Gifts with purchase',
-        coupon:'Coupon', rebate:'Rebate', daily_flash_sale:'Daily Flash Sale'};
-      return Object.hasOwn(kinds,m.type) ? kinds[m.type] :
-        m.type.replaceAll('_',' ').replace(/^./,s => s.toUpperCase());
-    }
     function detailLine(body, label, value) {
       const line = el('p',body);
       if (label) el('strong',line,'',label);
@@ -1178,25 +1163,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const condition of item.conditions || []) el('p',body,'',condition);
     }
     function benefit(parent, m) {
-      const title = m.title || legacyTitle(m);
+      const title = m.title;
       const box = el('details',parent,'mechanic');
       el('summary',box,'',title);
       const body = el('div',box,'benefit-terms');
       if (m.reward && m.reward !== title) el('p',body,'',m.reward);
       if (m.eligibility) detailLine(body,'Eligibility',m.eligibility);
-      if (m.scope && m.scope !== title) detailLine(body,m.title ? 'Applies to' : '',m.scope);
+      if (m.scope && m.scope !== title) detailLine(body,'Applies to',m.scope);
       if (m.action) detailLine(body,'How it works',m.action);
       for (const tier of m.tiers || []) {
         detailLine(body,(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold),tier.reward);
         for (const condition of tier.conditions || []) el('p',body,'',condition);
       }
       datesAndConditions(body,m);
-      if (!body.childElementCount) box.replaceWith(el('p',null,m.title ? 'mechanic' : 'line-item',title));
+      if (!body.childElementCount) box.replaceWith(el('p',null,'mechanic',title));
     }
     function benefits(parent, c) {
       const groups = benefitGroups.filter(([key]) => c.mechanics.some(m => m.group === key));
       if (groups.length < 2) {
-        // Also preserves the original order of ungrouped 0.6 data.
         for (const m of c.mechanics) benefit(parent,m);
         return;
       }
@@ -1416,46 +1400,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       params.set('dt_end',end);
       return 'https://milled.com/search?' + params;
     }
-    function emailTime(parent, sent) {
-      if (!sent?.local && !sent?.original) return;
-      const time = el('time',parent);
-      time.dateTime = sent.local || sent.original;
-      if (!sent.local) {
-        // Date-only or unzoned source values must not pick up the viewer's time zone.
-        time.textContent = [sent.original,sent.original_timezone].filter(Boolean).join(' ');
-        return;
-      }
-      const local = sent.local;
-      let zone = local.endsWith('Z') ? 'UTC' : 'UTC' + local.slice(-6);
-      try {
-        const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone:data.metadata.timezone, timeZoneName:'short'
-        }).formatToParts(new Date(local));
-        zone = parts.find(p => p.type === 'timeZoneName')?.value || zone;
-      } catch {
-        // An older browser may not recognise this IANA name. Keep the recorded offset.
-      }
-      time.textContent = spanText(local.slice(0,10)) + ' · ' + local.slice(11,16) + ' ' + zone;
-    }
-    function emailSection(item) {
-      const section = foldout('Emails','emails',true);
-      // Q220 already orders and deduplicates sends. Dates alone do not imply a link.
-      const key = item.stages ? 'new_release_id' : 'campaign_id';
-      const linked = data.emails.filter(mail => mail[key] === item.id);
-      if (linked.length) {
-        const list = el('ul',section);
-        for (const mail of linked) {
-          const row = el('li',list);
-          emailTime(row,mail.sent_at);
-          external(row,mail.subject || 'Untitled email',mail.milled_url,'subject');
-        }
-      } else if (['complete','no_matches'].includes(data.coverage.milled.status)) {
-        el('p',section,'','No Record on Milled');
-      } else {
-        const search = external(section,'View Emails on Milled',milledSearchUrl(item),'milled-link');
-        prependIcon(search,'emails');
-      }
-    }
     let opener;
     function openPanel(button, item, stage) {
       hideTip();
@@ -1471,7 +1415,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       record.replaceChildren();
       if (item.stages) releaseCard(item,stage);
       else campaignCard(item);
-      emailSection(item);
+      const search = external(record,'View Emails on Milled',milledSearchUrl(item),'milled-link');
+      prependIcon(search,'envelope');
       panel.showModal();
       record.scrollTop = 0;
       record.querySelector('.selected')?.scrollIntoView({block:'nearest'});

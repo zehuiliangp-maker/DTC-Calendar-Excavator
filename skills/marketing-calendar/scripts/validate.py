@@ -10,21 +10,20 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from check_dates import check_dates
-from check_mail import check_mail
 from check_products import check_products
 from render import _invalid_number, _object
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "result.schema.json"
 
-# Q322, Q328. Check collapsed copy too. Email subjects retain the source language.
+# Q322. Check collapsed copy too.
 REPORT_FIELDS = {
     "metadata", "campaigns", "mechanics", "tiers", "daily_offers", "offers",
     "supplemental_layouts", "sections", "products", "new_releases", "stages",
-    "brand", "market", "name", "type", "scope", "reward",
+    "brand", "market", "name", "scope", "reward",
     "title", "eligibility", "action", "coupon_terms", "periods", "label",
     "conditions", "bundle_items", "round_id",
 }
@@ -74,9 +73,6 @@ def _check_report_text(value, report, path=""):
                 continue
             if key == "conditions" and "level" in value:
                 continue  # Campaign-wide conditions stay in the JSON for both L1 and L2.
-            if key == "type" and ("title" in value or "periods" not in value
-                                  or (value.get("scope") and value.get("reward"))):
-                continue  # Only legacy benefits can use type as the visible heading.
             if key == "products" and "stages" in value:
                 models = {mid for stage in value["stages"] for mid in stage["product_ids"]}
                 for i, model in enumerate(item):
@@ -123,6 +119,17 @@ def _links(data, campaigns, releases, report):
         done.update(chain)
 
 
+def _source_host(parts):
+    """Check the archived site when a Wayback replay wraps the original URL."""
+    host = unquote(parts.hostname).lower().rstrip(".")
+    if host == "web.archive.org":
+        replay = re.fullmatch(r"/web/(?:[0-9*]+[a-z_]*/)?(.+)", unquote(parts.path))
+        if replay:
+            original = re.sub(r"^https?://", "", replay[1], flags=re.I)
+            host = (urlsplit("//" + original.lstrip("/")).hostname or "").rstrip(".")
+    return host
+
+
 def _references(value, evidence, path, report):
     """Walk all layouts, endpoints, tiers, offers and decision alternatives."""
     if isinstance(value, list):
@@ -138,11 +145,14 @@ def _references(value, evidence, path, report):
                 for i, ref in enumerate(item):
                     if ref not in evidence:
                         report("error", "Q212", f"{here}[{i}]", f"找不到官网证据 {ref}")
-            elif key in ("url", "snapshot_url", "source_url", "milled_url") and item:
+            elif key in ("url", "snapshot_url") and item:
                 try:
                     parts = urlsplit(item)
                     if not parts.hostname or parts.username is not None or parts.port == 0:
                         raise ValueError
+                    host = _source_host(parts)
+                    if host == "milled.com" or host.endswith(".milled.com"):
+                        report("error", "Q330", here, "官网证据或商品链接不能指向邮件档案")
                 except ValueError:
                     report("error", "schema", here, "网址缺少有效主机名、含凭据或端口无效")
             else:
@@ -212,20 +222,18 @@ def _decisions(data, targets, report):
 
 
 def _coverage(data, campaigns, report):
-    coverage = data["coverage"]
-    wb = coverage["wayback"]
+    wb = data["coverage"]["wayback"]
     for i, gap in enumerate(wb["gaps"]):
         path = f"coverage.wayback.gaps[{i}]"
         if "campaign_id" in gap and gap["campaign_id"] not in campaigns:
             report("error", "Q224", path + ".campaign_id", "官网缺口引用的活动不存在")
         if gap["start"] > gap["end"]:
             report("error", "Q202", path, "官网缺口开始日晚于结束日")
-    if (wb["status"] == "unavailable" and not data["emails"]
-            and coverage["milled"]["status"] not in ("complete", "no_matches")):
-        report("error", "coverage", "coverage", "两源均无可核实的结果，保存进度，暂缓正式交付")
+    if wb["status"] == "unavailable":
+        report("error", "coverage", "coverage.wayback.status", "官网存档无法核实，保存进度，暂缓正式交付")
 
 
-def validate(data, *, root=None, depth=None):
+def validate(data, *, root=None):
     """Return machine findings only. An empty list does not certify primary evidence."""
     findings = []
 
@@ -239,15 +247,14 @@ def validate(data, *, root=None, depth=None):
 
     _check_report_text(data, report)
     seen = {}
-    for key in ("campaigns", "new_releases", "evidence", "emails"):
+    for key in ("campaigns", "new_releases", "evidence"):
         _index(data[key], "id", key, "Q175", report, seen)
     campaigns = {c["id"]: c for c in data["campaigns"]}
     releases = {r["id"]: r for r in data["new_releases"]}
     evidence = {e["id"]: e for e in data["evidence"]}
     _links(data, campaigns, releases, report)
     _references(data, evidence, "", report)
-    if data["metadata"]["schema_version"] == "0.7.0-draft":
-        _check_benefits(data["campaigns"], report)
+    _check_benefits(data["campaigns"], report)
     _decisions(data, campaigns | releases, report)
     check_dates(data, campaigns, report)
     check_products(data, evidence, root, report)
@@ -255,16 +262,13 @@ def validate(data, *, root=None, depth=None):
     try:
         ZoneInfo(data["metadata"]["timezone"])
     except (ValueError, ZoneInfoNotFoundError):
-        report("error", "Q219", "metadata.timezone", "无法识别市场时区，请核对 IANA 名称与时区数据库")
-    else:
-        check_mail(data, report, root=root, depth=depth)
+        report("error", "Q44", "metadata.timezone", "无法识别市场时区，请核对 IANA 名称与时区数据库")
     return findings
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("input", type=Path, help="result.json 所在路径，截图相对此文件解析")
-    cli.add_argument("--depth", choices=["standard", "deep"], help="按实际调研深度检查邮件截图")
+    cli.add_argument("input", type=Path, help="result.json 所在路径，官网 Banner 截图相对此文件解析")
     cli.add_argument("--json", action="store_true", help="输出机器可读的核对清单")
     args = cli.parse_args()
     try:
@@ -276,7 +280,7 @@ def main():
         cli.error(str(exc))
     else:
         try:
-            findings = validate(data, root=args.input.parent, depth=args.depth)
+            findings = validate(data, root=args.input.parent)
         except (OSError, RuntimeError) as exc:
             cli.error(str(exc))
 

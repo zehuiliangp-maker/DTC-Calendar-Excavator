@@ -35,14 +35,14 @@ def campaign(cid, name, parent=None):
 def calendar_data(*campaigns):
     sources = {"E001": "campaign_terms", "E002": "campaign_page", "E003": "homepage_banner"}
     return dict(
-        metadata=dict(schema_version="0.7.0-draft", rules_revision="Q1-Q327", is_example=True,
+        metadata=dict(schema_version="0.8.0-draft", rules_revision="Q1-Q330", is_example=True,
                       brand="Sample", market="US", currency="USD", timezone="America/Los_Angeles",
                       period=dict(start="2026-01-01", end="2026-01-31")),
-        campaigns=list(campaigns), new_releases=[], emails=[], decisions=[],
+        campaigns=list(campaigns), new_releases=[], decisions=[],
         evidence=[dict(id=key, type=kind, url="https://example.org/sale", snapshot_url=None,
                        captured_at="2026-01-02T12:00:00Z", excerpt="Winter Sale")
                   for key, kind in sources.items()],
-        coverage=dict(wayback=dict(status="complete", gaps=[]), milled=dict(status="not_run", gaps=[])))
+        coverage=dict(wayback=dict(status="complete", gaps=[])))
 
 
 class BenefitTests(unittest.TestCase):
@@ -59,27 +59,15 @@ class BenefitTests(unittest.TestCase):
     def assertInvalidShape(self):
         self.assertEqual({f.rule for f in validate(self.data)}, {"schema"})
 
-    def test_version_selects_one_contract_for_all_campaigns(self):
-        legacy = dict(type="赠品", scope="Face masks", reward="One free sample", evidence_id="E001",
-                      periods=[self.period])
+    def test_legacy_files_and_mixed_benefits_require_migration(self):
         self.assertEqual(validate(self.data), [])
-        self.data["metadata"]["schema_version"] = "0.6.0-draft"
-        self.assertInvalidShape()
-        self.campaign["mechanics"] = [legacy]
-        self.assertEqual(validate(self.data), [])  # Old type was hidden when scope and reward were both present.
-        del legacy["scope"]
-        self.assertEqual([f.rule for f in validate(self.data)], ["Q322"])
-        legacy["type"] = "gift"
-        for field, value in (("coupon_terms", self.terms), ("bulk_prices", [self.price])):
-            self.campaign[field] = value
-            self.assertInvalidShape()
-            del self.campaign[field]
-        self.period["label"] = "Sample"
-        self.assertInvalidShape()
-        del self.period["label"]
-        self.data["metadata"]["schema_version"] = "0.7.0-draft"
-        self.assertInvalidShape()
-        self.data["campaigns"].append(dict(self.campaign, id="C02", mechanics=[self.benefit]))
+        for version in ("0.6.0-draft", "0.7.0-draft"):
+            with self.subTest(version=version):
+                self.data["metadata"]["schema_version"] = version
+                self.assertInvalidShape()
+        self.data["metadata"]["schema_version"] = "0.8.0-draft"
+        legacy = dict(type="gift", reward="One free sample", evidence_id="E001", periods=[self.period])
+        self.data["campaigns"].append(dict(self.campaign, id="C02", mechanics=[legacy]))
         self.assertInvalidShape()
 
     def test_required_fields_type_and_special_mechanics(self):
@@ -203,7 +191,7 @@ class ValidationTests(unittest.TestCase):
         self.c = {c["id"]: c for c in self.data["campaigns"]}
 
     def check(self, rule, level="error"):
-        findings = validate(self.data, depth="standard")
+        findings = validate(self.data)
         self.assertIn((level, rule), [(f.level, f.rule) for f in findings], findings)
 
     def test_real_samples_are_unchanged_and_keep_unknown_rounds(self):
@@ -212,7 +200,7 @@ class ValidationTests(unittest.TestCase):
                 source = EXAMPLES / f"{brand}-us-2026-07_11/result.json"
                 original = source.read_bytes()
                 data = json.loads(original)
-                findings = validate(data, root=source.parent, depth="deep")
+                findings = validate(data, root=source.parent)
                 self.assertEqual(data, json.loads(original))
                 self.assertEqual(source.read_bytes(), original)
                 self.assertCountEqual([(f.level, f.rule) for f in findings],
@@ -261,8 +249,7 @@ class ValidationTests(unittest.TestCase):
         self.data["coverage"]["wayback"]["gaps"][0]["note"] = "未覆盖"
         self.assertFalse([f for f in validate(self.data) if f.level == "error"])
 
-    def test_report_text_checks_release_and_preserves_linked_email_subject(self):
-        self.data["metadata"]["rules_revision"] = "Q1-Q328"
+    def test_report_text_checks_release_and_visible_models(self):
         stage = dict(type="pre_order", name="预售", product_ids=["P001"],
                      start=point("2026-01-07"), end=UNKNOWN)
         self.data["new_releases"].append(dict(
@@ -270,36 +257,60 @@ class ValidationTests(unittest.TestCase):
             products=[{"id": "P000", "name": "未关联型号"}, {"id": "P001", "name": "型号"}],
             stages=[stage], campaign_ids=[],
             start=point("2026-01-07", "calculated"), end=UNKNOWN, evidence_id="E001"))
-        self.data["coverage"]["milled"] = {"status": "complete", "gaps": []}
-        sent = dict(local="2026-01-07T09:00:00-08:00", original="2026-01-07T17:00:00Z",
-                    original_timezone="世界时", timezone_status="confirmed")
-        self.data["emails"].append(dict(
-            id="M001", subject="冬日优惠", preheader="简介", sent_at=sent, cta=None, screenshot=None,
-            campaign_id="C03", new_release_id=None, market_scope="single_market", collection_status="complete",
-            email_type={"primary": "brand_marketing", "secondary": []}, milled_url="https://milled.example/1"))
         self.assertCountEqual([f.path for f in validate(self.data) if f.level == "error"], [
             "new_releases[0].name", "new_releases[0].products[1].name",
             "new_releases[0].stages[0].name",
         ])
-        sent.update(local=None, original="2026-01-07")
-        self.assertFalse([f for f in validate(self.data) if f.rule == "Q322" and f.path.startswith("emails")])
 
-    def test_skipped_mail_does_not_block_website_research(self):
-        self.data["coverage"]["milled"] = {"status": "not_run", "gaps": []}
-        for depth in ("standard", "deep"):
-            with self.subTest(depth=depth):
-                self.assertFalse([f for f in validate(self.data, depth=depth) if f.level == "error"])
-
-    def test_limited_history_requires_dates_and_cannot_be_reported_as_no_matches(self):
-        self.data["metadata"]["rules_revision"] = "Q1-Q328"
-        gap = dict(scope="archive", reason="history_limited", source_url=None,
-                   start_date="2025-12-25", end_date="2026-01-10", note="History starts Jan 11.")
-        coverage = self.data["coverage"]["milled"] = dict(status="partial", gaps=[gap])
-        self.assertFalse([f for f in validate(self.data) if f.level == "error"])
-        coverage["status"] = "no_matches"
+    def test_only_website_fields_are_accepted(self):
+        for obj, field, value in (
+            (self.data, "emails", []),
+            (self.data["coverage"], "milled", {"status": "not_run", "gaps": []}),
+            (self.c["C01"], "email_ids", []),
+            (self.data["evidence"][0], "milled_url", None),
+        ):
+            with self.subTest(field=field):
+                obj[field] = value
+                self.check("schema")
+                del obj[field]
+        del self.data["coverage"]["wayback"]
         self.check("schema")
-        coverage.update(status="access_restricted", gaps=[])
-        self.check("Q223")
+
+    def test_archive_links_cannot_replace_official_sources(self):
+        source = self.data["evidence"][0]
+        for field, url in (
+            ("url", "https://milled.com/brand"),
+            ("url", "https://WWW.MILLED.com.:443/brand"),
+            ("snapshot_url", "https://web.archive.org/web/20260102id_/https://us.milled.com/brand"),
+            ("snapshot_url", "https://web.archive.org/web/20260102/https%3A%2F%2Fmilled.com%2Fbrand"),
+            ("snapshot_url", "https://web.archive.org/web/20260102/milled.com/brand"),
+        ):
+            with self.subTest(url=url):
+                previous = source[field]
+                source[field] = url
+                self.assertEqual([(f.rule, f.path) for f in validate(self.data) if f.level == "error"],
+                                 [("Q330", f"evidence[0].{field}")])
+                source[field] = previous
+        source["url"] = "https://freshmilled.com/products"
+        source["snapshot_url"] = "https://web.archive.org/web/20260102/https://example.org/milled.com"
+        self.assertFalse([f for f in validate(self.data) if f.level == "error"])
+        self.c["C01"]["sections"][1]["products"][0]["url"] = "https://milled.com/search"
+        self.check("Q330")
+
+    def test_website_banner_file_is_checked_in_the_delivery_directory(self):
+        banner = self.c["C01"]["sections"][0]
+        banner["screenshot"] = "banner.png"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertIn("Q214", [f.rule for f in validate(self.data, root=root)])
+            (root / "banner.png").touch()
+            self.assertFalse([f for f in validate(self.data, root=root) if f.level == "error"])
+        banner["screenshot"] = "../banner.png"
+        self.check("Q214")
+
+    def test_market_timezone_must_be_known(self):
+        self.data["metadata"]["timezone"] = "Unknown/Zone"
+        self.check("Q44")
 
     def test_schema_before_relationships(self):
         self.c["C04"]["offers"][0].pop("round_id")
@@ -431,7 +442,7 @@ class ValidationTests(unittest.TestCase):
             {"start": "2026-01-01", "end": "2026-01-31", "reason": "index_error", "note": "timeout"}
         ]}
         self.check("coverage")
-        self.data["coverage"]["milled"] = {"status": "no_matches", "gaps": []}
+        self.data["coverage"]["wayback"] = {"status": "complete", "gaps": []}
         self.assertEqual(validate(self.data), [])
 
     def test_cli_does_not_modify_input_and_rejects_duplicate_keys(self):

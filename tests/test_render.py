@@ -128,14 +128,14 @@ class RenderTests(unittest.TestCase):
             self.assertFalse(errors)
             self.assertFalse(requests)
 
-    def card_fixture(self, version="0.7.0-draft"):
+    def card_fixture(self):
         campaign = dict(id="C1", name="January", level="L1", start={"date": "2026-01-01"},
                         end={"date": "2026-01-31"}, mechanics=[], sections=[], offers=[])
         self.data = dict(
-            metadata=dict(schema_version=version, brand="Sample", market="US", currency="USD",
+            metadata=dict(schema_version="0.8.0-draft", brand="Sample", market="US", currency="USD",
                           timezone="America/New_York", period=dict(start="2026-01-01", end="2026-01-31")),
-            campaigns=[campaign], new_releases=[], emails=[], decisions=[], evidence=[],
-            coverage=dict(wayback={}, milled=dict(status="not_run", gaps=[])),
+            campaigns=[campaign], new_releases=[], decisions=[], evidence=[],
+            coverage=dict(wayback={}),
         )
         return campaign
 
@@ -144,21 +144,19 @@ class RenderTests(unittest.TestCase):
         with self.offline_page(width=375) as page:
             campaign = page.locator('.campaign[data-id="C01"]')
             campaign.click()
-            sections = page.locator("#record > details:is(.benefits,.products,.emails)")
+            sections = page.locator("#record > details.foldout")
             self.assertEqual(sections.locator(":scope > summary").all_text_contents(),
-                             ["Benefits", "Products", "Emails"])
+                             ["Benefits", "Products"])
             self.assertEqual(page.locator("#record details[open]").count(), 0)
+            self.assertEqual(page.locator("#panel-tools button").all_text_contents(), ["Products"])
+            link = page.locator("#record > a.milled-link:last-child")
+            self.assertTrue(link.is_visible())
             page.locator("#record > .benefits > summary").click()
-            for label in ("Products", "Emails"):
-                page.locator("#panel-tools").get_by_role("button", name=label, exact=True).click()
-                summary = page.locator(f"#record > .{label.lower()}[open] > summary")
-                self.assertTrue(summary.evaluate("s => s === document.activeElement"))
-            self.assertEqual(page.locator("#record > details[open]").count(), 3)
-            self.assertTrue(page.locator(".emails .milled-link").is_visible())
-            page.locator("#record > .emails > summary").click()
-            self.assertFalse(page.locator(".emails .milled-link").is_visible())
+            page.locator("#panel-tools").get_by_role("button", name="Products").click()
+            summary = page.locator("#record > .products[open] > summary")
+            self.assertTrue(summary.evaluate("s => s === document.activeElement"))
             self.assertEqual(page.locator("#record > details[open]").count(), 2)
-            page.locator("#record > .emails > summary").click()
+            self.assertTrue(link.is_visible())
             page.locator("#close").click()
             campaign.click()
             self.assertEqual(page.locator("#record details[open]").count(), 0)
@@ -259,114 +257,14 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(page.locator(".products details[open]").count(), 0)
             self.assertEqual(page.locator("#record > .products[open]").count(), 1)
 
-    @browser_test
-    def test_legacy_benefits_retain_titles_and_order(self):
-        campaign = self.card_fixture("0.6.0-draft")
-        campaign["mechanics"] = [
-            dict(type="price_match", evidence_id="E1", reward="Price adjustment.", periods=[]),
-            dict(type="coupon", evidence_id="E2", scope="Spring coupon", reward="Save $15.", periods=[]),
-        ]
-        with self.offline_page() as page:
-            page.locator(".campaign").click()
-            self.assertEqual(page.locator(".mechanic summary").all_text_contents(),
-                             ["Price match", "Spring coupon"])
-            self.assertEqual(page.locator(".benefit-heading, .coupon-terms, .bulk-prices").count(), 0)
-            self.assertEqual(page.locator(".mechanic p").all_text_contents(),
-                             ["Price adjustment.", "Save $15."])
-
-    @browser_test
-    def test_only_explicit_email_links_appear_on_campaign_and_release_cards(self):
-        campaign = self.card_fixture()
-        self.data["metadata"].update(timezone="America/Los_Angeles",
-                                     period=dict(start="2026-12-15", end="2026-12-22"))
-        campaign.update(name="Holiday", start={"date": "2026-12-15"}, end={"date": "2026-12-22"})
-        self.data["campaigns"].append(dict(campaign, id="C2"))
-        stage = dict(type="official_launch", start={"date": "2026-12-17"},
-                     end={"date": None}, product_ids=[])
-        self.data["new_releases"] = [dict(id="R1", name="Holiday", stages=[stage], products=[],
-                                          start=campaign["start"], end=campaign["end"])]
-        self.data["coverage"]["milled"]["status"] = "complete"
-
-        def mail(number, subject, campaign_id=None, new_release_id=None):
-            return dict(id=f"M{number:03}", subject=subject, preheader="Hidden preview",
-                        campaign_id=campaign_id, new_release_id=new_release_id,
-                        milled_url=f"https://milled.com/example/mail-{number}",
-                        sent_at=dict(local=f"2026-12-17T09:0{number}:00-08:00"))
-
-        shared = '冬日优惠 ⚡ <b>5% OFF</b> & </script><img src="bad">'
-        self.data["emails"] = [
-            mail(1, "Z campaign", "C1"), mail(2, shared, "C1", "R1"),
-            mail(3, "A release", new_release_id="R1"), mail(4, "Same date, no association"),
-        ]
-        with self.offline_page(width=320) as page:
-            emails = page.locator("#record > details.emails")
-            for selector, numbers in [
-                ('.campaign[data-id="C1"]', [1, 2]),
-                ('.stage-dot[data-release="R1"]', [2, 3]),
-                ('.campaign[data-id="C2"]', []),
-            ]:
-                with self.subTest(selector=selector):
-                    page.locator(selector).click()
-                    self.assertEqual(page.locator("#panel-tools button").all_text_contents(), ["Emails"])
-                    emails.locator("summary").click()
-                    self.assertEqual(emails.locator("b, img, script, .milled-link").count(), 0)
-                    times = [f"Dec 17 · 09:0{n} PST" for n in numbers]
-                    self.assertEqual(emails.locator("time").all_inner_texts(), times)
-                    links = emails.locator("a")
-                    expected = [self.data["emails"][n - 1] for n in numbers]
-                    self.assertEqual(links.all_inner_texts(), [e["subject"] for e in expected])
-                    for link, email in zip(links.all(), expected):
-                        self.assertEqual(link.get_attribute("href"), email["milled_url"])
-                        self.assertEqual(link.get_attribute("target"), "_blank")
-                        self.assertIn("noopener", link.get_attribute("rel").split())
-                    rows = [f"{time} {email['subject']}" for time, email in zip(times, expected)]
-                    body = " ".join(rows) if rows else "No Record on Milled"
-                    self.assertEqual(" ".join(emails.inner_text().split()), "Emails " + body)
-                    self.assertTrue(page.locator("#record").evaluate("r => r.scrollWidth <= r.clientWidth"))
-                    page.locator("#close").click()
-
-    @browser_test
-    def test_partial_email_fields_show_only_known_times_and_destinations(self):
-        self.card_fixture("0.6.0-draft")
-        self.data["coverage"]["milled"]["status"] = "partial"
-        self.data["emails"] = [
-            dict(id="M001", campaign_id="C1", subject="Preview", milled_url=None,
-                 sent_at=dict(local="2025-12-30T23:45:00-05:00")),
-            dict(id="M002", campaign_id="C1", subject="Original date", milled_url=None,
-                 sent_at=dict(local=None, original="2026-01-10", original_timezone="UTC")),
-            dict(id="M003", campaign_id="C1", subject="Unknown zone", milled_url=None,
-                 sent_at=dict(local=None, original="2026-01-18T14:37", original_timezone=None)),
-            dict(id="M004", campaign_id="C1", subject=None, milled_url=None,
-                 sent_at=dict(local=None, original=None, original_timezone=None)),
-        ]
-        with self.offline_page() as page:
-            page.locator(".campaign").click()
-            emails = page.locator("#record > .emails")
-            emails.locator("summary").click()
-            self.assertEqual(emails.locator("a").count(), 0)
-            self.assertEqual(emails.locator("time").all_inner_texts(), [
-                "Dec 30, 2025 · 23:45 EST", "2026-01-10 UTC", "2026-01-18T14:37",
-            ])
-            text = emails.inner_text()
-            for label in ("Original date", "Unknown zone", "Untitled email"):
-                self.assertIn(label, text)
-            self.assertNotRegex(text, r"No Record|View Emails|undefined|null")
-
-    @browser_test
-    def test_no_matches_requires_complete_archive_search(self):
-        self.card_fixture()
-        with self.offline_page() as page:
-            for status in ("no_matches", "partial", "archive_not_found", "access_restricted", "failed"):
-                with self.subTest(status=status):
-                    self.data["coverage"]["milled"]["status"] = status
-                    page.goto("about:blank")
-                    page.set_content(render.render_html(json.dumps(self.data), self.template))
-                    page.locator(".campaign").click()
-                    emails = page.locator("#record > .emails")
-                    emails.locator("summary").click()
-                    expected = "No Record on Milled" if status == "no_matches" else "View Emails on Milled"
-                    self.assertEqual(" ".join(emails.inner_text().split()), "Emails " + expected)
-                    self.assertEqual(emails.locator("a.milled-link").count(), int(status != "no_matches"))
+    def test_cross_month_prototype_uses_current_template(self):
+        path = ROOT / "prototypes/campaign-timeline/index.html"
+        html = path.read_text(encoding="utf-8")
+        data = embedded_result(html)
+        self.assertEqual(data["metadata"]["period"], {"start": "2026-01-01", "end": "2026-02-05"})
+        self.assertTrue(data["metadata"]["is_example"])
+        self.assertEqual(sum(c["level"] == "L1" for c in data["campaigns"]), 6)
+        self.assertEqual(render.render_html(json.dumps(data, indent=2, ensure_ascii=False), self.template), html)
 
     @browser_test
     def test_milled_links_use_market_and_full_record_dates_offline(self):
@@ -397,11 +295,14 @@ class RenderTests(unittest.TestCase):
                 with self.subTest(selector=selector):
                     page.locator(selector).click()
                     self.assertEqual(page.locator("#record details[open]").count(), 0)
-                    page.locator("#record > .emails > summary").click()
-                    link = page.locator("#record > .emails .milled-link")
+                    self.assertEqual(page.locator("#panel-tools button").count(), 0)
+                    self.assertEqual(page.locator("#record a[href^='https://milled.com/']").count(), 1)
+                    self.assertEqual(page.locator("#record > details").count(), 0)
+                    link = page.locator("#record > a.milled-link:last-child")
+                    self.assertTrue(link.is_visible())
                     self.assertEqual(link.inner_text(), "View Emails on Milled")
                     self.assertEqual(link.get_attribute("target"), "_blank")
-                    self.assertIn("noopener", link.get_attribute("rel").split())
+                    self.assertEqual(set(link.get_attribute("rel").split()), {"noopener", "noreferrer"})
                     url = urlsplit(link.get_attribute("href"))
                     self.assertEqual((url.scheme, url.netloc, url.path), ("https", "milled.com", "/search"))
                     self.assertEqual(parse_qs(url.query), {
@@ -412,7 +313,7 @@ class RenderTests(unittest.TestCase):
 
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation
-        # stages handle language, even when the source is a legacy report.
+        # stages handle language.
         self.data["campaigns"][0]["mechanics"][0]["conditions"].append("会员专享")
         source = self.folder / "result.json"
         raw = json.dumps(self.data, ensure_ascii=False).encode("utf-8")
@@ -434,7 +335,6 @@ class RenderTests(unittest.TestCase):
         title = 'Café 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
         self.data["metadata"]["brand"] = title
         self.data["evidence"][0]["excerpt"] = "原文 " + title
-        self.data["emails"] = [{"subject": "Winter sale", "preheader": "预览"}]
         self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + render.MONTH_MARKER + "".join(render.FOOTER_LINKS)
         self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)
@@ -445,11 +345,10 @@ class RenderTests(unittest.TestCase):
 
     def test_single_day_without_records(self):
         self.data["metadata"]["period"]["end"] = self.data["metadata"]["period"]["start"]
-        for key in ("campaigns", "new_releases", "emails", "evidence", "decisions"):
+        for key in ("campaigns", "new_releases", "evidence", "decisions"):
             self.data[key] = []
         self.data["coverage"] = {
             "wayback": {"status": "complete", "gaps": []},
-            "milled": {"status": "not_run", "gaps": []},
         }
         html = render.render_html(json.dumps(self.data), self.template)
         self.assertEqual(embedded_result(html), self.data)
@@ -471,10 +370,10 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(embedded_result(report), self.data)
 
     def test_reports_use_the_us_field_samples(self):
-        for brand, main, children, benefits, terms, releases, emails, linked, page in [
-            ("Jackery", 19, 8, 167, 15, 1, 33, 30, "/pages/member-sale"),
-            ("EcoFlow", 27, 49, 65, 12, 3, 1, 1, "/pages/outdoor-sale"),
-            ("BLUETTI", 17, 3, 64, 2, 5, 0, 0, "/pages/bluetti-discount"),
+        for brand, main, children, benefits, terms, releases, page in [
+            ("Jackery", 19, 8, 167, 15, 1, "/pages/member-sale"),
+            ("EcoFlow", 27, 49, 65, 12, 3, "/pages/outdoor-sale"),
+            ("BLUETTI", 17, 3, 64, 2, 5, "/pages/bluetti-discount"),
         ]:
             with self.subTest(brand=brand):
                 data = json.loads(EXAMPLES[brand].read_text(encoding="utf-8"))
@@ -484,11 +383,10 @@ class RenderTests(unittest.TestCase):
                 self.assertFalse(meta["is_example"])
                 self.assertIn(page, {urlsplit(e["url"]).path for e in data["evidence"]})
                 self.assertEqual(data["coverage"]["wayback"]["status"], "partial")
-                milled = data["coverage"]["milled"]
-                self.assertEqual(milled["status"], "partial")
-                self.assertTrue(any(g["scope"] == "archive" for g in milled["gaps"]))
-                self.assertEqual(len(data["emails"]), emails)
-                self.assertEqual(sum(bool(m["campaign_id"]) for m in data["emails"]), linked)
+                self.assertEqual(meta["schema_version"], "0.8.0-draft")
+                self.assertEqual(set(data["coverage"]), {"wayback"})
+                self.assertNotIn("emails", data)
+                self.assertNotIn("milled.com", json.dumps(data).lower())
                 self.assertEqual(len(data["new_releases"]), releases)
                 campaigns = data["campaigns"]
                 self.assertEqual(Counter(c["level"] for c in campaigns), {"L1": main, "L2": children})
@@ -557,14 +455,17 @@ class RenderTests(unittest.TestCase):
             self.assertNotEqual(self.cli(EXAMPLE, "--logo", invalid, "-o", output).returncode, 0)
             self.assertEqual(output.read_text(encoding="utf-8"), report)
 
-    def test_both_input_versions_preserve_original_data(self):
+    def test_legacy_payloads_are_never_embedded(self):
         for version in ("0.6.0-draft", "0.7.0-draft"):
-            with self.subTest(version=version):
-                self.card_fixture(version)
-                self.data["emails"] = [dict(id="M001", subject="冬日优惠", campaign_id="C1")]
-                self.data["coverage"]["milled"]["status"] = "complete"
-                html = render.render_html(json.dumps(self.data), self.template)
-                self.assertEqual(embedded_result(html), self.data)
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "schema_version"):
+                self.data["metadata"]["schema_version"] = version
+                render.render_html(json.dumps(self.data), self.template)
+        for parent, key, value in [(None, "emails", []), ("coverage", "milled", {})]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                data = json.loads(self.source)
+                node = data[parent] if parent else data
+                node[key] = value
+                render.render_html(json.dumps(data), self.template)
 
     def test_reject_bad_json_and_unsupported_version(self):
         self.data["metadata"]["schema_version"] = "0.5.0-draft"
@@ -578,9 +479,9 @@ class RenderTests(unittest.TestCase):
             ("metadata.period.start", "2026-12-01"),
             ("metadata.period.end", "2026-02-30"),
             ("metadata.currency", "$"),
-            ("emails", None),
+            ("evidence", None),
             ("campaigns", [1]),
-            ("coverage.milled", None),
+            ("coverage.wayback", None),
         ]:
             data = json.loads(self.source)
             *parents, key = path.split(".")

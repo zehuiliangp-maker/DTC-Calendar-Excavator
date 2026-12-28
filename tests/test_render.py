@@ -363,11 +363,15 @@ class RenderTests(unittest.TestCase):
             prize.locator("summary").click()
             self.assertIn("chance to win", prize.inner_text().lower())
             self.assertIn("20261022073234", prize.locator(".evidence-link").first.get_attribute("href"))
-            switch = page.locator(".observation").filter(has_text="December 1 is a possible")
+            switch = page.locator(".observation").filter(has_text="December 1 is a candidate")
             switch.locator("summary").click()
             self.assertIn("Candidate", switch.inner_text())
             self.assertIn("Nov 30", switch.inner_text())
             self.assertIn("Dec 2", switch.inner_text())
+            search = page.locator(".observation").filter(has_text="6:10:29 a.m.").filter(has_text="Transition window")
+            search.locator("summary").click()
+            self.assertIn("Dec 6", search.inner_text())
+            self.assertNotIn("Candidate", search.inner_text())
             self.assertTrue(page.locator("#record > a.milled-link:last-child").is_visible())
 
     @browser_test
@@ -380,6 +384,10 @@ class RenderTests(unittest.TestCase):
                              ["2026-11-04", "2026-11-24"])
             page.locator('.release[data-id="R03"]').click()
             self.assertEqual(page.locator('.reviews [data-status="unknown"]').count(), 2)
+            cutoff = page.locator(".observation").filter(has_text="advertised series deadline")
+            cutoff.locator("summary").click()
+            self.assertIn("Dec 31", cutoff.inner_text())
+            self.assertIn("20261124165708im_/", cutoff.locator(".evidence-link").first.get_attribute("href"))
             sold = page.locator(".observation").filter(has_text="Sold out").last
             self.assertIn("520 Gen4", sold.inner_text())
             self.assertNotIn("260 Gen4", sold.inner_text())

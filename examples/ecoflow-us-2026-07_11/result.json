@@ -20579,9 +20579,9 @@
         "evidence_id": "E1095"
       },
       "end": {
-        "date": "2026-11-24",
-        "basis": "inferred",
-        "evidence_id": "E1096"
+        "date": "2026-12-31",
+        "basis": "explicit",
+        "evidence_id": "E1293"
       },
       "max_discount": null,
       "sections": [],
@@ -23159,6 +23159,25 @@
         },
         {
           "phase": "launch_offers",
+          "kind": "registration",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "During the November 4–December 7 early-bird period, customers could enter their email on either product page, the New Release collection or the U.S. series page for a 5% code.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1154",
+            "E1196",
+            "E1242",
+            "E1269"
+          ],
+          "placement": "DELTA Gen4 sign-up terms",
+          "audience": "U.S. residents aged 18 or older at the start with a valid shipping address in the continental U.S.",
+          "campaign_id": "C17"
+        },
+        {
+          "phase": "launch_offers",
           "kind": "slogan",
           "product_ids": [
             "R02P1",
@@ -23811,6 +23830,56 @@
             "from_evidence_id": "E1248",
             "to_evidence_id": "E1211"
           }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "headline",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "“Delivering Longer-Lasting Power in Smaller, Lighter Designs” introduced both Gen4 series in the November 4 U.S. announcement. DELTA was already available at early-bird pricing.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1286",
+            "E1195"
+          ],
+          "placement": "U.S. press release headline",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "The series page paired “Subscribe” with shopping links. Its signup copy specified “Unlock an Extra 5% Off Your Early-Bird Price.” This offer belonged to the early-bird period.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1288",
+            "E1154",
+            "E1243"
+          ],
+          "placement": "DELTA Gen4 navigation and signup copy",
+          "campaign_id": "C17"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "“Longest Runtime. Serious Power. Smallest.” appeared with “Get Early-Bird Access” and a December 7 deadline. The banner promoted the active sale.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1290",
+            "E1289",
+            "E1199"
+          ],
+          "placement": "U.S. blog carousel, linked to the DELTA Gen4 series",
+          "campaign_id": "C17"
         }
       ],
       "phase_reviews": [
@@ -23821,12 +23890,25 @@
             "R02P2"
           ],
           "status": "unknown",
-          "summary": "The October 15 DELTA Gen4 collection was empty. Its general first-order discount did not name either model. An earlier teaser or model-specific sign-up reward remains unverified.",
+          "summary": "The October 15 sitemap linked an empty DELTA Gen4 collection. The general first-order form and a November 3 site banner did not offer DELTA rewards. The series-specific 5% signup began November 4 during Early Bird. An earlier teaser remains unverified.",
           "evidence_ids": [
             "E1195",
             "E1154",
             "E1197",
-            "E1222"
+            "E1222",
+            "E1264",
+            "E1265",
+            "E1266",
+            "E1267",
+            "E1268",
+            "E1269",
+            "E1278",
+            "E1279",
+            "E1283",
+            "E1287",
+            "E1288",
+            "E1286",
+            "E1290"
           ]
         },
         {
@@ -23918,9 +24000,9 @@
         "evidence_id": "E1155"
       },
       "end": {
-        "date": null,
-        "basis": "unknown",
-        "evidence_id": null
+        "date": "2026-12-31",
+        "basis": "calculated",
+        "evidence_id": "E1293"
       },
       "stages": [
         {
@@ -23977,6 +24059,25 @@
             "date": null,
             "basis": "unknown",
             "evidence_id": null
+          }
+        },
+        {
+          "type": "early_bird",
+          "name": "RIVER Gen4 Series Early Bird",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "campaign_id": "C24",
+          "start": {
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
+          },
+          "end": {
+            "date": "2026-12-31",
+            "basis": "explicit",
+            "evidence_id": "E1293"
           }
         }
       ],
@@ -24166,13 +24267,47 @@
             "R03P1",
             "R03P2"
           ],
-          "summary": "The Thanksgiving Giveaway offered five RIVER units from November 24 through December 4. Full entry terms were unavailable.",
+          "summary": "The Thanksgiving Giveaway listed five RIVER units for November 24–December 4. Its separate panel linked to a community post. The store gave no entry rules.",
           "basis": "observed",
           "evidence_ids": [
             "E1095",
-            "E1096"
+            "E1096",
+            "E1274",
+            "E1275"
           ],
           "campaign_id": "C25"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "registration",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "The email form offered “exclusive offers and the latest updates.” It specified no discount or giveaway entry for signing up.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1274",
+            "E1275",
+            "E1095",
+            "E1096"
+          ],
+          "placement": "Exclusive Benefits tab on both product pages"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "Both product pages paired “Power Every Step of the Trip.” with “Tiny. Surprisingly Long-Lasting.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1274",
+            "E1275"
+          ],
+          "placement": "Product overview"
         },
         {
           "phase": "launch_offers",
@@ -24318,7 +24453,11 @@
             "E1224",
             "E1225",
             "E1095",
-            "E1096"
+            "E1096",
+            "E1274",
+            "E1275",
+            "E1276",
+            "E1277"
           ],
           "placement": "Both product pages"
         },
@@ -24525,6 +24664,100 @@
             "from_evidence_id": "E1261",
             "to_evidence_id": "E1262"
           }
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "headline",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "“Delivering Longer-Lasting Power in Smaller, Lighter Designs” introduced both Gen4 series in the November 4 U.S. announcement. The release previewed a Miami showcase and a November 24 RIVER pre-sale.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1286",
+            "E1155"
+          ],
+          "placement": "U.S. press release headline",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "subheadline",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "“Ultra-Compact Power” and “Smarter, Longer-Lasting Power” were the two RIVER section headings.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1291"
+          ],
+          "placement": "U.S. press release, RIVER Gen4 section",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The announcement highlighted 256Wh, 300W and a 0–80% charge in as little as 42 minutes for the 260.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1291"
+          ],
+          "placement": "U.S. press release, RIVER Gen4 section",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The announcement highlighted 512Wh, 500W and a 0–80% charge in as little as 50 minutes for the 520.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1291"
+          ],
+          "placement": "U.S. press release, RIVER Gen4 section",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "“Smallest in Its Class. Outsized Performance.” appeared with “Learn More” on the first confirmed pre-order day.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1293",
+            "E1292",
+            "E1158"
+          ],
+          "placement": "U.S. blog carousel, linked to the RIVER Gen4 series",
+          "campaign_id": "C24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer_ended",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "“Early Bird Ends Dec. 31” set the advertised series deadline. The banner gave no separate cutoff for Super Early Bird, pre-orders or shipping.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1293",
+            "E1292",
+            "E1294"
+          ],
+          "placement": "U.S. blog carousel, RIVER Gen4 banner",
+          "campaign_id": "C24",
+          "date": "2026-12-31"
         }
       ],
       "phase_reviews": [
@@ -24535,9 +24768,27 @@
             "R03P2"
           ],
           "status": "observed",
-          "summary": "The dated announcement introduced both models. The reviewed U.S. pages provided no evidence of a separate teaser campaign or advance signup reward.",
+          "summary": "The November 4 announcement emphasized compact size and longer runtime before the November 24 pre-sale. No separate advance signup reward was verified. The November 24 email form offered updates and promotions only.",
           "evidence_ids": [
-            "E1155"
+            "E1155",
+            "E1270",
+            "E1271",
+            "E1272",
+            "E1273",
+            "E1156",
+            "E1157",
+            "E1274",
+            "E1275",
+            "E1280",
+            "E1281",
+            "E1282",
+            "E1283",
+            "E1284",
+            "E1285",
+            "E1286",
+            "E1291",
+            "E1295",
+            "E1296"
           ]
         },
         {
@@ -24546,7 +24797,7 @@
             "R03P1"
           ],
           "status": "observed",
-          "summary": "Pre-orders opened November 24. The 260 later displayed Early Bird and an add-to-cart button without a pre-order badge.",
+          "summary": "Pre-orders opened November 24. The 260 later displayed Early Bird and an add-to-cart button without a pre-order badge. The advertised series Early Bird deadline was December 31.",
           "evidence_ids": [
             "E1155",
             "E1093",
@@ -24554,7 +24805,9 @@
             "E1162",
             "E1165",
             "E1170",
-            "E1227"
+            "E1227",
+            "E1293",
+            "E1292"
           ]
         },
         {
@@ -24563,14 +24816,16 @@
             "R03P2"
           ],
           "status": "observed",
-          "summary": "Pre-orders opened November 24. The 520 retained Super Early Bird messaging even when sold out on December 27.",
+          "summary": "Pre-orders opened November 24. The 520 retained Super Early Bird messaging even when sold out on December 27. The advertised series Early Bird deadline was December 31.",
           "evidence_ids": [
             "E1155",
             "E1094",
             "E1163",
             "E1168",
             "E1171",
-            "E1223"
+            "E1223",
+            "E1293",
+            "E1292"
           ]
         },
         {
@@ -34709,6 +34964,270 @@
       "snapshot_url": "https://web.archive.org/web/20261126131622/https://us.ecoflow.com/products/delta-3800-gen4?variant=67641627803721",
       "captured_at": "2026-11-26T05:16:22-08:00",
       "excerpt": "Basic DELTA 3800 Gen4 4–12kWh Capacity | 3600W Output | 70+ Hours of Runtime USD $1,699 $2,199 DELTA 3800 Gen4 Ships Late December. … Selection Summary DELTA 3800 Gen4 DELTA 3800 Gen4 USD $1,699 $2,199 … Add to cart Login Buy Now … data-url=\"/products/delta-3800-gen4?variant=67641627803721\" selected=\"selected\""
+    },
+    {
+      "id": "E1264",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/delta-gen4-series",
+      "snapshot_url": "https://web.archive.org/web/20261015210907/https://us.ecoflow.com/collections/delta-gen4-series",
+      "captured_at": "2026-10-15T14:09:07-07:00",
+      "excerpt": "DELTA Gen4 Series … Sorry, there are no products in this collection Get 5% Off Your First Order Subscribe for exclusive offers and EcoFlow updates. Enter your email for special deals. Subscribe Now … \"published_at\":\"2026-10-14T23:59:08-07:00\" … \"title\":\"DELTA Gen4 Series\",\"body_html\":null … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p> … data-module-name=\"footer-newsletter\" data-entry-name=\"Subscribe Now\""
+    },
+    {
+      "id": "E1265",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/delta-series?variant=39435795988553",
+      "snapshot_url": "https://web.archive.org/web/20261028072744/https://us.ecoflow.com/collections/delta-series?variant=39435795988553",
+      "captured_at": "2026-10-28T00:27:44-07:00",
+      "excerpt": "DELTA Series … TITAN Series Early-Bird Halloween Sale … DELTA Pro (3600Wh) DELTA 3 Ultra Plus (3072Wh) DELTA 3 Max (2048Wh) … New EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) 3kWh Capacity 3600W Output … Get 5% Off Your First Order Subscribe for exclusive offers and EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1266",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261101233140id_/https://us.ecoflow.com/",
+      "captured_at": "2026-11-01T15:31:40-08:00",
+      "excerpt": "EcoFlow TITAN Series Early-Bird Offer Save up to $2,999 Last Chance! Reserve for Just $50 ! Oct 13 - Nov 2 Reserve Now … EcoFlow Black Friday 2026｜Oct 26 - Nov 1 Enter to Win Big Subscribe for a Chance to Win exclusive prizes Enter Now Whole-Home Power. Unbound. EcoFlow DELTA Pro Ultra X … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p> … data-form-id=\"footer-promo\""
+    },
+    {
+      "id": "E1267",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261104052035id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-11-03T21:20:35-08:00",
+      "excerpt": "EcoFlow Black Friday 2026 Up to 52% OFF Get Your Gifts Early & Beat the Holiday Rush. Nov 2 - 18 Subscribe for perks Subscribe … Flash Sale Best Sellers Whole-Home Backup TITAN Series Essential Home Power Power On the Go Accessories … Meet the All-New TITAN Series - Available Now! … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1268",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/vendors?q=EcoFlow",
+      "snapshot_url": "https://web.archive.org/web/20261104052038/https://us.ecoflow.com/collections/vendors?q=EcoFlow",
+      "captured_at": "2026-11-03T21:20:38-08:00",
+      "excerpt": "TITAN Series Early Black Friday … RECOMMENDED SEARCH 🔥 New TITAN Series Early-Bird Offer DELTA Pro Ultra X Whole Home Solutions DELTA Pro Ultra (6144Wh) DELTA Pro 3 (4096Wh) DELTA Pro (3600Wh) DELTA 3 Ultra Plus (3072Wh) DELTA 3 Max (2048Wh) … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1269",
+      "type": "release_terms",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261119174856id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-11-19T09:48:56-08:00",
+      "excerpt": "1.Promotion Periods The EcoFlow TITAN Series & DELTA Gen4 Series Promotion (hereinafter referred to as the \"Promotion\") includes the following promotional periods for each product series. A. EcoFlow TITAN Series Early-Bird Period: From 07:00 AM PDT on October 13, 2026, through 11:59 PM Pacific Time on November 2, 2026. Launch Sales Period: From 12:00 AM PST on November 3, 2026, through 11:59 PM PST on December 31, 2026. B. EcoFlow DELTA Gen4 Series Early Bird Period: From 12:00 AM PST on November 4, 2026, through 11:59 PM PST on December 7, 2026. … Early Bird Sign-Up From Oct 13 to Nov 2, 2026 PDT, customers can subscribe via the product page by entering their email address to receive the latest updates on the EcoFlow TITAN Series. … 4.EcoFlow DELTA Gen4 Series Promotion Benefits A. Benefit 1: Subscribe & Save 5% OFF During the Promotion Period, customers can subscribe to updates on the EcoFlow DELTA Gen4 Series by entering their email address on eligible DELTA Gen4 Series product pages, the New Release Collection page on the EcoFlow online store ( https://us.ecoflow.com/ ), or the DELTA Gen4 Series pages on the EcoFlow official website ( https://www.ecoflow.com/us ). Customers will receive a welcome email containing a 5% OFF discount code for eligible EcoFlow DELTA Gen4 Series purchases. The discount code validity depends on the applicable promotional period: Early Bird Period (November 4 – December 7, 2026): The 5% discount code can be used on eligible purchases made from November 4 through December 7, 2026. The 5% discount cannot be combined with other promotions.By subscribing, customers will also receive the latest EcoFlow news and offers. Customers may unsubscribe from marketing emails at any time by following the unsubscribe instructions included in each email."
+    },
+    {
+      "id": "E1270",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/river-series",
+      "snapshot_url": "https://web.archive.org/web/20261109011033id_/https://us.ecoflow.com/collections/river-series",
+      "captured_at": "2026-11-08T17:10:33-08:00",
+      "excerpt": "EcoFlow RIVER Series … RIVER Series … EcoFlow RIVER 2 Pro Portable Power Station … EcoFlow RIVER 2 (240) Portable Power Station … EcoFlow RIVER 3 Plus Smart Extra Battery … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1271",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/all?page=5",
+      "snapshot_url": "https://web.archive.org/web/20261118062808/https://us.ecoflow.com/collections/all?page=5",
+      "captured_at": "2026-11-17T22:28:08-08:00",
+      "excerpt": "Products Archive Page 5 | EcoFlow All Products … RECOMMENDED SEARCH 🔥 New TITAN Series Early-Bird Offer DELTA Pro Ultra X Whole Home Solutions DELTA 3800 Gen4 DELTA 3000 Gen4 DELTA Pro (3600Wh) DELTA 3 Max (2048Wh) … EcoFlow RIVER Portable Power Station … EcoFlow RIVER Pro + 160W Portable Solar Panel (Slickdeals) … EcoFlow RIVER Pro Portable Power Station (Refurbished) … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1272",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261119174856id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-11-19T09:48:56-08:00",
+      "excerpt": "Discover TITAN & DELTA Gen4 with the Hottest Deals. Black Friday Deals on Our Latest Innovations Nov. 19–Nov. 30 Shop TITAN Now Shop DELTA Gen4 TITAN Series DELTA Gen4 Series New Product Lineup Accessories FAQ … DELTA Gen4 Series Time Is Running Out! Subscribe Now to Unlock 5% Off DELTA Gen4! Subscribe for 5% Off & Updates Subscribe Now … coming soon USB-C to 12V Car Outlet Adapter (For DELTA Gen4 Seiries) … href=\"/products/ecoflow-usb-c-to-12v-car-outlet-adapter?variant=67852299796553\""
+    },
+    {
+      "id": "E1273",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261119174858id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-11-19T09:48:58-08:00",
+      "excerpt": "Discover the all-new TITAN Series and DELTA 4 Series. … 3. Subscription Giveaway A. To enter the sweepstakes, visit the Black Friday Sale page, enter a valid email address, and click “Enter To Win.” Each eligible participant is limited to one entry. B. Available prizes include: Trail 200 DC × 2 Camping Chair × 10 45W Solar Panel × 5 7% OFF Coupon for TITAN Series Standalone Units × 200 7% OFF Coupon for DELTA Gen4 Series Standalone Units × 200 5% OFF Coupon × 10,000 Odds of winning depend on the number of eligible entries received."
+    },
+    {
+      "id": "E1274",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4",
+      "snapshot_url": "https://web.archive.org/web/20261124165713id_/https://us.ecoflow.com/products/river-260-gen-4",
+      "captured_at": "2026-11-24T08:57:13-08:00",
+      "excerpt": "EcoFlow RIVER 260 Gen4 Portable Power Station SUPER EARLY BIRD PRE-ORDER … Exclusive Benefits Early-Bird Offer Thanksgiving Giveaway Website-only Benefits Subscribe for exclusive offers and the latest updates. Subscribe I agree to EcoFlow's Terms of Use and Privacy Policy. … Thanksgiving Giveaway (Nov 24–Dec 4) 5 RIVER units giveaway + KOC UGC campaign. … Power Every Step of the Trip. From packing up to winding down, RIVER 260 Gen4 keeps your plans moving. Tiny . Surprisingly Long-Lasting. The Smallest & Lightest to Pack.¹ … class=\"policy-tab-title active\" data-tab-target=\"policy-tab-user_rights_8z8pgq\" … data-module-name=\"user-rights-subscribe\" data-entry-name=\"Subscribe\" … type=\"email\" maxlength=\"255\" placeholder=\"Enter your email\" … data-tab-target=\"policy-tab-user_rights_B7d7VF\" … /r/Ecoflow_community/comments/1y44vzk/ecoflow_river_gen_4_whats_new_whats_changed_who/"
+    },
+    {
+      "id": "E1275",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4",
+      "snapshot_url": "https://web.archive.org/web/20261124165713id_/https://us.ecoflow.com/products/river-520-gen-4",
+      "captured_at": "2026-11-24T08:57:13-08:00",
+      "excerpt": "EcoFlow RIVER 520 Gen4 Portable Power Station PRE-ORDER SUPER EARLY BIRD … Exclusive Benefits Early-Bird Offer Thanksgiving Giveaway Website-only Benefits Subscribe for exclusive offers and the latest updates. Subscribe I agree to EcoFlow's Terms of Use and Privacy Policy. … Thanksgiving Giveaway (Nov 24–Dec 4) 5 RIVER units giveaway + KOC UGC campaign. … Power Every Step of the Trip. From packing up to winding down, RIVER 520 Gen4 keeps your plans moving. Tiny . Surprisingly Long-Lasting. The Smallest & Lightest to Pack.¹ … class=\"policy-tab-title active\" data-tab-target=\"policy-tab-user_rights_8z8pgq\" … data-module-name=\"user-rights-subscribe\" data-entry-name=\"Subscribe\" … type=\"email\" maxlength=\"255\" placeholder=\"Enter your email\" … data-tab-target=\"policy-tab-user_rights_B7d7VF\" … /r/Ecoflow_community/comments/1y44vzk/ecoflow_river_gen_4_whats_new_whats_changed_who/"
+    },
+    {
+      "id": "E1276",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4?utm_campaign=river4&utm_sourcce=YouTube&utm_medium=social",
+      "snapshot_url": "https://web.archive.org/web/20261208123356id_/https://us.ecoflow.com/products/river-260-gen-4?utm_campaign=river4&utm_sourcce=YouTube&utm_medium=social",
+      "captured_at": "2026-12-08T04:33:56-08:00",
+      "excerpt": "EcoFlow RIVER 260 Gen4 Portable Power Station EARLY BIRD PRE-ORDER … Ask the RIVER Product Team (Nov 24–Dec 4) 3 RIVER 260 Gen4 Units to Test! … /r/Ecoflow_community/comments/1y44vzk/ecoflow_river_gen_4_whats_new_whats_changed_who/"
+    },
+    {
+      "id": "E1277",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4?utm_source=YouTube&utm_medium=social&utm_campaign=river4",
+      "snapshot_url": "https://web.archive.org/web/20261208123356id_/https://us.ecoflow.com/products/river-520-gen-4?utm_source=YouTube&utm_medium=social&utm_campaign=river4",
+      "captured_at": "2026-12-08T04:33:56-08:00",
+      "excerpt": "EcoFlow RIVER 520 Gen4 Portable Power Station PRE-ORDER SUPER EARLY BIRD … Ask the RIVER Product Team (Nov 24–Dec 4) 3 RIVER 260 Gen4 Units to Test! … /r/Ecoflow_community/comments/1y44vzk/ecoflow_river_gen_4_whats_new_whats_changed_who/"
+    },
+    {
+      "id": "E1278",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/pages/sitemap",
+      "snapshot_url": "https://web.archive.org/web/20261015210241/https://us.ecoflow.com/pages/sitemap",
+      "captured_at": "2026-10-15T14:02:41-07:00",
+      "excerpt": "Sitemap Collections … DELTA 2 Max Series DELTA 2 Solar Generators DELTA Gen4 Series DELTA Mini Solar Generators DELTA Pro Series … <a href=\"/web/20261015210241/https://us.ecoflow.com/collections/delta-gen4-series\">DELTA Gen4 Series</a>"
+    },
+    {
+      "id": "E1279",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/delta-series?variant=39435795955785",
+      "snapshot_url": "https://web.archive.org/web/20261022073717/https://us.ecoflow.com/collections/delta-series?variant=39435795955785",
+      "captured_at": "2026-10-22T00:37:17-07:00",
+      "excerpt": "DELTA Series … New EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) 3-11kWh Capacity … New EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) 3kWh Capacity … Get 5% Off Your First Order Subscribe for exclusive offers and EcoFlow updates. Enter your email for special deals. Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1280",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/portable-power-stations?variant=40589642039369",
+      "snapshot_url": "https://web.archive.org/web/20261109011033/https://us.ecoflow.com/collections/portable-power-stations?variant=40589642039369",
+      "captured_at": "2026-11-08T17:10:33-08:00",
+      "excerpt": "Portable Power Stations … Subscribe … EcoFlow DELTA 3800 Gen4 Portable Power Station … EcoFlow DELTA 3000 Gen4 Portable Power Station … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … placeholder=\"Subscribe for perks\" … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1281",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/all?page=6",
+      "snapshot_url": "https://web.archive.org/web/20261118062742/https://us.ecoflow.com/collections/all?page=6",
+      "captured_at": "2026-11-17T22:27:42-08:00",
+      "excerpt": "Products Archive Page 6 | EcoFlow All Products … EcoFlow RIVER Pro Extra Battery Connection Extension Cable (1m) … EcoFlow DELTA 3800 Gen4 Portable Power Station … EcoFlow DELTA 3000 Gen4 Portable Power Station … EcoFlow RIVER 2 Pro Portable Power Station … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1282",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/home-backup-sale",
+      "snapshot_url": "https://web.archive.org/web/20261118090238/https://us.ecoflow.com/pages/home-backup-sale",
+      "captured_at": "2026-11-18T01:02:38-08:00",
+      "excerpt": "Home Backup Sale … Power Through Any Outage Up to 35% Off Stay Ready, Stay Powered with EcoFlow Enter Your Email Subscribe … DELTA 3800 Gen4 Portable Power Station 4-12kWh Capacity | 3600W Output | 70+ Hours of Runtime … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Phone number (Optional) +1 Subscribe Now"
+    },
+    {
+      "id": "E1283",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/portable-power-stations",
+      "snapshot_url": "https://web.archive.org/web/20261024081746/https://us.ecoflow.com/collections/portable-power-stations",
+      "captured_at": "2026-10-24T01:17:46-07:00",
+      "excerpt": "Portable Power Stations … Subscribe … EcoFlow DELTA Pro 3 Portable Power Station (UL9540 Certificated) … New New RIVER 3 Max (RIVER 3 Plus + Extra Battery 300) … Which EcoFlow Portable Power Station Is the Best? … EcoFlow RIVER 3 … Get 5% Off Your First Order Subscribe for exclusive offers and EcoFlow updates. Enter your email for special deals. Subscribe Now … placeholder=\"Subscribe for perks\" … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1284",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/river-series?utm_source=social&utm_medium=social&utm_campaign=disaster_2025",
+      "snapshot_url": "https://web.archive.org/web/20261105024253/https://us.ecoflow.com/collections/river-series?utm_source=social&utm_medium=social&utm_campaign=disaster_2025",
+      "captured_at": "2026-11-04T18:42:53-08:00",
+      "excerpt": "EcoFlow RIVER Series … DELTA 3800 Gen4 DELTA 3000 Gen4 … RIVER Series … 3 Item(s) … EcoFlow RIVER 2 Pro Portable Power Station … EcoFlow RIVER 2 Max Portable Power Station … EcoFlow RIVER 2 (240) Portable Power Station … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1285",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/portable-power-stations?variant=40589642039369",
+      "snapshot_url": "https://web.archive.org/web/20261119174903/https://us.ecoflow.com/collections/portable-power-stations?variant=40589642039369",
+      "captured_at": "2026-11-19T09:49:03-08:00",
+      "excerpt": "Portable Power Stations … Subscribe … EcoFlow DELTA 3800 Gen4 Portable Power Station … EcoFlow DELTA 3000 Gen4 Portable Power Station … Can a Portable Power Station Be Used as a UPS? … RIVER 3 Plus … Which EcoFlow Portable Power Station Is the Best? … EcoFlow RIVER 3 … Get 5% Off Your First Order Subscribe for exclusive offers and the latest EcoFlow updates. Enter your email Subscribe Now … placeholder=\"Subscribe for perks\" … <p class=\"footer-newsletter-promo__heading\">Get 5% Off Your First Order</p>"
+    },
+    {
+      "id": "E1286",
+      "type": "release_announcement",
+      "url": "https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:41:12-08:00",
+      "excerpt": "EcoFlow Unveils DELTA Gen4 and RIVER Gen4 Series, Delivering Longer-Lasting Power in Smaller, Lighter Designs EcoFlow - 2026/11/4 … Next-generation portable power stations combine intelligent energy management, extended backup power, and compact designs to keep households powered at home and on the go … The announcement comes ahead of a special event in Miami later today, where EcoFlow will showcase its latest products for the U.S. market—TITAN, DELTA Gen4 and RIVER Gen4."
+    },
+    {
+      "id": "E1287",
+      "type": "release_banner",
+      "url": "https://www.ecoflow.com/us/delta-pro-ultra-x",
+      "snapshot_url": "https://web.archive.org/web/20261104005801/https://www.ecoflow.com/us/delta-pro-ultra-x",
+      "captured_at": "2026-11-03T16:58:01-08:00",
+      "excerpt": "What's Powering Your Halloween This Year? 🎃 … Share Your Setup > > … Join now for 5% off and $1,000+ exclusive coupons!"
+    },
+    {
+      "id": "E1288",
+      "type": "release_page",
+      "url": "https://www.ecoflow.com/us/delta-gen4-series",
+      "snapshot_url": "https://web.archive.org/web/20261106121456/https://www.ecoflow.com/us/delta-gen4-series",
+      "captured_at": "2026-11-06T04:14:56-08:00",
+      "excerpt": "EcoFlow DELTA Gen4 Series Subscribe EcoFlow DELTA 3800 Gen4 Shop Now EcoFlow DELTA 3000 Gen4 Shop Now … \\\"Subscribe\\\":{\\\"title\\\":\\\"Unlock an\\\\n Extra 5% Off\\\\nYour Early-Bird Price¹⁰\\\" … \\\"placeholder\\\":\\\"Enter your email address\\\",\\\"btn\\\":\\\"Subscribe Now\\\""
+    },
+    {
+      "id": "E1289",
+      "type": "release_banner",
+      "url": "https://www.ecoflow.com/us/blog/sodium-ion-batteries-cost-effective-lithium-alternative",
+      "snapshot_url": "https://web.archive.org/web/20261112102255/https://www.ecoflow.com/us/blog/sodium-ion-batteries-cost-effective-lithium-alternative",
+      "captured_at": "2026-11-12T02:22:55-08:00",
+      "excerpt": "EcoFlow DELTA Gen4 Series — Early Bird Ends Dec. 7 EcoFlow DELTA Gen4 Series Early Bird Get Early-Bird Access … https://www.ecoflow.com/us/delta-gen4-series\" class=\"eco-link editor-blog-banner-swiper-item-link … 1793786859224/US%20BrandSite%20Blog%20Banner.png"
+    },
+    {
+      "id": "E1290",
+      "type": "release_banner",
+      "url": "https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1793786859224/US%20BrandSite%20Blog%20Banner.png",
+      "snapshot_url": "https://web.archive.org/web/20261112102257im_/https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1793786859224/US%20BrandSite%20Blog%20Banner.png",
+      "captured_at": "2026-11-12T02:22:57-08:00",
+      "excerpt": "NEW … EcoFlow DELTA Gen4 Series — Early Bird Ends Dec. 7 … Longest Runtime. Serious Power. Smallest. … Get Early-Bird Access"
+    },
+    {
+      "id": "E1291",
+      "type": "release_announcement",
+      "url": "https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:41:12-08:00",
+      "excerpt": "RIVER Gen4 Series: Compact, Versatile Power for Home and On the Go Ultra-Compact Power The new RIVER Gen4 Series features the RIVER 260 Gen4 and RIVER 520 Gen4. … Weighing just over 6 lbs., RIVER 260 Gen4 delivers 256Wh of capacity and 300W output in a design that is 32% smaller than the industry average, while RIVER 520 Gen4 packs 512Wh of capacity and 500W output into a 10-lb. design that is 54% smaller than the industry average [1] . … Smarter, Longer-Lasting Power … Both models support four charging methods (AC, USB-C, solar and alternator), recharging from 0–80% in as little as 42 minutes for RIVER 260 Gen4 and 50 minutes for RIVER 520 Gen4. … The RIVER Gen4 Series will be available for pre-sale beginning November 24."
+    },
+    {
+      "id": "E1292",
+      "type": "release_banner",
+      "url": "https://www.ecoflow.com/us/blog/usb-a-vs-usb-c-whats-the-difference",
+      "snapshot_url": "https://web.archive.org/web/20261124165707/https://www.ecoflow.com/us/blog/usb-a-vs-usb-c-whats-the-difference",
+      "captured_at": "2026-11-24T08:57:07-08:00",
+      "excerpt": "http://www.ecoflow.com/us/river-gen4-series\" class=\"eco-link editor-blog-banner-swiper-item-link … 1795416194961/blog.webp … https://us.ecoflow.com/products/river-260-gen-4 … https://us.ecoflow.com/products/river-520-gen-4"
+    },
+    {
+      "id": "E1293",
+      "type": "release_banner",
+      "url": "https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1795416194961/blog.webp",
+      "snapshot_url": "https://web.archive.org/web/20261124165708im_/https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1795416194961/blog.webp",
+      "captured_at": "2026-11-24T08:57:08-08:00",
+      "excerpt": "EcoFlow RIVER Gen4 Series — Early Bird Ends Dec. 31 … Smallest in Its Class. Outsized Performance. … Learn More"
+    },
+    {
+      "id": "E1294",
+      "type": "release_banner",
+      "url": "https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1795416194961/blog.webp",
+      "snapshot_url": "https://web.archive.org/web/20261126032800im_/https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1795416194961/blog.webp",
+      "captured_at": "2026-11-25T19:28:00-08:00",
+      "excerpt": "EcoFlow RIVER Gen4 Series — Early Bird Ends Dec. 31 … Smallest in Its Class. Outsized Performance. … Learn More"
+    },
+    {
+      "id": "E1295",
+      "type": "release_banner",
+      "url": "https://www.ecoflow.com/us/x-boost",
+      "snapshot_url": "https://web.archive.org/web/20261123172445/https://www.ecoflow.com/us/x-boost",
+      "captured_at": "2026-11-23T09:24:45-08:00",
+      "excerpt": "EcoFlow Black Friday: Shop Now Before Your Favorites Are Gone! … Home Battery Whole-Home Backup Power Stations Smart Living Use Cases Support Explore … Join now for 5% off and $1,000+ exclusive coupons!"
+    },
+    {
+      "id": "E1296",
+      "type": "release_page",
+      "url": "https://www.ecoflow.com/us/support/faq",
+      "snapshot_url": "https://web.archive.org/web/20261123015141/https://www.ecoflow.com/us/support/faq",
+      "captured_at": "2026-11-22T17:51:41-08:00",
+      "excerpt": "Join #PowerDifferent Round 2: Power Your Home, Your Way! … Welcome to EcoFlow Support We're here for you Recommended Search DELTA 3000 Gen4 DELTA 3800 Gen4 Smart Home Panel 10 (120V/240V)"
     }
   ],
   "decisions": [
@@ -35474,30 +35993,6 @@
       "alternatives": []
     },
     {
-      "target_id": "C24",
-      "field": "start.date",
-      "selected_evidence_ids": [
-        "E1095"
-      ],
-      "rule_ids": [
-        "Q20"
-      ],
-      "reason": "The first verified active U.S. snapshot supplies an observation date. The page omits a reliable local start date.",
-      "alternatives": []
-    },
-    {
-      "target_id": "C24",
-      "field": "end.date",
-      "selected_evidence_ids": [
-        "E1096"
-      ],
-      "rule_ids": [
-        "Q20"
-      ],
-      "reason": "The last verified active U.S. snapshot supplies an observation date. The page omits a reliable local end date.",
-      "alternatives": []
-    },
-    {
       "target_id": "C26",
       "field": "start.date",
       "selected_evidence_ids": [
@@ -35813,7 +36308,7 @@
     },
     {
       "target_id": "R03",
-      "field": "observations[14].window",
+      "field": "observations[16].window",
       "rule_ids": [
         "Q331"
       ],
@@ -35827,7 +36322,7 @@
     },
     {
       "target_id": "R03",
-      "field": "observations[28].window",
+      "field": "observations[30].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36003,7 +36498,7 @@
     },
     {
       "target_id": "R02",
-      "field": "observations[25].window",
+      "field": "observations[26].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36016,7 +36511,7 @@
     },
     {
       "target_id": "R02",
-      "field": "observations[47].window",
+      "field": "observations[48].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36044,15 +36539,32 @@
         "E1154",
         "E1211",
         "E1212",
-        "E1222"
+        "E1222",
+        "E1264",
+        "E1265",
+        "E1266",
+        "E1267",
+        "E1268",
+        "E1269",
+        "E1278",
+        "E1279",
+        "E1283"
       ],
       "alternatives": [
         {
           "value": "October 15 empty collection and first-order form",
           "evidence_id": "E1222"
+        },
+        {
+          "value": "October 14 collection metadata",
+          "evidence_id": "E1264"
+        },
+        {
+          "value": "October 13–November 2 TITAN registration",
+          "evidence_id": "E1269"
         }
       ],
-      "reason": "The October 15 collection named the series but listed no units. The first-order newsletter form was generic. Neither that title nor November 4 product publication metadata establishes an earlier teaser. The November 24 pre-sale in the announcement concerned RIVER."
+      "reason": "At 2:02 p.m. Pacific on October 15 the U.S. store sitemap linked to DELTA Gen4 Series. At 2:09 p.m. its destination showed no units. The public series name alone does not establish a promotional headline or a launch benefit. The October 14 publication timestamp belongs to an empty collection with no description. On October 15 the first-order offer was in the store footer. The same heading also appeared on the October 28 DELTA collection, November 1 homepage and November 3 Black Friday and vendor pages. The October 28 “New” card named DELTA 3 Ultra. The November 3 “Subscribe for perks” invitation appeared under the Black Friday banner. The joint terms assign October 13–November 2 sign-up to TITAN. Both DELTA product forms and the series terms specify November 4–December 7. None of these sources establishes a separate DELTA Gen4 teaser. The October 24 Portable Power Stations banner also used the generic “Subscribe for perks” prompt. Its “New” RIVER label was for RIVER 3 Max."
     },
     {
       "target_id": "R02",
@@ -36228,7 +36740,7 @@
     },
     {
       "target_id": "R03",
-      "field": "observations[23]",
+      "field": "observations[25]",
       "rule_ids": [
         "Q331"
       ],
@@ -36236,7 +36748,11 @@
         "E1224",
         "E1225",
         "E1095",
-        "E1096"
+        "E1096",
+        "E1274",
+        "E1275",
+        "E1276",
+        "E1277"
       ],
       "alternatives": [
         {
@@ -36248,7 +36764,7 @@
           "evidence_id": "E1224"
         }
       ],
-      "reason": "The December 8 product panels reference three 260 units for testing. The November 24 versions promised five RIVER units. The official pages do not establish whether these were the same awards, so neither a revised prize count nor an extended entry window is inferred."
+      "reason": "The November 24 giveaway panels and December 8 product-test panels have the same November 24–December 4 dates and the same outbound link on both models. The store text changed from five RIVER units to three 260 test units. It does not establish whether these were identical prizes, a corrected count or separate allocations. No numbers are added and no start or end is changed. The email form was under a different tab. No external post is used as evidence."
     },
     {
       "target_id": "R01",
@@ -36266,7 +36782,7 @@
     },
     {
       "target_id": "R02",
-      "field": "observations[59].window",
+      "field": "observations[60].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36294,7 +36810,7 @@
     },
     {
       "target_id": "R02",
-      "field": "observations[30].window",
+      "field": "observations[31].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36308,7 +36824,7 @@
     },
     {
       "target_id": "R03",
-      "field": "observations[38].window",
+      "field": "observations[40].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36324,7 +36840,7 @@
     },
     {
       "target_id": "R02",
-      "field": "observations[50].window",
+      "field": "observations[51].window",
       "rule_ids": [
         "Q331"
       ],
@@ -36336,6 +36852,172 @@
       ],
       "alternatives": [],
       "reason": "The selected standalone unit and matching collection card narrow the observed change. Neither the December 2 nor December 14 bundle supplies a standalone checkout status. These observations cannot establish a sellout date or continuous availability."
+    },
+    {
+      "target_id": "R03",
+      "field": "phase_reviews[0].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1155",
+        "E1270",
+        "E1271",
+        "E1272",
+        "E1273",
+        "E1156",
+        "E1157",
+        "E1274",
+        "E1275",
+        "E1280",
+        "E1281",
+        "E1282",
+        "E1283",
+        "E1284",
+        "E1285"
+      ],
+      "alternatives": [
+        {
+          "value": "Accessory marked “coming soon”",
+          "evidence_id": "E1272"
+        },
+        {
+          "value": "November 23 product metadata",
+          "evidence_id": "E1156"
+        }
+      ],
+      "reason": "The RIVER collection on November 8 showed a general first-order form. On November 17 the catalog still featured older RIVER models. The November 19 New Release banner named TITAN and DELTA Gen4, and “coming soon” linked to an adapter. The Black Friday draw listed DELTA and TITAN coupons. November 23 publication metadata does not establish a visible teaser. Both November 24 product forms offered updates without specifying a discount or draw entry for subscribing. The November 8 portable power category used a general subscription prompt, while the November 17 catalog showed DELTA Gen4 and RIVER 2. The November 18 Home Backup Sale form did not name RIVER Gen4. The November 4 RIVER Series collection at 6:42 p.m. Pacific listed only RIVER 2 Pro, 2 Max and 2 (240). Both November 8 and 19 replays of the same Portable Power Stations variant contained the same generic form placeholder as the October 24 category. The November 19 FAQ referenced RIVER 3 and 3 Plus."
+    },
+    {
+      "target_id": "R02",
+      "field": "observations[63].placement",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1289",
+        "E1290",
+        "E1154"
+      ],
+      "alternatives": [],
+      "reason": "The November 12 U.S. page linked this banner to the series. The image was archived two seconds after its host page and agrees with the existing terms. A call to get access during the sale does not prove a preview benefit."
+    },
+    {
+      "target_id": "R02",
+      "field": "phase_reviews[0].evidence_ids",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1287",
+        "E1288",
+        "E1154",
+        "E1222",
+        "E1286"
+      ],
+      "alternatives": [],
+      "reason": "On November 3 at 4:58 p.m. PST a U.S. product page still carried a Halloween header and a general newsletter offer. Its footer does not date the series campaign. The November 4 announcement and promotion terms cover the start of sales. No teaser was established by the later signup text."
+    },
+    {
+      "target_id": "R03",
+      "field": "observations[45].placement",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1292",
+        "E1293",
+        "E1294",
+        "E1158"
+      ],
+      "alternatives": [],
+      "reason": "The U.S. blog HTML at 08:57:07 PST links this image to the series. The asset was archived at 08:57:08 and the series page at 08:57:14. The second image capture is byte-identical. This does not establish earlier placement or uninterrupted display."
+    },
+    {
+      "target_id": "R03",
+      "field": "phase_reviews[0].evidence_ids",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1286",
+        "E1291",
+        "E1295",
+        "E1296",
+        "E1274",
+        "E1275",
+        "E1292",
+        "E1293"
+      ],
+      "alternatives": [],
+      "reason": "The dated November 4 announcement supplied the advance copy. November 22 support suggestions and November 23 site promotions did not identify a RIVER presale reward. The blog banner appears on the confirmed pre-order day. The timing of an independent teaser remains unknown."
+    },
+    {
+      "target_id": "R03",
+      "field": "stages[3].end",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1293",
+        "E1292",
+        "E1294",
+        "E1158",
+        "E1159",
+        "E1163"
+      ],
+      "alternatives": [],
+      "reason": "The November 24 U.S. banner explicitly named the series and December 31. The destination and two models match. Use this for the series offer without extending the Super Early Bird tier or inferring an individual model’s switch. The published deadline was still in the future when checked."
+    },
+    {
+      "target_id": "R03",
+      "field": "end",
+      "rule_ids": [
+        "Q66",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1293",
+        "E1292"
+      ],
+      "alternatives": [],
+      "reason": "The latest known stage end is the advertised series Early Bird deadline. This calculation does not establish that pre-orders end or ordinary sales begin then."
+    },
+    {
+      "target_id": "C24",
+      "field": "start.date",
+      "rule_ids": [
+        "Q2"
+      ],
+      "selected_evidence_ids": [
+        "E1095",
+        "E1096",
+        "E1293"
+      ],
+      "alternatives": [],
+      "reason": "The campaign has an explicit end only. The November 24 product pages are the first confirmed active snapshots. This inferred campaign start does not set the release stage start."
+    },
+    {
+      "target_id": "C24",
+      "field": "end.date",
+      "rule_ids": [
+        "Q17",
+        "Q24"
+      ],
+      "selected_evidence_ids": [
+        "E1293",
+        "E1292",
+        "E1294",
+        "E1095",
+        "E1096"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-11-24",
+          "evidence_id": "E1096"
+        }
+      ],
+      "reason": "The campaign is the RIVER Gen4 series offer. Its linked U.S. banner names December 31 as the Early Bird deadline. This supersedes the last observed day used when no deadline was available. Separate benefits keep their own conditions."
     }
   ],
   "coverage": {
@@ -36547,9 +37229,9 @@
         },
         {
           "start": "2026-11-24",
-          "end": "2026-11-30",
+          "end": "2026-12-28",
           "reason": "release_dates_unknown",
-          "note": "Both models opened for pre-sale November 24. The exact promotional boundaries and pre-order end dates remain unknown. December checks found different availability and shipping messages by model.",
+          "note": "The series banner states December 31 as the Early Bird deadline. Recheck https://www.ecoflow.com/us/river-gen4-series and both store options for the actual exit after December 31. Individual tier dates, pre-order ends and ordinary fulfillment remain unresolved.",
           "campaign_id": "C24"
         },
         {
@@ -36880,7 +37562,7 @@
           "start": "2026-11-04",
           "end": "2026-11-23",
           "reason": "partial_content",
-          "note": "The U.S. RIVER Gen4 announcement was read on December 27. No November replay of this article or earlier model-specific signup benefit was recovered. Recheck https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs The article index returned no captures. A further prefix check of the U.S. series page returned HTTP 503 and then timed out. The two earlier series replays remain usable."
+          "note": "The U.S. RIVER Gen4 announcement was read on December 27. No November replay of this article or earlier model-specific signup benefit was recovered. Recheck https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs The article index returned no captures. The series prefix query succeeded on recheck. The first recovered U.S. series HTML is from November 24, after the November 4 announcement. No earlier model-specific registration benefit was established."
         },
         {
           "start": "2026-11-24",
@@ -36899,13 +37581,19 @@
           "start": "2026-07-01",
           "end": "2026-11-03",
           "reason": "release_dates_unknown",
-          "note": "The October 15 body at https://us.ecoflow.com/collections/delta-gen4-series named no products and showed only a general first-order form. Earlier homepage, collection and Black Friday checks do not establish distinct DELTA pre-launch benefits before November 4 or a TITAN teaser before October 13. Recheck earlier U.S. series pages and their sign-up forms."
+          "note": "On October 15 https://us.ecoflow.com/pages/sitemap linked to https://us.ecoflow.com/collections/delta-gen4-series. Only a series name and general first-order form were recoverable there. October 22 and 28 DELTA listings, the November 1 homepage and November 3 Black Friday and vendor pages did not establish a separate Gen4 slogan or opt-in incentive. Recheck any further pre-November 4 U.S. product forms and earlier TITAN pages before October 13."
         },
         {
           "start": "2026-10-16",
           "end": "2026-10-16",
           "reason": "partial_content",
           "note": "E1240 and E1241 retain the October 16 affiliate replays at 20261016144630 and 20261016145120 UTC. Both returned HTTP 200 with matching Memento times. The URLs contained individual click identifiers, so only the clean collection URL is published. Locate each version by timestamp in the Wayback CDX prefix index for https://us.ecoflow.com/collections/new-release."
+        },
+        {
+          "start": "2026-11-04",
+          "end": "2026-11-23",
+          "reason": "partial_content",
+          "note": "RIVER Gen4: https://us.ecoflow.com/collections/river-series on November 4 and 8, /collections/portable-power-stations on November 8 and 19, /collections/all on November 17, /pages/home-backup-sale on November 18 and /collections/new-release and /pages/black-friday on November 19 did not establish an advance registration benefit. Recheck November 20–23 store banners and product forms. The indexed 260 and 520 product captures began November 24. Their email forms provided no specific draw eligibility or discount."
         }
       ]
     }

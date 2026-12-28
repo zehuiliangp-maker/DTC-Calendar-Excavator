@@ -180,6 +180,10 @@ class FieldSamples(unittest.TestCase):
 
     def test_delta_early_bird_end_does_not_establish_regular_sales(self):
         r = self.load_release("ecoflow", "R02")
+        self.assertEqual(r["phase_reviews"][0]["status"], "unknown")
+        self.assertFalse(any(s["type"] == "teaser" for s in r["stages"]))
+        self.assertTrue(any(o["kind"] == "registration" and o["phase"] == "launch_offers"
+                            and o["campaign_id"] == "C17" and "5%" in o["summary"] for o in self.facts))
         self.assertEqual(r["end"]["basis"], "calculated")
         self.assertEqual(r["end"]["date"], "2026-12-07")
         self.assertIn(("2026-12-28", ("R02P1",)), self.observed("sold_out"))
@@ -224,9 +228,24 @@ class FieldSamples(unittest.TestCase):
         self.assertIn(("2026-12-19", ("R04",)), self.observed("regular_price"))
         self.assertIn(("2026-12-10", ("R04",)), self.observed("in_stock"))
         self.assertIn(("2026-12-10", "2026-12-19"), self.windows("regular_price", "R04"))
-        self.assertEqual([o["basis"] for o in self.facts if o.get("date") == "2026-12-16"], ["inferred"])
+        self.assertIn(("2026-12-14", "2026-12-17"), self.windows("regular_price", "R04"))
+        self.assertCountEqual([(o["kind"], o["basis"]) for o in self.facts if o.get("date") == "2026-12-16"],
+                              [("regular_price", "inferred"), ("countdown", "calculated")])
+        self.assertFalse(self.observed("regular_sales"))
         self.assertTrue(any(o["kind"] == "launch_offer_ended" and o["basis"] == "explicit"
                             and o["date"] == "2026-12-15" for o in self.facts))
+
+    def test_elite_offer_deadline_and_timer_agree_to_the_minute(self):
+        self.load_release("bluetti", "N04")
+        cutoff = next(o for o in self.facts if o["kind"] == "launch_offer_ended")
+        self.assertIn("11:59 p.m. PST", cutoff["summary"])
+        for eid in cutoff["evidence_ids"][:3]:
+            excerpt = self.evidence[eid]["excerpt"]
+            self.assertIn("Ends Dec. 15 at 11:59 PM PST", excerpt)
+            self.assertIn("1797408000000", excerpt)
+        self.assertEqual(datetime.fromtimestamp(1797408000, self.zone).isoformat(),
+                         "2026-12-16T00:00:00-08:00")
+        self.assertTrue(any(o["kind"] == "cta" and "lottery" in o["summary"] for o in self.facts))
 
     def test_pioneer_registration_is_not_a_generator_preorder(self):
         r = self.load_release("bluetti", "N05")
@@ -244,8 +263,9 @@ class FieldSamples(unittest.TestCase):
         self.assertEqual(r["start"]["date"], "2026-11-04")
         self.assertEqual(stages["announcement"]["start"]["basis"], "explicit")
         self.assertEqual(stages["pre_order"]["start"]["date"], "2026-11-24")
-        self.assertEqual(stages["early_bird"]["start"], UNKNOWN)
-        self.assertEqual(r["end"], UNKNOWN)
+        self.assertEqual(stages["pre_order"]["end"], UNKNOWN)
+        self.assertEqual(r["end"]["basis"], "calculated")
+        self.assertEqual(r["end"]["date"], "2026-12-31")
         self.assertIn(("2026-11-24", ("R03P1", "R03P2")), self.observed("super_early_bird"))
         self.assertIn(("2026-12-02", ("R03P1",)), self.observed("early_bird"))
         self.assertIn(("2026-12-27", ("R03P2",)), self.observed("sold_out"))
@@ -256,6 +276,25 @@ class FieldSamples(unittest.TestCase):
                             if p["phase"] == "regular_sales"))
         self.assertTrue(any(o["kind"] == "launch_gift" and o["product_ids"] == ["R03P2"]
                             and "20W" in o["summary"] for o in self.facts))
+
+    def test_river_banner_dates_the_series_offer_only(self):
+        r = self.load_release("ecoflow", "R03")
+        tiers = [s for s in r["stages"] if s["type"] == "early_bird"]
+        self.assertEqual(len(tiers), 2)
+        self.assertTrue(all(s["start"] == UNKNOWN for s in tiers))
+        self.assertEqual(next(s for s in tiers if "SUPER" in s["name"])["end"], UNKNOWN)
+        series = next(s for s in tiers if s["end"]["date"])
+        data = json.loads((EXAMPLES / "ecoflow-us-2026-07_11/result.json").read_text(encoding="utf-8"))
+        campaign = next(c for c in data["campaigns"] if c["id"] == series["campaign_id"])
+        self.assertEqual(campaign["end"], series["end"])
+        self.assertEqual(series["end"]["basis"], "explicit")
+        self.assertEqual(series["end"]["evidence_id"], r["end"]["evidence_id"])
+        image = self.evidence[series["end"]["evidence_id"]]
+        self.assertIn("Early Bird Ends Dec. 31", image["excerpt"])
+        self.assertIn("20261124165708im_/", image["snapshot_url"])
+        self.assertFalse(any(o["phase"] == "pre_launch" and o["kind"] == "registration" for o in self.facts))
+        self.assertEqual({tuple(o["product_ids"]) for o in self.facts if o["kind"] == "key_selling_points"
+                          and o.get("date") == "2026-11-04"}, {("R03P1",), ("R03P2",)})
 
     def test_apex_observations_do_not_set_start_or_end(self):
         r = self.load_release("bluetti", "N02")
@@ -272,7 +311,11 @@ class FieldSamples(unittest.TestCase):
         self.assertIn(("2026-11-05", ("R02",)), self.observed("official_launch"))
         self.assertIn(("2026-11-08", ("R02",)), self.observed("pre_order"))
         self.assertIn(("2026-11-30", ("R02",)), self.observed("early_bird"))
-        self.assertEqual({o["date"] for o in self.facts if "window" in o}, {"2026-12-01", "2026-12-06"})
+        self.assertEqual({o["date"] for o in self.facts if "window" in o and "date" in o},
+                         {"2026-12-01", "2026-12-06"})
+        self.assertIn(("2026-11-30", "2026-12-01"), self.windows("regular_promotion", "R02"))
+        self.assertIn(("2026-12-05", "2026-12-06"), self.windows("regular_price", "R02"))
+        self.assertIn(("2026-12-05", "2026-12-07"), self.windows("regular_price", "R02"))
         self.assertIn(("2026-12-07", ("R02",)), self.observed("regular_price"))
         self.assertIn(("2026-12-28", ("R02",)), self.observed("regular_price"))
         self.assertFalse(self.observed("regular_sales"))

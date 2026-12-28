@@ -9394,10 +9394,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R02"
           ],
-          "summary": "The Early-Bird label remained visible on the last day of the research period.",
+          "summary": "At 10:07:47 a.m. PST the Black Friday card still displayed “Early-Bird Price” and “Add to cart” for the standalone unit. The terms dated the overall sale through 11:59 p.m.",
           "basis": "observed",
           "evidence_ids": [
-            "E444"
+            "E444",
+            "E536"
           ],
           "campaign_id": "C19"
         },
@@ -9407,12 +9408,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R02"
           ],
-          "summary": "December 1 is a possible changeover based on the Cyber Monday schedule. The campaign card and product page do not establish when Early Bird ended.",
+          "summary": "December 1 is a candidate for the change from Early Bird to a smaller discount. The Black Friday card and the next standalone product page do not establish a deadline.",
           "basis": "inferred",
           "evidence_ids": [
             "E444",
             "E445",
-            "E450"
+            "E450",
+            "E536",
+            "E543",
+            "E544",
+            "E545",
+            "E537"
           ],
           "date": "2026-12-01",
           "window": {
@@ -9430,7 +9436,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "basis": "observed",
           "evidence_ids": [
             "E445",
-            "E446"
+            "E446",
+            "E537"
           ]
         },
         {
@@ -9442,7 +9449,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "summary": "The same standalone discount was still visible without an early-bird label.",
           "basis": "observed",
           "evidence_ids": [
-            "E446"
+            "E446",
+            "E538"
           ]
         },
         {
@@ -9470,7 +9478,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "evidence_ids": [
             "E447",
             "E448",
-            "E449"
+            "E449",
+            "E542",
+            "E541"
           ]
         },
         {
@@ -9491,13 +9501,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R02"
           ],
-          "summary": "The Christmas sale began December 6. The regular price may have returned that day, between two product page checks.",
+          "summary": "December 6 is a candidate for the return to regular pricing on the product page. The Christmas sale started that day. The direct product page checks were on December 5 and 7.",
           "basis": "inferred",
           "evidence_ids": [
             "E446",
             "E447",
             "E450",
-            "E451"
+            "E451",
+            "E546",
+            "E547",
+            "E539",
+            "E540",
+            "E542"
           ],
           "date": "2026-12-06",
           "window": {
@@ -9555,6 +9570,148 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "E519"
           ],
           "placement": "Standalone Apex 200 shipping notice"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The standalone selector displayed the discount later labeled Early Bird on the Black Friday card. The product page offered “Buy Now” with shipping estimated from mid-February for orders from November 25.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E535",
+            "E536"
+          ],
+          "placement": "Standalone Apex 200 variant page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The search recommendation still matched the standalone Early-Bird card price. The recommendation itself carried no early-bird deadline.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E543",
+            "E536"
+          ],
+          "placement": "U.S. site search configuration"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The same search recommendation changed to a smaller discount between November 30 at 11:24:08 a.m. and December 1 at 1:13:21 a.m. PST. The checkout change remains undated.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E543",
+            "E544",
+            "E545",
+            "E536",
+            "E537"
+          ],
+          "placement": "U.S. site search recommendations for standalone Apex 200",
+          "window": {
+            "from_evidence_id": "E543",
+            "to_evidence_id": "E544"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "Search data showed the smaller discount at 1:13:21 a.m. PST. A second page returned the same price at 1:52:21 a.m. The standalone page matched on December 2.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E544",
+            "E545",
+            "E537"
+          ],
+          "placement": "Search recommendations on the RVSolar and B500K pages"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "availability",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The discounted standalone unit had a “Buy Now” button. The shipping notice still estimated dispatch starting in mid-February.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E537",
+            "E527"
+          ],
+          "placement": "Standalone Apex 200 product page"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The search recommendation still matched the smaller discount seen on the standalone page earlier that morning.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E546",
+            "E538"
+          ],
+          "placement": "U.S. site search configuration on the Elite 300 page"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The search price returned to the regular level between December 5 at 8:02:11 a.m. and December 6 at 6:10:29 a.m. PST. The product page and shipping schedule were checked separately.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E546",
+            "E547",
+            "E539",
+            "E540",
+            "E542"
+          ],
+          "placement": "U.S. site search recommendations for standalone Apex 200",
+          "window": {
+            "from_evidence_id": "E546",
+            "to_evidence_id": "E547"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "Search data showed the standalone regular price at 6:10:29 a.m. PST. The same price appeared in the Elite collection and Pioneer landing page search data at noon and 2:47 p.m.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E547",
+            "E539",
+            "E540"
+          ],
+          "placement": "U.S. site search configuration on the Apex 300, Elite collection and Pioneer 5000 pages"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "At 11:00:54 a.m. PST the bundle page listed the standalone option at regular price. The standalone page matched six seconds later.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E541",
+            "E542"
+          ],
+          "placement": "Standalone option on the Apex 200 + 2 B300K page"
         }
       ],
       "phase_reviews": [
@@ -9587,7 +9744,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "E439",
             "E441",
             "E442",
-            "E444"
+            "E444",
+            "E535",
+            "E536",
+            "E537"
           ]
         },
         {
@@ -9596,14 +9756,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "R02"
           ],
           "status": "inferred",
-          "summary": "Regular pricing and an order button were visible on December 7. On December 28 the page still showed the regular price with shipping deferred to early March for new orders. The exact price switch and return to stock remain unknown.",
+          "summary": "The search price changed to a smaller discount by December 1 and matched the regular price by December 6. The product page showed regular pricing and “Buy Now” on December 7. New orders still faced delayed shipping on December 28. The exact sales transition remains unknown.",
           "evidence_ids": [
             "E446",
             "E447",
             "E448",
             "E449",
             "E518",
-            "E519"
+            "E519",
+            "E543",
+            "E544",
+            "E537",
+            "E546",
+            "E547",
+            "E542"
           ]
         }
       ]
@@ -10048,7 +10214,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "summary": "“Stay in the Loop” offered news about releases and exclusive offers. The form gave no specific savings or guaranteed gift.",
           "basis": "observed",
           "evidence_ids": [
-            "E418"
+            "E418",
+            "E559"
           ],
           "placement": "Black Friday email form"
         },
@@ -10097,10 +10264,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R04"
           ],
-          "summary": "“Unlock Early-Bird Perks” invited email registration via “Get Early Access.”",
+          "summary": "“Get Early Access” was the email signup for pricing details and alerts. The separate “Unlock Early-Bird Perks” link pointed to a lottery widget.",
           "basis": "observed",
           "evidence_ids": [
-            "E477"
+            "E477",
+            "E557"
           ],
           "placement": "Product preview form"
         },
@@ -10138,10 +10306,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R04"
           ],
-          "summary": "The form mentioned “prizes” without a draw mechanism, eligibility rules or a guaranteed gift.",
+          "summary": "The signup copy mentioned prizes. The separate lottery widget gave no readable prize list or eligibility rules. Automatic entry with signup was not verified.",
           "basis": "observed",
           "evidence_ids": [
-            "E477"
+            "E477",
+            "E557",
+            "E558"
           ],
           "placement": "Product preview form"
         },
@@ -10247,16 +10417,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R04"
           ],
-          "summary": "“Launch Price Ends Dec 15” applied to the standalone unit and the listed kits. The storewide sale ran longer.",
+          "summary": "The standalone launch offer explicitly ended December 15 at 11:59 p.m. PST. The listed kits also said “Launch Price Ends Dec 15” without a separate time.",
           "basis": "explicit",
           "evidence_ids": [
+            "E548",
+            "E549",
+            "E550",
             "E480",
             "E481",
             "E511",
             "E512"
           ],
           "date": "2026-12-15",
-          "placement": "New Arrival module"
+          "placement": "Product page offer banner and New Arrival cards"
         },
         {
           "phase": "regular_sales",
@@ -10264,13 +10437,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "product_ids": [
             "R04"
           ],
-          "summary": "December 16 is a possible return to the comparison price after the stated deadline. The collection showed it by December 19. The actual switch and fulfillment remain unverified.",
+          "summary": "December 16 is a candidate for the price change following the advertised cutoff. The collection itself changed between December 10 and 19. Its actual update time is unknown.",
           "basis": "inferred",
           "evidence_ids": [
             "E482",
             "E483",
             "E511",
-            "E512"
+            "E512",
+            "E548",
+            "E551",
+            "E553",
+            "E554"
           ],
           "window": {
             "from_evidence_id": "E482",
@@ -10293,7 +10470,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         },
         {
           "phase": "regular_sales",
-          "kind": "regular_sales",
+          "kind": "availability",
           "product_ids": [
             "R04"
           ],
@@ -10306,7 +10483,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         },
         {
           "phase": "regular_sales",
-          "kind": "regular_sales",
+          "kind": "availability",
           "product_ids": [
             "R04"
           ],
@@ -10374,14 +10551,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         },
         {
           "phase": "regular_sales",
-          "kind": "regular_sales",
+          "kind": "availability",
           "product_ids": [
             "R04"
           ],
           "summary": "The standalone option now had a single price below the earlier comparison price and “Buy Now.” The product page no longer showed a launch offer.",
           "basis": "observed",
           "evidence_ids": [
-            "E513"
+            "E513",
+            "E556"
           ],
           "placement": "Product page, standalone option"
         },
@@ -10414,6 +10592,100 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "from_evidence_id": "E511",
             "to_evidence_id": "E513"
           }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "countdown",
+          "product_ids": [
+            "R04"
+          ],
+          "summary": "The launch countdown targeted midnight PST at the start of December 16, immediately after the stated final minute. This timer did not control order fulfillment.",
+          "basis": "calculated",
+          "evidence_ids": [
+            "E548",
+            "E549",
+            "E550"
+          ],
+          "placement": "Standalone product page, launch offer",
+          "date": "2026-12-16"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer",
+          "product_ids": [
+            "R04"
+          ],
+          "summary": "The U.S. search recommendation still matched the standalone launch price on December 14 at 3:18:17 p.m. PST. This was a separate listing from the host page’s bundle.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E551",
+            "E480",
+            "E482"
+          ],
+          "placement": "Site search recommendation data, standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R04"
+          ],
+          "summary": "In successful page captures the search recommendation changed to the reference price between December 14 at 3:18:17 p.m. and December 17 at 12:16:08 a.m. PST. The order page was not captured at the switch.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E551",
+            "E553",
+            "E554",
+            "E555"
+          ],
+          "placement": "Site search recommendation data, standalone option",
+          "window": {
+            "from_evidence_id": "E551",
+            "to_evidence_id": "E553"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R04"
+          ],
+          "summary": "Search data on two pages showed the reference price ten seconds apart on December 17. It persisted in another capture that evening. The power station collection displayed it on December 19.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E553",
+            "E554",
+            "E555",
+            "E483"
+          ],
+          "placement": "Search recommendations and collection, standalone option"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R04"
+          ],
+          "summary": "“Why Go mini? 2kWh Power. Less Space. More Possibilities.” introduced a comparison headed “Same 2kWh. Less to Lug.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E557"
+          ],
+          "placement": "Preview page, product comparison"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R04"
+          ],
+          "summary": "The “Unlock Early-Bird Perks” link still led to the lottery section. Its presence does not establish when entries were accepted.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E558",
+            "E557"
+          ],
+          "placement": "Preview page hero"
         }
       ],
       "phase_reviews": [
@@ -10423,13 +10695,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "R04"
           ],
           "status": "observed",
-          "summary": "The November teaser led to a dedicated signup for early pricing and alerts by December 2. Its opening day and prize rules remain unknown.",
+          "summary": "November showed a generic invitation. By December 2 the preview offered pricing details and launch alerts. A separate link targeted a lottery. The signup opening and prize conditions are unknown.",
           "evidence_ids": [
             "E418",
             "E476",
             "E477",
             "E478",
-            "E479"
+            "E479",
+            "E559",
+            "E557",
+            "E558"
           ]
         },
         {
@@ -10438,14 +10713,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "R04"
           ],
           "status": "confirmed",
-          "summary": "December 8 was the plan and the first day with priced purchase controls. December 10 showed stock and three to five business days for dispatch. The stated launch deadline was December 15.",
+          "summary": "Orders were visible December 8 and stock was advertised December 10. The standalone launch offer ended December 15 at 11:59 p.m. PST.",
           "evidence_ids": [
             "E477",
             "E479",
             "E480",
             "E481",
             "E511",
-            "E512"
+            "E512",
+            "E548",
+            "E549",
+            "E550",
+            "E551"
           ]
         },
         {
@@ -10454,14 +10733,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "R04"
           ],
           "status": "observed",
-          "summary": "The comparison price returned by December 19. On December 22 a different single price and “Buy Now” appeared with delayed dispatch. Neither the exact price switch nor ordinary fulfillment is established.",
+          "summary": "Search data matched the reference price by December 17 at 12:16 a.m. PST. The collection showed it December 19. December 22 showed a lower single price with delayed dispatch. The exact checkout change and return to normal shipping remain unknown.",
           "evidence_ids": [
             "E482",
             "E483",
             "E513",
             "E484",
             "E485",
-            "E487"
+            "E487",
+            "E553",
+            "E554",
+            "E556"
           ]
         }
       ]
@@ -15099,6 +15381,206 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "snapshot_url": "https://web.archive.org/web/20261029105332/https://www.bluettipower.com/pages/ac200l",
       "captured_at": "2026-10-29T03:53:32-07:00",
       "excerpt": "New Release: Elite 30 mini — The Personal Power You Will Actually Carry Everyday 👉Shop Now Halloween Sale | 🎁 Free Gifts with $1,000+ Orders！ 👉Shop Now"
+    },
+    {
+      "id": "E535",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station?variant=50933675655387",
+      "snapshot_url": "https://web.archive.org/web/20261129112931id_/https://www.bluettipower.com/products/apex-200-expandable-power-station?variant=50933675655387",
+      "captured_at": "2026-11-29T03:29:31-08:00",
+      "excerpt": "Orders placed on or after Nov. 25: Ships starting mid-February (in order of purchase). … Basic Advanced US$250.00 OFF Apex 200 US$1,149.00 US$1,399.00 … Buy Now … \"sku\":\"APEX200-US-GY-SPFUS-00\" … \"priceType\":\"https://schema.org/ListPrice\",\"price\":\"1149.00\" … \"availability\":\"https://schema.org/InStock\" … \\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1149.00\\\" … \\\"isOpenPromoteTag\\\",\\\"promoteTag\\\",\\\"Super Early-Bird \\\",\\\"promoteStartTs\\\",\\\"promoteEndTs\\\""
+    },
+    {
+      "id": "E536",
+      "type": "campaign_module",
+      "url": "https://www.bluettipower.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261130180747id_/https://www.bluettipower.com/pages/black-friday",
+      "captured_at": "2026-11-30T10:07:47-08:00",
+      "excerpt": "data-variant-id=\"50933675655387\" … $250 Early-Bird Price Apex 200 The Most Versatile 2.5kWh Power Station for Home \u0026 RV Modular Expansion:3.2kW/2.56kWh--6kW/100kWh RV Ready:Shore Power + 12V/30A DC Port Smart Power:4 Independent Smart AC Outlets 4.8(24 reviews) $ 1,149 $1,399 Add to cart Learn more … The BLUETTI Black Friday Sale (hereinafter referred to as the \"Promotion\") begins at 12:00 AM PST on Nov 19, 2026, and ends at 11:59 PM PST on Nov 30, 2026 (the \"Promotion Period\"). … window.__HEADER_V5_SEARCH_CONFIG__ … \"productRecommends\":[{\"productCategory\":\"🏠  Apex 200\",\"coreParameter\":\"Essential Home Backup Power\",\"tag\":\"NEW\",\"variantID\":\"50933675655387\",\"price\":\"1149.00\",\"link\":\"https:\\/\\/www.bluettipower.com\\/products\\/apex-200-expandable-power-station\",\"status\":1}"
+    },
+    {
+      "id": "E537",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261202183915id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-12-02T10:39:15-08:00",
+      "excerpt": "Orders placed on or after Nov. 25: Ships starting mid-February (in order of purchase). … Basic Advanced US$200.00 OFF Apex 200 US$1,199.00 US$1,399.00 … Buy Now … \"sku\":\"APEX200-US-GY-SPFUS-00\" … \"priceType\":\"https://schema.org/ListPrice\",\"price\":\"1199.00\" … \"availability\":\"https://schema.org/InStock\" … \\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1199.00\\\" … \\\"isOpenPromoteTag\\\",\\\"promoteTag\\\",\\\"Super Early-Bird \\\",\\\"promoteStartTs\\\",\\\"promoteEndTs\\\""
+    },
+    {
+      "id": "E538",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261205140619id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-12-05T06:06:19-08:00",
+      "excerpt": "Orders placed on or after Nov. 24 (PST): Ships starting mid-February (in order of purchase). … Basic Advanced US$200.00 OFF Apex 200 US$1,199.00 US$1,399.00 … Buy Now … \"sku\":\"APEX200-US-GY-SPFUS-00\" … \"priceType\":\"https://schema.org/ListPrice\",\"price\":\"1199.00\" … \"availability\":\"https://schema.org/InStock\" … \\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1199.00\\\" … \\\"isOpenPromoteTag\\\",\\\"promoteTag\\\",\\\"Super Early-Bird \\\",\\\"promoteStartTs\\\",\\\"promoteEndTs\\\""
+    },
+    {
+      "id": "E539",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/bluetti-elite-series",
+      "snapshot_url": "https://web.archive.org/web/20261206200005/https://www.bluettipower.com/collections/bluetti-elite-series",
+      "captured_at": "2026-12-06T12:00:05-08:00",
+      "excerpt": "window.__HEADER_V5_SEARCH_CONFIG__ … \"productRecommends\":[{\"productCategory\":\"🏠  Apex 200\",\"coreParameter\":\"Essential Home Backup Power\",\"tag\":\"NEW\",\"variantID\":\"50933675655387\",\"price\":\"1399.00\",\"link\":\"https:\\/\\/web.archive.org\\/web\\/20261206200005\\/https:\\/\\/www.bluettipower.com\\/products\\/apex-200-expandable-power-station\",\"status\":1}"
+    },
+    {
+      "id": "E540",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "snapshot_url": "https://web.archive.org/web/20261206224758/https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "captured_at": "2026-12-06T14:47:58-08:00",
+      "excerpt": "window.__HEADER_V5_SEARCH_CONFIG__ … \"productRecommends\":[{\"productCategory\":\"🏠  Apex 200\",\"coreParameter\":\"Essential Home Backup Power\",\"tag\":\"NEW\",\"variantID\":\"50933675655387\",\"price\":\"1399.00\",\"link\":\"https:\\/\\/web.archive.org\\/web\\/20261206224758\\/https:\\/\\/www.bluettipower.com\\/products\\/apex-200-expandable-power-station\",\"status\":1}"
+    },
+    {
+      "id": "E541",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-2-b300k",
+      "snapshot_url": "https://web.archive.org/web/20261207190054id_/https://www.bluettipower.com/products/apex-200-2-b300k",
+      "captured_at": "2026-12-07T11:00:54-08:00",
+      "excerpt": "Orders placed on or after Nov. 24 (PST): Ships starting mid-February (in order of purchase). … Basic Advanced Apex 200 US$1,399.00 … Buy Now … \"sku\":\"APEX200-US-GY-SPFUS-00\" … \"priceType\":\"https://schema.org/ListPrice\",\"price\":\"1399.00\" … \"availability\":\"https://schema.org/InStock\" … \\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1399.00\\\" … \\\"isOpenPromoteTag\\\",\\\"promoteTag\\\",\\\"Super Early-Bird \\\",\\\"promoteStartTs\\\",\\\"promoteEndTs\\\""
+    },
+    {
+      "id": "E542",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261207190100id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-12-07T11:01:00-08:00",
+      "excerpt": "Orders placed on or after Nov. 24 (PST): Ships starting mid-February (in order of purchase). … Basic Advanced Apex 200 US$1,399.00 … Buy Now … \"sku\":\"APEX200-US-GY-SPFUS-00\" … \"priceType\":\"https://schema.org/ListPrice\",\"price\":\"1399.00\" … \"availability\":\"https://schema.org/InStock\" … \\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1399.00\\\" … \\\"isOpenPromoteTag\\\",\\\"promoteTag\\\",\\\"Super Early-Bird \\\",\\\"promoteStartTs\\\",\\\"promoteEndTs\\\""
+    },
+    {
+      "id": "E543",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah",
+      "snapshot_url": "https://web.archive.org/web/20261130192408/https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah",
+      "captured_at": "2026-11-30T11:24:08-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"🏠  Apex 200\\\",\\\"coreParameter\\\",\\\"Essential Home Backup Power\\\",\\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1149.00\\\""
+    },
+    {
+      "id": "E544",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/rvsolar-rv-solar-system?id=68da82e64197d774e9a80366\u0026variant=47637191393499",
+      "snapshot_url": "https://web.archive.org/web/20261201091321/https://www.bluettipower.com/products/rvsolar-rv-solar-system?id=68da82e64197d774e9a80366\u0026variant=47637191393499",
+      "captured_at": "2026-12-01T01:13:21-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"🏠  Apex 200\\\",\\\"coreParameter\\\",\\\"Essential Home Backup Power\\\",\\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1199.00\\\""
+    },
+    {
+      "id": "E545",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/b500k-expansion-battery?id=692d47bfe3776f00ce7796a2\u0026variant=48005064327387",
+      "snapshot_url": "https://web.archive.org/web/20261201095221/https://www.bluettipower.com/products/b500k-expansion-battery?id=692d47bfe3776f00ce7796a2\u0026variant=48005064327387",
+      "captured_at": "2026-12-01T01:52:21-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"🏠  Apex 200\\\",\\\"coreParameter\\\",\\\"Essential Home Backup Power\\\",\\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1199.00\\\""
+    },
+    {
+      "id": "E546",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-300-portable-power-station?id=6a61cf1850a297923bd87c5d\u0026variant=49004091605211",
+      "snapshot_url": "https://web.archive.org/web/20261205160211/https://www.bluettipower.com/products/elite-300-portable-power-station?id=6a61cf1850a297923bd87c5d\u0026variant=49004091605211",
+      "captured_at": "2026-12-05T08:02:11-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"🏠  Apex 200\\\",\\\"coreParameter\\\",\\\"Essential Home Backup Power\\\",\\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1199.00\\\""
+    },
+    {
+      "id": "E547",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-300-home-battery-backup",
+      "snapshot_url": "https://web.archive.org/web/20261206141029/https://www.bluettipower.com/products/apex-300-home-battery-backup",
+      "captured_at": "2026-12-06T06:10:29-08:00",
+      "excerpt": "Looking for a great alternative? Check out the Apex 200\u003e\u003e … \\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"🏠  Apex 200\\\",\\\"coreParameter\\\",\\\"Essential Home Backup Power\\\",\\\"variantID\\\",\\\"50933675655387\\\",\\\"price\\\",\\\"1399.00\\\""
+    },
+    {
+      "id": "E548",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261210090744/https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "captured_at": "2026-12-10T01:07:44-08:00",
+      "excerpt": "⚡ Elite 200 mini Launch Offer Save $100 on Launch Pricing Ends Dec. 15 at 11:59 PM PST ENDS IN … Price Ends Dec 15 US$100.00 OFF Elite 200 mini US$799.00 US$899.00 … \\\"countDownEndTime\\\",1797408000000"
+    },
+    {
+      "id": "E549",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261210090756/https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "captured_at": "2026-12-10T01:07:56-08:00",
+      "excerpt": "⚡ Elite 200 mini Launch Offer Save $100 on Launch Pricing Ends Dec. 15 at 11:59 PM PST ENDS IN … Price Ends Dec 15 US$100.00 OFF Elite 200 mini US$799.00 US$899.00 … \\\"countDownEndTime\\\",1797408000000"
+    },
+    {
+      "id": "E550",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station?id=6b0d32d58ef5f9e84eb14006\u0026variant=51070774477019",
+      "snapshot_url": "https://web.archive.org/web/20261210223037/https://www.bluettipower.com/products/elite-200-mini-portable-power-station?id=6b0d32d58ef5f9e84eb14006\u0026variant=51070774477019",
+      "captured_at": "2026-12-10T14:30:37-08:00",
+      "excerpt": "⚡ Elite 200 mini Launch Offer Save $100 on Launch Pricing Ends Dec. 15 at 11:59 PM PST ENDS IN … Price Ends Dec 15 US$100.00 OFF Elite 200 mini US$799.00 US$899.00 … \\\"countDownEndTime\\\",1797408000000"
+    },
+    {
+      "id": "E551",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-b300k",
+      "snapshot_url": "https://web.archive.org/web/20261214231817/https://www.bluettipower.com/products/apex-200-b300k",
+      "captured_at": "2026-12-14T15:18:17-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"⚡Elite 200 mini\\\",\\\"coreParameter\\\",\\\"Compact 2kWh Power \\\",\\\"variantID\\\",\\\"51070774477019\\\",\\\"price\\\",\\\"799.00\\\""
+    },
+    {
+      "id": "E552",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/bluetti-pv200-200w-solar-panel",
+      "snapshot_url": "https://web.archive.org/web/20261217050046/https://www.bluettipower.com/products/bluetti-pv200-200w-solar-panel",
+      "captured_at": "2026-12-16T21:00:46-08:00",
+      "excerpt": "\"newSearchConfigInfo\" … \"productRecommends\":[{\"productCategory\":\"⚡Elite 200 mini\",\"coreParameter\":\"Compact 2kWh Power \",\"tag\":\"New\",\"variantID\":\"51070774477019\",\"price\":\"899.00\""
+    },
+    {
+      "id": "E553",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/home-backup-power-ac500",
+      "snapshot_url": "https://web.archive.org/web/20261217081608/https://www.bluettipower.com/products/home-backup-power-ac500",
+      "captured_at": "2026-12-17T00:16:08-08:00",
+      "excerpt": "\"newSearchConfigInfo\" … \"productRecommends\":[{\"productCategory\":\"⚡Elite 200 mini\",\"coreParameter\":\"Compact 2kWh Power \",\"tag\":\"New\",\"variantID\":\"51070774477019\",\"price\":\"899.00\""
+    },
+    {
+      "id": "E554",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/bluetti-ac500-2-b300k-home-battery-backup",
+      "snapshot_url": "https://web.archive.org/web/20261217081618/https://www.bluettipower.com/products/bluetti-ac500-2-b300k-home-battery-backup",
+      "captured_at": "2026-12-17T00:16:18-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"⚡Elite 200 mini\\\",\\\"coreParameter\\\",\\\"Compact 2kWh Power \\\",\\\"variantID\\\",\\\"51070774477019\\\",\\\"price\\\",\\\"899.00\\\""
+    },
+    {
+      "id": "E555",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/collections/b500k-expansion-battery",
+      "snapshot_url": "https://web.archive.org/web/20261218053505/https://www.bluettipower.com/collections/b500k-expansion-battery",
+      "captured_at": "2026-12-17T21:35:05-08:00",
+      "excerpt": "\"newSearchConfigInfo\" … \"productRecommends\":[{\"productCategory\":\"⚡Elite 200 mini\",\"coreParameter\":\"Compact 2kWh Power \",\"tag\":\"New\",\"variantID\":\"51070774477019\",\"price\":\"899.00\""
+    },
+    {
+      "id": "E556",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261222235656/https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "captured_at": "2026-12-22T15:56:56-08:00",
+      "excerpt": "\\\"newSearchConfigInfo\\\" … \\\"productRecommends\\\" … \\\"productCategory\\\",\\\"⚡Elite 200 mini\\\",\\\"coreParameter\\\",\\\"Compact 2kWh Power \\\",\\\"variantID\\\",\\\"51070774477019\\\",\\\"price\\\",\\\"849.00\\\""
+    },
+    {
+      "id": "E557",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/bluetti-coming-soon",
+      "snapshot_url": "https://web.archive.org/web/20261203013708id_/https://www.bluettipower.com/pages/bluetti-coming-soon",
+      "captured_at": "2026-12-02T17:37:08-08:00",
+      "excerpt": "Unlock Early-Bird Perks Get early pricing, launch alerts \u0026 prizes. Get Early Access … Why Go mini? 2kWh Power. Less Space. More Possibilities. … Same 2kWh . Less to Lug. … href=\"#lucky\" … id=\"lucky\" data-wc-lottery-page-root … \u003cbluetti-lottery data-wc-lottery-role=\"page\""
+    },
+    {
+      "id": "E558",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/bluetti-coming-soon",
+      "snapshot_url": "https://web.archive.org/web/20261207174005id_/https://www.bluettipower.com/pages/bluetti-coming-soon",
+      "captured_at": "2026-12-07T09:40:05-08:00",
+      "excerpt": "Unlock Early-Bird Perks Get early pricing, launch alerts \u0026 prizes. Get Early Access … Why Go mini? 2kWh Power. Less Space. More Possibilities. … Same 2kWh . Less to Lug. … href=\"#lucky\" … id=\"lucky\" data-wc-lottery-page-root … \u003cbluetti-lottery data-wc-lottery-role=\"page\""
+    },
+    {
+      "id": "E559",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261105154746id_/https://www.bluettipower.com/pages/black-friday",
+      "captured_at": "2026-11-05T07:47:46-08:00",
+      "excerpt": "Elite 200 mini Coming Soon Stay in the Loop Be the first to know our new releases and exclusive offers. … name=\"tags\" value=\"2610-fall sale apex 200\""
     }
   ],
   "decisions": [
@@ -15552,10 +16034,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ],
       "selected_evidence_ids": [
         "E444",
-        "E445"
+        "E445",
+        "E536",
+        "E537",
+        "E543",
+        "E544"
       ],
       "alternatives": [],
-      "reason": "The November 30 observation and the December 2 discount narrow the search. The sitewide Black Friday closing date does not prove this item’s deadline."
+      "reason": "The November 30 card named Early Bird. The campaign deadline was for Black Friday as a whole. The same variant had a smaller discount in the December 1 search configuration and on the December 2 product page. No item-specific deadline was found."
     },
     {
       "target_id": "N02",
@@ -15581,10 +16067,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "selected_evidence_ids": [
         "E444",
         "E445",
-        "E450"
+        "E450",
+        "E536",
+        "E537",
+        "E543",
+        "E544",
+        "E545"
       ],
       "alternatives": [],
-      "reason": "Cyber Monday began December 1. The last Black Friday card with an Early-Bird label and the next standalone product page show different offers on different pages. The campaign change is a candidate only."
+      "reason": "The campaign changed from Black Friday to Cyber Monday overnight. The search recommendation for the same variant changed between November 30 and December 1. Neither fact pins down the time the product card or checkout changed."
     },
     {
       "target_id": "N02",
@@ -15597,10 +16088,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "E447",
         "E450",
         "E451",
-        "E448"
+        "E448",
+        "E538",
+        "E546",
+        "E547",
+        "E539",
+        "E540",
+        "E541",
+        "E542"
       ],
       "alternatives": [],
-      "reason": "The December 5 and 7 standalone options differ. December 6 aligns with the storewide transition from Cyber Monday to the Christmas sale. Neither promotion assigns that switch date to Apex 200."
+      "reason": "The direct product page checks bracket the change between December 5 and 7. The search price matched the regular price on December 6, the start of the Christmas sale. The store did not specify the time the standalone offer changed."
     },
     {
       "target_id": "N02",
@@ -15618,10 +16116,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "E525",
         "E526",
         "E527",
-        "E528"
+        "E528",
+        "E537",
+        "E538",
+        "E539",
+        "E540",
+        "E541",
+        "E542",
+        "E546",
+        "E547"
       ],
       "alternatives": [],
-      "reason": "The standalone option was still at its regular price on December 28. Earlier pages gave November 25 and later November 24 PST as order cutoffs for the same mid-February shipping estimate. The later estimate for December 14 onward was early March. Order cutoffs do not establish price changes or actual dispatch dates."
+      "reason": "Search recommendations returned to the regular price by December 6. Product selectors and Buy Now showed that price on December 7. The structured InStock value also appeared while visible text promised later dispatch. Delivery timing requires the order-specific notice. The December 28 check still indicated delayed fulfillment."
     },
     {
       "target_id": "N05",
@@ -16094,22 +16600,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     },
     {
       "target_id": "N04",
-      "field": "observations[17].date",
-      "rule_ids": [
-        "Q331"
-      ],
-      "selected_evidence_ids": [
-        "E511",
-        "E512",
-        "E480",
-        "E482",
-        "E483"
-      ],
-      "alternatives": [],
-      "reason": "December 16 is the first calendar day after the stated December 15 deadline. The later return to the comparison price makes this a candidate only. An extension or intervening discount is possible. This is not a regular-sales or shipping date."
-    },
-    {
-      "target_id": "N04",
       "field": "observations[27].window",
       "rule_ids": [
         "Q331"
@@ -16147,6 +16637,168 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ],
       "alternatives": [],
       "reason": "The August 27 announcement linked to /pages/flash-sale. It is distinct from the earlier emergency backup promotion. No product list or launch connection was recovered."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[35].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E543",
+        "E544",
+        "E545",
+        "E536",
+        "E537"
+      ],
+      "alternatives": [],
+      "reason": "The global search data for variant 50933675655387 linked to the same U.S. standalone product across host pages. The interval measures the change in that field only."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[39].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E546",
+        "E547",
+        "E539",
+        "E540",
+        "E542"
+      ],
+      "alternatives": [],
+      "reason": "The standalone variant, target link and search placement match. The observed change applies only to the search data. It cannot date checkout, order acceptance or immediate shipping."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[23].kind",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E535",
+        "E536",
+        "E537",
+        "E538",
+        "E542"
+      ],
+      "alternatives": [
+        {
+          "value": "Super Early-Bird",
+          "evidence_id": "E537"
+        }
+      ],
+      "reason": "SKU APEX200-US-GY-SPFUS-00 maps to variant 50933675655387. The saved product data retained “Super Early-Bird” with isOpenPromoteTag disabled. Product and promotion countdowns were disabled. This text cannot establish an extension or deadline."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[27].kind",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E542",
+        "E447",
+        "E537",
+        "E538",
+        "E519"
+      ],
+      "alternatives": [
+        {
+          "value": "InStock",
+          "evidence_id": "E542"
+        }
+      ],
+      "reason": "The structured offer reported InStock while the same product page explicitly deferred shipment to mid-February. The specific shipping notice takes priority for delivery. A Buy Now button alone cannot establish immediate dispatch."
+    },
+    {
+      "target_id": "N04",
+      "field": "observations[28].date",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E548",
+        "E549",
+        "E550"
+      ],
+      "alternatives": [],
+      "reason": "The product-specific countdown endpoint of 1797408000000 ms converts to December 16 at 00:00 PST. It corroborates the explicit December 15, 11:59 p.m. deadline. It cannot establish a checkout price or the date stock returned."
+    },
+    {
+      "target_id": "N04",
+      "field": "observations[30].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E551",
+        "E553",
+        "E554",
+        "E555",
+        "E483"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-12-16T21:00:46-08:00",
+          "evidence_id": "E552"
+        }
+      ],
+      "reason": "The search configuration on multiple U.S. pages referred to the same standalone variant 51070774477019. A December 16 21:00:46 PST archived 404 template also contained the later configuration. The missing product was an unrelated solar panel. Use only successful pages for the comparison and never interpret the template as a visible offer or proof of checkout."
+    },
+    {
+      "target_id": "N04",
+      "field": "observations[17].date",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E548",
+        "E482",
+        "E483",
+        "E551",
+        "E553",
+        "E554"
+      ],
+      "alternatives": [],
+      "reason": "December 16 follows the last advertised minute. The search data and collection support a return to the former comparison price. Neither surface dates the standalone checkout change. The older countdown still stored on December 22 was no longer displayed."
+    },
+    {
+      "target_id": "N04",
+      "field": "phase_reviews[2].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E483",
+        "E484",
+        "E485",
+        "E486",
+        "E487",
+        "E513",
+        "E556",
+        "E553",
+        "E554"
+      ],
+      "alternatives": [],
+      "reason": "The regular price and later purchase controls were observed on different surfaces. The December 22 product selector no longer showed the launch label and the dispatch notice was for January. These are price and availability observations only. The exact transition to routine orders with normal fulfillment is unknown."
+    },
+    {
+      "target_id": "N04",
+      "field": "observations[5].kind",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E557",
+        "E558",
+        "E477",
+        "E478",
+        "E559"
+      ],
+      "alternatives": [],
+      "reason": "The hero anchor leads to the lottery section. The separate email form names the Elite 200 mini. The November Black Friday form instead carried an Apex tag and cannot confirm Elite-specific benefits or enrollment."
     }
   ],
   "coverage": {
@@ -16339,9 +16991,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         },
         {
           "start": "2026-11-05",
-          "end": "2026-11-30",
+          "end": "2026-12-28",
           "reason": "release_dates_unknown",
-          "note": "Only the Apex 200 Super Early-Bird deadline is explicit. Other price boundaries remain unknown. December follow-up found regular pricing and deferred shipping, without an exact regular-sales start. Recheck https://www.bluettipower.com/products/apex-200-expandable-power-station around the price transitions."
+          "note": "Apex 200. Only the Super Early-Bird deadline is explicit. Search data changed overnight November 30–December 1 and December 5–6 PST. Recheck the standalone selector for variant 50933675655387 at https://www.bluettipower.com/products/apex-200-expandable-power-station and its card at https://www.bluettipower.com/pages/black-friday for a dated transition. The December 28 shipping notice still deferred new orders. Immediate dispatch remains unverified."
         },
         {
           "start": "2026-08-17",
@@ -16359,7 +17011,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "start": "2026-11-05",
           "end": "2026-12-22",
           "reason": "release_dates_unknown",
-          "note": "Elite 200 mini: The November teaser and December preview gave no prize rules or signup opening. Recheck https://www.bluettipower.com/pages/bluetti-coming-soon before December 2. Four December 10 and 22 product captures confirmed the stated deadline and changes in shipping. No intervening version established the exact transition. Recheck https://www.bluettipower.com/products/elite-200-mini-portable-power-station around December 15–19."
+          "note": "Elite 200 mini: the preview at https://www.bluettipower.com/pages/bluetti-coming-soon links to a lottery, but neither its rules nor the signup start were recovered. The launch price deadline is explicit. The sitewide index recovered. No successful store page was returned for December 15–16 PST. The search configuration changed between the December 14 and 17 captures. Recheck https://www.bluettipower.com/products/elite-200-mini-portable-power-station for the actual checkout switch and normal fulfillment."
         },
         {
           "start": "2026-11-30",
@@ -16386,10 +17038,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "note": "The Elite 30 mini product page linked to https://www.bluettipower.com/pages/redeem-rewards. No historical copy of those rules appeared in the exact or prefix index. The live terms only establish the nature of the ongoing program."
         },
         {
-          "start": "2026-12-15",
-          "end": "2026-12-18",
-          "reason": "index_error",
-          "note": "Elite 200 mini: the supplemental sitewide Wayback index for https://www.bluettipower.com/ around the launch price cutoff timed out or returned HTTP 503/504 through three retries. Product and collection replays succeeded. The exact change to regular pricing and ordinary fulfillment remains unresolved."
+          "start": "2026-12-11",
+          "end": "2026-12-21",
+          "reason": "no_capture",
+          "note": "No intervening US product page replay appeared in the prefix index for https://www.bluettipower.com/products/elite-200-mini-portable-power-station between the December 10 and 22 captures. Check the standalone selector separately from search recommendations and delayed shipping notices."
         }
       ]
     }

@@ -155,6 +155,102 @@ class FieldSamples(unittest.TestCase):
         for kind in ("in_stock", "sold_out"):
             self.assertIn(("2026-12-28", ("R001",)), self.observed(kind))
 
+    def test_titan_timer_targets_and_blog_artwork_do_not_change_offer_terms(self):
+        r = self.load_release("ecoflow", "R01")
+        end = next(s["end"] for s in r["stages"] if s["type"] == "early_bird")
+        self.assertEqual((end["basis"], end["date"]), ("explicit", "2026-11-02"))
+        self.assertIn("11:59 PM Pacific Time", self.evidence[end["evidence_id"]]["excerpt"])
+        timers = {tuple(o["product_ids"]): o for o in self.facts
+                  if o["kind"] == "countdown" and o["basis"] == "calculated"}
+        for ids, time in ((("R01P1",), "07:59:59"), (("R01P2", "R01P3"), "22:59:59")):
+            timer = timers[ids]
+            self.assertEqual((timer["phase"], timer["date"]), ("pre_launch", end["date"]))
+            sources = [self.evidence[k]["excerpt"] for k in timer["evidence_ids"]
+                       if "<ef-countdown" in self.evidence[k]["excerpt"]]
+            self.assertGreaterEqual(len(sources), len(ids))
+            for raw in sources:
+                target = re.search(r'<ef-countdown data-end-date="([^"]+)"', raw)
+                self.assertIsNotNone(target)
+                self.assertEqual(datetime.fromisoformat(target[1]).astimezone(self.zone).isoformat(),
+                                 end["date"] + "T" + time + "-08:00")
+        for phase, copy, date in (("pre_launch", "Get Early-Bird Offer", "2026-10-18"),
+                                  ("launch_offers", "Shop Now", "2026-11-12")):
+            banner = next(o for o in self.facts if "blog sidebar" in o.get("placement", "")
+                          and copy in o["summary"])
+            self.assertEqual((banner["phase"], banner["basis"]), (phase, "observed"))
+            image = banner["evidence_ids"][0]
+            self.assertIn(copy, self.evidence[image]["excerpt"])
+            self.assertEqual(self.captured(image).date().isoformat(), date)
+            host = next(e for e in banner["evidence_ids"] if "/us/blog/" in self.evidence[e]["url"])
+            self.assertIn("/".join(self.evidence[image]["url"].rsplit("/", 2)[-2:]), self.evidence[host]["excerpt"])
+            self.assertEqual((self.captured(image) - self.captured(host)).total_seconds(), 3)
+
+    def test_homepower_menu_and_solar_kit_do_not_date_standalone_orders(self):
+        self.load_release("jackery", "N01")
+        menu = next(o for o in self.facts if "window" in o and "Shop menu" in o.get("placement", ""))
+        for side, labels in (("from", ("17%", "13%")), ("to", ("10%", "8%"))):
+            excerpt = self.evidence[menu["window"][side + "_evidence_id"]]["excerpt"]
+            self.assertIn("Shop Menu", excerpt)
+            for label in labels:
+                self.assertIn(label + " OFF", excerpt)
+        self.assertIn(("2026-09-03", "2026-09-05"), self.windows("regular_promotion", "R001"))
+        self.assertIn(("2026-09-03", "2026-09-06"), self.windows("regular_sales", "R001"))
+        kit = next(o for o in self.facts if o["kind"] == "available_now" and "200W kit" in o.get("placement", ""))
+        source = kit["evidence_ids"][0]
+        self.assertEqual(self.captured(source).date().isoformat(), "2026-09-05")
+        self.assertIn("SolarSaga 200W", self.evidence[source]["excerpt"])
+        self.assertIn("Add to cart Buy it now", self.evidence[source]["excerpt"])
+
+    def test_elite_100_banner_artwork_and_kit_status_are_separate(self):
+        r = self.load_release("bluetti", "N01")
+        for platform, day, delay in (("Desktop", "2026-09-03", 8), ("Mobile", "2026-09-06", 1)):
+            o = next(o for o in self.facts if platform + " announcement bar" in o.get("placement", ""))
+            image, host = o["evidence_ids"][:2]
+            self.assertEqual((o["phase"], o["basis"]), ("launch_offers", "observed"))
+            self.assertEqual(self.captured(image).date().isoformat(), day)
+            self.assertEqual((self.captured(image) - self.captured(host)).total_seconds(), delay)
+            self.assertIn("Buy Now", self.evidence[image]["excerpt"])
+            self.assertIn(self.evidence[image]["url"].split("-")[-1], self.evidence[host]["excerpt"])
+        kit = next(o for o in self.facts if o.get("audience") == "200W kit buyers" and "window" in o)
+        for side, expected in (("from", "09-02 22:17:26"), ("to", "09-03 12:57:16")):
+            eid = kit["window"][side + "_evidence_id"]
+            self.assertEqual(self.captured(eid).strftime("%m-%d %H:%M:%S"), expected)
+            self.assertIn("49212173091035", self.evidence[eid]["excerpt"])
+            self.assertEqual("Pre-Order" in self.evidence[eid]["excerpt"], side == "from")
+        self.assertEqual(next(s for s in r["stages"] if s["type"] == "pre_order")["end"], UNKNOWN)
+        self.assertIn(("2026-09-06", ("R01",)), self.observed("regular_sales"))
+        search = [o for o in self.facts if "search configuration" in o.get("placement", "")]
+        self.assertEqual(len(search), 2)
+        for o in search:
+            self.assertEqual(o["basis"], "observed")
+            self.assertIn('"variantID":"49212162277595","price":"429.00"', self.evidence[o["evidence_ids"][0]]["excerpt"])
+
+    def test_elite_30_banner_window_does_not_date_a_launch_or_offer(self):
+        r = self.load_release("bluetti", "N03")
+        o = next(o for o in self.facts if o["kind"] == "announcement" and "window" in o)
+        first, last = (o["window"][k + "_evidence_id"] for k in ("from", "to"))
+        self.assertEqual(self.evidence[first]["url"], self.evidence[last]["url"])
+        self.assertEqual(self.captured(first).strftime("%m-%d %H:%M:%S"), "10-28 13:51:07")
+        self.assertEqual(self.captured(last).strftime("%m-%d %H:%M:%S"), "10-28 22:02:30")
+        self.assertIn("Elite 30 mini", self.evidence[last]["excerpt"])
+        self.assertIn("Shop Now", self.evidence[last]["excerpt"])
+        self.assertEqual((r["start"], r["end"]), (UNKNOWN, UNKNOWN))
+        self.assertFalse(any(o["kind"] in ("countdown", "early_bird", "free_gift") for o in self.facts))
+        self.assertIn(("2026-12-06", ("R03",)), self.observed("regular_price"))
+        self.assertIn(("2026-12-09", "2026-12-28"), self.windows("availability", "R03"))
+        self.assertFalse(self.observed("regular_sales"))
+
+    def test_pioneer_navigation_does_not_date_paid_reservation(self):
+        r = self.load_release("bluetti", "N05")
+        menu = next(o for o in self.facts if "12:17 a.m." in o["summary"] and o["kind"] == "slogan")
+        for eid in menu["evidence_ids"][:2]:
+            self.assertEqual(self.captured(eid).date().isoformat(), "2026-11-30")
+            self.assertIn("Beyond Fuel. Earn More", self.evidence[eid]["excerpt"])
+            self.assertIn("/pages/pioneer-5000-e-generator", self.evidence[eid]["excerpt"])
+        self.assertNotIn(("2026-11-30", ("R05",)), self.observed("reservation"))
+        self.assertEqual(r["end"], UNKNOWN)
+        self.assertFalse(any(o["phase"] == "regular_sales" for o in self.facts))
+
     def test_jackery_revised_spin_terms_apply_to_entry_and_redemption(self):
         data = json.loads((EXAMPLES / "jackery-us-2026-07_11/result.json").read_text(encoding="utf-8"))
         promo = next(c for c in data["campaigns"] if c["id"] == "C26")

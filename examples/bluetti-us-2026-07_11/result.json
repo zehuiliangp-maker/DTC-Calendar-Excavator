@@ -7921,7 +7921,7 @@
           "product_ids": [
             "R01"
           ],
-          "summary": "A “NEW” navigation link led directly to the Elite 100 mini product page.",
+          "summary": "A later navigation capture still labeled the direct Elite 100 mini link “NEW.”",
           "basis": "observed",
           "evidence_ids": [
             "E452"
@@ -7938,7 +7938,10 @@
           "basis": "observed",
           "evidence_ids": [
             "E453",
-            "E411"
+            "E411",
+            "E587",
+            "E588",
+            "E589"
           ],
           "placement": "US homepage hero"
         },
@@ -7974,7 +7977,7 @@
           "product_ids": [
             "R01"
           ],
-          "summary": "The homepage listed the unit without a launch incentive. The collection subsequently showed the same price.",
+          "summary": "The homepage still paired the standalone unit with “Buy” at the earlier single price. The September 21 collection also listed it without a launch incentive.",
           "basis": "observed",
           "evidence_ids": [
             "E454",
@@ -8164,10 +8167,11 @@
           "product_ids": [
             "R01"
           ],
-          "summary": "The next product page showed the same 200W kit and price without the pre-order label. It gave no end date for reservations.",
+          "summary": "The direct product page also showed the same 200W kit and price without the pre-order label, 29 seconds after another referral page. Neither page gave a cutoff.",
           "basis": "observed",
           "evidence_ids": [
-            "E499"
+            "E499",
+            "E566"
           ],
           "audience": "200W kit buyers",
           "placement": "Product page, kit selector"
@@ -8267,6 +8271,182 @@
             "E505"
           ],
           "placement": "Product page, shipping notice"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "“Small Footprint. Lasting Power.” was already in the New Arrival navigation card configuration on September 2. The homepage later displayed the same line.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E560",
+            "E561",
+            "E453"
+          ],
+          "placement": "New Arrival navigation data, linked to the product"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The product page promoted a compact 1kWh unit under “Power. Ready.” while both the unit and the solar kits were priced.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E498",
+            "E560",
+            "E565"
+          ],
+          "placement": "Product introduction and option selector"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "“BLUETTI’s Smallest 1kWh Power Station” and “New Elite 100 mini” appeared next to “Buy Now.” No signup reward or offer deadline appeared in the artwork.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E562",
+            "E561",
+            "E560"
+          ],
+          "placement": "Desktop announcement bar, original image"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The mobile banner repeated “New Elite 100 mini,” “BLUETTI’s Smallest 1kWh Power Station” and “Buy Now.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E564",
+            "E563",
+            "E562"
+          ],
+          "placement": "Mobile announcement bar, original image"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The 200W kit lost its “Pre-Order” label between September 2 at 10:17:26 p.m. and September 3 at 12:57:16 p.m. PDT. The exact time reservations ended is unknown.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E565",
+            "E566",
+            "E499",
+            "E568"
+          ],
+          "placement": "Product page, 200W kit selector",
+          "window": {
+            "from_evidence_id": "E565",
+            "to_evidence_id": "E566"
+          },
+          "audience": "200W kit buyers"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_sales",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "By September 6 the standalone unit had “Buy Now,” the earlier single price and free delivery in 2–5 business days. The exact start of routine orders is unknown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E567",
+            "E568",
+            "E569",
+            "E576"
+          ],
+          "placement": "Standalone product selector and delivery notice"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "On September 21 the 200W panel was expected to ship from the end of September. The page said other items would ship as usual.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E569",
+            "E501"
+          ],
+          "placement": "200W kit shipping note",
+          "audience": "200W kit buyers"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The “New Elite 100 Mini” search recommendation matched the standalone price already listed in the Elite collection. The “New” tag gave no deadline.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E572",
+            "E565",
+            "E576"
+          ],
+          "placement": "U.S. site search configuration, standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The October 22 recommendation still matched the September 28 value. The Elite collection independently listed the same unit price.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E573",
+            "E577",
+            "E572"
+          ],
+          "placement": "U.S. site search configuration, standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The Elite collection showed a smaller seasonal saving by December 6. The Black Friday card and Christmas page were separate listings.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E575",
+            "E459",
+            "E460"
+          ],
+          "placement": "Elite series collection, standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R01"
+          ],
+          "summary": "The standalone product page changed from the Black Friday markdown to a smaller saving between November 29 and December 10. This was a seasonal price change.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E574",
+            "E504",
+            "E575"
+          ],
+          "placement": "Standalone product page",
+          "window": {
+            "from_evidence_id": "E574",
+            "to_evidence_id": "E504"
+          }
         }
       ],
       "phase_reviews": [
@@ -8276,13 +8456,18 @@
             "R01"
           ],
           "status": "unknown",
-          "summary": "Late August navigation did not identify an Elite 100 mini preview or signup. “Power. Ready.” appeared with ordering, followed by “Small Footprint. Lasting Power.” on the homepage.",
+          "summary": "Late August pages did not establish a separate preview or reward. The September 2 navigation copy accompanied ordering. Both recovered banner images invited shoppers to buy.",
           "evidence_ids": [
             "E531",
             "E465",
             "E466",
             "E452",
-            "E498"
+            "E498",
+            "E560",
+            "E561",
+            "E562",
+            "E563",
+            "E564"
           ]
         },
         {
@@ -8291,12 +8476,16 @@
             "R01"
           ],
           "status": "observed",
-          "summary": "September 2 showed a priced standalone option and a pre-order label on the 200W kit only. The label was absent on the next direct page. No model-specific launch tier or exact opening day was established.",
+          "summary": "By September 2 the unit was for sale. Only the 200W kit showed “Pre-Order.” Its label disappeared by September 3 at 12:57 p.m. PDT. No standalone launch tier was verified.",
           "evidence_ids": [
             "E498",
             "E499",
             "E453",
-            "E454"
+            "E454",
+            "E565",
+            "E566",
+            "E568",
+            "E569"
           ]
         },
         {
@@ -8305,7 +8494,7 @@
             "R01"
           ],
           "status": "observed",
-          "summary": "The standalone unit was listed at its later comparison price by September 2. Seasonal discounts and delayed December orders are documented. No distinct end to launch pricing is known.",
+          "summary": "On September 6 the standalone unit had a purchase option and a 2–5 business day delivery promise. Later search entries matched the earlier price. No exact transition from a launch offer was established.",
           "evidence_ids": [
             "E498",
             "E500",
@@ -8313,7 +8502,13 @@
             "E503",
             "E504",
             "E505",
-            "E463"
+            "E463",
+            "E567",
+            "E568",
+            "E569",
+            "E572",
+            "E573",
+            "E575"
           ]
         }
       ]
@@ -9379,11 +9574,13 @@
           "product_ids": [
             "R03"
           ],
-          "summary": "The standalone option again matched its earlier comparison price. No launch label was displayed.",
+          "summary": "The product page matched the December 6 collection price and showed no launch label. Dispatch was delayed.",
           "basis": "observed",
           "evidence_ids": [
             "E509",
-            "E472"
+            "E472",
+            "E583",
+            "E584"
           ],
           "placement": "Product page, standalone option"
         },
@@ -9409,7 +9606,8 @@
           "summary": "The standalone unit and the 60W and 100W kits were all explicitly out of stock. The page still displayed a generic “Buy Now” control.",
           "basis": "observed",
           "evidence_ids": [
-            "E510"
+            "E510",
+            "E585"
           ],
           "placement": "Product page, option selector"
         },
@@ -9419,15 +9617,149 @@
           "product_ids": [
             "R03"
           ],
-          "summary": "The product page added out-of-stock notices between the two checks. The precise inventory change is unknown.",
+          "summary": "All three options changed to “Out of Stock” between December 8 at 4:47:34 a.m. and December 9 at 7:57:33 p.m. PST. The precise inventory change is unknown.",
           "basis": "inferred",
           "evidence_ids": [
             "E509",
-            "E510"
+            "E510",
+            "E584",
+            "E585"
           ],
           "window": {
             "from_evidence_id": "E509",
             "to_evidence_id": "E510"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "By October 28 at 10:02:30 p.m. PDT, “New Release: Elite 30 mini — The Personal Power You Will Actually Carry Everyday” already linked to the product with “Shop Now.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E579",
+            "E580",
+            "E417"
+          ],
+          "placement": "U.S. announcement bar on the AC200P L page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "announcement",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "The Elite 30 mini shopping banner appeared between 1:51:07 p.m. and 10:02:30 p.m. PDT on October 28. The formal announcement and checkout opening remain undated.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E578",
+            "E579",
+            "E580",
+            "E534"
+          ],
+          "placement": "Same U.S. announcement bar, AC200P L product page",
+          "window": {
+            "from_evidence_id": "E578",
+            "to_evidence_id": "E579"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "A second header linked “Shop Now” to Elite 30 mini. The countdowns belonged to Halloween and Apex 200, whose preview invitation was separate.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E580",
+            "E579",
+            "E506"
+          ],
+          "placement": "U.S. announcement bar on the 500W solar panel page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "The standalone unit and both the 60W and 100W kits specified early November dispatch for the power station. The 2–5 business day estimate excluded pre-sale items.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E581",
+            "E506",
+            "E507"
+          ],
+          "placement": "Product selector, three separate shipping notices"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "The Black Friday card changed from the earlier standalone price to a seasonal discount between November 8 and 19. It still showed the markdown on November 30.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E470",
+            "E471",
+            "E472"
+          ],
+          "placement": "Black Friday page, standalone product card",
+          "window": {
+            "from_evidence_id": "E470",
+            "to_evidence_id": "E471"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "The Elite collection listed the standalone unit at its earlier reference price by December 6. The product page matched on December 8 but warned of delayed shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E583",
+            "E472",
+            "E509"
+          ],
+          "placement": "Elite series collection, standalone unit and solar kits"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "availability",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "By December 28 all three options had lost the out-of-stock notice and were marked orderable in the store data. The page still gave an early February shipping estimate.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E586",
+            "E474"
+          ],
+          "placement": "Three options on the U.S. product page"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "availability",
+          "product_ids": [
+            "R03"
+          ],
+          "summary": "The selector changed from out of stock to accepting orders between December 9 and 28. This does not establish a restocking or dispatch date.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E585",
+            "E586",
+            "E474"
+          ],
+          "placement": "Product selector and store availability fields",
+          "window": {
+            "from_evidence_id": "E585",
+            "to_evidence_id": "E586"
           }
         }
       ],
@@ -9438,13 +9770,16 @@
             "R03"
           ],
           "status": "unknown",
-          "summary": "The October 26–27 banners promoted Halloween and Apex 200. The October 29 Elite 30 mini banner already said “Shop Now.” No separate preview or signup benefit could be verified.",
+          "summary": "The October 28 banner already said “Shop Now.” No earlier preview reward was verified. The pre-launch invitation and timer in the adjacent announcement belonged to Apex 200.",
           "evidence_ids": [
             "E467",
             "E533",
             "E417",
             "E506",
-            "E468"
+            "E468",
+            "E578",
+            "E579",
+            "E580"
           ]
         },
         {
@@ -9453,14 +9788,18 @@
             "R03"
           ],
           "status": "observed",
-          "summary": "The October 29 product page already offered ordering with early November shipping. No launch-only price or dated pre-order window was verified. The Mystery Card link led to a separate ongoing program.",
+          "summary": "The October 29 selector noted early November dispatch for all three options. The nearby timers and Mystery Card program gave no Elite launch price or deadline.",
           "evidence_ids": [
             "E417",
             "E534",
             "E506",
             "E507",
             "E508",
-            "E469"
+            "E469",
+            "E579",
+            "E580",
+            "E581",
+            "E582"
           ]
         },
         {
@@ -9469,14 +9808,18 @@
             "R03"
           ],
           "status": "observed",
-          "summary": "The November 5 price returned by December 8 after Black Friday. All three options showed out of stock on December 9. Later shipping estimates do not date restocking or ordinary fulfillment.",
+          "summary": "The collection returned to the reference price by December 6. All options showed out of stock on December 9. They were orderable again by December 28 with early February dispatch. Normal fulfillment remains undated.",
           "evidence_ids": [
             "E469",
             "E471",
             "E472",
             "E509",
             "E510",
-            "E474"
+            "E474",
+            "E583",
+            "E584",
+            "E585",
+            "E586"
           ]
         }
       ]
@@ -10224,7 +10567,8 @@
           "basis": "observed",
           "evidence_ids": [
             "E431",
-            "E494"
+            "E494",
+            "E599"
           ],
           "placement": "Pioneer 5000 pre-launch terms",
           "audience": "Deposit holders backing Pioneer 5000 on Indiegogo"
@@ -10267,7 +10611,8 @@
           "summary": "The “Coming Soon” page led with “Beyond Fuel. Earn More” and invited visitors to unlock VIP benefits.",
           "basis": "observed",
           "evidence_ids": [
-            "E514"
+            "E514",
+            "E598"
           ],
           "placement": "Pioneer 5000 landing page"
         },
@@ -10280,7 +10625,8 @@
           "summary": "“Notify Me on Launch” offered updates and a chance to save without a deposit. No specific savings were guaranteed for signup.",
           "basis": "observed",
           "evidence_ids": [
-            "E515"
+            "E515",
+            "E599"
           ],
           "placement": "Launch notification form"
         },
@@ -10295,7 +10641,9 @@
           "evidence_ids": [
             "E516",
             "E431",
-            "E495"
+            "E495",
+            "E599",
+            "E600"
           ],
           "placement": "VIP reservation button"
         },
@@ -10308,7 +10656,8 @@
           "summary": "“Beyond Fuel. Earn More” promoted a professional E-Generator for heavy-duty tools.",
           "basis": "observed",
           "evidence_ids": [
-            "E489"
+            "E489",
+            "E601"
           ],
           "placement": "U.S. homepage banner"
         },
@@ -10321,7 +10670,8 @@
           "summary": "“Reserve Now!” linked to the Pioneer 5000 pre-launch page.",
           "basis": "observed",
           "evidence_ids": [
-            "E489"
+            "E489",
+            "E601"
           ],
           "placement": "U.S. homepage banner"
         },
@@ -10331,10 +10681,11 @@
           "product_ids": [
             "R05"
           ],
-          "summary": "A December 14 buying guide described the wheeled generator for work crews. It did not announce a sales date.",
+          "summary": "The December 14 buying guide linked the wheeled Pioneer 5000 to the pre-launch page and described a 5,120Wh U.S. configuration. It gave no sales date.",
           "basis": "explicit",
           "evidence_ids": [
-            "E490"
+            "E490",
+            "E606"
           ],
           "placement": "BLUETTI buying guide",
           "date": "2026-12-14"
@@ -10390,7 +10741,9 @@
           "basis": "observed",
           "evidence_ids": [
             "E493",
-            "E495"
+            "E495",
+            "E602",
+            "E604"
           ],
           "placement": "VIP reservation button and deposit listing"
         },
@@ -10405,9 +10758,113 @@
           "evidence_ids": [
             "E495",
             "E493",
-            "E494"
+            "E494",
+            "E604"
           ],
           "placement": "U.S. deposit listing"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "At 12:17 a.m. PST the U.S. New Arrivals menu data listed “BLUETTI Pioneer 5000” with “Beyond Fuel. Earn More” and a link to its pre-launch page.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E592",
+            "E593",
+            "E594",
+            "E595"
+          ],
+          "placement": "U.S. New Arrivals navigation configuration"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "“Unlock VIP Benefits” linked to the section containing both the free launch reminder and the paid VIP reservation.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E598",
+            "E515",
+            "E516"
+          ],
+          "placement": "Pioneer 5000 landing page hero"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "“Start Heavy-Duty Tools. Keep Crews Moving” promoted 5,000W continuous and 18,000W surge output. The page also advertised expansion to 35.8kWh.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E600",
+            "E605"
+          ],
+          "placement": "Pioneer 5000 performance section"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "“Be Among the First to Move Beyond Fuel” led to “Reserve for $10.” The button used the VIP deposit variant.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E600",
+            "E516",
+            "E495"
+          ],
+          "placement": "Bottom of the Pioneer 5000 landing page"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "The signup confirmation template offered separate “Reserve with $10 Deposit” and “Join Launch Group” actions. Joining the list alone did not unlock the four deposit benefits.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E599",
+            "E431"
+          ],
+          "placement": "Pioneer 5000 signup confirmation template"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "The New Arrivals menu data still paired “Beyond Fuel. Earn More” with the Pioneer 5000 pre-launch page.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E596"
+          ],
+          "placement": "U.S. navigation configuration on the power station collection"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "reservation",
+          "product_ids": [
+            "R05"
+          ],
+          "summary": "The official listing image said “VIP Deposit.” The associated store option was the $10 reservation.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E603",
+            "E602",
+            "E495",
+            "E604"
+          ],
+          "placement": "U.S. deposit product image"
         }
       ],
       "phase_reviews": [
@@ -10417,15 +10874,18 @@
             "R05"
           ],
           "status": "confirmed",
-          "summary": "Registration opened November 30. By December 6 the U.S. page offered launch updates and a separate $10 reservation for Indiegogo benefits. The reservation dates remain unknown.",
+          "summary": "Signup opened November 30. The New Arrivals menu data already carried the slogan that day. A separate refundable $10 reservation was visible by December 6. Its opening and closing dates remain unknown.",
           "evidence_ids": [
             "E431",
-            "E514",
+            "E592",
+            "E594",
+            "E598",
             "E515",
             "E516",
             "E489",
             "E494",
-            "E495"
+            "E495",
+            "E603"
           ]
         },
         {
@@ -10438,7 +10898,9 @@
           "evidence_ids": [
             "E431",
             "E494",
-            "E495"
+            "E495",
+            "E599",
+            "E604"
           ]
         },
         {
@@ -10452,7 +10914,11 @@
             "E491",
             "E497",
             "E495",
-            "E494"
+            "E494",
+            "E596",
+            "E602",
+            "E603",
+            "E604"
           ]
         }
       ]
@@ -14930,6 +15396,406 @@
       "snapshot_url": "https://web.archive.org/web/20261105154746id_/https://www.bluettipower.com/pages/black-friday",
       "captured_at": "2026-11-05T07:47:46-08:00",
       "excerpt": "Elite 200 mini Coming Soon Stay in the Loop Be the first to know our new releases and exclusive offers. … name=\"tags\" value=\"2610-fall sale apex 200\""
+    },
+    {
+      "id": "E560",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station?utm_source=brave+wilderness+&utm_medium=youtube&utm_campaign=review",
+      "snapshot_url": "https://web.archive.org/web/20260903051726/https://www.bluettipower.com/products/elite-100-mini-portable-power-station?utm_source=brave+wilderness+&utm_medium=youtube&utm_campaign=review",
+      "captured_at": "2026-09-02T22:17:26-07:00",
+      "excerpt": "Products Elite 100 mini NEW … BLUETTI’s Smallest-Footprint 1kWh Model: … Small Footprint. Lasting Power. … 660x440%E5%AF%BC%E8%88%AA%E6%A0%8F-1788313415849-8d8e.jpg … PC-1788338005182-667c.webp … announcement-bar-bg … MO-1788338014878-3614.webp … /products/elite-100-mini-portable-power-station"
+    },
+    {
+      "id": "E561",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station%20?utm_source=prnewswire.com",
+      "snapshot_url": "https://web.archive.org/web/20260903195716/https://www.bluettipower.com/products/elite-100-mini-portable-power-station%20?utm_source=prnewswire.com",
+      "captured_at": "2026-09-03T12:57:16-07:00",
+      "excerpt": "Products Elite 100 mini NEW … PC-1788338005182-667c.webp … announcement-bar-bg … MO-1788338014878-3614.webp … /products/elite-100-mini-portable-power-station"
+    },
+    {
+      "id": "E562",
+      "type": "release_banner",
+      "url": "https://s4.bluettipower.com/bluetti/lottery/2026/09/%E5%85%AC%E5%91%8A%E6%A0%8F%E6%9C%80%E6%96%B0-PC-1788338005182-667c.webp",
+      "snapshot_url": "https://web.archive.org/web/20260903195724im_/https://s4.bluettipower.com/bluetti/lottery/2026/09/%E5%85%AC%E5%91%8A%E6%A0%8F%E6%9C%80%E6%96%B0-PC-1788338005182-667c.webp",
+      "captured_at": "2026-09-03T12:57:24-07:00",
+      "excerpt": "BLUETTI’s Smallest 1kWh Power Station … New Elite 100 mini … Buy Now"
+    },
+    {
+      "id": "E563",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20260906163640/https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "captured_at": "2026-09-06T09:36:40-07:00",
+      "excerpt": "Products Elite 100 mini NEW … PC-1788338005182-667c.webp … announcement-bar-bg … MO-1788338014878-3614.webp … /products/elite-100-mini-portable-power-station"
+    },
+    {
+      "id": "E564",
+      "type": "release_banner",
+      "url": "https://s4.bluettipower.com/bluetti/lottery/2026/09/%E5%85%AC%E5%91%8A%E6%A0%8F%E6%9C%80%E6%96%B0-MO-1788338014878-3614.webp",
+      "snapshot_url": "https://web.archive.org/web/20260906163641im_/https://s4.bluettipower.com/bluetti/lottery/2026/09/%E5%85%AC%E5%91%8A%E6%A0%8F%E6%9C%80%E6%96%B0-MO-1788338014878-3614.webp",
+      "captured_at": "2026-09-06T09:36:41-07:00",
+      "excerpt": "New Elite 100 mini … BLUETTI’s Smallest 1kWh Power Station … Buy Now"
+    },
+    {
+      "id": "E565",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station?utm_source=brave+wilderness+&utm_medium=youtube&utm_campaign=review",
+      "snapshot_url": "https://web.archive.org/web/20260903051726/https://www.bluettipower.com/products/elite-100-mini-portable-power-station?utm_source=brave+wilderness+&utm_medium=youtube&utm_campaign=review",
+      "captured_at": "2026-09-02T22:17:26-07:00",
+      "excerpt": "Elite 100 mini $ 429.00 … gid://shopify/ProductVariant/49212162277595 … EL100M-US-GY-SPFUS-00 … availableForSale … currentlyNotInStock … Elite 100 mini + 200W $ 649.00 Pre-Order … gid://shopify/ProductVariant/49212173091035 … EL100M-2-02-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E566",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station%20?utm_source=prnewswire.com",
+      "snapshot_url": "https://web.archive.org/web/20260903195716/https://www.bluettipower.com/products/elite-100-mini-portable-power-station%20?utm_source=prnewswire.com",
+      "captured_at": "2026-09-03T12:57:16-07:00",
+      "excerpt": "Elite 100 mini $ 429.00 … Elite 100 mini + 200W $ 649.00 … Buy Now … gid://shopify/ProductVariant/49212173091035 … EL100M-2-02-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E567",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20260906163609/https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "captured_at": "2026-09-06T09:36:09-07:00",
+      "excerpt": "2–5 Business Days Delivery Enjoy free shipping on all products. … Elite 100 mini US$429.00 … Buy Now … gid://shopify/ProductVariant/49212162277595 … EL100M-US-GY-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E568",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20260906163640/https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "captured_at": "2026-09-06T09:36:40-07:00",
+      "excerpt": "2–5 Business Days Delivery Enjoy free shipping on all products. … Elite 100 mini US$429.00 … Elite 100 mini + 200W US$649.00 recommend … Buy Now … gid://shopify/ProductVariant/49212173091035 … EL100M-2-02-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E569",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station?variant=49212162277595",
+      "snapshot_url": "https://web.archive.org/web/20260921102635/https://www.bluettipower.com/products/elite-100-mini-portable-power-station?variant=49212162277595",
+      "captured_at": "2026-09-21T03:26:35-07:00",
+      "excerpt": "BLUETTI Power Week Sale | Ends September 23 … 3X Bucks · Anniversary Member Deals … Sales end in … 1790233199000 … 2–5 Business Days Delivery … Elite 100 mini US$429.00 … The 200W Solar Panel will start shipping from the end of September, and other items ship as usual. … Buy Now"
+    },
+    {
+      "id": "E570",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261008071057/https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
+      "captured_at": "2026-10-08T00:10:57-07:00",
+      "excerpt": "Fall Prime Power Sale Is Live! | Oct. 6–7 … 1791442800000 … Elite 100 mini US$429.00 … Elite 100 mini + 100W US$599.00 Elite 100 mini + 350W US$999.00"
+    },
+    {
+      "id": "E571",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station?utm_medium=product_shelf&utm_source=youtube&srsltid=AU7gw4WudB_4LyjKtE0_yYbZB8g45hzj-HycRZo9pa1uEBOK3cbcNvQlw-c&utm_content=YT3-ysnG12N-RSaJO80SNogw4GLk_THF4_HwqszeJONyVYJeMo7ZVej_DIcG2PfioJOdWX30HzHw7LC7LorwJkpsW6kGfJFfRWA&utm_term=UC__Tu8lHDpThTB2EIpfbJ7Q",
+      "snapshot_url": "https://web.archive.org/web/20261022043504/https://www.bluettipower.com/products/elite-100-mini-portable-power-station?utm_medium=product_shelf&utm_source=youtube&srsltid=AU7gw4WudB_4LyjKtE0_yYbZB8g45hzj-HycRZo9pa1uEBOK3cbcNvQlw-c&utm_content=YT3-ysnG12N-RSaJO80SNogw4GLk_THF4_HwqszeJONyVYJeMo7ZVej_DIcG2PfioJOdWX30HzHw7LC7LorwJkpsW6kGfJFfRWA&utm_term=UC__Tu8lHDpThTB2EIpfbJ7Q",
+      "captured_at": "2026-10-21T21:35:04-07:00",
+      "excerpt": "Fall Prime Deals Encore | Oct. 8–19 … 1792479599000 … Elite 100 mini US$429.00"
+    },
+    {
+      "id": "E572",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/power-stations",
+      "snapshot_url": "https://web.archive.org/web/20260928095321id_/https://www.bluettipower.com/collections/power-stations",
+      "captured_at": "2026-09-28T02:53:21-07:00",
+      "excerpt": "\"newSearchConfigInfo\" … \"productRecommends\" … \"productCategory\":\"💥New Elite 100 Mini\",\"coreParameter\":\"BLUETTI’s Smallest 1kWh Power \",\"tag\":\"New\",\"variantID\":\"49212162277595\",\"price\":\"429.00\" … elite-100-mini-portable-power-station"
+    },
+    {
+      "id": "E573",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261022073234id_/https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "captured_at": "2026-10-22T00:32:34-07:00",
+      "excerpt": "\"newSearchConfigInfo\" … \"productRecommends\" … \"productCategory\":\"💥New Elite 100 Mini\",\"coreParameter\":\"BLUETTI’s Smallest 1kWh Power \",\"tag\":\"New\",\"variantID\":\"49212162277595\",\"price\":\"429.00\" … elite-100-mini-portable-power-station"
+    },
+    {
+      "id": "E574",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station?variant=49212162277595",
+      "snapshot_url": "https://web.archive.org/web/20261129112934/https://www.bluettipower.com/products/elite-100-mini-portable-power-station?variant=49212162277595",
+      "captured_at": "2026-11-29T03:29:34-08:00",
+      "excerpt": "Elite 100 mini US$379.00 US$429.00 … *200W panel ships from 1.19 … Buy Now … gid://shopify/ProductVariant/49212162277595"
+    },
+    {
+      "id": "E575",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/bluetti-elite-series",
+      "snapshot_url": "https://web.archive.org/web/20261206200005/https://www.bluettipower.com/collections/bluetti-elite-series",
+      "captured_at": "2026-12-06T12:00:05-08:00",
+      "excerpt": "US$30 Save Elite 100 mini 1,004.8Wh | 700W 4.9(14 reviews) US$399 US$429 Learn more"
+    },
+    {
+      "id": "E576",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/bluetti-elite-series",
+      "snapshot_url": "https://web.archive.org/web/20260922000330/https://www.bluettipower.com/collections/bluetti-elite-series",
+      "captured_at": "2026-09-21T17:03:30-07:00",
+      "excerpt": "Elite 100 mini 5.0(3 reviews) US$429 Learn More"
+    },
+    {
+      "id": "E577",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/bluetti-elite-series",
+      "snapshot_url": "https://web.archive.org/web/20261022092348/https://www.bluettipower.com/collections/bluetti-elite-series",
+      "captured_at": "2026-10-22T02:23:48-07:00",
+      "excerpt": "Elite 100 mini 4.8(8 reviews) US$429 Learn more Shop"
+    },
+    {
+      "id": "E578",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/ac200p-l",
+      "snapshot_url": "https://web.archive.org/web/20261028205107/https://www.bluettipower.com/products/ac200p-l",
+      "captured_at": "2026-10-28T13:51:07-07:00",
+      "excerpt": "Halloween Sale | 🎁 Free Gifts with $1,000+ Orders！ 👉Shop Now … 🚀 Apex 200 Coming Soon | Unlock Pre-Launch Exclusives Learn More … data-time=\"1793865600000\""
+    },
+    {
+      "id": "E579",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/ac200p-l",
+      "snapshot_url": "https://web.archive.org/web/20261029050230/https://www.bluettipower.com/products/ac200p-l",
+      "captured_at": "2026-10-28T22:02:30-07:00",
+      "excerpt": "New Release: Elite 30 mini — The Personal Power You Will Actually Carry Everyday 👉Shop Now … /products/elite-30-mini-portable-power-station … Halloween Sale | 🎁 Free Gifts with $1,000+ Orders！ … data-time=\"1793516399000\" … 🚀 Apex 200 Coming Soon … data-time=\"1793865600000\""
+    },
+    {
+      "id": "E580",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/500w-portable-solar-panel",
+      "snapshot_url": "https://web.archive.org/web/20261029053210/https://www.bluettipower.com/products/500w-portable-solar-panel",
+      "captured_at": "2026-10-28T22:32:10-07:00",
+      "excerpt": "New Release: Elite 30 mini — The Personal Power You Will Actually Carry Everyday 👉Shop Now … /products/elite-30-mini-portable-power-station … MB-1793239296291-68f0.webp … isCountdown … countdownTime … 1793516399000 … 1793865600000"
+    },
+    {
+      "id": "E581",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261029214229/https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "captured_at": "2026-10-29T14:42:29-07:00",
+      "excerpt": "From Desk to Go, Always by Your Side … 2–5 Business Days Delivery（Except for pre-sale products） … Elite 30 mini US$249.99 Elite 30 mini ships from early November. … Elite 30 mini + 60W US$349.99 Elite 30 mini ships from early November. … Elite 30 mini + 100W US$429.99 Elite 30 mini ships from early November. … Buy Now … gid://shopify/ProductVariant/50885594087643 … EL30M-US-GY-SPFUS-00 … availableForSale … currentlyNotInStock … gid://shopify/ProductVariant/50948240900315 … EL30M-2-02-SPFUS-00 … availableForSale … currentlyNotInStock … gid://shopify/ProductVariant/50948257186011 … EL30M-2-04-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E582",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261029214229/https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "captured_at": "2026-10-29T14:42:29-07:00",
+      "excerpt": "Halloween Sale | No Tricks. Just Backup Power. … isOpenCountdown … countDownEndTime … newSearchConfigInfo … productRecommends … 1793516399000 … 1793865600000"
+    },
+    {
+      "id": "E583",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/bluetti-elite-series",
+      "snapshot_url": "https://web.archive.org/web/20261206200005/https://www.bluettipower.com/collections/bluetti-elite-series",
+      "captured_at": "2026-12-06T12:00:05-08:00",
+      "excerpt": "Elite 30 mini 300W | 288Wh | LiFePO₄ 5.0(5 reviews) US$249.99 Learn more Elite 30 mini + 60W 300W | 288Wh | 60W Solar No reviews US$349.99 Learn more Elite 30 mini + 100W 300W | 288Wh | 100W Solar No reviews US$429.99 Learn more"
+    },
+    {
+      "id": "E584",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261208124734/https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "captured_at": "2026-12-08T04:47:34-08:00",
+      "excerpt": "Orders placed on or after Nov. 30 (PST): Ships starting early-January (in order of purchase). … Elite 30 mini US$249.99 Elite 30 mini + 60W US$349.99 Elite 30 mini + 100W US$429.99 … Buy Now … gid://shopify/ProductVariant/50885594087643 … EL30M-US-GY-SPFUS-00 … availableForSale … currentlyNotInStock … gid://shopify/ProductVariant/50948240900315 … EL30M-2-02-SPFUS-00 … availableForSale … currentlyNotInStock … gid://shopify/ProductVariant/50948257186011 … EL30M-3-01-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E585",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261210035733/https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "captured_at": "2026-12-09T19:57:33-08:00",
+      "excerpt": "Elite 30 mini US$249.99 Out of Stock Elite 30 mini + 60W US$349.99 Out of Stock Elite 30 mini + 100W US$429.99 Out of Stock … gid://shopify/ProductVariant/50885594087643 … EL30M-US-GY-SPFUS-00 … availableForSale … currentlyNotInStock … gid://shopify/ProductVariant/50948240900315 … EL30M-2-02-SPFUS-00 … availableForSale … currentlyNotInStock … gid://shopify/ProductVariant/50948257186011 … EL30M-3-01-SPFUS-00 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E586",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:10-08:00",
+      "excerpt": "Orders placed on or after Dec. 9 (PST): Ships starting early-February (in order of purchase). … Elite 30 mini US$249.99 Elite 30 mini + 60W US$349.99 Elite 30 mini + 100W US$439.99 … Buy Now … gid://shopify/ProductVariant/50885594087643 … gid://shopify/ProductVariant/50948240900315 … gid://shopify/ProductVariant/50948257186011 … availableForSale … currentlyNotInStock"
+    },
+    {
+      "id": "E587",
+      "type": "homepage_banner",
+      "url": "https://www.bluettipower.com/",
+      "snapshot_url": "https://web.archive.org/web/20260906163542id_/https://www.bluettipower.com/",
+      "captured_at": "2026-09-06T09:35:42-07:00",
+      "excerpt": "NEW ARRIVAL BLUETTI Elite 100 mini Small Footprint. Lasting Power. Shop Now … //checkout.bluettipower.com/cdn/shop/files/5120X1600-banner-PC_b82e479d-45bd-46a4-9b61-0e6317f334db.jpg?v=1788312430&width=1920 … //checkout.bluettipower.com/cdn/shop/files/2250x1728-banner-mo_a872128e-932a-4acd-b416-0cb4a7a66131.jpg?v=1788312543&width=1125 … /products/elite-100-mini-portable-power-station"
+    },
+    {
+      "id": "E588",
+      "type": "homepage_banner",
+      "url": "https://checkout.bluettipower.com/cdn/shop/files/5120X1600-banner-PC_b82e479d-45bd-46a4-9b61-0e6317f334db.jpg?v=1788312430&width=1920",
+      "snapshot_url": "https://web.archive.org/web/20260906163543im_/https://checkout.bluettipower.com/cdn/shop/files/5120X1600-banner-PC_b82e479d-45bd-46a4-9b61-0e6317f334db.jpg?v=1788312430&width=1920",
+      "captured_at": "2026-09-06T09:35:43-07:00",
+      "excerpt": "BLUETTI"
+    },
+    {
+      "id": "E589",
+      "type": "homepage_banner",
+      "url": "https://checkout.bluettipower.com/cdn/shop/files/2250x1728-banner-mo_a872128e-932a-4acd-b416-0cb4a7a66131.jpg?v=1788312543&width=1125",
+      "snapshot_url": "https://web.archive.org/web/20260906163543im_/https://checkout.bluettipower.com/cdn/shop/files/2250x1728-banner-mo_a872128e-932a-4acd-b416-0cb4a7a66131.jpg?v=1788312543&width=1125",
+      "captured_at": "2026-09-06T09:35:43-07:00",
+      "excerpt": "BLUETTI"
+    },
+    {
+      "id": "E590",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/livestream",
+      "snapshot_url": "https://web.archive.org/web/20261127173247id_/https://www.bluettipower.com/pages/livestream",
+      "captured_at": "2026-11-27T09:32:47-08:00",
+      "excerpt": "var PT_TEMP_FILTER_URLS … \"title\":\"pioneer-5000-e-generator\",\"url\":\"https:\\/\\/www.bluettipower.com\\/pages\\/pioneer-5000-e-generator\",\"url1\":\"\\/pages\\/pioneer-5000-e-generator\" … var shouldLoadPtengine = false"
+    },
+    {
+      "id": "E591",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station?variant=49212162277595",
+      "snapshot_url": "https://web.archive.org/web/20261129112934/https://www.bluettipower.com/products/elite-100-mini-portable-power-station?variant=49212162277595",
+      "captured_at": "2026-11-29T03:29:34-08:00",
+      "excerpt": "\\\"69d614b49cd2fcbd9f8f2f15\\\",\\\"New Arrivals\\\" … \\\"BLUETTI Elite 200 mini\\\",\\\"graphicsAndTextInfo\\\" … BLUETTI Apex 200 … BLUETTI Elite 30 mini … BLUETTI Elite 100 mini … BLUETTI FridgePower … BLUETTI Charger 2"
+    },
+    {
+      "id": "E592",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/bluetti-charger-2-alternator-solar-charger",
+      "snapshot_url": "https://web.archive.org/web/20261130081715/https://www.bluettipower.com/products/bluetti-charger-2-alternator-solar-charger",
+      "captured_at": "2026-11-30T00:17:15-08:00",
+      "excerpt": "\\\"69d614b49cd2fcbd9f8f2f15\\\",\\\"New Arrivals\\\" … \\\"BLUETTI Pioneer 5000\\\",\\\"graphicsAndTextInfo\\\" … \\\"Beyond Fuel. Earn More\\\",\\\"https://s4.bluettipower.com/bluetti/navigation/2026/11/%E5%AF%BC%E8%88%AA-1796011069791-40a1.webp\\\",\\\"https://www.bluettipower.com/pages/pioneer-5000-e-generator\\\""
+    },
+    {
+      "id": "E593",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/products/bluetti-charger-2-alternator-solar-charger",
+      "snapshot_url": "https://web.archive.org/web/20261130081730/https://www.bluettipower.com/products/bluetti-charger-2-alternator-solar-charger",
+      "captured_at": "2026-11-30T00:17:30-08:00",
+      "excerpt": "\\\"69d614b49cd2fcbd9f8f2f15\\\",\\\"New Arrivals\\\" … \\\"BLUETTI Pioneer 5000\\\",\\\"graphicsAndTextInfo\\\" … \\\"Beyond Fuel. Earn More\\\",\\\"https://s4.bluettipower.com/bluetti/navigation/2026/11/%E5%AF%BC%E8%88%AA-1796011069791-40a1.webp\\\",\\\"https://www.bluettipower.com/pages/pioneer-5000-e-generator\\\""
+    },
+    {
+      "id": "E594",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/power-week",
+      "snapshot_url": "https://web.archive.org/web/20261130095914id_/https://www.bluettipower.com/pages/power-week",
+      "captured_at": "2026-11-30T01:59:14-08:00",
+      "excerpt": "\"name\":\"New Arrivals\",\"templateType\":3,\"status\":1 … \"name\":\"BLUETTI Pioneer 5000\",\"templateType\":3,\"status\":1 … \"graphicsAndTextInfo\":{\"title\":\"BLUETTI Pioneer 5000\",\"text\":\"Beyond Fuel. Earn More\",\"picture\":\"https:\\/\\/s4.bluettipower.com\\/bluetti\\/navigation\\/2026\\/11\\/%E5%AF%BC%E8%88%AA-1796011069791-40a1.webp\",\"altTag\":\"BLUETTI Pioneer 5000\",\"linkUrl\":\"https:\\/\\/www.bluettipower.com\\/pages\\/pioneer-5000-e-generator\""
+    },
+    {
+      "id": "E595",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261130180747id_/https://www.bluettipower.com/pages/black-friday",
+      "captured_at": "2026-11-30T10:07:47-08:00",
+      "excerpt": "\"name\":\"New Arrivals\",\"templateType\":3,\"status\":1 … \"name\":\"BLUETTI Pioneer 5000\",\"templateType\":3,\"status\":1 … \"graphicsAndTextInfo\":{\"title\":\"BLUETTI Pioneer 5000\",\"text\":\"Beyond Fuel. Earn More\",\"picture\":\"https:\\/\\/s4.bluettipower.com\\/bluetti\\/navigation\\/2026\\/11\\/%E5%AF%BC%E8%88%AA-1796011069791-40a1.webp\",\"altTag\":\"BLUETTI Pioneer 5000\",\"linkUrl\":\"https:\\/\\/www.bluettipower.com\\/pages\\/pioneer-5000-e-generator\""
+    },
+    {
+      "id": "E596",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/collections/power-stations",
+      "snapshot_url": "https://web.archive.org/web/20261228055853id_/https://www.bluettipower.com/collections/power-stations",
+      "captured_at": "2026-12-27T21:58:53-08:00",
+      "excerpt": "\"name\":\"New Arrivals\",\"templateType\":3,\"status\":1 … \"name\":\"BLUETTI Pioneer 5000\",\"templateType\":3,\"status\":1 … \"graphicsAndTextInfo\":{\"title\":\"BLUETTI Pioneer 5000\",\"text\":\"Beyond Fuel. Earn More\",\"picture\":\"https:\\/\\/s4.bluettipower.com\\/bluetti\\/navigation\\/2026\\/11\\/%E5%AF%BC%E8%88%AA-1796011069791-40a1.webp\",\"altTag\":\"BLUETTI Pioneer 5000\",\"linkUrl\":\"https:\\/\\/www.bluettipower.com\\/pages\\/pioneer-5000-e-generator\""
+    },
+    {
+      "id": "E597",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/power-stations",
+      "snapshot_url": "https://web.archive.org/web/20261228055853id_/https://www.bluettipower.com/collections/power-stations",
+      "captured_at": "2026-12-27T21:58:53-08:00",
+      "excerpt": "\"newSearchConfigInfo\":{\"isOpen\":true … \"isOpenProductRecommend\":true … \"productRecommends\" … Pioneer Na\",\"coreParameter\":\"Cold-Proof Sodium Power\",\"tag\":\"Popular\",\"variantID\":\"47699009143003\""
+    },
+    {
+      "id": "E598",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "snapshot_url": "https://web.archive.org/web/20261206224758/https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "captured_at": "2026-12-06T14:47:58-08:00",
+      "excerpt": "kv_mo_2_1.webp?v=1795594177&amp;width=750 … 25060_1.webp?v=1795594131&amp;width=1920 … Pioneer 5000 E-Generator Beyond Fuel. Earn More A professional E-Generator built to replace fuel, power heavy-duty tools, keep working and earning. Unlock VIP Benefits … href=\"#Subscribe\" … id=\"Subscribe\"><pinooer-500-subscribe"
+    },
+    {
+      "id": "E599",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "snapshot_url": "https://web.archive.org/web/20261206224758/https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "captured_at": "2026-12-06T14:47:58-08:00",
+      "excerpt": "data-tag=\"Pinooer 5000 Preheat\" … data-reserve-href=\"https://www.bluettipower.com/cart/51094783033563:1\" data-success-variant-id=\"51094783033563\" data-reserve-btn-text=\"Reserve with $10 Deposit\" data-group-btn-text=\"Join Launch Group\" … aria-hidden=\"true\" data-pinooer-success-body-source … You're on the list for BLUETTI Pioneer 5000 updates. Pre-order with a $10 deposit to unlock 4 Exclusive VIP Benefits . Join the Launch Group for product and project updates, plus interactive activities with rewards. … $200 Value Gift – Receive a gift worth $200, shipped together with your Pioneer 5000 bundle."
+    },
+    {
+      "id": "E600",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "snapshot_url": "https://web.archive.org/web/20261206224758/https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "captured_at": "2026-12-06T14:47:58-08:00",
+      "excerpt": "Start Heavy-Duty Tools. Keep Crews Moving Continuous Power 5,000W Surge Power 18,000W Expandable to 35.8kWh Add up to 6 compatible expansion batteries B300K/B500K for longer backup runtime. … Work Where Fuel Generators Cannot … Be Among the First to Move Beyond Fuel. Reserve for $10 … data-pinooer-ga=\"deposit-click\" data-variant-id=\"51094783033563\""
+    },
+    {
+      "id": "E601",
+      "type": "homepage_banner",
+      "url": "https://www.bluettipower.com/",
+      "snapshot_url": "https://web.archive.org/web/20261208104811id_/https://www.bluettipower.com/",
+      "captured_at": "2026-12-08T02:48:11-08:00",
+      "excerpt": "banner-mo-5000.webp?v=1796004246&width=750 … banner-pc-5000.webp?v=1796004228&width=2560 … Pioneer 5000 E-Generator Beyond Fuel. Earn More A professional E-Generator built to replace fuel, power heavy-duty tools, keep working and earning. Reserve Now! … href=\"https://www.bluettipower.com/pages/pioneer-5000-e-generator\""
+    },
+    {
+      "id": "E602",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/bluetti-pioneer-5000-deposit",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:41-08:00",
+      "excerpt": "BLUETTI Pioneer 5000 Deposit Write a review US$10.00 … https://www.bluettipower.com/cdn/shop/files/Frame_360.jpg?v=1795593306 … \"sku\":\"Pioneer5000-Deposit-US\" … \"priceValidUntil\": \"2027-01-07\",\"sku\": \"Pioneer5000-Deposit-US\",\"url\": \"/products/bluetti-pioneer-5000-deposit?variant=51094783033563\" … <div class=\"pruduct-flash-sale-countdown uk-hidden\">"
+    },
+    {
+      "id": "E603",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/cdn/shop/files/Frame_360.jpg?v=1795593306",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T01:49:44-08:00",
+      "excerpt": "VIP Deposit"
+    },
+    {
+      "id": "E604",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/bluetti-pioneer-5000-deposit.js",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T01:49:57-08:00",
+      "excerpt": "\"title\":\"BLUETTI Pioneer 5000 Deposit\",\"handle\":\"bluetti-pioneer-5000-deposit\" … \"id\":51094783033563,\"title\":\"Pioneer 5000 Deposit\" … \"sku\":\"Pioneer5000-Deposit-US\",\"requires_shipping\":true … \"available\":true,\"name\":\"BLUETTI Pioneer 5000 Deposit - Pioneer 5000 Deposit\""
+    },
+    {
+      "id": "E605",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "snapshot_url": "https://web.archive.org/web/20261206224758/https://www.bluettipower.com/pages/pioneer-5000-e-generator",
+      "captured_at": "2026-12-06T14:47:58-08:00",
+      "excerpt": "3. Product Disclaimer Product images are for illustrative purposes. Specifications, included accessories, and feature availability may vary by model, regional version, and production batch. … Sign up now for 5% off your first order! Subscribe Products Portable Power Stations Home Power Backup"
+    },
+    {
+      "id": "E606",
+      "type": "official_announcement",
+      "url": "https://www.bluettipower.com/blogs/buying-guide/bluetti-pioneer-5000-review",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:45-08:00",
+      "excerpt": "BLUETTI Pioneer 5000 E-Generator: Specs, Runtime and How to Configure a Full Shift Bluetti Team · December 14, 2026 … Specifications at a Glance Specification Pioneer 5000 US configuration Battery 5,120Wh LiFePO₄ (51.2V / 100Ah) … href=\"https://www.bluettipower.com/pages/pioneer-5000-e-generator\" target=\"_blank\">Pioneer 5000</a>"
+    },
+    {
+      "id": "E607",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/cdn/shop/files/25060_1.webp?v=1795594131&width=1920",
+      "snapshot_url": "https://web.archive.org/web/20261206224759im_/https://www.bluettipower.com/cdn/shop/files/25060_1.webp?v=1795594131&width=1920",
+      "captured_at": "2026-12-06T14:47:59-08:00",
+      "excerpt": "BLUETTI"
+    },
+    {
+      "id": "E608",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/cdn/shop/files/kv_mo_2_1.webp?width=750&v=1795594177",
+      "snapshot_url": "https://web.archive.org/web/20261206224759im_/https://www.bluettipower.com/cdn/shop/files/kv_mo_2_1.webp?width=750&v=1795594177",
+      "captured_at": "2026-12-06T14:47:59-08:00",
+      "excerpt": "BLUETTI"
+    },
+    {
+      "id": "E609",
+      "type": "homepage_banner",
+      "url": "https://www.bluettipower.com/cdn/shop/files/banner-pc-5000.webp?v=1796004228&width=2560",
+      "snapshot_url": "https://web.archive.org/web/20261208104812im_/https://www.bluettipower.com/cdn/shop/files/banner-pc-5000.webp?v=1796004228&width=2560",
+      "captured_at": "2026-12-08T02:48:12-08:00",
+      "excerpt": "BLUETTI"
     }
   ],
   "decisions": [
@@ -15508,9 +16374,13 @@
         {
           "value": "Deposit page publication timestamp only",
           "evidence_id": "E496"
+        },
+        {
+          "value": "Landing page path in an analytics filter",
+          "evidence_id": "E590"
         }
       ],
-      "reason": "The terms date signup for updates to November 30. The deposit product’s publication timestamp does not establish eligibility, reservation opening or a hardware pre-order."
+      "reason": "The terms explicitly date free signup to November 30. The earlier deposit publication time and analytics path do not date registration, a paid reservation or an order for the generator."
     },
     {
       "target_id": "N05",
@@ -15567,10 +16437,19 @@
       "selected_evidence_ids": [
         "E491",
         "E497",
-        "E495"
+        "E495",
+        "E596",
+        "E602",
+        "E603",
+        "E604"
       ],
-      "alternatives": [],
-      "reason": "The live U.S. page still announces a forthcoming launch and directs visitors to a deposit listing. Its shopping controls do not establish sales or fulfillment of the generator."
+      "alternatives": [
+        {
+          "value": "Pioneer Na, variant 47699009143003",
+          "evidence_id": "E597"
+        }
+      ],
+      "reason": "The U.S. page still advertised a future launch. Variant 51094783033563 and SKU Pioneer5000-Deposit-US identify a deposit. Its availability and shipping flags cannot establish generator stock or dispatch. The enabled search recommendations listed Pioneer Na, a different model. No comparable Pioneer 5000 hardware price was identified."
     },
     {
       "target_id": "N02",
@@ -15621,17 +16500,23 @@
         "Q331"
       ],
       "selected_evidence_ids": [
+        "E560",
+        "E562",
+        "E561",
         "E452",
-        "E411",
         "E453"
       ],
       "alternatives": [
+        {
+          "value": "2026-09-01",
+          "evidence_id": "E464"
+        },
         {
           "value": "2026-09-06",
           "evidence_id": "E411"
         }
       ],
-      "reason": "September 6 was a homepage capture and the navigation already marked the unit new on September 5. Neither dates the announcement."
+      "reason": "The September 2 navigation and later banner confirm product promotion alongside ordering. These capture dates and the September 1 local catalog publication do not establish a formal announcement day."
     },
     {
       "target_id": "N01",
@@ -15686,21 +16571,26 @@
       "target_id": "N03",
       "field": "stages[0].start",
       "rule_ids": [
-        "Q66",
         "Q331"
       ],
       "selected_evidence_ids": [
-        "E467",
+        "E578",
+        "E579",
+        "E580",
         "E417",
         "E468"
       ],
       "alternatives": [
         {
+          "value": "2026-10-28",
+          "evidence_id": "E475"
+        },
+        {
           "value": "2026-10-29",
           "evidence_id": "E417"
         }
       ],
-      "reason": "The October 29 banner dates the observation only. Neither the October 26 collection bar nor the later shopping link establishes when this model was announced."
+      "reason": "The October 28 US header already linked to shopping. Its appearance between two captures does not date a formal announcement or establish an earlier teaser."
     },
     {
       "target_id": "N03",
@@ -15724,12 +16614,12 @@
         "Q331"
       ],
       "selected_evidence_ids": [
-        "E467",
-        "E475",
-        "E417",
-        "E468",
         "E533",
-        "E534"
+        "E578",
+        "E579",
+        "E580",
+        "E534",
+        "E506"
       ],
       "alternatives": [
         {
@@ -15737,7 +16627,7 @@
           "evidence_id": "E475"
         }
       ],
-      "reason": "The October 28 store timestamp records publication. The October 26–27 menus promoted other offers. Two different pages on October 29 already showed the launch banner. These surfaces cannot establish the first public announcement or rule out a preview."
+      "reason": "The first recovered Elite message invited shopping, not registration. The nearby “Unlock Pre-Launch Exclusives” invitation linked to Apex 200. The metadata for Elite 30 mini cannot date a public teaser or establish a benefit."
     },
     {
       "target_id": "N04",
@@ -15857,12 +16747,19 @@
         "Q331"
       ],
       "selected_evidence_ids": [
-        "E498",
+        "E565",
+        "E566",
         "E499",
-        "E501"
+        "E568",
+        "E569"
       ],
-      "alternatives": [],
-      "reason": "The pre-order notice sits inside the 200W option. The September 2 referral and September 3 direct pages differ. Removal of that label does not establish a storewide switch or immediate delivery. The later November 9 estimate refers to the panel alone."
+      "alternatives": [
+        {
+          "value": "2026-09-03",
+          "evidence_id": "E566"
+        }
+      ],
+      "reason": "The 200W kit alone showed Pre-Order. The following selector and variant state changed without a dated end notice. The September 21 panel delay was separate. Neither observation dates the full kit preorder period."
     },
     {
       "target_id": "N01",
@@ -15887,10 +16784,12 @@
       ],
       "selected_evidence_ids": [
         "E509",
-        "E510"
+        "E510",
+        "E584",
+        "E585"
       ],
       "alternatives": [],
-      "reason": "The same three options were displayed on December 8 and explicitly marked out of stock on December 9. These dates bound a change in the displayed notices only."
+      "reason": "The same three product variants lost their availableForSale flags and gained visible out-of-stock notices. Both December pages used the same SKUs. The October 100W kit carried a different SKU despite sharing the variant ID. The window excludes October and does not date normal delivery."
     },
     {
       "target_id": "N03",
@@ -16148,6 +17047,343 @@
       ],
       "alternatives": [],
       "reason": "The hero anchor leads to the lottery section. The separate email form names the Elite 200 mini. The November Black Friday form instead carried an Apex tag and cannot confirm Elite-specific benefits or enrollment."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[28].basis",
+      "rule_ids": [
+        "Q72",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E562",
+        "E561",
+        "E560"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-09-02",
+          "evidence_id": "E560"
+        }
+      ],
+      "reason": "The September 3 product page links its top bar to the Elite 100 mini and references the exact artwork captured eight seconds later. The September 2 version references the same URL, but the first available image capture is September 3. No earlier display date is assigned."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[30].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E565",
+        "E566",
+        "E499",
+        "E568"
+      ],
+      "alternatives": [],
+      "reason": "Both referring URLs resolved to the same selector. For variant 49212173091035, shopifyProducts.variants.nodes showed availableForSale true at both ends and currentlyNotInStock changing from true to false. The label was also absent at 12:57:45 on the canonical page. Only the displayed status is bounded, not actual dispatch or a contractual cutoff."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[31].kind",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E567",
+        "E568",
+        "E569",
+        "E576",
+        "E565"
+      ],
+      "alternatives": [],
+      "reason": "The two September 6 product views agreed on purchase and delivery. The September 21 page distinguished a panel delay from regular shipping for other items. The September 2 purchase control alone did not establish dispatch. No introductory standalone tier was identified."
+    },
+    {
+      "target_id": "N01",
+      "field": "phase_reviews[1].status",
+      "rule_ids": [
+        "Q18",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E565",
+        "E566",
+        "E569",
+        "E570",
+        "E571"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-09-23",
+          "evidence_id": "E569"
+        },
+        {
+          "value": "2026-10-08",
+          "evidence_id": "E570"
+        },
+        {
+          "value": "2026-10-19",
+          "evidence_id": "E571"
+        }
+      ],
+      "reason": "No standalone launch timer was active on September 2. The visible September 21 countdown belonged to Power Week. Its 1790233199000 ms target was September 23 at 23:59:59 PDT. The later Fall Prime and Encore values remained in product data after their displayed periods. None sets a release deadline."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[33].kind",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E572",
+        "E573",
+        "E565",
+        "E576",
+        "E577"
+      ],
+      "alternatives": [],
+      "reason": "The enabled productRecommends entries identify standalone variant 49212162277595 and its price in dollars. Both matched the respective collection prices. There is no change to bound, and the module does not identify checkout or shipping status. The older text-only search suggestion is separate."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[36].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E574",
+        "E504",
+        "E575"
+      ],
+      "alternatives": [],
+      "reason": "The product page alone defines the window. The December 6 Elite collection is an independent observation and cannot date the product page update or a launch transition."
+    },
+    {
+      "target_id": "N03",
+      "field": "observations[19].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E578",
+        "E579",
+        "E580",
+        "E534"
+      ],
+      "alternatives": [],
+      "reason": "The earlier header on the same URL promoted Halloween and Apex 200. The later one added a linked Elite 30 mini shopping message. Another page repeated it at 22:32:10 PDT. The interval covers the header only. The store publication timestamp is not an announcement date."
+    },
+    {
+      "target_id": "N03",
+      "field": "phase_reviews[1].status",
+      "rule_ids": [
+        "Q18",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E579",
+        "E580",
+        "E582",
+        "E581",
+        "E506",
+        "E507"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-10-31",
+          "evidence_id": "E579"
+        },
+        {
+          "value": "2026-11-05",
+          "evidence_id": "E580"
+        }
+      ],
+      "reason": "The Elite announcement record has isCountdown false and countdownTime zero. The adjacent 1793516399000 and 1793865600000 ms targets resolve to October 31 at 23:59:59 PDT for Halloween and November 5 at midnight PST for Apex 200. On the Elite page, the Halloween promotional module was disabled. Neither timer sets a launch deadline for Elite 30 mini."
+    },
+    {
+      "target_id": "N03",
+      "field": "observations[22].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E470",
+        "E471",
+        "E472"
+      ],
+      "alternatives": [],
+      "reason": "These are two captures of the same Black Friday card. The comparison bounds a seasonal markdown only, with no evidence of a launch tier."
+    },
+    {
+      "target_id": "N03",
+      "field": "phase_reviews[2].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E581",
+        "E470",
+        "E471",
+        "E472",
+        "E583",
+        "E584",
+        "E585",
+        "E474",
+        "E582"
+      ],
+      "alternatives": [],
+      "reason": "Variant 50885594087643 was not an identified productRecommends entry in the checked search configurations. Black Friday and the Elite collection are different listings, so their prices do not yield a product-page transition. The later purchase controls and availability flags do not override shipping restrictions."
+    },
+    {
+      "target_id": "N03",
+      "field": "observations[25].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E585",
+        "E586",
+        "E474"
+      ],
+      "alternatives": [],
+      "reason": "The same December SKUs and variant IDs changed availableForSale from false to true. The live check uses its actual access time. Buy Now alone was inconclusive on December 9, and the shipping delay still applied on December 28."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[1].placement",
+      "rule_ids": [
+        "Q72",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E453",
+        "E587",
+        "E588",
+        "E589",
+        "E562",
+        "E564"
+      ],
+      "alternatives": [],
+      "reason": "The September 6 desktop and mobile hero photographs contain no promotional wording. The headline and Shop Now are text in the linked homepage slide. The announcement strip is a separate image with a different line and Buy Now. Both slide photographs were captured one second after the page."
+    },
+    {
+      "target_id": "N05",
+      "field": "observations[19].placement",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E591",
+        "E592",
+        "E593",
+        "E594",
+        "E595"
+      ],
+      "alternatives": [
+        {
+          "value": "November 27 analytics URL",
+          "evidence_id": "E590"
+        }
+      ],
+      "reason": "On November 29 at 3:29:34 a.m. PST the New Arrivals menu lacked a Pioneer 5000 item. On November 30 at 12:17:15 and 12:17:30 a.m. PST the same enabled menu and its first item linked the slogan to the Pioneer page. Power Week and Black Friday header data corroborate it. This dates the navigation evidence only. The earlier analytics filter cannot establish public display."
+    },
+    {
+      "target_id": "N05",
+      "field": "observations[25].placement",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E603",
+        "E602",
+        "E495",
+        "E604"
+      ],
+      "alternatives": [],
+      "reason": "The live listing linked the pictured deposit to variant 51094783033563. The image was inspected on December 28 and only supports the wording on that date. No historical display date was assigned to it."
+    },
+    {
+      "target_id": "N05",
+      "field": "observations[5].summary",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E431",
+        "E494",
+        "E599"
+      ],
+      "alternatives": [],
+      "reason": "The signup confirmation copy names a $200 gift. The full reservation terms state $200+ and specify delivery with the bundle. These describe one benefit for eligible deposit holders."
+    },
+    {
+      "target_id": "N05",
+      "field": "observations[9].summary",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E515",
+        "E599",
+        "E431"
+      ],
+      "alternatives": [
+        {
+          "value": "5% off a first order",
+          "evidence_id": "E605"
+        }
+      ],
+      "reason": "The model-specific form offers updates and a chance to save. The separate footer offer for a first order does not establish a Pioneer 5000 discount."
+    },
+    {
+      "target_id": "N05",
+      "field": "stages[0].end",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E431",
+        "E494",
+        "E516",
+        "E604"
+      ],
+      "alternatives": [
+        {
+          "value": "2027-01-07",
+          "evidence_id": "E602"
+        }
+      ],
+      "reason": "The signup terms contain no closing date. The deposit listing carries a structured priceValidUntil of January 7, 2027 and a hidden flash-sale timer template with no verified target. Neither dates the end of registration, reservations or crowdfunding."
+    },
+    {
+      "target_id": "N05",
+      "field": "observations[8].placement",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E514",
+        "E598",
+        "E607",
+        "E608"
+      ],
+      "alternatives": [],
+      "reason": "The landing page supplied the headline and call to action in HTML. Both linked hero photographs were archived one second later and show the BLUETTI mark on the unit. Neither image supplied a date, price or additional benefit."
+    },
+    {
+      "target_id": "N05",
+      "field": "observations[11].placement",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E489",
+        "E601",
+        "E609"
+      ],
+      "alternatives": [],
+      "reason": "The December 8 homepage supplied the slogan and reservation link in HTML. The matching desktop photo archived one second later shows the BLUETTI mark. It contains no offer dates."
     }
   ],
   "coverage": {
@@ -16346,15 +17582,15 @@
         },
         {
           "start": "2026-08-17",
-          "end": "2026-09-21",
+          "end": "2026-12-28",
           "reason": "release_dates_unknown",
-          "note": "Elite 100 mini: The 22 indexed product captures included parameter variants. The earliest was September 2 with shopping options. Earlier homepage and Power Week material did not establish a teaser, a registration benefit or a standalone launch discount. Check https://www.bluettipower.com/products/elite-100-mini-portable-power-station before September 2 and the 200W kit around September 2–3."
+          "note": "Elite 100 mini: The August 31 to September 2 site index had no intervening US page before the first priced selector. No independent signup reward or standalone launch tier was verified. Recheck https://www.bluettipower.com/products/elite-100-mini-portable-power-station before September 2 and the 200W selector between September 2 at 22:17:26 and September 3 at 12:57:16 PDT. September 6 documents delivery terms, not their start. Check December orders separately for fulfillment."
         },
         {
           "start": "2026-10-19",
           "end": "2026-12-28",
           "reason": "release_dates_unknown",
-          "note": "Elite 30 mini: The four available product captures start October 29 with ordering and a future dispatch notice. No earlier signup or launch-specific price period was established. Check https://www.bluettipower.com/products/elite-30-mini-portable-power-station before October 29 and between November 30 and December 8 for the price change. Stock after December 9 is unresolved."
+          "note": "Elite 30 mini: The October 28 announcement bar added Shop Now between 13:51:07 and 22:02:30 PDT. Check https://www.bluettipower.com/products/elite-30-mini-portable-power-station for an earlier preview, the first order date and any distinct launch tier. The December 6 collection price does not establish when the product page changed after Black Friday. Recheck the selector between November 30 and December 8 and the return of normal dispatch after December 9."
         },
         {
           "start": "2026-11-05",
@@ -16363,16 +17599,16 @@
           "note": "Elite 200 mini: the preview at https://www.bluettipower.com/pages/bluetti-coming-soon links to a lottery, but neither its rules nor the signup start were recovered. The launch price deadline is explicit. The sitewide index recovered. No successful store page was returned for December 15–16 PST. The search configuration changed between the December 14 and 17 captures. Recheck https://www.bluettipower.com/products/elite-200-mini-portable-power-station for the actual checkout switch and normal fulfillment."
         },
         {
-          "start": "2026-11-30",
+          "start": "2026-11-27",
           "end": "2026-12-28",
           "reason": "release_dates_unknown",
-          "note": "Pioneer 5000 signup is dated, but the U.S. terms do not establish the reservation window, generator sale date or ordinary shipping. Recheck https://www.bluettipower.com/pages/pioneer-5000-e-generator and https://www.bluettipower.com/products/bluetti-pioneer-5000-deposit for product-specific changes."
+          "note": "Pioneer 5000. The November 27 analytics path, November 30 menu and December 6 reservation controls do not date the announcement or the paid deposit window. Recheck https://www.bluettipower.com/pages/pioneer-5000-e-generator and https://www.bluettipower.com/products/bluetti-pioneer-5000-deposit for those dates and a separate U.S. generator purchase option with dispatch terms."
         },
         {
           "start": "2026-06-24",
           "end": "2026-12-28",
           "reason": "no_capture",
-          "note": "No archived version appeared in the exact-URL indexes for https://www.bluettipower.com/products/bluetti-pioneer-5000-deposit or https://www.bluettipower.com/blogs/buying-guide/bluetti-pioneer-5000-review through December 28 at 00:25 PST. Both live U.S. pages were checked separately. Publication metadata for the deposit does not establish a start date."
+          "note": "Exact URL checks found no archived copy of https://www.bluettipower.com/products/bluetti-pioneer-5000-deposit or https://www.bluettipower.com/blogs/buying-guide/bluetti-pioneer-5000-review through December 28 at 00:25 PST. A follow-up product prefix check through 01:46 PST also found no deposit capture. Live product and image evidence applies only to the day checked."
         },
         {
           "start": "2026-08-27",
@@ -16391,6 +17627,36 @@
           "end": "2026-12-21",
           "reason": "no_capture",
           "note": "No intervening US product page replay appeared in the prefix index for https://www.bluettipower.com/products/elite-200-mini-portable-power-station between the December 10 and 22 captures. Check the standalone selector separately from search recommendations and delayed shipping notices."
+        },
+        {
+          "start": "2026-11-30",
+          "end": "2026-12-28",
+          "reason": "no_capture",
+          "note": "Pioneer 5000 navigation. No archived version of https://s4.bluettipower.com/bluetti/navigation/2026/11/%E5%AF%BC%E8%88%AA-1796011069791-40a1.webp was indexed in the checked period. The November 30 slogan and destination are preserved in the menu data. The live image cannot establish its historical display."
+        },
+        {
+          "start": "2026-12-06",
+          "end": "2026-12-08",
+          "reason": "partial_content",
+          "note": "Pioneer 5000. Direct image replays returned HTTP 404 for the December 6 deposit image check (Frame_360.jpg) and three December 8 homepage mobile banner sizes (banner-mo-5000.webp at 750, 1080 and 1125 pixels). The December 8 desktop image was recovered. The December 28 VIP Deposit image cannot establish earlier wording."
+        },
+        {
+          "start": "2026-09-01",
+          "end": "2026-09-03",
+          "reason": "index_error",
+          "note": "Elite 100 mini. A supplementary US HTML index query for https://www.bluettipower.com/ returned HTTP 503 four times. The August 31 to September 2 query and the model-specific results were available. Recheck September 2–3 around the 200W kit label change. The incomplete site index cannot rule out other announcements."
+        },
+        {
+          "start": "2026-10-27",
+          "end": "2026-10-29",
+          "reason": "index_error",
+          "note": "Elite 30 mini. A supplementary HTML index query for https://www.bluettipower.com/ from October 27 at 22:10 PDT through October 29 timed out four times. The separate index from October 24 to October 29 at 03:53 PDT and the product replays were available. Recheck the first order time independently of the October 28 shopping banner."
+        },
+        {
+          "start": "2026-12-01",
+          "end": "2026-12-07",
+          "reason": "index_error",
+          "note": "Elite 30 mini. A supplementary HTML index query for https://www.bluettipower.com/ timed out. Targeted product and collection lookups succeeded. Recheck the product selector for a price change between November 30 and December 8. The December 6 collection listing does not date that change."
         }
       ]
     }

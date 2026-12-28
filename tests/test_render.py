@@ -3,6 +3,7 @@
 from base64 import b64encode
 from collections import Counter
 from contextlib import contextmanager
+from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -310,6 +311,32 @@ class RenderTests(unittest.TestCase):
                         "dt_start": [start], "dt_end": [end],
                     })
                     page.locator("#close").click()
+
+    @browser_test
+    def test_all_us_release_cards_show_the_reviewed_facts_offline(self):
+        for brand, source in EXAMPLES.items():
+            self.data = json.loads(source.read_text(encoding="utf-8"))
+            with self.offline_page(width=390) as page:
+                first_day = date.fromisoformat(self.data["metadata"]["period"]["start"]).replace(day=1)
+                for release in self.data["new_releases"]:
+                    rid = release["id"]
+                    with self.subTest(brand=brand, release=rid):
+                        dot = page.locator(f'.stage-dot[data-release="{rid}"]').first
+                        day = date.fromisoformat(dot.get_attribute("data-date"))
+                        # Only the visible part of a month has interactive release rows on mobile.
+                        page.locator("#releases .days > div").nth((day - first_day).days).scroll_into_view_if_needed()
+                        dot.wait_for(state="visible")
+                        page.locator(f'.release[data-id="{rid}"]').click()
+                        statuses = page.locator(".reviews .review-status").evaluate_all(
+                            "nodes => nodes.map(node => node.dataset.status)")
+                        self.assertCountEqual(statuses, [r["status"] for r in release["phase_reviews"]])
+                        self.assertNotIn("not_checked", statuses)
+                        self.assertEqual(page.locator(".publication.observation").count(),
+                                         len(release["observations"]))
+                        text = page.locator("#record").text_content()
+                        for row in release["phase_reviews"] + release["observations"]:
+                            self.assertIn(row["summary"], text)
+                        page.locator("#close").click()
 
     @browser_test
     def test_apex_groups_observations_but_keeps_plan_and_cutoff_separate(self):

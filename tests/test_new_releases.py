@@ -115,6 +115,76 @@ class FieldSamples(unittest.TestCase):
                                         .replace("Z", "+00:00")).astimezone(self.zone).date().isoformat(),
                  tuple(o["product_ids"])) for o in self.facts if o["kind"] == kind and o["basis"] == "observed"}
 
+    def test_field_samples_cover_every_model_and_phase(self):
+        for brand, count in (("jackery", 1), ("ecoflow", 3), ("bluetti", 5)):
+            path = EXAMPLES / f"{brand}-us-2026-07_11/result.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(len(data["new_releases"]), count)
+            for r in data["new_releases"]:
+                with self.subTest(brand=brand, release=r["id"]):
+                    self.assertTrue(r["observations"])
+                    self.assertCountEqual(
+                        [(mid, review["phase"]) for review in r["phase_reviews"]
+                         if review["status"] != "not_checked" for mid in review["product_ids"]],
+                        [(model["id"], phase) for model in r["products"]
+                         for phase in ("pre_launch", "launch_offers", "regular_sales")])
+
+    def test_homepower_early_bird_and_bundle_availability(self):
+        r = self.load_release("jackery", "N01")
+        bird = next(s for s in r["stages"] if s["type"] == "early_bird")
+        self.assertEqual([bird[k]["date"] for k in ("start", "end")], ["2026-08-27", "2026-09-03"])
+        self.assertIn(("2026-08-30", ("R001",)), self.observed("slogan"))
+        for kind in ("in_stock", "sold_out"):
+            self.assertIn(("2026-12-28", ("R001",)), self.observed(kind))
+
+    def test_titan_reservation_and_fulfillment_by_model(self):
+        r = self.load_release("ecoflow", "R01")
+        stages = {s["type"]: s for s in r["stages"]}
+        self.assertEqual(stages["early_bird"]["end"]["date"], "2026-11-02")
+        self.assertEqual(stages["official_launch"]["start"]["date"], "2026-11-03")
+        for kind in ("registration", "reservation"):
+            self.assertTrue(any(o["kind"] == kind and o.get("date") == "2026-10-13"
+                                for o in self.facts))
+        self.assertIn(("2026-12-28", ("R01P1",)), self.observed("pre_order"))
+        self.assertIn(("2026-12-28", ("R01P2",)), self.observed("in_stock"))
+        self.assertIn(("2026-12-28", ("R01P3",)), self.observed("estimated_shipping"))
+
+    def test_delta_early_bird_end_does_not_establish_regular_sales(self):
+        r = self.load_release("ecoflow", "R02")
+        self.assertEqual(r["end"]["basis"], "calculated")
+        self.assertEqual(r["end"]["date"], "2026-12-07")
+        self.assertIn(("2026-12-28", ("R02P1",)), self.observed("sold_out"))
+        self.assertIn(("2026-12-28", ("R02P2",)), self.observed("pre_order"))
+        self.assertFalse(self.observed("regular_sales"))
+
+    def test_elite_shopping_banners_are_not_teaser_start_dates(self):
+        for rid, model, day in (("N01", "R01", "2026-09-06"), ("N03", "R03", "2026-10-29")):
+            with self.subTest(release=rid):
+                r = self.load_release("bluetti", rid)
+                self.assertEqual(r["start"], UNKNOWN)
+                self.assertIn((day, (model,)), self.observed("slogan"))
+                self.assertIn(("2026-11-19", (model,)), self.observed("regular_promotion"))
+                self.assertFalse(any(s["type"] in ("teaser", "early_bird") for s in r["stages"]))
+
+    def test_elite_200_mini_signup_deadline_and_regular_price(self):
+        r = self.load_release("bluetti", "N04")
+        self.assertEqual(r["start"], UNKNOWN)
+        for kind in ("early_pricing_information", "launch_notification"):
+            self.assertIn(("2026-12-02", ("R04",)), self.observed(kind))
+        self.assertFalse(any(o["kind"] in ("free_gift", "price_lock") for o in self.facts))
+        self.assertIn(("2026-12-08", ("R04",)), self.observed("available_now"))
+        self.assertIn(("2026-12-19", ("R04",)), self.observed("regular_price"))
+        self.assertTrue(any(o["kind"] == "launch_offer_ended" and o["basis"] == "explicit"
+                            and o["date"] == "2026-12-15" for o in self.facts))
+
+    def test_pioneer_registration_is_not_a_generator_preorder(self):
+        r = self.load_release("bluetti", "N05")
+        self.assertEqual(r["start"]["date"], "2026-11-30")
+        self.assertEqual([s["type"] for s in r["stages"]], ["teaser"])
+        self.assertIn(("2026-12-28", ("R05",)), self.observed("reservation"))
+        self.assertFalse(any(o["kind"] in ("pre_order", "official_launch") for o in self.facts))
+        self.assertEqual(r["campaign_ids"], [])
+
     def test_river_announcement_preorder_and_model_divergence(self):
         r = self.load_release("ecoflow", "R03")
         stages = {s["type"]: s for s in r["stages"]}

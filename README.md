@@ -16,7 +16,7 @@
 | EcoFlow | [HTML](examples/ecoflow-us-2026-07_11/report.html) | [JSON](examples/ecoflow-us-2026-07_11/result.json) | 27 | 3 | 切换到 11 月，打开 RIVER Gen4，对照两款的预售与早鸟变化 |
 | BLUETTI | [HTML](examples/bluetti-us-2026-07_11/report.html) | [JSON](examples/bluetti-us-2026-07_11/result.json) | 17 | 5 | 打开 Apex 200，核对预热口号、登记权益及两档早鸟 |
 
-三份样本均来自真实官网取证，保留 `metadata.is_example: false`。官网覆盖为 `partial`，快照和价格缺口见各自的 `coverage.wayback`。样本已迁移至 `0.9.0-draft`，其中 RIVER Gen4、Apex 200 已按 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 补证。其余 7 次发布保留原阶段，三阶段复核标为 Not checked。
+三份样本均来自真实官网取证，保留 `metadata.is_example: false`。9 场新品共 13 款，均已按 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 复核预热、新品优惠和日常销售。12 月资料仅用于追踪，时间轴仍为 7–11 月。官网覆盖为 `partial`，缺少依据的日期保持未知。逐款结论见新品卡片，存档与价格缺口见各自的 `coverage.wayback`。
 
 在 Campaign Timeline 右上角选择月份，或拖动任一时间轴同步查看两条时间轴。灰色列表示调研期之外的日期。点击活动查看 Benefits 和 Products，点击新品阶段节点可定位对应阶段。每次打开卡片时，各板块默认收起。
 
@@ -47,7 +47,7 @@ for sample in examples/*/result.json; do
 done
 ```
 
-校验其他文件时，将 `"$sample"` 换为文件路径。两种调研深度使用同一校验命令。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。EcoFlow 保留 3 项会员价轮次警告。因日期缺少端点，EcoFlow 和 BLUETTI 分别跳过 6 项和 21 项日期比较。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
+校验其他文件时，将 `"$sample"` 换为文件路径。两种调研深度使用同一校验命令。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。EcoFlow 保留 3 项会员价轮次警告。因日期缺少端点，EcoFlow 和 BLUETTI 分别跳过 9 项和 22 项日期比较。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
 
 生成 `result.json` 时展示文案按 [Q322](skills/marketing-calendar/references/data-management.md#q322) 写好英文。`validate.py` 对要求英文的字段中的非拉丁文字报错并指出字段路径，Agent 还需复核英文语义。通过验收后，`render.py` 只用 Python 标准库和[正式模板](skills/marketing-calendar/assets/report-template.html)渲染，不翻译或改写内容。子活动名称和档期保留，限购、保价等子活动说明只保存在 JSON 中。
 

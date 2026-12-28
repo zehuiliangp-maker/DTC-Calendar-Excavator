@@ -13188,34 +13188,301 @@
         "evidence_id": "E332",
         "basis": "calculated"
       },
-      "observations": [],
+      "observations": [
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Power from One to Everything” appeared on the launch banner.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Modular from 1024Wh to 11kWh” described the expandable system.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery advertised up to 18% off. The banner did not promise that discount on every configuration.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "New Launch banner",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The launch banner showed “Buy Now”. It did not specify stock, delivery or the first day orders opened.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The member event listed a unit with an AC extension cable and two 3 kWh kits. These were separate configurations.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E283",
+            "E284",
+            "E285",
+            "E325"
+          ],
+          "placement": "Member event · New Arrivals"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The product page repeated the August 27 to September 3 Early Bird dates.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E333",
+            "E332"
+          ],
+          "placement": "Product page",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The Labor Day sale listed the AC extension cable bundle under New Arrivals.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E352",
+            "E353"
+          ],
+          "placement": "Labor Day sale · New Arrivals"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer_ended",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "September 3 was the stated Early Bird deadline. No later launch tier was verified.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E333",
+            "E332"
+          ],
+          "placement": "Product page and homepage",
+          "date": "2026-09-03",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The homepage still promoted the modular system after the stated Early Bird deadline.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E335"
+          ],
+          "placement": "US homepage carousel"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Power from One to Everything” remained on the homepage. The slogan alone does not establish an offer extension.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E373"
+          ],
+          "placement": "US homepage carousel"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "A member sale featured the solar generator with a 200W panel. Standalone stock was not specified.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E380",
+            "E374",
+            "E411"
+          ],
+          "placement": "Member sale · Protect Critical Loads"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The AC extension cable bundle was listed again during Prime Big Deal Days Early Access.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E469",
+            "E470",
+            "E419"
+          ],
+          "placement": "Prime Big Deal Days Early Access"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_sales",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The standalone white unit could be ordered with standard shipping. No launch condition was shown. The date regular sales began is unknown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E782",
+            "E783",
+            "E784",
+            "E785",
+            "E787"
+          ],
+          "placement": "US store and power station collection"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery estimated up to one business day to process orders, then 1–2 business days to dispatch and 1–5 in transit. These are general estimates. Delivery times may vary.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E785",
+            "E782"
+          ],
+          "placement": "US service policy",
+          "audience": "Contiguous United States"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "sold_out",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit with an AC extension cable was sold out. The signup offered notification when pre-orders become available.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E788"
+          ],
+          "placement": "AC extension cable bundle"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "sold_out",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit bundled with a Battery Pack 2000 Plus v2 was sold out. The standalone unit remained available.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E789",
+            "E790"
+          ],
+          "placement": "Expansion battery bundle"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "in_stock",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white and black standalone units showed “In stock” with active purchase buttons.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E790",
+            "E787",
+            "E786"
+          ],
+          "placement": "Standalone color options"
+        }
+      ],
       "phase_reviews": [
         {
           "phase": "pre_launch",
           "product_ids": [
             "R001"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "unknown",
+          "summary": "Gaps in the August archives leave teaser copy, registration, advance benefits and the announcement date unverified. Product metadata and a refrigerator guide do not establish a launch announcement.",
+          "evidence_ids": [
+            "E251",
+            "E779",
+            "E780",
+            "E781"
+          ]
         },
         {
           "phase": "launch_offers",
           "product_ids": [
             "R001"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "confirmed",
+          "summary": "Jackery advertised Early Bird for August 27 to September 3. The August 30 banner showed “Buy Now”. The first order date, pre-orders and a launch gift remain unverified.",
+          "evidence_ids": [
+            "E332",
+            "E333",
+            "E283",
+            "E352"
+          ]
         },
         {
           "phase": "regular_sales",
           "product_ids": [
             "R001"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "observed",
+          "summary": "By December 28, the US store showed both standalone colors in stock with ordinary ordering and shipping. Two bundles were sold out. The transition date and any return to a regular price remain unknown.",
+          "evidence_ids": [
+            "E782",
+            "E783",
+            "E784",
+            "E785",
+            "E787",
+            "E790",
+            "E788",
+            "E789"
+          ]
         }
       ]
     }
@@ -19444,6 +19711,102 @@
       "snapshot_url": "https://web.archive.org/web/20261001233032id_/https://www.jackery.com/pages/prime-big-deal-days?cjdata=MXxZfDB8WXww&cjevent=2a370c76bcbc11f182ad004b0a18b8f6&nmid=c.101881762",
       "captured_at": "2026-10-01T23:30:32Z",
       "excerpt": "Flash Sale | Flash Sale | Buy any 3 bundles below and get a bonus gift card, emailed by Oct. 8 for your next purchase | Buy any 3 bundles below and get a bonus gift card, emailed by Oct. 8 for your next purchase"
+    },
+    {
+      "id": "E779",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:24:59Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 … \"published_at\":\"2026-08-27T03:56:00-07:00\",\"created_at\":\"2026-08-12T19:46:30-07:00\""
+    },
+    {
+      "id": "E780",
+      "type": "release_page",
+      "url": "https://www.jackery.com/blogs/product-guides/how-long-can-the-jackery-homepower-1000-plus-v2-run-a-refrigerator",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:28Z",
+      "excerpt": "How Long Can the Jackery HomePower 1000 Plus v2 Run a Refrigerator? … \"datePublished\": \"2026-08-28T04:20:13-0700\" … Updated December 23, 2026"
+    },
+    {
+      "id": "E781",
+      "type": "release_page",
+      "url": "https://www.jackery.com/blogs/jackery-faqs/what-are-the-differences-between-the-homepower-1000-v2-and-homepower-1000-plus-v2",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:32Z",
+      "excerpt": "What are the differences between the HomePower 1000 v2 and HomePower 1000 Plus v2? … The HomePower 1000 Plus v2 offers higher output power, more AC outlets, and supports expansion batteries, while the HomePower 1000 v2 is slightly lighter and does not support expansion batteries."
+    },
+    {
+      "id": "E782",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:24:59Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 Choose options $749.00 … 1024Wh Capacity 1800W Output 16-Year Battery Lifespan In stock … Select Option $749.00 HomePower 1000 Plus v2 What's in the Box: 1 ×HomePower 1000 Plus v2 (White) 1 ×AC Charging Cable … Add to cart Buy it now 5 Years Warranty at Jackery.com Free Shipping For All Orders"
+    },
+    {
+      "id": "E783",
+      "type": "release_page",
+      "url": "https://www.jackery.com/collections/portable-power-stations",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:37Z",
+      "excerpt": "Portable Power Stations … HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output $749.00 SHOP NOW"
+    },
+    {
+      "id": "E784",
+      "type": "campaign_product_card",
+      "url": "https://www.jackery.com/pages/deals",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:43Z",
+      "excerpt": "Christmas Celebration 2026 | Dec 1-28 … White / HomePower 1000 Plus v2 5 Years Warranty丨1024Wh丨1800W丨10+ Years Lifespan $749 Shop Now Add To Cart"
+    },
+    {
+      "id": "E785",
+      "type": "official_announcement",
+      "url": "https://www.jackery.com/pages/policy",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:17Z",
+      "excerpt": "Free shipping to the contiguous US states! Please allow up to 1 business day for us to process your order. Once processed, orders typically depart from our facilities within 1-2 business days and take 1-5 business days in transit. Please note that the processing and shipping periods are estimates provided for your reference only, and we do not guarantee the processing or delivery time."
+    },
+    {
+      "id": "E786",
+      "type": "homepage",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:23Z",
+      "excerpt": "White / HomePower 1000 Plus v2 $749.00 Shop Now … Black / HomePower 1000 Plus v2 $749.00 Shop Now"
+    },
+    {
+      "id": "E787",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:50Z",
+      "excerpt": "White / HomePower 1000 Plus v2 … In stock … 1 ×HomePower 1000 Plus v2 (White) 1 ×AC Charging Cable … Add to cart Buy it now"
+    },
+    {
+      "id": "E788",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158065279063",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:51Z",
+      "excerpt": "Black / HomePower 1000 Plus v2 +AC Extension Cable … HomePower 1000 Plus v2 +AC Extension Cable Sold Out … Notify Me When Available for Pre-order"
+    },
+    {
+      "id": "E789",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44190781833303",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:52Z",
+      "excerpt": "Black / HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2 … HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2 Sold Out … Notify Me When Available for Pre-order"
+    },
+    {
+      "id": "E790",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:27:59Z",
+      "excerpt": "Black / HomePower 1000 Plus v2 … In stock … Select Option $749.00 HomePower 1000 Plus v2 What's in the Box: 1 ×HomePower 1000 Plus v2 1 ×AC Charging Cable … Add to cart Buy it now"
     }
   ],
   "decisions": [
@@ -19623,25 +19986,29 @@
       "target_id": "N01",
       "field": "start.date",
       "rule_ids": [
-        "Q66"
+        "Q66",
+        "Q331"
       ],
       "selected_evidence_ids": [
-        "E332"
+        "E332",
+        "E333"
       ],
       "alternatives": [],
-      "reason": "Only the early bird window was dated. Its start gives the corresponding release boundary. No general on-sale date was inferred."
+      "reason": "August 27 is the first dated stage start, taken from the Early Bird window. Neither the product publication timestamp nor the later Buy Now banner establishes when orders opened."
     },
     {
       "target_id": "N01",
       "field": "end.date",
       "rule_ids": [
-        "Q66"
+        "Q66",
+        "Q331"
       ],
       "selected_evidence_ids": [
-        "E332"
+        "E332",
+        "E333"
       ],
       "alternatives": [],
-      "reason": "Only the early bird window was dated. Its end gives the corresponding release boundary. No general on-sale date was inferred."
+      "reason": "September 3 is the only dated stage end. It applies to Early Bird, not to fulfillment or the start of regular sales."
     },
     {
       "target_id": "C16",
@@ -19897,6 +20264,76 @@
         }
       ],
       "reason": "The later Black Friday terms omit the subscriber draw. Keep the original published dates with the first phase and leave availability in this phase unverified. The omission does not prove the earlier terms were revoked."
+    },
+    {
+      "target_id": "N01",
+      "field": "phase_reviews[0].status",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E251",
+        "E332",
+        "E780",
+        "E781"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-08-12",
+          "evidence_id": "E779"
+        },
+        {
+          "value": "2026-08-27",
+          "evidence_id": "E779"
+        }
+      ],
+      "reason": "The August 25 US homepage excerpt is incomplete. The product record was created August 12 and published August 27, but neither timestamp proves a teaser or public announcement. The August 28 article is a usage guide. The non-Plus model has different specifications."
+    },
+    {
+      "target_id": "N01",
+      "field": "campaign_ids",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E332",
+        "E333",
+        "E283",
+        "E284",
+        "E285",
+        "E352",
+        "E380",
+        "E469"
+      ],
+      "alternatives": [],
+      "reason": "C14 is the only verified launch-specific promotion. New Arrivals sections and later listings document separate bundles, without assigning their campaign dates, prices or benefits to the standalone launch."
+    },
+    {
+      "target_id": "N01",
+      "field": "phase_reviews[2].status",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E332",
+        "E333",
+        "E335",
+        "E373",
+        "E782",
+        "E783",
+        "E784",
+        "E785",
+        "E786",
+        "E787",
+        "E788",
+        "E789",
+        "E790"
+      ],
+      "alternatives": [],
+      "reason": "The headline continued after the stated deadline. Neither the following day nor a later bundle discount dates a regular-price transition. The December store and selected variants support regular ordering of the base unit only. The two sold-out bundles had disabled order buttons despite the generic stock message."
     }
   ],
   "coverage": {
@@ -20099,6 +20536,30 @@
           "end": "2026-11-30",
           "reason": "partial_content",
           "note": "The November 16 rules (E730) specify November 4 through December 6 for the subscriber prize draw and redemption. The November 30 page (E766) still lists triple points but omits the draw. Continued access to the wheel after November 18 could not be verified."
+        },
+        {
+          "start": "2026-06-24",
+          "end": "2026-12-07",
+          "reason": "index_error",
+          "note": "N01 HomePower 1000 Plus v2. Wayback exact and prefix queries for https://www.jackery.com/products/jackery-homepower-1000-plus-v2 returned HTTP 503 during the Q331 review. Recheck archived variants and linked launch pages. Existing archive excerpts are retained."
+        },
+        {
+          "start": "2026-08-25",
+          "end": "2026-09-01",
+          "reason": "replay_error",
+          "note": "N01. The August 25 and 30 homepage replays at https://www.jackery.com/ and the September 1 replay at https://www.jackery.com/products/jackery-homepower-1000-plus-v2 returned HTTP 503 on recheck. E251, E332 and E333 come from the original review. No new historical page was recovered."
+        },
+        {
+          "start": "2026-06-24",
+          "end": "2026-08-30",
+          "reason": "release_dates_unknown",
+          "note": "N01. Recheck https://www.jackery.com/ and https://www.jackery.com/products/jackery-homepower-1000-plus-v2 before and around August 27 for an announcement, teaser, registration benefits, reservations and the first orderable configuration. No independent dates were established."
+        },
+        {
+          "start": "2026-09-03",
+          "end": "2026-11-30",
+          "reason": "release_dates_unknown",
+          "note": "N01. Recheck https://www.jackery.com/products/jackery-homepower-1000-plus-v2 and https://www.jackery.com/collections/portable-power-stations after Early Bird for other launch tiers, regular ordering, price and dispatch. The December 28 live check cannot date the transition or prove delivery."
         }
       ]
     }

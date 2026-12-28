@@ -68,6 +68,12 @@ class MigrationTests(unittest.TestCase):
         old["metadata"].update(schema_version="0.8.0-draft", rules_revision="Q1-Q330")
         for release in old["new_releases"]:
             del release["observations"], release["phase_reviews"]
+        # Remove decisions about fields that did not exist in 0.8. Keep the original date rules.
+        old["decisions"] = [d for d in old["decisions"]
+                            if not d["field"].startswith(("observations", "phase_reviews"))]
+        for decision in old["decisions"]:
+            if "Q331" in decision["rule_ids"]:
+                decision["rule_ids"].remove("Q331")
         self.data = old
         result = self.convert()
         for release in result["new_releases"]:

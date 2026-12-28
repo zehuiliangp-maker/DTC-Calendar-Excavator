@@ -21710,6 +21710,63 @@
             "basis": "explicit",
             "evidence_id": "E0074"
           }
+        },
+        {
+          "type": "announcement",
+          "name": "EcoFlow debuts the TITAN Series",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "start": {
+            "date": "2026-10-13",
+            "basis": "explicit",
+            "evidence_id": "E1173"
+          },
+          "end": {
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
+          }
+        },
+        {
+          "type": "teaser",
+          "name": "Early Bird Sign-Up",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "start": {
+            "date": "2026-10-13",
+            "basis": "explicit",
+            "evidence_id": "E1175"
+          },
+          "end": {
+            "date": "2026-11-02",
+            "basis": "explicit",
+            "evidence_id": "E1175"
+          },
+          "campaign_id": "C11"
+        },
+        {
+          "type": "pre_order",
+          "name": "TITAN 5000 Plus pre-order",
+          "product_ids": [
+            "R01P1"
+          ],
+          "start": {
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
+          },
+          "end": {
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
+          },
+          "campaign_id": "C16"
         }
       ],
       "campaign_ids": [
@@ -21717,7 +21774,728 @@
         "C16"
       ],
       "evidence_id": "E0074",
-      "observations": [],
+      "observations": [
+        {
+          "phase": "pre_launch",
+          "kind": "announcement",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "EcoFlow introduced the Plus, Classic and standard models together. The U.S. announcement also listed standalone prices.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1173"
+          ],
+          "placement": "U.S. announcement",
+          "date": "2026-10-13"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "headline",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Reserve $50 & Save up to $2,999” led to “Reserve Now”. The savings ceiling combined discounts, gifts and installation savings on select bundles.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0076",
+            "E1174"
+          ],
+          "campaign_id": "C11",
+          "placement": "New Release banner"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Whole-Home Power, Now Within Reach.” introduced a comparison of all three models.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1174"
+          ],
+          "placement": "New Release comparison"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "“Flagship Model, Ultimate Home Power for Multi-day Backup and Greater Daily Savings”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1174"
+          ],
+          "placement": "Model comparison"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "“Power Model, High-performance & Intelligence for Everyday Use”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1174"
+          ],
+          "placement": "Model comparison"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R01P2"
+          ],
+          "summary": "“Essential Model, Reliable & Simple for Whole-Home Backup”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1174"
+          ],
+          "placement": "Model comparison"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "countdown",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“TITAN Early-Bird Offers Are Here” counted down to November 2 at 11:59 p.m. Pacific.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1174",
+            "E0077"
+          ],
+          "campaign_id": "C11",
+          "placement": "Offer countdown"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "registration",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Through November 2, visitors could enter an email address for product updates. The discount and panels required a separate coupon purchase.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1175",
+            "E0078"
+          ],
+          "campaign_id": "C11",
+          "placement": "Product page sign-up",
+          "date": "2026-10-13"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "reservation",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "From October 13 through November 2, $50 secured the right to 5% off and two panels. The fee gave no purchase credit. Unused coupons qualified for a refund after December 31.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0078",
+            "E0077",
+            "E1174"
+          ],
+          "campaign_id": "C11",
+          "placement": "Coupon terms",
+          "audience": "U.S. residents aged 18+ with a continental U.S. shipping address",
+          "date": "2026-10-13"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Each model had a coupon card with “Lock in Now” and “Get Notified”. The comparison still masked the unit prices.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1174",
+            "E1153"
+          ],
+          "campaign_id": "C11",
+          "placement": "New Release coupon cards"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "“Power Almost Everything. Start for Less.” paired with “Power Your Whole-Home Essentials, Even a 3-Ton AC”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1192"
+          ],
+          "placement": "Product highlights"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "launch_notification",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "“Get TITAN Launch Updates & Exclusive Offers” led to “Subscribe”. The selected option for “Reserve Now” was the coupon. The standalone unit showed sold out.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1192"
+          ],
+          "campaign_id": "C11",
+          "placement": "Product page"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "headline",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Save up to $2,999” appeared with “Reserve for $50” and “Reserve Now”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1219"
+          ],
+          "campaign_id": "C11",
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "launch_notification",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The collection invited visitors to “Get TITAN Launch Updates & Exclusive Offers” via “Subscribe”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1176"
+          ],
+          "campaign_id": "C11",
+          "placement": "Collection email form"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Each coupon card changed its second action from “Get Notified” to “Learn More”. A separate email form appeared below.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E1214",
+            "E1176"
+          ],
+          "campaign_id": "C11",
+          "placement": "New Release coupon cards",
+          "window": {
+            "from_evidence_id": "E1214",
+            "to_evidence_id": "E1176"
+          }
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "headline",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The banner still read “Reserve $50 & Save up to $2,999”. The separate email form and “Whole-Home Power, Now Within Reach.” remained on the page.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1177"
+          ],
+          "campaign_id": "C11",
+          "placement": "New Release banner and form"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Whole-Home Power, Now Within Reach” appeared with “Explore TITAN” and “Get Early-Bird Offer”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1178"
+          ],
+          "campaign_id": "C11",
+          "placement": "U.S. brand homepage"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "The unit still showed sold out alongside “Reserve Now” for the coupon and the same product headline.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1193"
+          ],
+          "campaign_id": "C11",
+          "placement": "Product options"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "cta",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The brand homepage still paired “Explore TITAN” with “Get Early-Bird Offer” and the October 13–November 2 dates.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1179"
+          ],
+          "campaign_id": "C11",
+          "placement": "U.S. brand homepage"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "From October 26 through November 1, the Black Friday preview accepted one email entry per person without purchase. Only 100 winners would get 7% off a standalone TITAN.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0087",
+            "E0088",
+            "E1220",
+            "E1221"
+          ],
+          "placement": "Early Black Friday giveaway",
+          "audience": "Eligible U.S. residents aged 18+",
+          "date": "2026-10-26"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "exclusive_discount",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Each eligible entrant also qualified for a separate 5% participation coupon. Both coupons were valid November 3–December 7 and could not stack.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0090",
+            "E1221"
+          ],
+          "placement": "Early Black Friday participation reward",
+          "date": "2026-10-26"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "launch_notification",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Enter to Win & Get the Latest TITAN Series News” appeared above “Enter Now”. The page also retained “Reserve TITAN For $50”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1220"
+          ],
+          "placement": "Black Friday preview"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "headline",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Save up to $2,999” appeared above “Last Chance! Reserve for Just $50 !” and “Reserve Now”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1180"
+          ],
+          "campaign_id": "C11",
+          "placement": "Store homepage countdown"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "official_launch",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Launch sales opened November 3. The promotion runs through December 31.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0074",
+            "E0077",
+            "E1181"
+          ],
+          "campaign_id": "C16",
+          "date": "2026-11-03"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "available_now",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Meet the All-New TITAN Series - Available Now!” showed standalone units with “Add to Cart” for all three models.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1181"
+          ],
+          "campaign_id": "C16",
+          "placement": "Black Friday product section"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "reservation_discount",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Through December 31, the purchasing account could redeem 5% off eligible units or bundles with a main unit. Other discounts could not be combined.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0078"
+          ],
+          "campaign_id": "C11",
+          "audience": "Paid coupon holders",
+          "date": "2026-11-03"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "free_gift",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Each redeemed coupon also included two 220W panels while supplies lasted. Multiple sets required separate qualifying orders. EcoFlow could substitute gifts.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0078"
+          ],
+          "campaign_id": "C11",
+          "audience": "Paid coupon holders",
+          "date": "2026-11-03"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_benefit",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Qualifying orders with Smart Home Panel 10 installation receive $300 off that service at checkout through December 31.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0099"
+          ],
+          "campaign_id": "C16",
+          "date": "2026-11-03"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_benefit",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Approved buyers qualify for up to 12 months at 0% APR through December 31.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0100"
+          ],
+          "campaign_id": "C16",
+          "date": "2026-11-03"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "official_launch",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The preview scheduled November 3 for the launch of eligible standalone units.",
+          "basis": "planned",
+          "evidence_ids": [
+            "E1221",
+            "E1220"
+          ],
+          "placement": "Early Black Friday prize terms",
+          "date": "2026-11-03"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "“Shop Now” replaced the reservation offer. Earlier coupon buyers were directed to log in. The page separately advertised “Subscribe & Save 5%”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1194"
+          ],
+          "campaign_id": "C16",
+          "placement": "Product page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "“Whole-Home Power Now Within Reach” carried over into the launch sale.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0098"
+          ],
+          "campaign_id": "C16",
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "exclusive_discount",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The launch page displayed “Subscribe & Get 5% Off”. It did not promise the two-panel coupon gift for email sign-up alone.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1182",
+            "E0078"
+          ],
+          "campaign_id": "C16",
+          "placement": "TITAN benefits"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "The Plus card estimated late December shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1183"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "A separate Black Friday email drawing offered 200 coupons for 7% off standalone units in this series. One entry per person. Coupons could not stack with sale pricing.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0107",
+            "E1203"
+          ],
+          "placement": "Black Friday prize rules"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "Show & Tell offered a $50 coupon for a qualifying purchase, original tagged post and entry form by December 31. Additional prizes were competitive. Coupons expired after 30 days.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0079",
+            "E0080"
+          ],
+          "placement": "Separate owner promotion",
+          "audience": "Eligible U.S. buyers aged 18+"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "The Plus was marked “Pre-order” with shipping expected in late January.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1184"
+          ],
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "The Plus shipping estimate moved from late December to late January between collection checks.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E1183",
+            "E1185",
+            "E1184"
+          ],
+          "window": {
+            "from_evidence_id": "E1183",
+            "to_evidence_id": "E1185"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "Orders through November 30 were due to ship in late December. Later orders were due to ship in late January 2027.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1186"
+          ],
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "The Plus card now estimated mid-February shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1187"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "The standalone Plus remained on pre-order for mid-February 2027.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1188"
+          ],
+          "placement": "Basic option"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01P1"
+          ],
+          "summary": "The Plus page listed late December for November 17–25 orders and late January for November 26–December 21. Its mid-February batch also starts December 21.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1188"
+          ],
+          "placement": "Order schedule"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "in_stock",
+          "product_ids": [
+            "R01P2"
+          ],
+          "summary": "Classic showed “In Stock — Limited Availability”. The standalone unit was selectable even though the old coupon and some bundles were sold out.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1189"
+          ],
+          "placement": "Product page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R01P3"
+          ],
+          "summary": "The standard unit still showed late January 2027 shipping for orders after November 30.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1190"
+          ],
+          "placement": "Basic option"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The collection still featured TITAN launch benefits and listed December 31 as the coupon redemption deadline.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1191"
+          ],
+          "campaign_id": "C16",
+          "placement": "New Release terms"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "summary": "The brand still paired “Whole-Home Power, Now Within Reach” with “Claim Your Launch Offer!”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1215"
+          ],
+          "campaign_id": "C16",
+          "placement": "U.S. series page"
+        }
+      ],
       "phase_reviews": [
         {
           "phase": "pre_launch",
@@ -21726,31 +22504,84 @@
             "R01P2",
             "R01P3"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "confirmed",
+          "summary": "Email sign-up and paid reservations ran October 13–November 2. The separate Black Friday drawing ran October 26–November 1. Earlier public teaser dates remain unknown.",
+          "evidence_ids": [
+            "E1175",
+            "E0077",
+            "E0078",
+            "E1174",
+            "E1180",
+            "E1221",
+            "E0087"
+          ]
         },
         {
           "phase": "launch_offers",
           "product_ids": [
-            "R01P1",
+            "R01P1"
+          ],
+          "status": "confirmed",
+          "summary": "Launch sales opened November 3. The Plus later showed pre-order terms with no stated opening or closing date. December 21 appears in two shipping batches.",
+          "evidence_ids": [
+            "E0074",
+            "E1181",
+            "E1184",
+            "E1188"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
             "R01P2",
             "R01P3"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "confirmed",
+          "summary": "Launch sales run November 3–December 31. The standalone cards accepted orders. No separate unit pre-order period was established.",
+          "evidence_ids": [
+            "E0074",
+            "E1181",
+            "E1182",
+            "E1187"
+          ]
         },
         {
           "phase": "regular_sales",
           "product_ids": [
-            "R01P1",
-            "R01P2",
+            "R01P1"
+          ],
+          "status": "unknown",
+          "summary": "The December 28 check still showed pre-orders and a February estimate. Regular sales and actual dispatch remain unverified.",
+          "evidence_ids": [
+            "E1191",
+            "E1188"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R01P2"
+          ],
+          "status": "unknown",
+          "summary": "Limited stock was visible during the launch sale. A transition to ordinary pricing and fulfillment remains unverified.",
+          "evidence_ids": [
+            "E1187",
+            "E1189",
+            "E1191"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
             "R01P3"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "unknown",
+          "summary": "The December 28 page still quoted delayed shipping during the launch sale. No regular-sales date was confirmed.",
+          "evidence_ids": [
+            "E1186",
+            "E1190",
+            "E1191"
+          ]
         }
       ]
     },
@@ -21771,12 +22602,12 @@
       ],
       "start": {
         "date": "2026-11-04",
-        "basis": "explicit",
+        "basis": "calculated",
         "evidence_id": "E0075"
       },
       "end": {
         "date": "2026-12-07",
-        "basis": "explicit",
+        "basis": "calculated",
         "evidence_id": "E0075"
       },
       "stages": [
@@ -21817,13 +22648,648 @@
             "basis": "unknown",
             "evidence_id": null
           }
+        },
+        {
+          "type": "announcement",
+          "name": "EcoFlow announces the DELTA Gen4 Series",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "start": {
+            "date": "2026-11-04",
+            "basis": "explicit",
+            "evidence_id": "E1195"
+          },
+          "end": {
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
+          }
         }
       ],
       "campaign_ids": [
         "C17"
       ],
       "evidence_id": "E0075",
-      "observations": [],
+      "observations": [
+        {
+          "phase": "launch_offers",
+          "kind": "announcement",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "EcoFlow introduced both models under “Extending Backup Power When It's Needed Most”.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1195",
+            "E1155"
+          ],
+          "placement": "U.S. announcement",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "available_now",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "EcoFlow described both models as available at early-bird prices. The November 24 pre-sale date in the same announcement applies to RIVER.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1195",
+            "E1154",
+            "E1196"
+          ],
+          "campaign_id": "C17",
+          "placement": "Availability section",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Early-bird pricing ran November 4–December 7, from midnight through 11:59 p.m. Pacific.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0075",
+            "E1154",
+            "E1197"
+          ],
+          "campaign_id": "C17",
+          "audience": "U.S. residents aged 18+ with a continental U.S. shipping address",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "exclusive_discount",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Subscribers received a 5% code by email, valid November 4–December 7 on eligible purchases. Other promotions could not be combined.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0102",
+            "E1154",
+            "E1196"
+          ],
+          "campaign_id": "C17",
+          "placement": "Product, collection and brand pages",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "free_gift",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "One folding cart per qualifying order was available to the first 500 orders across both models, while supplies lasted. It would ship with the unit.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0103",
+            "E1154"
+          ],
+          "campaign_id": "C17",
+          "audience": "U.S. online store orders",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "price_protection",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Eligible early-bird buyers could request a price match within 60 days while a lower public price for the same SKU was live. Coupons and bundles were excluded.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0104",
+            "E1197",
+            "E1196"
+          ],
+          "campaign_id": "C17",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_benefit",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Subject to credit approval, up to 12 months of 0% financing was offered through December 31, beyond the early-bird deadline.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0100",
+            "E1197"
+          ],
+          "campaign_id": "C17",
+          "date": "2026-11-04"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "“Get DELTA Gen4 Launch Perks” invited visitors to “Unlock My Offer”. A countdown flagged “Early Bird Ends Dec. 7”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1196"
+          ],
+          "campaign_id": "C17",
+          "placement": "Product email form"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "“58 Hours. The Longest Runtime in Its Class¹” highlighted refrigerator backup.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1196"
+          ],
+          "placement": "Product highlights"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The standalone option displayed “Buy Now” and estimated early December shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1196"
+          ],
+          "placement": "Product page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "“Share & Earn Rewards!” directed DELTA Gen4 owners to a separate content contest. Additional prizes depended on selection.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1196",
+            "E0079",
+            "E0080"
+          ],
+          "placement": "Product benefits"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The 3800 listing advertised up to 70 hours of refrigerator backup and 3,600 W output.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1198"
+          ],
+          "placement": "Portable power station collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The 3000 listing advertised up to 58 hours of refrigerator backup and 3,600 W output.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1198"
+          ],
+          "placement": "Portable power station collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "headline",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "“Early-Bird Offer Ends Dec 7” appeared with “Subscribe & Get 5% Off · Early Bird Price” and links to both models.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0101"
+          ],
+          "campaign_id": "C17",
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "“Longest Runtime. Serious Power. Smallest.” led to “Get Early-Bird Offer”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1199"
+          ],
+          "campaign_id": "C17",
+          "placement": "U.S. brand homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Both standalone cards explicitly said “Pre order” and displayed “Add to Cart”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1146"
+          ],
+          "campaign_id": "C17",
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The 3800 pre-order card expected shipping later in November.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1146"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The 3000 pre-order card expected shipping in early December.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1146"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The standalone option changed its shipping estimate from early December to early January 2027.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E1200",
+            "E1201"
+          ],
+          "window": {
+            "from_evidence_id": "E1200",
+            "to_evidence_id": "E1201"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The 3000 product page listed early January 2027 for the basic unit.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1201"
+          ],
+          "placement": "Basic option"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The collection still showed early December, even after the product page had moved to January.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1202",
+            "E1201"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The standalone 3800 still carried “Pre order” with a late November estimate.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1202"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Black Friday cards displayed “Add to Cart” for both standalone units. This did not establish immediate fulfillment.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1203"
+          ],
+          "placement": "Black Friday sale and prize rules"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "A separate Black Friday email drawing offered 200 coupons for 7% off standalone units in this series. One entry per person. Coupons could not stack with sale pricing.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0107",
+            "E1203"
+          ],
+          "placement": "Black Friday prize rules"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "Show & Tell offered a $50 coupon for a qualifying purchase, original tagged post and entry form by December 31. Additional prizes were competitive. Coupons expired after 30 days.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E0079",
+            "E0080"
+          ],
+          "placement": "Separate owner promotion",
+          "audience": "Eligible U.S. buyers aged 18+"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "headline",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "The store homepage still advertised the December 7 early-bird deadline and email discount.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1204"
+          ],
+          "campaign_id": "C17",
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "“Time Is Running Out! Subscribe Now to Unlock 5% Off DELTA Gen4!” appeared above the series offers.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1205"
+          ],
+          "campaign_id": "C17",
+          "placement": "New Release email form"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The 3000 standalone card still accepted pre-orders during the final week of the offer.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1205"
+          ],
+          "campaign_id": "C17",
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer_ended",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "December 7 was the stated deadline for early-bird pricing and 5% codes. The price-match clause references an extension without dates.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E0075",
+            "E0102",
+            "E0104",
+            "E1197"
+          ],
+          "campaign_id": "C17",
+          "date": "2026-12-07"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "summary": "The store homepage now linked both models under “Longest Runtime. Serious Power. Smallest Size.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1207"
+          ],
+          "placement": "Store homepage"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The standalone 3000 retained its pre-order label after the early-bird deadline.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1206"
+          ],
+          "placement": "New Release campaign link"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "For orders from December 7, the schedule said late February. The basic option said early February 2027 on the same page.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1208"
+          ],
+          "placement": "Product shipping schedule and basic option"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "sold_out",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The standalone 3800 changed from a pre-order listing to sold out between collection checks.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E1202",
+            "E1209",
+            "E1205",
+            "E1206"
+          ],
+          "window": {
+            "from_evidence_id": "E1202",
+            "to_evidence_id": "E1209"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "sold_out",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The standalone 3800 showed “Sold out”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1209"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The standalone 3000 still showed “Pre order” and “Add to Cart”.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1209"
+          ],
+          "placement": "New Release collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The page now estimated shipping before February 10, 2027 for orders from December 7.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1210"
+          ],
+          "placement": "Basic option"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "sold_out",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The 3800 remained sold out with no restock date. Existing order estimates were still listed.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1212",
+            "E1213"
+          ],
+          "placement": "Standalone option and collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "The schedule listed shipping before December 31 for orders from November 23 and before January 31, 2027 for orders from November 27.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1212"
+          ],
+          "placement": "Product shipping schedule"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "The 3000 still showed pre-order on both the product and collection pages.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1211",
+            "E1213"
+          ],
+          "placement": "Basic option and collection"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "Orders from November 15 were due to ship before January 10, 2027. The December 7 batch was now due before January 31.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1211"
+          ],
+          "placement": "Product shipping schedule"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R02P1"
+          ],
+          "summary": "“Expandable Backup for Longer Outages” led to “Notify Me” while the sold-out notice remained on the store.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1216",
+            "E1212"
+          ],
+          "placement": "U.S. series comparison"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R02P2"
+          ],
+          "summary": "“Portable Backup, Easy to Move” led to “Shop Now”. The store still specified pre-order.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1216",
+            "E1211"
+          ],
+          "placement": "U.S. series comparison"
+        }
+      ],
       "phase_reviews": [
         {
           "phase": "pre_launch",
@@ -21831,29 +23297,71 @@
             "R02P1",
             "R02P2"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "unknown",
+          "summary": "The November 4 announcement already advertised early-bird pricing. Earlier coverage cannot establish a separate teaser, slogan, registration period or reward.",
+          "evidence_ids": [
+            "E1195",
+            "E1154",
+            "E1197"
+          ]
         },
         {
           "phase": "launch_offers",
           "product_ids": [
-            "R02P1",
+            "R02P1"
+          ],
+          "status": "confirmed",
+          "summary": "Early-bird terms cover November 4–December 7. The 3800 accepted pre-orders by November 17. Exact pre-order dates and any launch extension remain unclear.",
+          "evidence_ids": [
+            "E0075",
+            "E1154",
+            "E1146",
+            "E0104",
+            "E1202"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
             "R02P2"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "confirmed",
+          "summary": "The November 4 offer and November 17 pre-order card are verified. Pre-order dates remain open. Shipping estimates conflict across pages and within the December 8 product page.",
+          "evidence_ids": [
+            "E1197",
+            "E1196",
+            "E1146",
+            "E1201",
+            "E1202",
+            "E1208"
+          ]
         },
         {
           "phase": "regular_sales",
           "product_ids": [
-            "R02P1",
+            "R02P1"
+          ],
+          "status": "unknown",
+          "summary": "The 3800 was sold out by December 19 and had no restock date on December 28. Regular pricing and fulfillment remain unverified.",
+          "evidence_ids": [
+            "E1209",
+            "E1212",
+            "E1213"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
             "R02P2"
           ],
-          "status": "not_checked",
-          "summary": "This phase has not been reviewed under Q331.",
-          "evidence_ids": []
+          "status": "unknown",
+          "summary": "The 3000 remained on pre-order on December 28. A higher displayed price and revised shipping estimates do not establish regular sales.",
+          "evidence_ids": [
+            "E1205",
+            "E1206",
+            "E1209",
+            "E1211"
+          ]
         }
       ]
     },
@@ -31820,6 +33328,398 @@
       "snapshot_url": null,
       "captured_at": "2026-12-27T23:40:00-08:00",
       "excerpt": "RIVER Gen4 Series RIVER 260 Gen4 Portable Power Station Day-Trip Power | 256Wh Capacity | 300W AC Output | 600W X-Boost $249 Member-only $249 $399 (Non-member price) Add to Cart Shop Now RIVER 520 Gen4 Portable Power Station Overnight Power | 512Wh Capacity | 500W AC Output | 1000W X-Boost Pre order, Ships in early January. $309 Member-only $309 $569 (Non-member price) Sold out"
+    },
+    {
+      "id": "E1173",
+      "type": "release_announcement",
+      "url": "https://www.ecoflow.com/us/blog/ecoflow-debuts-titan-series-bringing-whole-home-energy-security-within-reach-of-everyday-families",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:00-08:00",
+      "excerpt": "EcoFlow Debuts TITAN Series, Bringing Whole-Home Energy Security Within Reach of Everyday Families EcoFlow - 2026/10/13 … SEATTLE, Oct. 13, 2026 /PRNewswire/ -- Homeowners facing surging utility bills and an unpredictable power grid have a simpler path to energy independence with today's launch of EcoFlow TITAN Series . Designed to make whole-home backup power practical and accessible, the ecosystem features three powerful options to choose from: TITAN 5000 Plus, TITAN 5000 and TITAN 5000 Classic. … Availability The EcoFlow TITAN Series is available on the EcoFlow website . Standalone units are priced at $3,699 for TITAN 5000 Plus, $3,199 for TITAN 5000 and $2,499 for TITAN 5000 Classic. Smart Home Panel 10 (240V) is priced at $1,199, and TITAN Battery 5kWh is priced at $2,299."
+    },
+    {
+      "id": "E1174",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261013183709id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-10-13T11:37:09-07:00",
+      "excerpt": "Pay $50, Save up to $2,999¹ TITAN Early-Bird Offers Are Here Ends Nov 2 at 11:59 PM … Pay $50, Secure 5% OFF TITAN + 2 × Free 220W Solar Panels Save $300 on Smart Home Panel 10 Installation Service Enjoy a 5-Year Warranty Up to 12 Months at 0% APR Terms & Conditions Reserve TITAN for $50 FREE Get 5% Discount + 2 x 220W Solar Panel TITAN 5000 Plus Coupon … Lock in Now Get Notified … TITAN 5000 Classic Coupon 4,000W Output | 5kWh … Lock in Now Get Notified … TITAN 5000 Coupon 7,200W Output | 5kWh … Lock in Now Get Notified Which TITAN Is Right for You? Whole-Home Power, Now Within Reach. TITAN 5000 Plus TITAN 5000 Classic TITAN 5000 Comparison Advanced TITAN 5000 Plus $3,??? Reserve with $50 Standard TITAN 5000 $3,??? Reserve with $50 Basic TITAN 5000 Classic $2,??? Reserve with $50 positioning Flagship Model, Ultimate Home Power for Multi-day Backup and Greater Daily Savings positioning Power Model, High-performance & Intelligence for Everyday Use positioning Essential Model, Reliable & Simple for Whole-Home Backup … 1.Save up to $2,999 based on the combined value of applicable discounts, free gifts, and installation savings on select TITAN Series bundles. Actual savings vary by product configuration and applicable offers."
+    },
+    {
+      "id": "E1175",
+      "type": "release_terms",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261013183709id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-10-13T11:37:09-07:00",
+      "excerpt": "Early Bird Sign-Up From Oct 13 to Nov 2, 2026 PDT, customers can subscribe via the product page by entering their email address to receive the latest updates on the EcoFlow TITAN Series. By signing up, you agree to receive marketing emails from EcoFlow and accept the Privacy Policy and Terms of Use. You may unsubscribe from marketing emails at any time by following the unsubscribe instructions included in each email. Promotion Benefits A. Benefit 1: $50 TITAN Coupon a. From Oct 13 to Nov 2, 2026 PST, customers who purchase a $50 TITAN Coupon will receive: • 5% OFF eligible EcoFlow TITAN Series products when completing their purchase from Nov 3 to Dec 31, 2026 PST. • Two FREE EcoFlow 220W Portable Solar Panels (valued at $798 total) with a qualifying TITAN Series order from Nov 3 to Dec 31, 2026 PST. The $50 payment cannot be applied toward, deducted from, or credited toward any TITAN Series purchase."
+    },
+    {
+      "id": "E1176",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261018155745id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-10-18T08:57:45-07:00",
+      "excerpt": "TITAN 5000 Plus Coupon 7.2-10kW Output | 5-30kWh … Lock in Now Learn More … TITAN 5000 Coupon … Lock in Now Learn More … TITAN 5000 Classic Coupon … Lock in Now Learn More Get TITAN Launch Updates & Exclusive Offers Subscribe Loading... Please enter your email Please enter a valid email Please accept the terms You're in! Check your inbox for offers. … Which TITAN Is Right for You? Whole-Home Power, Now Within Reach. TITAN 5000 Plus TITAN 5000 TITAN 5000 Classic"
+    },
+    {
+      "id": "E1177",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261021013529id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-10-20T18:35:29-07:00",
+      "excerpt": "EcoFlow TITAN Series Early-Bird Offer Reserve $50 & Save up to $2,999 Reserve $50 = Extra 5% Off + Free 2 x 220W Solar Panel + $300 Off Installation + 12 Months Interest-Free Reserve Now … Get TITAN Launch Updates & Exclusive Offers Subscribe … Which TITAN Is Right for You? Whole-Home Power, Now Within Reach. TITAN 5000 Plus TITAN 5000 TITAN 5000 Classic"
+    },
+    {
+      "id": "E1178",
+      "type": "homepage_banner",
+      "url": "https://www.ecoflow.com/us",
+      "snapshot_url": "https://web.archive.org/web/20261021013526id_/https://www.ecoflow.com/us",
+      "captured_at": "2026-10-20T18:35:26-07:00",
+      "excerpt": "Whole-Home Power, Now Within Reach EcoFlow TITAN Series Early-Bird Oct 13 - Nov 2 (PDT) Explore TITAN Get Early-Bird Offer"
+    },
+    {
+      "id": "E1179",
+      "type": "homepage_banner",
+      "url": "https://www.ecoflow.com/us",
+      "snapshot_url": "https://web.archive.org/web/20261026050009id_/https://www.ecoflow.com/us",
+      "captured_at": "2026-10-25T22:00:09-07:00",
+      "excerpt": "Whole-Home Power, Now Within Reach EcoFlow TITAN Series Early-Bird Oct 13 - Nov 2 (PDT) Explore TITAN Get Early-Bird Offer"
+    },
+    {
+      "id": "E1180",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261101233140id_/https://us.ecoflow.com/",
+      "captured_at": "2026-11-01T15:31:40-08:00",
+      "excerpt": "EcoFlow TITAN Series Early-Bird Offer Save up to $2,999 Last Chance! Reserve for Just $50 ! Oct 13 - Nov 2 Reserve Now Offer Ends in"
+    },
+    {
+      "id": "E1181",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261104052035id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-11-03T21:20:35-08:00",
+      "excerpt": "🔥 New TITAN Series Early-Bird Offer … Meet the All-New TITAN Series - Available Now! Discover the Newest Innovations at EcoFlow. TITAN Plus TITAN TITAN Classic SAVE $1,300 TITAN 5000 Plus 7.2-10kW Output | 5-30kWh Capacity $3,699 Member-only $3,699 $4,999 (Non-member price) Add to Cart Learn More … TITAN 5000 7.2kW Output | 5-30kWh Capacity $3,199 Member-only $3,199 $4,099 (Non-member price) Add to Cart Learn More … TITAN 5000 Classic 4000W Output | 5-30kWh Capacity $2,499 Member-only $2,499 $3,299 (Non-member price) Add to Cart Learn More"
+    },
+    {
+      "id": "E1182",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261117230157id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-11-17T15:01:57-08:00",
+      "excerpt": "TITAN Series DELTA Gen4 Series Subscribe & Get 5% Off Save $300 on Official TITAN Installation Service Enjoy a 5-Year Warranty Up to 12 Months of Interest-Free Financing … TITAN Top Picks Limited Quantities Available — First Come, First Served! TITAN 5000 Plus TITAN 5000 TITAN 5000 Classic Flagship Model, Ultimate Home Power for Multi-day Backup and Greater Daily Savings TITAN 5000 Plus 7.2-10kW Output | 5-30kWh Capacity $ 3,699 $ 4,999 Add to Cart Shop Now … TITAN 5000 7.2kW Output | 5-30kWh Capacity $ 3,199 $ 4,099 Add to Cart Shop Now … TITAN 5000 Classic 4000W Output | 5-30kWh Capacity $ 2,499 $ 3,299 Add to Cart Shop Now"
+    },
+    {
+      "id": "E1183",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261119174856id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-11-19T09:48:56-08:00",
+      "excerpt": "Flagship Model, Ultimate Home Power for Multi-day Backup and Greater Daily Savings TITAN 5000 Plus 7.2-10kW Output | 5-30kWh Capacity | Ships Late December $ 3,699 $ 4,999 Add to Cart Shop Now"
+    },
+    {
+      "id": "E1184",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261128055959id_/https://us.ecoflow.com/",
+      "captured_at": "2026-11-27T21:59:59-08:00",
+      "excerpt": "TITAN 5000 Plus 5-30kWh Capacity 7.2-10kW Output … Shop Now Pre-order: Ships Late January"
+    },
+    {
+      "id": "E1185",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261204021932id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-12-03T18:19:32-08:00",
+      "excerpt": "TITAN 5000 7.2kW Output | 5-30kWh Capacity | Ships late January $3,199 $4,099 Add to Cart Shop Now … TITAN 5000 Plus 7.2-10kW Output | 5-30kWh Capacity | Ships Late January $3,699 $4,999 Add to Cart Shop Now"
+    },
+    {
+      "id": "E1186",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261208155615id_/https://us.ecoflow.com/",
+      "captured_at": "2026-12-08T07:56:15-08:00",
+      "excerpt": "EcoFlow TITAN 5000 Series Nov 3 - Dec 31 PST Shop Now … TITAN 5000 Plus 5-30kWh Capacity … Shop Now Pre-order: Ships Late January … TITAN 5000 5-30kWh Capacity 7.2kW Output … Shop Now Orders by Nov 30: Ships late December | Orders after Nov 30: Ships late January 2027"
+    },
+    {
+      "id": "E1187",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261220052829id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-12-19T21:28:29-08:00",
+      "excerpt": "TITAN 5000 Classic 4000W Output | 5-30kWh Capacity $2,399 $3,299 Add to Cart Shop Now … TITAN 5000 7.2kW Output | 5-30kWh Capacity | Ships late January $3,199 $4,099 Add to Cart Shop Now … TITAN 5000 Plus 7.2-10kW Output | 5-30kWh Capacity | Ships Mid-February $3,699 $4,999 Add to Cart Shop Now"
+    },
+    {
+      "id": "E1188",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/ecoflow-titan-5000-plus",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:08-08:00",
+      "excerpt": "EcoFlow TITAN 5000 Plus Whole Home Battery Storage 5-30kWh … Orders placed from Nov 17 - Nov 25: Shipping late-December 2026 Orders placed from Nov 26 - Dec 21: Shipping late-January 2027 Orders placed on and after Dec 21: Shipping mid-Feburary 2027 … Options Basic TITAN 5000 Plus USD $3,699 $4,999 Pre-Order: Ships mid-Feburary 2027 … Add to Cart TITAN Series Coupon - Sold out TITAN 5000 Plus … \"published_at\":\"2026-10-13T06:57:53-07:00\""
+    },
+    {
+      "id": "E1189",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/ecoflow-titan-5000-classic",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:06-08:00",
+      "excerpt": "EcoFlow TITAN 5000 Classic Whole Home Battery Backup 5-30kWh … In Stock — Limited Availability … Basic TITAN 5000 Classic USD $2,399 $3,299 … Add to Cart TITAN Series Coupon - Sold out TITAN 5000 Classic TITAN 5000 Classic + 500W Solar Kit TITAN 5000 Classic + 4 × 175W Rigid Solar Panel - Sold out … \"published_at\":\"2026-10-13T06:57:34-07:00\" … class=\"promotion-labels-wrapper selected\" data-variant=\"TITAN 5000 Classic\""
+    },
+    {
+      "id": "E1190",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:05-08:00",
+      "excerpt": "EcoFlow TITAN 5000 Whole Home Power Battery Backup 5-30kWh … Orders by Nov 30: Ships late December | Orders after Nov 30: Ships late January 2027 … Options Basic TITAN 5000 USD $3,199 $4,099 Ships late January … Add to Cart TITAN Series Coupon - Sold out TITAN 5000 … \"published_at\":\"2026-10-13T06:57:57-07:00\""
+    },
+    {
+      "id": "E1191",
+      "type": "release_terms",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:27:26-08:00",
+      "excerpt": "TITAN Series Subscribe & Get 5% Off Save $300 on Official TITAN Installation Service Enjoy a 5-Year Warranty Up to 12 Months of Interest-Free Financing Terms & Conditions TITAN Top Picks Shop Now Before They're Gone! … The EcoFlow TITAN Series Promotion (hereinafter referred to as the \"Promotion\") consists of two periods:Early-Bird Period: From 07:00 AM PDT on Oct 13, 2026, through 11:59 PM PST on Nov 2, 2026.Launch Sales Period: From 12:00 AM PST on Nov 3, 2026, through 11:59 PM PST on Dec 31, 2026. … B. Benefit 2: $50 TITAN Coupon – 5% OFF + Two Free 220W Solar Panels Coupon Purchase Period: October 13 – November 2, 2026. Coupon Redemption Period: November 3 – December 31, 2026. Customers who purchase a $50 TITAN Coupon during the Coupon Purchase Period will be eligible to receive the following benefits when completing a qualifying EcoFlow TITAN Series purchase during the Coupon Redemption Period: - 5% OFF eligible EcoFlow TITAN Series products. - Two FREE EcoFlow 220W Portable Solar Panels (valued at $798 total) with a qualifying TITAN Series order. The $50 coupon payment cannot be applied toward, deducted from, or credited toward any TITAN Series purchase. … From November 3 through December 31, 2026, eligible EcoFlow TITAN Series orders that include EcoFlow Smart Home Panel 10 (120V/240V) Installation Service will automatically receive $300 OFF installation at checkout."
+    },
+    {
+      "id": "E1192",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "snapshot_url": "https://web.archive.org/web/20261014060216id_/https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "captured_at": "2026-10-13T23:02:16-07:00",
+      "excerpt": "EcoFlow TITAN 5000 Whole-Home Backup Power … Early Bird Offer Get Updates Service & Benefits Save Up to $2,999 $50 TITAN Series Coupon = 5% Off + 2 FREE 220W Solar Panels Save $300 on Installation Get $300 off EcoFlow’s official installation service during the launch period Learn More > Up to 12 Months at 0% APR Lock in your deal now and pay your remaining balance with flexible, worry-free financing from Nov 3–Dec 31 (PST). Get TITAN Launch Updates & Exclusive Offers Subscribe … Options TITAN Series Coupon USD $50 TITAN Series Coupon TITAN 5000 - Sold out … TITAN Series Coupon TITAN Series Coupon USD $50 USD $50 … Reserve Now … Save up to $2,999⁹ TITAN Early-Bird Offers Are Here Ends Nov 2 at 11:59 PM … Reserve TITAN for $50 Terms & Conditions Get the highlights Power Almost Everything. Start for Less. Power Your Whole-Home Essentials, Even a 3-Ton AC TITAN 5000 can power these everyday essentials together. Even without solar, 7.2kW keeps your critical loads running."
+    },
+    {
+      "id": "E1193",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "snapshot_url": "https://web.archive.org/web/20261021013528id_/https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "captured_at": "2026-10-20T18:35:28-07:00",
+      "excerpt": "Get TITAN Launch Updates & Exclusive Offers Subscribe … Options TITAN Series Coupon USD $50 TITAN Series Coupon TITAN 5000 - Sold out … Reserve Now … Get the highlights Power Almost Everything. Start for Less. Power Your Whole-Home Essentials, Even a 3-Ton AC TITAN 5000 can power these everyday essentials together. Even without solar, 7.2kW keeps your critical loads running."
+    },
+    {
+      "id": "E1194",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "snapshot_url": "https://web.archive.org/web/20261109011013id_/https://us.ecoflow.com/products/ecoflow-titan-5000",
+      "captured_at": "2026-11-08T17:10:13-08:00",
+      "excerpt": "Coupon Holders Benefits Get $2,199 OFF Community Events Service & Benefits $50 TITAN Coupon Holders Log In to Claim Exclusive Benefits! *for coupon purchased before Nov 3 Log in Save Up to $2,199 Subscribe & Save 5% Save $300 on SHP10 Installation Up to 12 Months at 0% APR Subscribe … TITAN Series Coupon - Sold out TITAN 5000 … Add to cart Login Shop Now … Save Up to $2,199 Subscribe and Get 5% Off Get TITAN Updates & Exclusive Offers Enter Your Email Address … The $50 TITAN Coupon gives you 5% off eligible TITAN Series products plus 2 FREE EcoFlow 220W Portable Solar Panels during the Launch Sales Period. The $50 Coupon is not a deposit and cannot be applied toward your TITAN purchase. … class='pre_order_text hide ' … This is a pre order item. We will ship it when it comes in stock."
+    },
+    {
+      "id": "E1195",
+      "type": "release_announcement",
+      "url": "https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:41:12-08:00",
+      "excerpt": "EcoFlow - 2026/11/4 … SEATTLE, Nov. 4, 2026 /PRNewswire/ -- EcoFlow , a leading provider of eco-friendly power solutions, announced its new DELTA Gen4 and RIVER Gen4 Series , a new generation of portable power stations designed to deliver longer-lasting power in smaller, lighter designs for home backup, outdoor adventures and everyday use. The announcement comes ahead of a special event in Miami later today, where EcoFlow will showcase its latest products for the U.S. market—TITAN, DELTA Gen4 and RIVER Gen4. … DELTA Gen4 Series: Extending Backup Power When It's Needed Most Longer-Lasting Power with Best in Class[1] Fridge Runtime and Low Power Consumption … DELTA 3800 Gen4 offers 3763Wh of capacity and is expandable up to 12kWh, while DELTA 3000 Gen4 provides 3072Wh in a more compact design. Both models deliver 3600W rated output and 7200W surge power for brief startup demands, enough to power up to 99% of household appliances, including refrigerators, microwaves, induction cooktops and electric heaters. X-Boost technology supports appliances requiring up to 4600W, providing additional power for high-demand essentials. … Availability, Pricing and Black Friday Offers The DELTA Gen4 Series is now available on the EcoFlow website with early-bird pricing at $1,299 for DELTA 3000 Gen4 and $1,699 for DELTA 3800 Gen4. The RIVER Gen4 Series will be available for pre-sale beginning November 24."
+    },
+    {
+      "id": "E1196",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": "https://web.archive.org/web/20261105013536id_/https://us.ecoflow.com/products/delta-3000-gen4",
+      "captured_at": "2026-11-04T17:35:36-08:00",
+      "excerpt": "EcoFlow DELTA 3000 Gen4 Portable Power Station … 5. Up to 5-Year Warranty: Includes 3-year standard warranty and 2-year extended warranty available upon EcoFlow App registration. Learn more Exclusive Benefits Early Bird Offer Share&Win Website-only Benefits Subscribe Nov. 4–Dec. 7 to get prices from $1,234. Subscribe … Free Trolley — First 500 Orders Only The first 500 qualifying DELTA Gen4 orders from Nov. 4–Dec. 7 get a free Trolley. * While supplies last. Early Bird Price Enjoy Early Bird Pricing, plus 60-Day Price Protection on eligible DELTA Gen4 Series products. Up to 12 Months at 0% APR Lock in your deal now and pay your remaining balance with flexible, worry-free financing from Nov 4-Dec 31 (PST). Share & Earn Rewards! Love your new DELTA Gen4? Share how you use it for a chance to win prizes! Learn More >> … Price Guarantee 1. Orders placed on us.ecoflow.com during the Promotion Period are eligible for a 30-day price match guarantee. … 👑Subscribe & Get 5% Off Basic DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Web-Only Price: $1,299 USD $1,699 DELTA 3000 Gen4 Ships in Early December. … Add to cart Login Buy Now … DELTA Gen4 Series Early Bird Ends Dec. 7 … Get DELTA Gen4 Launch Perks Subscribe Nov. 4–Dec. 7 to get prices from $1,234. Unlock My Offer Please enter your email … Subscribe & Get 5% Off Free Trolley — First 500 Orders Only Early Bird Price Up to 12 Months of Interest-Free Financing Up to 5-Year Warranty Terms & Conditions 6 Reasons to Choose DELTA 3000 Gen4 58 Hours. The Longest Runtime in Its Class¹ Industry-First³ Fridge Runtime Boost™ Mode. … class='pre_order_text hide ' … This is a pre order item. We will ship it when it comes in stock."
+    },
+    {
+      "id": "E1197",
+      "type": "release_terms",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": "https://web.archive.org/web/20261105013536id_/https://us.ecoflow.com/products/delta-3000-gen4",
+      "captured_at": "2026-11-04T17:35:36-08:00",
+      "excerpt": "Promotion Period The Early Bird Period of the EcoFlow DELTA Gen4 Series Promotion (hereinafter referred to as the “Promotion”) is available exclusively from 12:00 AM PST on November 4, 2026, until 11:59 PM PST on December 7, 2026. Eligibility This promotion is available to all U.S. residents with a valid shipping address in the continental U.S. who are 18 years of age or older at the start of the Promotion Period (hereinafter referred to as \"Participants\"). Offers are not valid in Guam, Alaska, Hawaii, Puerto Rico, or the U.S. Virgin Islands. … C. Benefit 3: 60-Day Price Match Guarantee Enjoy Early Bird Pricing from Nov. 4–Dec. 7, 2026. Plus, orders placed on us.ecoflow.com during the Early Bird Period are eligible for a 60-Day Price Match Guarantee. … D. Benefit 4: Up to 12 Months of Interest-Free Financing From Nov 4 to Dec 31, 2026 PST, eligible EcoFlow DELTA Gen4 Series orders qualify for up to 12 months at 0% APR through available financing providers."
+    },
+    {
+      "id": "E1198",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/portable-power-stations",
+      "snapshot_url": "https://web.archive.org/web/20261109010855id_/https://us.ecoflow.com/collections/portable-power-stations",
+      "captured_at": "2026-11-08T17:08:55-08:00",
+      "excerpt": "EcoFlow DELTA 3800 Gen4 Portable Power Station 4-12kWh Capacity| 3600W Output … Shop now 1. Longest Runtime¹: Powers a refrigerator for up to 70 hours — 17 hours (32.6%) longer than the industry average for 3-4kWh portable power stations. 2. Powers Most Home Appliances: Delivers 3,600... Add To Cart … EcoFlow DELTA 3000 Gen4 Portable Power Station 3kWh Capacity | 3600W Output … Shop now 1. Longest Runtime¹: Powers a refrigerator for up to 58 hours — 17 hours (41.5%) longer than the industry average for 3kWh portable power stations. 2. Powers Most Home Appliances: Delivers 3,600W... Add To Cart"
+    },
+    {
+      "id": "E1199",
+      "type": "homepage_banner",
+      "url": "https://www.ecoflow.com/us",
+      "snapshot_url": "https://web.archive.org/web/20261112102301id_/https://www.ecoflow.com/us",
+      "captured_at": "2026-11-12T02:23:01-08:00",
+      "excerpt": "EcoFlow DELTA Gen4 Series — Early Bird Ends Dec. 7 EcoFlow DELTA Gen4 Series Early Bird … EcoFlow DELTA Gen4 Series Early-Brid Longest Runtime. Serious Power. Smallest. Learn More Get Early-Bird Offer"
+    },
+    {
+      "id": "E1200",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": "https://web.archive.org/web/20261112180426id_/https://us.ecoflow.com/products/delta-3000-gen4",
+      "captured_at": "2026-11-12T10:04:26-08:00",
+      "excerpt": "Options 👑Subscribe & Get 5% Off Basic DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Web-Only Price: $1,299 USD $1,699 DELTA 3000 Gen4 Ships in Early December."
+    },
+    {
+      "id": "E1201",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": "https://web.archive.org/web/20261118114739id_/https://us.ecoflow.com/products/delta-3000-gen4",
+      "captured_at": "2026-11-18T03:47:39-08:00",
+      "excerpt": "Options 👑Subscribe & Get 5% Off Basic DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime USD $1,299 $1,699 DELTA 3000 Gen4 Ships in Early January 2027. … Add to cart Login Buy Now"
+    },
+    {
+      "id": "E1202",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261119174856id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-11-19T09:48:56-08:00",
+      "excerpt": "Subscribe for $1,614. DELTA 3800 Gen4 4–12kWh Capacity | 3600W Output | 70+ Hours of Runtime Pre order, Ships in later November. $1,699 Member-only $1,699 $2,199 (Non-member price) Add to Cart Shop Now Subscribe for $1,234. DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Pre order, Ships in early December. $1,299 Member-only $1,299 $1,699 (Non-member price) Add to Cart Shop Now"
+    },
+    {
+      "id": "E1203",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261124231101id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-11-24T15:11:01-08:00",
+      "excerpt": "DELTA 3800 Gen4 4–12kWh Capacity | 3600W Output | 70+ Hours of Runtime $1,699 Member-only $1,699 $2,199 (Non-member price) Add to Cart Shop Now … DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime $1,299 (Final Price) Member-only $1,299 (Final Price) $1,699 (Non-member price) Add to Cart Shop Now … TITAN Series Standalone Unit Coupon DELTA Gen4 Series Standalone Unit Coupon 5% OFF Coupon Terms & Conditions • Each user is eligible for one spin only, and only the first prize won counts. By entering your email, you agree to subscribe to EcoFlow's newsletter. • All coupons cannot be combined with any other discounts, promotions, or gifts. TITAN Series and DELTA Gen4 Series coupons are valid for standalone units only. … 7% OFF Coupon for TITAN Series Standalone Units × 200 7% OFF Coupon for DELTA Gen4 Series Standalone Units × 200 … Coupons may not be combined with Black Friday and Cyber Monday sale pricing or any other promotional discount. The TITAN Series and DELTA Gen4 Series coupons are valid for standalone units only."
+    },
+    {
+      "id": "E1204",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261128055959id_/https://us.ecoflow.com/",
+      "captured_at": "2026-11-27T21:59:59-08:00",
+      "excerpt": "EcoFlow NEW DELTA Gen4 Series Early-Bird Offer Ends Dec 7 Subscribe & Get 5% Off · Early Bird Price Get DELTA 3800 Gen4 Get DELTA 3000 Gen4"
+    },
+    {
+      "id": "E1205",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261204021932id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-12-03T18:19:32-08:00",
+      "excerpt": "Subscribe & Get 5% Off Early Bird Price … DELTA Gen4 Series Time Is Running Out! Subscribe Now to Unlock 5% Off DELTA Gen4! Subscribe for 5% Off & Updates Subscribe Now … Subscribe for $1,234. DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Pre order $1,299 Member-only $1,299 $1,699 (Non-member price) Add to Cart Shop Now Subscribe for $2,184 DELTA 3800 Gen4 + 400W Solar Panel Max. 2000W Solar Input | Solar charge in ~11.7 hrs with 400W panel Pre order $2,299 Member-only $2,299 $2,899 (Non-member price) Add to Cart Shop Now"
+    },
+    {
+      "id": "E1206",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release?utm_source=youtube&utm_medium=social&utm_campaign=titan",
+      "snapshot_url": "https://web.archive.org/web/20261208123355id_/https://us.ecoflow.com/collections/new-release?utm_source=youtube&utm_medium=social&utm_campaign=titan",
+      "captured_at": "2026-12-08T04:33:55-08:00",
+      "excerpt": "TITAN Series Subscribe & Get 5% Off Save $300 on Official TITAN Installation Service Enjoy a 5-Year Warranty Up to 12 Months of Interest-Free Financing Terms & Conditions … DELTA Gen4 Series DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Pre order $1,499 Member-only $1,499 $1,699 (Non-member price) Add to Cart Shop Now DELTA 3800 Gen4 + 400W Solar Panel Max. 2000W Solar Input | Solar charge in ~11.7 hrs with 400W panel Pre order $2,499 Member-only $2,499 $2,899 (Non-member price) Add to Cart Shop Now"
+    },
+    {
+      "id": "E1207",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261208155615id_/https://us.ecoflow.com/",
+      "captured_at": "2026-12-08T07:56:15-08:00",
+      "excerpt": "EcoFlow NEW DELTA Gen4 Series Longest Runtime. Serious Power. Smallest Size. Get DELTA 3800 Gen4 Get DELTA 3000 Gen4"
+    },
+    {
+      "id": "E1208",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": "https://web.archive.org/web/20261208190722id_/https://us.ecoflow.com/products/delta-3000-gen4",
+      "captured_at": "2026-12-08T11:07:22-08:00",
+      "excerpt": "EcoFlow DELTA 3000 Gen4 Portable Power Station … Pre-Order … Nov. 15 Onward: Ships Late January. Dec. 7 Onward: Ships Late February. … Options Pre Order Basic DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime USD $1,499 $1,699 DELTA 3000 Gen4 Ships in Early February 2027."
+    },
+    {
+      "id": "E1209",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261220052829id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-12-19T21:28:29-08:00",
+      "excerpt": "DELTA Gen4 Series DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Pre order $1,499 Member-only $1,499 $1,699 (Non-member price) Add to Cart Shop Now DELTA 3800 Gen4 4–12kWh Capacity | 3600W Output | 70+ Hours of Runtime $1,899 Member-only $1,899 $2,199 (Non-member price) Sold out"
+    },
+    {
+      "id": "E1210",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": "https://web.archive.org/web/20261220153130id_/https://us.ecoflow.com/products/delta-3000-gen4",
+      "captured_at": "2026-12-20T07:31:30-08:00",
+      "excerpt": "EcoFlow DELTA 3000 Gen4 Portable Power Station … Pre-Order … Nov. 15 Onward: Ships Before Jan. 10, 2027. Dec. 7 Onward: Ships Before Feb. 10, 2027. … Options Pre Order Basic DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime USD $1,499 $1,699 DELTA 3000 Gen4 Ships Before Feb. 10, 2027."
+    },
+    {
+      "id": "E1211",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3000-gen4",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:03-08:00",
+      "excerpt": "EcoFlow DELTA 3000 Gen4 Portable Power Station … Pre-Order … Nov. 15 Onward: Ships Before Jan. 10, 2027. Dec. 7 Onward: Ships Before Jan. 31, 2027. … Options Pre Order Basic DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime USD $1,499 $1,699 Nov. 15 Onward: Ships Before Jan. 10, 2027. Dec. 7 Onward: Ships Before Jan. 31, 2027. … DELTA 3000 Gen4 DELTA 3000 Gen4 + 400W Solar Panel DELTA 3000 Gen4 + Smart Generator 3000 (Dual Fuel) DELTA 3000 Gen4 + 2 x 160W Solar Panel - Sold out DELTA 3000 Gen4 + DELTA Gen4 Trolley - Sold out … Add to cart … \"published_at\":\"2026-11-04T06:31:45-08:00\""
+    },
+    {
+      "id": "E1212",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/delta-3800-gen4",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:02-08:00",
+      "excerpt": "EcoFlow DELTA 3800 Gen4 Portable Power Station … Sold Out … Currently Sold Out. Restock Date TBD. Please Check Our Website for Updates. Nov. 23 Onward: Ships Before Dec. 31, 2026. Nov. 27 Onward: Ships Before Jan. 31, 2027. … DELTA 3800 Gen4 4–12kWh Capacity | 3600W Output | 70+ Hours of Runtime USD $1,899 $2,199 Sold Out Nov. 23 Onward: Ships Before Dec. 31, 2026. Nov. 27 Onward: Ships Before Jan. 31, 2027. DELTA 3800 Gen4 - Sold out DELTA 3800 Gen4 + 400W Solar Panel - Sold out … \"published_at\":\"2026-11-04T06:31:22-08:00\""
+    },
+    {
+      "id": "E1213",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:27:26-08:00",
+      "excerpt": "DELTA Gen4 Series DELTA 3000 Gen4 3kWh Capacity | 3600W Output | 58+ Hours of Runtime Pre order $1,499 Member-only $1,499 $1,699 (Non-member price) Add to Cart Shop Now DELTA 3800 Gen4 4–12kWh Capacity | 3600W Output | 70+ Hours of Runtime $1,899 Member-only $1,899 $2,199 (Non-member price) Sold out"
+    },
+    {
+      "id": "E1214",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261014204927id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-10-14T13:49:27-07:00",
+      "excerpt": "TITAN 5000 Plus Coupon 7.2-10kW Output | 5-30kWh … Lock in Now Get Notified Get 5% Discount + 2 x 220W Solar Panel TITAN 5000 Classic Coupon … Lock in Now Get Notified Get 5% Discount + 2 x 220W Solar Panel TITAN 5000 Coupon … Lock in Now Get Notified Which TITAN Is Right for You? Whole-Home Power, Now Within Reach."
+    },
+    {
+      "id": "E1215",
+      "type": "release_page",
+      "url": "https://www.ecoflow.com/us/ecoflow-titan-series",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:09-08:00",
+      "excerpt": "EcoFlow TITAN Series Whole-Home Power, Now Within Reach Get Expert Help Buy Now Watch the Video Power Almost Everything Start for Less … TITAN Series Available Now Claim Your Launch Offer!"
+    },
+    {
+      "id": "E1216",
+      "type": "release_page",
+      "url": "https://www.ecoflow.com/us/delta-gen4-series",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:25:10-08:00",
+      "excerpt": "EcoFlow DELTA 3800 Gen4 Notify Me EcoFlow DELTA 3000 Gen4 EcoFlow DELTA Series Folding Transport Cart EcoFlow DELTA Gen4 Series Longest Runtime. Serious Power. Smallest. Watch Now Shop Now … DELTA 3000 Gen4 Portable Backup, Easy to Move … $1,499 $1,699 Shop Now DELTA 3800 Gen4 Expandable Backup for Longer Outages … $1,899 $2,199 Notify Me"
+    },
+    {
+      "id": "E1217",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/gen4-early-bird-products",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T00:27:25-08:00",
+      "excerpt": "D4 Early Bird Products … EcoFlow DELTA 3000 Gen4 Portable Power Station 3kWh Capacity 3600W Output … Shop now Nov. 15 Onward: Ships Before Jan. 10, 2027.Dec. 7 Onward: Ships Before Jan. 31, 2027.1. Longest Runtime¹: Powers a refrigerator for up to 58 hours — 17 hours (41.5%) longer than the industry ave... -$400 EcoFlow DELTA 3800 Gen4 Solar Generator 4-12kWh Capacity 3600W Output … Shop now Currently Sold Out. Restock Date TBD. Please Check Our Website for Updates.Nov. 23 Onward: Ships Before Dec. 31, 2026.Nov. 27 Onward: Ships Before Jan. 31, 2027."
+    },
+    {
+      "id": "E1218",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20260920040126id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-09-19T21:01:26-07:00",
+      "excerpt": "EcoFlow TITAN Series Early-Bird Offer | EcoFlow US New Release … Reserve EcoFlow TITAN Series for $50 and get 5% off, free 2×220W solar panels, $300 off installation, and up to 12 months of interest-free financing. … Store / New Release … Sorry, there are no products in this collection"
+    },
+    {
+      "id": "E1219",
+      "type": "homepage_banner",
+      "url": "https://us.ecoflow.com/",
+      "snapshot_url": "https://web.archive.org/web/20261013162103id_/https://us.ecoflow.com/",
+      "captured_at": "2026-10-13T09:21:03-07:00",
+      "excerpt": "EcoFlow TITAN Series Early-Bird Offer Save up to $2,999 Reserve for $50 Oct 13–Nov 2 Reserve Now"
+    },
+    {
+      "id": "E1220",
+      "type": "campaign_module",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261027092801id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-10-27T02:28:01-07:00",
+      "excerpt": "Subscribe & Enter to Win Big prizes, bigger savings. Don't miss your chance. 7% OFF the New TITAN Series (Launching Nov 3 ) Winners:100 … 5% OFF for Any Product *Everyone who entres will receive a 5% off coupon via email Enter to Win & Get the Latest TITAN Series News Enter your email to win Enter Now *I agree to receive marketing emails from EcoFlow. View our Privacy Policy Oct 26 - Nov 1 Enter Period Nov 2 - 8 Winner Announced *Winners will also be noticified via email … EcoFlow TITAN Series Early-Bird Offer Save Up to $2,999 Reserve for $50 | Oct 13–Nov 2 Reserve Now Reserve TITAN For $50 Whole-Home Power, Now Within Reach Get 5% Discount + 2 x 220W Solar Panel TITAN 5000 Plus Coupon 7.2-10kW Output | 5-30kWh … TITAN 5000 Coupon … TITAN 5000 Classic Coupon"
+    },
+    {
+      "id": "E1221",
+      "type": "campaign_terms",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261027092801id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-10-27T02:28:01-07:00",
+      "excerpt": "A. Prize 1 — New EcoFlow TITAN Series 7% Discount Coupon One hundred (100) winners will each receive one (1) 7% discount coupon applicable only to new EcoFlow TITAN Series standalone products. The coupon is not valid for bundles, accessories, or other products. The eligible standalone products are scheduled to launch on November 3, 2026. The coupon is valid from November 3, 2026, through December 7, 2026 (Pacific Time), inclusive. It cannot be combined with any other promotional offers, marketing campaigns, or discounts, including the 5% participation discount coupon described in Section 5. No minimum purchase amount or maximum discount amount applies. … Each Participant may win no more than one (1) randomly awarded prize under this Promotion, regardless of the prize category. The 5% participation discount coupon described in Section 5 is a separate participation reward and does not count toward this one-prize limit. E. Winners will be selected at random from all eligible entries received during the Promotion Period. The odds of winning depend on the total number of eligible entries received and the number of prizes available in each category. … Each eligible Participant who successfully enters the Promotion will receive one (1) 5% discount coupon as a participation reward, subject to the applicable coupon terms. The coupon is valid from November 3, 2026, through December 7, 2026 (Pacific Time), inclusive. It cannot be combined with any other promotional offers, marketing campaigns, or discounts, including the 7% TITAN discount coupon described in Section 4(A). No minimum purchase amount or maximum discount amount applies."
     }
   ],
   "decisions": [
@@ -32705,14 +34605,26 @@
       "target_id": "R02",
       "field": "stages[1]",
       "selected_evidence_ids": [
-        "E1146"
+        "E1146",
+        "E1202",
+        "E1208",
+        "E1209",
+        "E1211",
+        "E1212",
+        "E1196"
       ],
       "rule_ids": [
         "Q6",
-        "Q7"
+        "Q7",
+        "Q331"
       ],
-      "reason": "The cards accept pre-orders for two named models. Shipping estimates are not official opening or closing dates for pre-orders.",
-      "alternatives": []
+      "reason": "The November 4 announcement confirms early-bird availability. A generic pre-order sentence on the 3000 page is hidden. The November 17 cards explicitly name pre-orders. Shipment estimates and a later sellout cannot determine the boundaries.",
+      "alternatives": [
+        {
+          "value": "November 4 early-bird availability",
+          "evidence_id": "E1195"
+        }
+      ]
     },
     {
       "target_id": "C04",
@@ -32789,25 +34701,30 @@
       "target_id": "R01",
       "field": "products",
       "selected_evidence_ids": [
-        "E1153"
+        "E1153",
+        "E1173",
+        "E1174"
       ],
       "rule_ids": [
         "Q8"
       ],
-      "reason": "The dedicated TITAN collection groups the Plus, standard and Classic variants as an early-bird series.",
+      "reason": "The U.S. announcement, model comparison and dedicated collection group all three main units under one launch. The coupon and bundles are separate options.",
       "alternatives": []
     },
     {
       "target_id": "R02",
       "field": "stages[0]",
       "selected_evidence_ids": [
-        "E1154"
+        "E0075",
+        "E1154",
+        "E1197"
       ],
       "rule_ids": [
         "Q6",
-        "Q7"
+        "Q7",
+        "Q331"
       ],
-      "reason": "The November 4 U.S. product terms confirm the same early-bird dates and the two models named in the joint collection terms.",
+      "reason": "Both November 4 product pages and the joint collection terms specify the same early-bird window. Later terms mention a Launch Extension Period only in the price-match clause. No extension dates or new tier were established.",
       "alternatives": []
     },
     {
@@ -32934,6 +34851,351 @@
         }
       ],
       "reason": "The 520 product and collection pages disagree on the expected shipping window. Both estimates are retained separately from any regular-sales date."
+    },
+    {
+      "target_id": "R01",
+      "field": "observations[37].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1183",
+        "E1185",
+        "E1184"
+      ],
+      "alternatives": [],
+      "reason": "The same standalone card gives different estimates. The homepage also advertised late January by November 27. This bounds a change in messaging only."
+    },
+    {
+      "target_id": "R01",
+      "field": "stages[1].start",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0074",
+        "E0077",
+        "E1174",
+        "E1181",
+        "E1221"
+      ],
+      "alternatives": [
+        {
+          "value": "October 13 availability in the press release",
+          "evidence_id": "E1173"
+        },
+        {
+          "value": "Early-Bird Offer navigation label",
+          "evidence_id": "E1181"
+        }
+      ],
+      "reason": "The October announcement uses launch language and lists prices. The dated store terms distinguish coupon purchases from unit sales, corroborated by the November 3 Pacific sale module. Its older navigation label does not change those terms."
+    },
+    {
+      "target_id": "R01",
+      "field": "stages[4]",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1184",
+        "E1188",
+        "E1183",
+        "E1194",
+        "E1189",
+        "E1190"
+      ],
+      "alternatives": [],
+      "reason": "Only the Plus carried a verified standalone pre-order label. November 17 is an order cohort date and November 27 is a homepage observation. The hidden generic pre-order sentence on the standard page does not establish a separate stage."
+    },
+    {
+      "target_id": "R01",
+      "field": "phase_reviews[1].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1188",
+        "E1187"
+      ],
+      "alternatives": [
+        {
+          "value": "Late January 2027 for December 21",
+          "evidence_id": "E1188"
+        },
+        {
+          "value": "Mid-February 2027 for December 21",
+          "evidence_id": "E1188"
+        }
+      ],
+      "reason": "The overlapping December 21 cutoffs leave that cohort unresolved. The latest standalone estimate and pre-order status are clear."
+    },
+    {
+      "target_id": "R01",
+      "field": "stages[0]",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0077",
+        "E0078",
+        "E1192",
+        "E1193",
+        "E1194"
+      ],
+      "alternatives": [],
+      "reason": "The offer sold a separate coupon. The standard unit was unavailable on the October product page. The November page marked the coupon sold out even though earlier buyers could still redeem it."
+    },
+    {
+      "target_id": "R02",
+      "field": "start",
+      "rule_ids": [
+        "Q66",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0075",
+        "E1195",
+        "E1197",
+        "E0100"
+      ],
+      "alternatives": [],
+      "reason": "November 4 is the earliest known start, shared by the announcement and early-bird stage."
+    },
+    {
+      "target_id": "R02",
+      "field": "end",
+      "rule_ids": [
+        "Q66",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0075",
+        "E1195",
+        "E1197",
+        "E0100"
+      ],
+      "alternatives": [
+        {
+          "value": "December 31 financing deadline",
+          "evidence_id": "E0100"
+        }
+      ],
+      "reason": "December 7 is the latest dated stage end. The separate financing benefit runs through December 31. No end date was established for pre-orders or for the release as a whole."
+    },
+    {
+      "target_id": "R02",
+      "field": "observations[18].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1200",
+        "E1201"
+      ],
+      "alternatives": [],
+      "reason": "Two checks of the same standalone option bound the change in estimated dispatch. No actual shipment date is known."
+    },
+    {
+      "target_id": "R02",
+      "field": "observations[32].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1202",
+        "E1209",
+        "E1205",
+        "E1206"
+      ],
+      "alternatives": [],
+      "reason": "Only the same standalone cards bound this change. December 3 and 8 showed a 3800 solar bundle, so neither closes the standalone window. The change does not date the end of pre-orders."
+    },
+    {
+      "target_id": "R02",
+      "field": "phase_reviews[0].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1195",
+        "E1197",
+        "E1196",
+        "E1154",
+        "E1211",
+        "E1212"
+      ],
+      "alternatives": [],
+      "reason": "Both product records carry November 4 publication timestamps. These do not date an earlier campaign. The announcement names DELTA early-bird availability and assigns November 24 pre-sale specifically to RIVER."
+    },
+    {
+      "target_id": "R02",
+      "field": "observations[5]",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0104",
+        "E1197",
+        "E1196"
+      ],
+      "alternatives": [
+        {
+          "value": "Generic 30-day guarantee",
+          "evidence_id": "E1196"
+        }
+      ],
+      "reason": "The early-bird terms specifically grant a 60-day price match for these models. The generic product guarantee describes 30 days."
+    },
+    {
+      "target_id": "R02",
+      "field": "phase_reviews[2].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1201",
+        "E1202",
+        "E1208",
+        "E1210",
+        "E1211"
+      ],
+      "alternatives": [
+        {
+          "value": "Early December",
+          "evidence_id": "E1202"
+        },
+        {
+          "value": "Early January 2027",
+          "evidence_id": "E1201"
+        },
+        {
+          "value": "Early or late February 2027",
+          "evidence_id": "E1208"
+        }
+      ],
+      "reason": "The November collection and standalone estimates diverge. The December 8 page also shows two different February estimates. Preserve the versions separately and leave actual dispatch unresolved."
+    },
+    {
+      "target_id": "R01",
+      "field": "observations[14].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1214",
+        "E1176"
+      ],
+      "alternatives": [],
+      "reason": "The October 14 and 18 captures show different secondary buttons on the same three cards. The coupon terms and the reservation button were unchanged. This comparison dates a change in presentation only."
+    },
+    {
+      "target_id": "R02",
+      "field": "stages[0].end",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0075",
+        "E1197",
+        "E0102",
+        "E1206",
+        "E1207",
+        "E1213",
+        "E1217"
+      ],
+      "alternatives": [
+        {
+          "value": "Early Bird collection name still present December 28",
+          "evidence_id": "E1217"
+        }
+      ],
+      "reason": "The December 7 deadline applies to pricing and subscription codes. A December collection still titled D4 Early Bird Products lacks a revised period or new eligibility. The shared financing benefit continues separately."
+    },
+    {
+      "target_id": "R01",
+      "field": "stages[1].end",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0074",
+        "E0077",
+        "E1191",
+        "E1215"
+      ],
+      "alternatives": [
+        {
+          "value": "December 7 on the shared banner",
+          "evidence_id": "E0883"
+        }
+      ],
+      "reason": "The joint landing banner carries November 4–December 7, the DELTA window. Separate TITAN terms and the late December site still identify launch sales through December 31."
+    },
+    {
+      "target_id": "R01",
+      "field": "start",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0079",
+        "E0080",
+        "E1173",
+        "E0077"
+      ],
+      "alternatives": [
+        {
+          "value": "October 14 start of owner promotion",
+          "evidence_id": "E0079"
+        }
+      ],
+      "reason": "The Show & Tell terms cover a shared owner promotion. They require an eligible purchase and were captured on November 25. October 14 does not establish a product announcement, teaser or store opening."
+    },
+    {
+      "target_id": "R02",
+      "field": "phase_reviews[0]",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E0079",
+        "E0080",
+        "E1195",
+        "E1197"
+      ],
+      "alternatives": [
+        {
+          "value": "October 14 start of owner promotion",
+          "evidence_id": "E0079"
+        }
+      ],
+      "reason": "The Show & Tell terms cover a shared owner promotion. They require an eligible purchase and were captured on November 25. October 14 does not establish a product announcement, teaser or store opening."
+    },
+    {
+      "target_id": "R01",
+      "field": "stages[3].start",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1175",
+        "E0077",
+        "E1174",
+        "E1219"
+      ],
+      "alternatives": [
+        {
+          "value": "September 19 collection metadata",
+          "evidence_id": "E1218"
+        }
+      ],
+      "reason": "On September 19 Pacific time, the empty collection mentioned the offer only in its title and metadata. The October 13 registration terms and store banner establish when sign-up and coupon sales opened. No earlier visible teaser was verified."
     }
   ],
   "coverage": {
@@ -33273,7 +35535,7 @@
           "start": "2026-11-04",
           "end": "2026-11-30",
           "reason": "release_dates_unknown",
-          "note": "DELTA Gen4 pre-order cards give shipping estimates. The exact pre-order and general-release dates are absent.",
+          "note": "DELTA Gen4 early-bird dates are explicit. Neither the announcement nor the pre-order cards name pre-order boundaries. The 3800 later sold out while the 3000 remained on pre-order. Recheck https://us.ecoflow.com/collections/new-release and both standalone pages for an extension, normal pricing and actual fulfillment after December 28.",
           "campaign_id": "C17"
         },
         {
@@ -33485,6 +35747,43 @@
           "end": "2026-11-30",
           "reason": "release_dates_unknown",
           "note": "RIVER Gen4 follow-up through December 27 did not establish regular sales for either model. The 260 retained Early Bird messaging. The 520 showed pre-order and sold-out labels together. Recheck https://us.ecoflow.com/collections/new-release and each standalone product page."
+        },
+        {
+          "start": "2026-10-13",
+          "end": "2026-11-30",
+          "reason": "release_dates_unknown",
+          "note": "TITAN 5000 Plus pre-order boundaries are unknown. The December 21 shipping cohorts overlap. December 28 checks still fell inside the launch sale. Recheck https://us.ecoflow.com/collections/new-release and the Plus, Classic and standard product pages after December 31 for regular pricing and fulfillment.",
+          "campaign_id": "C16"
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-11-03",
+          "reason": "release_dates_unknown",
+          "note": "Reviewed the U.S. brand and store homepages, the October New Release versions, late October TITAN offers and the November 3 Black Friday module. Earlier TITAN activity before October 13 and any dedicated DELTA Gen4 teaser, slogan or reward before November 4 remain uncertain. Recheck https://www.ecoflow.com/us and https://us.ecoflow.com/collections/new-release around both announcements."
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-11-30",
+          "reason": "index_error",
+          "note": "HTTP 503 interrupted historical checks for TITAN Plus, Classic and DELTA 3800 product pages. Existing official replays and December 28 live checks were retained. Retry https://us.ecoflow.com/products/ecoflow-titan-5000-plus, https://us.ecoflow.com/products/ecoflow-titan-5000-classic and https://us.ecoflow.com/products/delta-3800-gen4 for pre-launch messages, pre-orders and fulfillment."
+        },
+        {
+          "start": "2026-07-01",
+          "end": "2026-11-30",
+          "reason": "index_error",
+          "note": "Historical series page requests returned HTTP 503. Recheck https://www.ecoflow.com/us/ecoflow-titan-series and https://www.ecoflow.com/us/delta-gen4-series for earlier publicity and benefits. Live December 28 pages cannot resolve historical wording."
+        },
+        {
+          "start": "2026-10-15",
+          "end": "2026-10-15",
+          "reason": "partial_content",
+          "note": "The collection index lists https://us.ecoflow.com/collections/delta-gen4-series at 20261015210907 UTC. The live route returned 404. Historical content remains unchecked after a Wayback interruption. Verify the archived collection body for a DELTA Gen4 teaser or sign-up before November 4."
+        },
+        {
+          "start": "2026-10-16",
+          "end": "2026-10-16",
+          "reason": "replay_error",
+          "note": "Wayback returned HTTP 503 for affiliate versions of https://us.ecoflow.com/collections/new-release at 20261016144630 and 20261016145120 UTC. Recheck the TITAN coupon button change between the October 14 and 18 replays."
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DTC Calendar Excavator · result.json",
-  "description": "Q44–Q79、Q175–Q217、Q224、Q225、Q322、Q324–Q327、Q330。每份结果对应一个品牌和市场。官网证据摘录保留原文，HTML 展示文案使用英文。促销和新品各用一条时间轴。按市场时区确定日期，金额使用 metadata.currency。展示语言、引用、跨记录去重及时间顺序需另行核验。",
+  "description": "Q44–Q79、Q175–Q217、Q224、Q225、Q322、Q324–Q327、Q330、Q331。每份结果对应一个品牌和市场。官网证据摘录保留原文，HTML 展示文案使用英文。促销和新品各用一条时间轴。按市场时区确定日期，金额使用 metadata.currency。展示语言、引用、跨记录去重及时间顺序需另行核验。",
   "type": "object",
   "additionalProperties": false,
   "required": ["metadata", "campaigns", "new_releases", "evidence", "decisions", "coverage"],
@@ -45,7 +45,7 @@
       "additionalProperties": false,
       "required": ["schema_version", "rules_revision", "is_example", "brand", "market", "currency", "timezone", "period"],
       "properties": {
-        "schema_version": { "const": "0.8.0-draft" },
+        "schema_version": { "const": "0.9.0-draft" },
         "rules_revision": { "$ref": "#/$defs/text" },
         "is_example": { "type": "boolean" },
         "brand": { "$ref": "#/$defs/text" },
@@ -527,7 +527,11 @@
       "description": "Q63、Q64。不同系列拆分。同一次发布的同系列型号共用一条记录，可分批预售、开售。保留官方标题，生成名称采用「型号 New Release」或「系列 Series New Release」。",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "name_source", "series", "products", "start", "end", "stages", "campaign_ids", "evidence_id"],
+      "required": ["id", "name", "name_source", "series", "products", "start", "end", "stages", "observations", "phase_reviews", "campaign_ids", "evidence_id"],
+      "anyOf": [
+        { "properties": { "stages": { "minItems": 1 } } },
+        { "properties": { "observations": { "minItems": 1 } } }
+      ],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "name": { "$ref": "#/$defs/text" },
@@ -558,8 +562,19 @@
         "end": { "$ref": "#/$defs/releaseDate" },
         "stages": {
           "type": "array",
-          "items": { "$ref": "#/$defs/stage" },
-          "minItems": 1
+          "items": { "$ref": "#/$defs/stage" }
+        },
+        "observations": {
+          "description": "Q331。逐项保存官网事实与候选时间，独立于阶段起止和 Q66 计算。可包含跨期追踪。",
+          "type": "array",
+          "items": { "$ref": "#/$defs/releaseObservation" },
+          "uniqueItems": true
+        },
+        "phase_reviews": {
+          "description": "Q331。每个型号的三个阶段各核对一次。同结论可合并多个型号。阶段可以不存在。",
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/phaseReview" }
         },
         "campaign_ids": {
           "type": "array",
@@ -627,6 +642,80 @@
         }
       ]
     },
+    "releasePhase": {
+      "enum": ["pre_launch", "launch_offers", "regular_sales"]
+    },
+    "releaseProductIds": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "phaseReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "product_ids", "status", "summary", "evidence_ids"],
+      "properties": {
+        "phase": { "$ref": "#/$defs/releasePhase" },
+        "product_ids": { "$ref": "#/$defs/releaseProductIds" },
+        "status": {
+          "enum": ["confirmed", "observed", "inferred", "not_observed", "confirmed_absent",
+                   "unknown", "not_applicable", "not_yet_reached", "conflict", "not_checked"]
+        },
+        "summary": { "description": "英文结论，缺证时说明核查范围、原因及影响。", "$ref": "#/$defs/text" },
+        "evidence_ids": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        }
+      },
+      "if": { "properties": { "status": { "enum": ["confirmed", "observed", "inferred", "confirmed_absent", "not_yet_reached", "conflict"] } } },
+      "then": { "properties": { "evidence_ids": { "minItems": 1 } } }
+    },
+    "releaseObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "product_ids", "kind", "basis", "summary", "evidence_ids"],
+      "properties": {
+        "phase": { "$ref": "#/$defs/releasePhase" },
+        "product_ids": { "$ref": "#/$defs/releaseProductIds" },
+        "kind": {
+          "enum": [
+            "teaser", "announcement", "registration", "reservation", "pre_order", "official_launch",
+            "regular_sales", "headline", "subheadline", "slogan", "key_selling_points", "cta", "countdown",
+            "launch_notification", "early_pricing_information", "early_access", "exclusive_discount",
+            "reservation_discount", "deposit_credit", "price_lock", "giveaway_entry", "free_gift",
+            "bonus_points", "extended_warranty", "price_protection", "launch_benefit",
+            "super_early_bird", "early_bird", "launch_offer", "launch_exclusive", "launch_gift",
+            "launch_offer_ended", "regular_promotion", "regular_price", "availability", "coming_soon",
+            "available_for_pre_order", "available_now", "in_stock", "ready_to_ship", "backorder",
+            "sold_out", "out_of_stock", "estimated_shipping"
+          ]
+        },
+        "summary": { "description": "仅描述这一事实的英文展示内容。原文存入证据。", "$ref": "#/$defs/text" },
+        "placement": { "$ref": "#/$defs/text" },
+        "audience": { "$ref": "#/$defs/text" },
+        "campaign_id": { "$ref": "#/$defs/id" },
+        "evidence_ids": { "description": "首项为主证据，后续为佐证。", "$ref": "#/$defs/evidenceIds" },
+        "basis": { "enum": ["observed", "planned", "explicit", "calculated", "inferred"] },
+        "date": { "description": "目标市场当地日。观察日仅从首条证据的 captured_at 换算。", "$ref": "#/$defs/date" },
+        "window": {
+          "description": "前后快照界定的可能切换范围，两个引用都须列在本项证据中。",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from_evidence_id", "to_evidence_id"],
+          "properties": {
+            "from_evidence_id": { "$ref": "#/$defs/id" },
+            "to_evidence_id": { "$ref": "#/$defs/id" }
+          }
+        }
+      },
+      "oneOf": [
+        { "properties": { "basis": { "const": "observed" }, "date": false, "window": false } },
+        { "properties": { "basis": { "enum": ["planned", "explicit", "calculated"] }, "window": false }, "required": ["date"] },
+        { "properties": { "basis": { "const": "inferred" } }, "anyOf": [{ "required": ["date"] }, { "required": ["window"] }] }
+      ]
+    },
     "stage": {
       "description": "Q64、Q65、Q67。按 product_ids 标明适用型号，阶段允许重叠。只知开售日时 end.date 和 end.evidence_id 为 null，end.basis 为 unknown。Q182–Q186。型号须属于本次发布。早鸟阶段必引实际承载优惠的 L1 或 L2，其他阶段有明确关联也可引用。阶段引用同时列入双方的关联列表，不复制价格。",
       "type": "object",
@@ -644,12 +733,7 @@
         },
         "start": { "$ref": "#/$defs/datePoint" },
         "end": { "$ref": "#/$defs/datePoint" },
-        "product_ids": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/id" },
-          "uniqueItems": true,
-          "minItems": 1
-        },
+        "product_ids": { "$ref": "#/$defs/releaseProductIds" },
         "campaign_id": { "$ref": "#/$defs/id" }
       },
       "if": {

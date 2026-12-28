@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "schema_version": "0.8.0-draft",
-    "rules_revision": "Q1-Q330",
+    "schema_version": "0.9.0-draft",
+    "rules_revision": "Q1-Q331",
     "is_example": false,
     "brand": "EcoFlow",
     "market": "US",
@@ -21716,7 +21716,43 @@
         "C11",
         "C16"
       ],
-      "evidence_id": "E0074"
+      "evidence_id": "E0074",
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R01P1",
+            "R01P2",
+            "R01P3"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     },
     {
       "id": "R02",
@@ -21786,7 +21822,40 @@
       "campaign_ids": [
         "C17"
       ],
-      "evidence_id": "E0075"
+      "evidence_id": "E0075",
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R02P1",
+            "R02P2"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     },
     {
       "id": "R03",
@@ -21804,9 +21873,9 @@
         }
       ],
       "start": {
-        "date": null,
-        "basis": "unknown",
-        "evidence_id": null
+        "date": "2026-11-04",
+        "basis": "calculated",
+        "evidence_id": "E1155"
       },
       "end": {
         "date": null,
@@ -21814,6 +21883,24 @@
         "evidence_id": null
       },
       "stages": [
+        {
+          "type": "announcement",
+          "name": "EcoFlow announces the RIVER Gen4 Series",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "start": {
+            "date": "2026-11-04",
+            "basis": "explicit",
+            "evidence_id": "E1155"
+          },
+          "end": {
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
+          }
+        },
         {
           "type": "early_bird",
           "name": "SUPER EARLY BIRD",
@@ -21842,9 +21929,9 @@
           ],
           "campaign_id": "C24",
           "start": {
-            "date": null,
-            "basis": "unknown",
-            "evidence_id": null
+            "date": "2026-11-24",
+            "basis": "explicit",
+            "evidence_id": "E1155"
           },
           "end": {
             "date": null,
@@ -21857,7 +21944,504 @@
         "C24",
         "C25"
       ],
-      "evidence_id": "E1097"
+      "evidence_id": "E1155",
+      "observations": [
+        {
+          "phase": "pre_launch",
+          "kind": "announcement",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "EcoFlow announced both RIVER Gen4 models in a U.S. article dated November 4.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1155"
+          ],
+          "date": "2026-11-04",
+          "placement": "U.S. announcement"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "“Compact, Versatile Power for Home and On the Go” introduced the series in the announcement.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1155"
+          ],
+          "date": "2026-11-04",
+          "placement": "RIVER Gen4 section heading"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "EcoFlow announced November 24 as the start of pre-sales for both models.",
+          "basis": "planned",
+          "evidence_ids": [
+            "E1155"
+          ],
+          "date": "2026-11-24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "Both product pages showed “PRE-ORDER” on the announced opening day.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E1155",
+            "E1093",
+            "E1094"
+          ],
+          "campaign_id": "C24",
+          "date": "2026-11-24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "super_early_bird",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "Both product pages displayed “SUPER EARLY BIRD” alongside “PRE-ORDER.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1093",
+            "E1094"
+          ],
+          "campaign_id": "C24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The initial pre-order option listed December 4 for shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1156"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The initial pre-order option forecast stock on December 30.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1157"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "“Smallest in Its Class” and “Outsized Performance” appeared alongside “Power Every Step of the Trip.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1158"
+          ],
+          "placement": "U.S. series page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "price_protection",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "Eligible units came with 60 days of price protection at early-bird pricing.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1095",
+            "E1096"
+          ],
+          "campaign_id": "C24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "extended_warranty",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "Registration on the official site or app within six months of launch added a year to the two-year warranty.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1095",
+            "E1096"
+          ],
+          "campaign_id": "C24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_gift",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "The product FAQs described the USB-C to 12V car outlet adapter as a launch gift.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1099",
+            "E1100"
+          ],
+          "campaign_id": "C24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_gift",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The product page and Black Friday listing offered a free 20W charger with the 520.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1096",
+            "E1101"
+          ],
+          "campaign_id": "C24"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "The Thanksgiving Giveaway offered five RIVER units from November 24 through December 4. Full entry terms were unavailable.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1095",
+            "E1096"
+          ],
+          "campaign_id": "C25"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The RIVER collection listed the 260 with “EARLY BIRD” and “PRE-ORDER” together.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1159"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The collection showed Early Bird after the product page had shown Super Early Bird. The exact change date remains unknown.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E1093",
+            "E1159",
+            "E1162"
+          ],
+          "window": {
+            "from_evidence_id": "E1093",
+            "to_evidence_id": "E1159"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "summary": "Both cards showed pre-orders. The collection estimated early December shipping for the 260 and early January for the 520.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1098"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_gift",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The Black Friday page still listed a free 20W charger with the 520.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1160"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The product page still showed “EARLY BIRD” and “PRE-ORDER” with estimated mid-December shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1162",
+            "E1161"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The product page still showed “PRE-ORDER” and “SUPER EARLY BIRD.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1163"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The product page estimated mid-January 2027 shipping. The collection estimated early January at the same time.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1163",
+            "E1161"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_gift",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The holiday sale page also listed a free 20W charger with the 520.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1164"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The collection offered “Add to Cart” without a pre-order label for the 260.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1165"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The collection still labeled the 520 a pre-order with estimated early January shipping.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1165"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The collection dropped the pre-order label between these observations. The date when stock became available is unverified.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E1161",
+            "E1165",
+            "E1166"
+          ],
+          "window": {
+            "from_evidence_id": "E1161",
+            "to_evidence_id": "E1165"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The standalone unit displayed Early Bird and an add-to-cart button without a pre-order badge.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1166",
+            "E1169"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "super_early_bird",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The standalone unit retained both Super Early Bird and pre-order labels.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1167",
+            "E1168"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "super_early_bird",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The product page still showed Super Early Bird and pre-order messaging with a mid-January shipping estimate.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1168"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The product page still showed Early Bird for the standalone unit without a pre-order badge.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1169"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R03P1"
+          ],
+          "summary": "The product page still showed Early Bird and “Add to cart” for the standalone 260.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1170",
+            "E1172"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "sold_out",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The 520 still displayed Super Early Bird and pre-order messaging, but the standalone unit was sold out.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1171",
+            "E1172"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R03P2"
+          ],
+          "summary": "The product page still estimated mid-January shipping while the collection indicated early January.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E1171",
+            "E1172"
+          ]
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R03P1",
+            "R03P2"
+          ],
+          "status": "observed",
+          "summary": "The dated announcement introduced both models. The reviewed U.S. pages provided no evidence of a separate teaser campaign or advance signup reward.",
+          "evidence_ids": [
+            "E1155"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R03P1"
+          ],
+          "status": "observed",
+          "summary": "Pre-orders opened November 24. The 260 later displayed Early Bird and an add-to-cart button without a pre-order badge.",
+          "evidence_ids": [
+            "E1155",
+            "E1093",
+            "E1159",
+            "E1162",
+            "E1165",
+            "E1170"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R03P2"
+          ],
+          "status": "observed",
+          "summary": "Pre-orders opened November 24. The 520 retained Super Early Bird messaging even when sold out on December 27.",
+          "evidence_ids": [
+            "E1155",
+            "E1094",
+            "E1163",
+            "E1168",
+            "E1171"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R03P1"
+          ],
+          "status": "unknown",
+          "summary": "The 260 still carried Early Bird messaging on December 27. The start of regular sales and normal fulfillment remains unverified.",
+          "evidence_ids": [
+            "E1165",
+            "E1169",
+            "E1170"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R03P2"
+          ],
+          "status": "unknown",
+          "summary": "The 520 remained labeled for pre-order and showed sold out on December 27. Regular sales were unverified.",
+          "evidence_ids": [
+            "E1168",
+            "E1171",
+            "E1172"
+          ]
+        }
+      ]
     }
   ],
   "evidence": [
@@ -31092,6 +31676,150 @@
       "snapshot_url": "https://web.archive.org/web/20261104184613id_/https://us.ecoflow.com/products/delta-3800-gen4",
       "captured_at": "2026-11-04T18:46:13+00:00",
       "excerpt": "Promotion Period The Early Bird Period of the EcoFlow DELTA Gen4 Series Promotion (hereinafter referred to as the “Promotion”) is available exclusively from 12:00 AM PST on November 4, 2026, until 11:59 PM PST on December 7, 2026. Eligibility This promotion is available to all U.S. residents with a valid shipping address in the continental U.S. who are 18 years of age or older at the start of the Promotion Period (hereinafter referred to as \"Participants\"). Offers are not valid in Guam, Alaska, Hawaii, Puerto Rico, or the U.S. Virgin Islands. Promotion Benefits A. Benefit 1: Subscribe & Save 5% Off During the Early Bird Period , you can subscribe to updates on the EcoFlow DELTA Gen4 Series by entering your email address on an EcoFlow DELTA Gen4 Series product pages or the New Release Collection page on the EcoFlow online Store (https://us.ecoflow.com/) , or on the EcoFlow DELTA Gen4 Series pages of the EcoFlow official website( https://www.ecoflow.com/us ).We’ll send you a welcome email with a 5% off discount code that can be used on eligible EcoFlow DELTA Gen4 Series purchases from November 4 through December 7, 2026 . This discount cannot be combined with other promotions.By subscribing, you’ll also receive the latest news and offers. You may unsubscribe from marketing emails at any time by following the unsubscribe instructions included in each email. B. Benefit 2: Free Gift Offer Customers who place a qualifying order for an EcoFlow DELTA 3000 Gen4 or EcoFlow DELTA 3800 Gen4 from November 4 through December 7, 2026, will receive one free EcoFlow DELTA Series Folding Transport Cart (referred to as the “Trolley”) (retail value: USD $99) on a first-come, first-served basis. A total of 500 Trolleys are available. The offer will end automatically once all 500 Trolleys have been claimed, even if the Promotion Period has not yet ended. The free gift is available only for orders placed through the EcoFlow online store at us.ecoflow.com . The Trolley will ship together with the qualifying product once the product is available."
+    },
+    {
+      "id": "E1155",
+      "type": "release_announcement",
+      "url": "https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:41:12-08:00",
+      "excerpt": "EcoFlow - 2026/11/4 … SEATTLE, Nov. 4, 2026 /PRNewswire/ -- EcoFlow , a leading provider of eco-friendly power solutions, announced its new DELTA Gen4 and RIVER Gen4 Series … RIVER Gen4 Series: Compact, Versatile Power for Home and On the Go … The new RIVER Gen4 Series features the RIVER 260 Gen4 and RIVER 520 Gen4. … The RIVER Gen4 Series will be available for pre-sale beginning November 24."
+    },
+    {
+      "id": "E1156",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4",
+      "snapshot_url": "https://web.archive.org/web/20261124165713id_/https://us.ecoflow.com/products/river-260-gen-4",
+      "captured_at": "2026-11-24T08:57:13-08:00",
+      "excerpt": "RIVER 260 Gen4 Super Early Bird Price USD $219 $289 Pre-order | Ships Dec 4 … \"published_at\":\"2026-11-23T21:00:17-08:00\""
+    },
+    {
+      "id": "E1157",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4",
+      "snapshot_url": "https://web.archive.org/web/20261124165713id_/https://us.ecoflow.com/products/river-520-gen-4",
+      "captured_at": "2026-11-24T08:57:13-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station Final Price：$309 USD $569 Pre-order | In Stock on December 30 … \"published_at\":\"2026-11-23T20:58:32-08:00\""
+    },
+    {
+      "id": "E1158",
+      "type": "release_banner",
+      "url": "https://www.ecoflow.com/us/river-gen4-series",
+      "snapshot_url": "https://web.archive.org/web/20261124165714id_/https://www.ecoflow.com/us/river-gen4-series",
+      "captured_at": "2026-11-24T08:57:14-08:00",
+      "excerpt": "EcoFlow RIVER Gen4 Series Smallest in Its Class 1 Outsized Performance … EcoFlow RIVER 260 Gen4 EcoFlow RIVER 520 Gen4 … Power Every Step of the Trip"
+    },
+    {
+      "id": "E1159",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/river-series",
+      "snapshot_url": "https://web.archive.org/web/20261202183917id_/https://us.ecoflow.com/collections/river-series",
+      "captured_at": "2026-12-02T10:39:17-08:00",
+      "excerpt": "EARLY BIRD PRE-ORDER 43% OFF EcoFlow RIVER 260 Gen4 Portable Power Station"
+    },
+    {
+      "id": "E1160",
+      "type": "campaign_product_card",
+      "url": "https://us.ecoflow.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261206001647id_/https://us.ecoflow.com/pages/black-friday",
+      "captured_at": "2026-12-05T16:16:47-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station + FREE 20W Charger"
+    },
+    {
+      "id": "E1161",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release?utm_source=youtube&utm_medium=social&utm_campaign=titan",
+      "snapshot_url": "https://web.archive.org/web/20261208123355id_/https://us.ecoflow.com/collections/new-release?utm_source=youtube&utm_medium=social&utm_campaign=titan",
+      "captured_at": "2026-12-08T04:33:55-08:00",
+      "excerpt": "RIVER Gen4 Series RIVER 260 Gen4 Portable Power Station Day-Trip Power | 256Wh Capacity | 300W AC Output | 600W X-Boost Pre order, Ships in mid-December. $229 Member-only $229 $399 (Non-member price) Add to Cart Shop Now RIVER 520 Gen4 Portable Power Station Overnight Power | 512Wh Capacity | 500W AC Output | 1000W X-Boost Pre order, Ships in early January. $309 Member-only $309 $569 (Non-member price) Add to Cart"
+    },
+    {
+      "id": "E1162",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4?utm_campaign=river4&utm_sourcce=YouTube&utm_medium=social",
+      "snapshot_url": "https://web.archive.org/web/20261208123356id_/https://us.ecoflow.com/products/river-260-gen-4?utm_campaign=river4&utm_sourcce=YouTube&utm_medium=social",
+      "captured_at": "2026-12-08T04:33:56-08:00",
+      "excerpt": "RIVER 260 Gen4 Portable Power Station EARLY BIRD PRE-ORDER … Pre-order now. Expected to ship in mid-December."
+    },
+    {
+      "id": "E1163",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4?utm_source=YouTube&utm_medium=social&utm_campaign=river4",
+      "snapshot_url": "https://web.archive.org/web/20261208123356id_/https://us.ecoflow.com/products/river-520-gen-4?utm_source=YouTube&utm_medium=social&utm_campaign=river4",
+      "captured_at": "2026-12-08T04:33:56-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station PRE-ORDER SUPER EARLY BIRD … Pre-order · Expected to ship mid-January 2027"
+    },
+    {
+      "id": "E1164",
+      "type": "campaign_product_card",
+      "url": "https://us.ecoflow.com/pages/holiday-sale",
+      "snapshot_url": "https://web.archive.org/web/20261209100820id_/https://us.ecoflow.com/pages/holiday-sale",
+      "captured_at": "2026-12-09T02:08:20-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station + FREE 20W Charger"
+    },
+    {
+      "id": "E1165",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": "https://web.archive.org/web/20261220052829id_/https://us.ecoflow.com/collections/new-release",
+      "captured_at": "2026-12-19T21:28:29-08:00",
+      "excerpt": "RIVER Gen4 Series RIVER 260 Gen4 Portable Power Station Day-Trip Power | 256Wh Capacity | 300W AC Output | 600W X-Boost $229 Member-only $229 $399 (Non-member price) Add to Cart Shop Now RIVER 520 Gen4 Portable Power Station Overnight Power | 512Wh Capacity | 500W AC Output | 1000W X-Boost Pre order, Ships in early January. $309 Member-only $309 $569 (Non-member price) Add to Cart"
+    },
+    {
+      "id": "E1166",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4?variant=67639187865673",
+      "snapshot_url": "https://web.archive.org/web/20261220135552id_/https://us.ecoflow.com/products/river-260-gen-4?variant=67639187865673",
+      "captured_at": "2026-12-20T05:55:52-08:00",
+      "excerpt": "RIVER 260 Gen4 Portable Power Station EARLY BIRD No reviews 256Wh Capacity … Selection Summary RIVER 260 Gen4 RIVER 260 Gen4 USD $229 $399 USD $229 $399 -$170 Flexible installment payment options available. Learn More Add to cart"
+    },
+    {
+      "id": "E1167",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4?variant=67639190683721",
+      "snapshot_url": "https://web.archive.org/web/20261221005346id_/https://us.ecoflow.com/products/river-520-gen-4?variant=67639190683721",
+      "captured_at": "2026-12-20T16:53:46-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station PRE-ORDER SUPER EARLY BIRD … Pre-order · Expected to ship mid-January 2027"
+    },
+    {
+      "id": "E1168",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4",
+      "snapshot_url": "https://web.archive.org/web/20261222235658id_/https://us.ecoflow.com/products/river-520-gen-4",
+      "captured_at": "2026-12-22T15:56:58-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station PRE-ORDER SUPER EARLY BIRD … Pre-order · Expected to ship mid-January 2027"
+    },
+    {
+      "id": "E1169",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4",
+      "snapshot_url": "https://web.archive.org/web/20261222235659id_/https://us.ecoflow.com/products/river-260-gen-4",
+      "captured_at": "2026-12-22T15:56:59-08:00",
+      "excerpt": "RIVER 260 Gen4 Portable Power Station EARLY BIRD No reviews 256Wh Capacity … Selection Summary RIVER 260 Gen4 RIVER 260 Gen4 USD $229 $399 USD $229 $399 -$170 Flexible installment payment options available. Learn More Add to cart"
+    },
+    {
+      "id": "E1170",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-260-gen-4",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:40:00-08:00",
+      "excerpt": "RIVER 260 Gen4 Portable Power Station EARLY BIRD No reviews 256Wh Capacity … Selection Summary RIVER 260 Gen4 RIVER 260 Gen4 USD $249 $399 USD $249 $399 -$150 Flexible installment payment options available. Learn More Add to cart"
+    },
+    {
+      "id": "E1171",
+      "type": "product_page",
+      "url": "https://us.ecoflow.com/products/river-520-gen-4",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:40:00-08:00",
+      "excerpt": "RIVER 520 Gen4 Portable Power Station PRE-ORDER Ships Mid-January 2027 … RIVER 520 Gen4 Portable Power Station Super Early Bird · Save $260 USD $309 $569 Sold Out Pre-order · Expected to ship mid-January 2027"
+    },
+    {
+      "id": "E1172",
+      "type": "release_page",
+      "url": "https://us.ecoflow.com/collections/new-release",
+      "snapshot_url": null,
+      "captured_at": "2026-12-27T23:40:00-08:00",
+      "excerpt": "RIVER Gen4 Series RIVER 260 Gen4 Portable Power Station Day-Trip Power | 256Wh Capacity | 300W AC Output | 600W X-Boost $249 Member-only $249 $399 (Non-member price) Add to Cart Shop Now RIVER 520 Gen4 Portable Power Station Overnight Power | 512Wh Capacity | 500W AC Output | 1000W X-Boost Pre order, Ships in early January. $309 Member-only $309 $569 (Non-member price) Sold out"
     }
   ],
   "decisions": [
@@ -31881,23 +32609,6 @@
       "alternatives": []
     },
     {
-      "target_id": "R03",
-      "field": "stages",
-      "selected_evidence_ids": [
-        "E1097",
-        "E1093",
-        "E1094",
-        "E1098"
-      ],
-      "rule_ids": [
-        "Q6",
-        "Q7",
-        "Q8"
-      ],
-      "reason": "The store lists both models together as new arrivals, groups them under one named series and explicitly identifies pre-orders on both pages. No start or end date is stated for either stage.",
-      "alternatives": []
-    },
-    {
       "target_id": "C26",
       "field": "start.date",
       "selected_evidence_ids": [
@@ -32098,6 +32809,131 @@
       ],
       "reason": "The November 4 U.S. product terms confirm the same early-bird dates and the two models named in the joint collection terms.",
       "alternatives": []
+    },
+    {
+      "target_id": "R03",
+      "field": "start",
+      "rule_ids": [
+        "Q7",
+        "Q66",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1155"
+      ],
+      "alternatives": [],
+      "reason": "The November 4 U.S. announcement is the earliest dated stage. The article was checked in December. No November replay was recovered, and the date does not establish a teaser campaign start."
+    },
+    {
+      "target_id": "R03",
+      "field": "stages[2].start",
+      "rule_ids": [
+        "Q6",
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1155",
+        "E1093",
+        "E1094",
+        "E1156",
+        "E1157"
+      ],
+      "alternatives": [
+        {
+          "value": "Product page publication on November 23",
+          "evidence_id": "E1156"
+        },
+        {
+          "value": "Product page publication on November 23",
+          "evidence_id": "E1157"
+        }
+      ],
+      "reason": "The U.S. article named both models and specified November 24 for pre-sale. Both product pages showed pre-orders that day. Earlier publication timestamps describe page metadata only."
+    },
+    {
+      "target_id": "R03",
+      "field": "stages[1].start",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1093",
+        "E1094",
+        "E1095",
+        "E1096"
+      ],
+      "alternatives": [],
+      "reason": "The November 24 observation establishes both promotional labels without fixing their start. The Thanksgiving drawing and pre-sale dates apply to different actions."
+    },
+    {
+      "target_id": "R03",
+      "field": "stages[2].end",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1161",
+        "E1165",
+        "E1166",
+        "E1168",
+        "E1170",
+        "E1171"
+      ],
+      "alternatives": [],
+      "reason": "The 260 lost its pre-order badge while the 520 retained it. Neither actual pre-order end date is stated. Shipping estimates, accessory notices and bundle stock do not set those boundaries."
+    },
+    {
+      "target_id": "R03",
+      "field": "observations[14].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1093",
+        "E1159",
+        "E1162"
+      ],
+      "alternatives": [],
+      "reason": "The 260 product and collection pages show different labels at the two observations. The December 8 product page confirms the Early Bird wording. The pages may have changed at different times."
+    },
+    {
+      "target_id": "R03",
+      "field": "observations[23].window",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1161",
+        "E1165",
+        "E1166"
+      ],
+      "alternatives": [],
+      "reason": "These captures show a change in the 260 collection card, corroborated by the standalone option. They do not establish the final day of pre-orders or the day of first delivery."
+    },
+    {
+      "target_id": "R03",
+      "field": "phase_reviews[4].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E1163",
+        "E1161",
+        "E1171",
+        "E1172"
+      ],
+      "alternatives": [
+        {
+          "value": "Early January",
+          "evidence_id": "E1172"
+        },
+        {
+          "value": "Mid-January 2027",
+          "evidence_id": "E1171"
+        }
+      ],
+      "reason": "The 520 product and collection pages disagree on the expected shipping window. Both estimates are retained separately from any regular-sales date."
     }
   ],
   "coverage": {
@@ -32311,7 +33147,7 @@
           "start": "2026-11-24",
           "end": "2026-11-30",
           "reason": "release_dates_unknown",
-          "note": "Both RIVER Gen4 units are labeled as pre-orders with early-bird pricing on November 24. Shipment or stock estimates cannot establish release dates.",
+          "note": "Both models opened for pre-sale November 24. The exact promotional boundaries and pre-order end dates remain unknown. December checks found different availability and shipping messages by model.",
           "campaign_id": "C24"
         },
         {
@@ -32637,6 +33473,18 @@
           "end": "2026-11-12",
           "campaign_id": "C15",
           "note": "E0839–E0853 and E1152 retain the November 12 capture time and excerpts. The replay URL contained recipient tracking codes. Removing those codes redirected to a different date, so the link is omitted. The clean campaign URL is provided."
+        },
+        {
+          "start": "2026-11-04",
+          "end": "2026-11-23",
+          "reason": "partial_content",
+          "note": "The U.S. RIVER Gen4 announcement was read on December 27. No November replay of this article or earlier model-specific signup benefit was recovered. Recheck https://www.ecoflow.com/us/blog/ecoflow-unveils-delta-gen4-and-river-gen4-series-delivering-longer-lasting-power-in-smaller-lighter-designs"
+        },
+        {
+          "start": "2026-11-24",
+          "end": "2026-11-30",
+          "reason": "release_dates_unknown",
+          "note": "RIVER Gen4 follow-up through December 27 did not establish regular sales for either model. The 260 retained Early Bird messaging. The 520 showed pre-order and sold-out labels together. Recheck https://us.ecoflow.com/collections/new-release and each standalone product page."
         }
       ]
     }

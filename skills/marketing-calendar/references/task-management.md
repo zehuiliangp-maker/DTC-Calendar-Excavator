@@ -58,6 +58,8 @@
 
 每批在 `batches` 登记有效文件，借助 `last_completed` 和 `next_action` 定位到快照、活动或新品阶段。在 `pending_tasks` 和 `unresolved_issues` 区分待核来源、访问缺口和证据冲突。暂停时保存已处理部分和下一条的位置，并在 `history` 记明范围和原因。
 
+**Q331 · 新品补证。** 06 向 04 回查时，在 `pending_tasks` 列出型号、待补事实、快照范围和入口。补证后重查相关 05、06 批次及促销关联。某阶段没有查到证据时，在该型号的 `phase_reviews` 说明结论，不能据此跳过整个 06。
+
 **执行、覆盖和验收分别判定。** 例如已查完可访问的页面，但一个活动页快照始终受限，已记清范围且无待执行步骤，04 可为 `completed`，`coverage.wayback.status` 为 `partial`。是否有校验警告由实际检查决定。
 
 **Q308 · 跳过要有依据。** 记明原因、证据及对后续工作的影响，只有前置成果已经可用或本项确实无需执行，下游才可继续。查无新品意味着已完成 06 并留下空结果。补生成报告可复用同一份通过 [Q322](data-management.md#q322) 及其余必要检查的当前版本 JSON。访问失败和缺少必要的校验能力不得伪装成 `skipped`。
@@ -93,8 +95,8 @@
   "timezone": "America/Los_Angeles",
   "period": {"start": "2026-01-01", "end": "2026-01-31"},
   "depth": "standard",
-  "original_versions": {"skill_version": "0.1.0-alpha.10", "schema_version": "0.8.0-draft", "rules_revision": "Q1-Q330"},
-  "versions": {"skill_version": "0.1.0-alpha.10", "schema_version": "0.8.0-draft", "rules_revision": "Q1-Q330"},
+  "original_versions": {"skill_version": "0.1.0-alpha.11", "schema_version": "0.9.0-draft", "rules_revision": "Q1-Q331"},
+  "versions": {"skill_version": "0.1.0-alpha.11", "schema_version": "0.9.0-draft", "rules_revision": "Q1-Q331"},
   "task_status": "in_progress",
   "validation_status": "pending",
   "delivery_status": "pending",

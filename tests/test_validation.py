@@ -23,6 +23,12 @@ def point(day, basis="explicit", evidence="E001"):
 UNKNOWN = point(None, "unknown", None)
 
 
+def reviews(*models):
+    return [dict(phase=phase, product_ids=list(models), status="unknown",
+                 summary="No usable captures.", evidence_ids=[])
+            for phase in ("pre_launch", "launch_offers", "regular_sales")]
+
+
 def campaign(cid, name, parent=None):
     row = dict(id=cid, level="L1", parent_id=parent, name=name, name_source="official_title",
                name_evidence_id="E001", start=point("2026-01-01"), end=point("2026-01-10"),
@@ -35,7 +41,7 @@ def campaign(cid, name, parent=None):
 def calendar_data(*campaigns):
     sources = {"E001": "campaign_terms", "E002": "campaign_page", "E003": "homepage_banner"}
     return dict(
-        metadata=dict(schema_version="0.8.0-draft", rules_revision="Q1-Q330", is_example=True,
+        metadata=dict(schema_version="0.9.0-draft", rules_revision="Q1-Q331", is_example=True,
                       brand="Sample", market="US", currency="USD", timezone="America/Los_Angeles",
                       period=dict(start="2026-01-01", end="2026-01-31")),
         campaigns=list(campaigns), new_releases=[], decisions=[],
@@ -61,11 +67,11 @@ class BenefitTests(unittest.TestCase):
 
     def test_legacy_files_and_mixed_benefits_require_migration(self):
         self.assertEqual(validate(self.data), [])
-        for version in ("0.6.0-draft", "0.7.0-draft"):
+        for version in ("0.6.0-draft", "0.7.0-draft", "0.8.0-draft"):
             with self.subTest(version=version):
                 self.data["metadata"]["schema_version"] = version
                 self.assertInvalidShape()
-        self.data["metadata"]["schema_version"] = "0.8.0-draft"
+        self.data["metadata"]["schema_version"] = "0.9.0-draft"
         legacy = dict(type="gift", reward="One free sample", evidence_id="E001", periods=[self.period])
         self.data["campaigns"].append(dict(self.campaign, id="C02", mechanics=[legacy]))
         self.assertInvalidShape()
@@ -195,7 +201,7 @@ class ValidationTests(unittest.TestCase):
         self.assertIn((level, rule), [(f.level, f.rule) for f in findings], findings)
 
     def test_real_samples_are_unchanged_and_keep_unknown_rounds(self):
-        for brand, warnings, skips in (("jackery", 0, 0), ("ecoflow", 3, 5), ("bluetti", 0, 18)):
+        for brand, warnings, skips in (("jackery", 0, 0), ("ecoflow", 3, 6), ("bluetti", 0, 21)):
             with self.subTest(brand=brand):
                 source = EXAMPLES / f"{brand}-us-2026-07_11/result.json"
                 original = source.read_bytes()
@@ -249,16 +255,16 @@ class ValidationTests(unittest.TestCase):
         self.data["coverage"]["wayback"]["gaps"][0]["note"] = "未覆盖"
         self.assertFalse([f for f in validate(self.data) if f.level == "error"])
 
-    def test_report_text_checks_release_and_visible_models(self):
+    def test_report_text_checks_models_even_when_only_referenced_by_phase_review(self):
         stage = dict(type="pre_order", name="预售", product_ids=["P001"],
                      start=point("2026-01-07"), end=UNKNOWN)
         self.data["new_releases"].append(dict(
             id="R1", name="新品", name_source="official_title", series="系列",
             products=[{"id": "P000", "name": "未关联型号"}, {"id": "P001", "name": "型号"}],
-            stages=[stage], campaign_ids=[],
+            stages=[stage], campaign_ids=[], observations=[], phase_reviews=reviews("P000", "P001"),
             start=point("2026-01-07", "calculated"), end=UNKNOWN, evidence_id="E001"))
         self.assertCountEqual([f.path for f in validate(self.data) if f.level == "error"], [
-            "new_releases[0].name", "new_releases[0].products[1].name",
+            "new_releases[0].name", "new_releases[0].products[0].name", "new_releases[0].products[1].name",
             "new_releases[0].stages[0].name",
         ])
 
@@ -407,6 +413,7 @@ class ValidationTests(unittest.TestCase):
         stage = dict(type="early_bird", name=None, product_ids=["P001"], campaign_id="C04",
                      start=point("2026-01-07"), end=UNKNOWN)
         release = dict(id="R1", name="Launch", name_source="official_title", series=None,
+                       observations=[], phase_reviews=reviews("P001"),
                        products=[{"id": "P001", "name": "Item"}], stages=[stage], campaign_ids=["C04"],
                        start=point("2026-01-07", "calculated"), end=UNKNOWN, evidence_id="E001")
         self.data["new_releases"].append(release)

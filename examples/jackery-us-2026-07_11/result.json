@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "schema_version": "0.8.0-draft",
-    "rules_revision": "Q1-Q330",
+    "schema_version": "0.9.0-draft",
+    "rules_revision": "Q1-Q331",
     "is_example": false,
     "brand": "Jackery",
     "market": "US",
@@ -13187,7 +13187,37 @@
         "date": "2026-09-03",
         "evidence_id": "E332",
         "basis": "calculated"
-      }
+      },
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R001"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R001"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R001"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     }
   ],
   "evidence": [

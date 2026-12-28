@@ -1,0 +1,151 @@
+"""Q331: observed facts, effective dates and missing phases are independent."""
+
+from copy import deepcopy
+from datetime import datetime
+import json
+import unittest
+from zoneinfo import ZoneInfo
+
+from test_validation import EXAMPLES, UNKNOWN, calendar_data, point, reviews, validate
+
+
+class ReleaseChecks(unittest.TestCase):
+    def setUp(self):
+        self.data = calendar_data()
+        self.fact = dict(phase="regular_sales", kind="regular_sales", basis="observed",
+                         product_ids=["M1"], summary="Regular orders are open.", evidence_ids=["E001"])
+        self.reviews = reviews("M1")
+        self.reviews[0].update(status="not_observed", summary="No teaser found in the reviewed pages.")
+        self.reviews[1].update(status="confirmed_absent", summary="No launch offer per the FAQ.",
+                               evidence_ids=["E002"])
+        self.reviews[2].update(status="observed", summary="Ordering was available.", evidence_ids=["E001"])
+        self.release = dict(id="R1", name="Direct launch", name_source="official_title", series=None,
+                            products=[dict(id="M1", name="Example")], start=UNKNOWN, end=UNKNOWN,
+                            observations=[self.fact], phase_reviews=self.reviews, stages=[],
+                            campaign_ids=[], evidence_id="E001")
+        self.data["new_releases"].append(self.release)
+
+    def errors(self):
+        return {f.rule for f in validate(self.data) if f.level == "error"}
+
+    def test_direct_sales_requires_no_teaser_offer_campaign_or_invented_date(self):
+        before = deepcopy(self.data)
+        self.assertEqual([(f.rule, f.level) for f in validate(self.data)], [("Q210", "skip")])
+        self.assertEqual(before, self.data)
+        self.release["start"] = point("2026-01-02", "calculated")
+        self.assertEqual(self.errors(), {"Q189"})
+        self.release["observations"] = []
+        self.assertEqual(self.errors(), {"schema"})
+
+    def test_phase_coverage_is_per_model(self):
+        self.release.update(series="Series")
+        self.release["products"].append(dict(id="M2", name="Second model"))
+        self.assertEqual(self.errors(), {"Q331"})
+        for row in self.reviews:
+            row["product_ids"].append("M2")
+        self.assertFalse(self.errors())
+        self.reviews.append(dict(self.reviews[2], product_ids=["M2"]))
+        self.assertEqual(self.errors(), {"Q331"})
+
+    def test_no_evidence_cannot_prove_absence(self):
+        for status in ("unknown", "not_observed", "not_checked", "not_applicable"):
+            self.reviews[0]["status"] = status
+            self.assertFalse(self.errors())
+        for status in ("confirmed_absent", "confirmed", "observed", "inferred", "not_yet_reached", "conflict"):
+            self.reviews[0]["status"] = status
+            self.assertEqual(self.errors(), {"schema"})
+        self.reviews[0]["evidence_ids"] = ["E002", "E003"]
+        self.assertFalse(self.errors())
+
+    def test_observation_dates_are_discriminated(self):
+        for basis in ("explicit", "calculated", "planned", "inferred"):
+            with self.subTest(basis=basis):
+                self.fact["basis"] = basis
+                self.assertEqual(self.errors(), {"schema"})
+                self.fact["date"] = "2026-01-02"
+                self.assertFalse(self.errors())
+                del self.fact["date"]
+        self.fact.update(basis="observed", date="2026-01-02")
+        self.assertEqual(self.errors(), {"schema"})
+
+    def test_window_compares_instants_and_checks_candidate_in_market_time(self):
+        self.data["evidence"][0]["captured_at"] = "2026-01-03T07:00:00Z"
+        self.data["evidence"][1]["captured_at"] = "2026-01-02T23:55:00-08:00"
+        self.fact.update(basis="inferred", evidence_ids=["E001", "E002"],
+                         window=dict(from_evidence_id="E001", to_evidence_id="E002"))
+        self.assertFalse(self.errors())  # Window only, without guessing a date.
+        self.fact["date"] = "2026-01-02"
+        self.assertFalse(self.errors())
+        self.fact["date"] = "2026-01-03"
+        self.assertEqual(self.errors(), {"Q331"})
+        del self.fact["date"]
+        self.fact["evidence_ids"] = ["E001"]
+        self.assertEqual(self.errors(), {"Q331"})
+        self.fact["evidence_ids"].append("E002")
+        for time in ("2026-01-03T06:59:59Z", "2026-01-02T23:00:00-08:00"):
+            self.data["evidence"][1]["captured_at"] = time
+            self.assertEqual(self.errors(), {"Q331"})
+        self.fact["basis"] = "observed"
+        self.assertEqual(self.errors(), {"schema"})
+
+    def test_bad_model_campaign_source_or_display_text(self):
+        for row in (self.fact, self.reviews[2]):
+            for key, value, rule in [("product_ids", ["foreign"], "Q182"),
+                                     ("evidence_ids", ["missing"], "Q212"), ("summary", "缺失", "Q322")]:
+                original = row[key]
+                row[key] = value
+                self.assertIn(rule, self.errors())
+                row[key] = original
+        self.fact.update(campaign_id="C7", placement="页面", audience="会员")
+        self.assertEqual(self.errors(), {"Q185", "Q322"})
+
+
+class FieldSamples(unittest.TestCase):
+    def load_release(self, brand, rid):
+        data = json.loads((EXAMPLES / f"{brand}-us-2026-07_11/result.json").read_text(encoding="utf-8"))
+        self.zone = ZoneInfo(data["metadata"]["timezone"])
+        self.evidence = {e["id"]: e for e in data["evidence"]}
+        r = next(r for r in data["new_releases"] if r["id"] == rid)
+        self.assertTrue(all(p["status"] != "not_checked" for p in r["phase_reviews"]))
+        self.facts = r["observations"]
+        return r
+
+    def observed(self, kind):
+        return {(datetime.fromisoformat(self.evidence[o["evidence_ids"][0]]["captured_at"]
+                                        .replace("Z", "+00:00")).astimezone(self.zone).date().isoformat(),
+                 tuple(o["product_ids"])) for o in self.facts if o["kind"] == kind and o["basis"] == "observed"}
+
+    def test_river_announcement_preorder_and_model_divergence(self):
+        r = self.load_release("ecoflow", "R03")
+        stages = {s["type"]: s for s in r["stages"]}
+        self.assertEqual(r["start"]["date"], "2026-11-04")
+        self.assertEqual(stages["announcement"]["start"]["basis"], "explicit")
+        self.assertEqual(stages["pre_order"]["start"]["date"], "2026-11-24")
+        self.assertEqual(stages["early_bird"]["start"], UNKNOWN)
+        self.assertEqual(r["end"], UNKNOWN)
+        self.assertIn(("2026-11-24", ("R03P1", "R03P2")), self.observed("super_early_bird"))
+        self.assertIn(("2026-12-02", ("R03P1",)), self.observed("early_bird"))
+        self.assertIn(("2026-12-27", ("R03P2",)), self.observed("sold_out"))
+        self.assertTrue(all(p["status"] == "unknown" for p in r["phase_reviews"]
+                            if p["phase"] == "regular_sales"))
+        self.assertTrue(any(o["kind"] == "launch_gift" and o["product_ids"] == ["R03P2"]
+                            and "20W" in o["summary"] for o in self.facts))
+
+    def test_apex_observations_do_not_set_start_or_end(self):
+        r = self.load_release("bluetti", "N02")
+        self.assertEqual(r["start"], UNKNOWN)
+        self.assertEqual(r["end"]["date"], "2026-11-18")
+        self.assertIn("Ends Nov 18", self.evidence[r["end"]["evidence_id"]]["excerpt"])
+        self.assertEqual([s["end"]["basis"] for s in r["stages"] if s["type"] == "early_bird"],
+                         ["explicit", "unknown"])
+        self.assertTrue(any("Start Small. Scale Big. Power More." in o["summary"] for o in self.facts))
+        for kind in ("early_pricing_information", "launch_notification", "giveaway_entry"):
+            self.assertIn(("2026-10-22", ("R02",)), self.observed(kind))
+        self.assertFalse(any(o["kind"] in ("price_lock", "free_gift") for o in self.facts))
+        self.assertEqual([o["date"] for o in self.facts if o["basis"] == "planned"], ["2026-11-04"])
+        self.assertIn(("2026-11-05", ("R02",)), self.observed("official_launch"))
+        self.assertIn(("2026-11-08", ("R02",)), self.observed("pre_order"))
+        self.assertIn(("2026-11-30", ("R02",)), self.observed("early_bird"))
+        self.assertEqual({o["date"] for o in self.facts if "window" in o}, {"2026-12-01", "2026-12-06"})
+        self.assertIn(("2026-12-07", ("R02",)), self.observed("regular_price"))
+        self.assertFalse(self.observed("regular_sales"))

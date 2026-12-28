@@ -146,7 +146,7 @@
     .dense .track { padding-top: 38px }
     .dense .days > div { position: relative; padding-top: 0 }
     .dense .days > div:not(.weekend, .off) { border-color: transparent }
-    .dense .days b { font-size: 12px; position: absolute; top: 10px; margin: 0; left: 50%; transform: translateX(-50%); white-space: nowrap }
+    .dense .days b { font-size: 12px; position: absolute; top: 10px; margin: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 1 }
     .dense .days div:first-child b { left: 5px; transform: none }
     .dense .days div:last-child b { left: auto; right: 5px; transform: none }
     .lane { min-height: clamp(70px, 8.6vh, 92px); border-top: 1px solid rgb(36 64 106 / 10%); display: flex; align-items: center }
@@ -192,6 +192,20 @@
     .stage-dot::before { content: ""; width: 13px; height: 13px; box-shadow: 0 0 0 3px white; transition: transform .16s }
     .stage-dot:is(:hover,:focus-visible)::before { transform: scale(1.24) }
     .stage-dot:is(:hover,:focus-visible) { z-index: 1 }
+    .observed { --stage-color: #195ea7 }
+    .planned { --stage-color: #7d4ca5 }
+    .explicit { --stage-color: #126551 }
+    .calculated { --stage-color: #586a88 }
+    .inferred { --stage-color: #986122 }
+    .dot.observed, .stage-dot.observed::before { background: white; border: 2px solid var(--stage-color) }
+    .dot.planned, .stage-dot.planned::before { border-radius: 2px; rotate: 45deg }
+    .dot.explicit, .stage-dot.explicit::before { border-radius: 2px }
+    .dot.calculated, .stage-dot.calculated::before { border-radius: 2px; background: white; border: 2px solid var(--stage-color) }
+    .stage-dot.grouped::before {
+      content: attr(data-count); display: grid; place-items: center;
+      width: 21px; height: 21px; color: white; background: #344b6a; font-size: 12px; font-weight: 640;
+    }
+    .dense .stage-dot.grouped::before { font-size: 10px; width: 18px; height: 18px }
     .release { display: flex; align-items: center; width: max-content }
     .release[aria-expanded="true"] { color: var(--blue) }
     #tip { position: fixed; padding: 9px 13px; pointer-events: none; background: #172435; color: #fff; font-size: 13px; line-height: 1.55; max-width: min(310px, 90vw); white-space: pre-line; overflow-wrap: anywhere; border-radius: 8px; z-index: 2 }
@@ -362,6 +376,31 @@
     .publication time { font-weight: 500 }
     .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
     .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
+    .record > .reviews + .stages { padding-top: 2px }
+    .reviews details + details { margin-top: 7px }
+    .review-status, .entry-meta { font-size: 13px; line-height: 1.4; font-weight: 510; color: #53637a }
+    .review-status { flex: none; max-width: 42%; overflow-wrap: normal; text-align: right; margin-left: auto }
+    .review-status[data-status="confirmed"] { color: #146751 }
+    .review-status:is([data-status="conflict"],[data-status="unknown"],[data-status="inferred"]) { color: #855219 }
+    .entry-meta { display: block; margin-top: 3px }
+    .publication .entry-title { flex: 1; min-width: 0 }
+    .publication .entry-title time { max-width: none }
+    .publication .entry-title h4 { font-size: 15px }
+    .publication .entry-title .stage-meta { flex-wrap: wrap; gap: 1px 10px }
+    .publication .entry-title .stage-meta span { flex: 1 1 auto }
+    .publication .entry-title .stage-meta time { margin-left: auto }
+    .publication .entry-body p { padding: 0; color: inherit }
+    .entry-body { font-size: 14px; color: #46586e; padding: 10px 12px 5px; line-height: 1.55 }
+    .entry-body > * + * { margin-top: 5px }
+    .entry-body strong { color: var(--ink); font-weight: 600; margin-right: 4px }
+    .entry-body a { color: var(--blue); text-underline-offset: 3px }
+    .entry-body a:hover { text-decoration: underline }
+    .entry-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; font-size: 13px }
+    .entry-sources a { padding-block: 4px }
+    .entry-meta .outside-period { display: inline-block; color: #855219 }
+    .entry-body .window { margin: 9px 0; padding-left: 10px; border-left: 2px solid #dfbb88 }
+    .entry-body .window time { white-space: nowrap; display: inline-block; font-size: 13px }
+    .entry-body .window span { display: inline-block; min-width: 41px }
     .milled-link {
       justify-content: center;
       gap: 8px;
@@ -612,8 +651,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <script id="result" type="application/json">
 {
   "metadata": {
-    "schema_version": "0.8.0-draft",
-    "rules_revision": "Q1-Q330",
+    "schema_version": "0.9.0-draft",
+    "rules_revision": "Q1-Q331",
     "is_example": false,
     "brand": "BLUETTI",
     "market": "US",
@@ -8491,7 +8530,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       ],
       "campaign_ids": [],
-      "evidence_id": "E411"
+      "evidence_id": "E411",
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R01"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R01"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R01"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     },
     {
       "id": "N02",
@@ -8505,23 +8574,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       ],
       "start": {
-        "date": "2026-09-24",
-        "basis": "calculated",
-        "evidence_id": "E412"
+        "date": null,
+        "basis": "unknown",
+        "evidence_id": null
       },
       "end": {
-        "date": "2026-11-30",
+        "date": "2026-11-18",
         "basis": "calculated",
-        "evidence_id": "E416"
+        "evidence_id": "E441"
       },
       "stages": [
         {
           "type": "teaser",
           "name": "Apex 200 Coming Very Soon",
           "start": {
-            "date": "2026-09-24",
-            "basis": "inferred",
-            "evidence_id": "E412"
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
           },
           "end": {
             "date": null,
@@ -8536,9 +8605,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "type": "teaser",
           "name": "Pre-launch prize signup",
           "start": {
-            "date": "2026-10-22",
-            "basis": "inferred",
-            "evidence_id": "E285"
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
           },
           "end": {
             "date": null,
@@ -8552,11 +8621,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         },
         {
           "type": "official_launch",
-          "name": "Planned sale date announced by BLUETTI",
+          "name": "Available Now",
           "start": {
-            "date": "2026-11-04",
-            "basis": "explicit",
-            "evidence_id": "E413"
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
           },
           "end": {
             "date": null,
@@ -8571,14 +8640,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "type": "early_bird",
           "name": "Super Early-Bird Price",
           "start": {
-            "date": "2026-11-05",
-            "basis": "inferred",
-            "evidence_id": "E415"
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
           },
           "end": {
             "date": "2026-11-18",
-            "basis": "inferred",
-            "evidence_id": "E415"
+            "basis": "explicit",
+            "evidence_id": "E441"
           },
           "product_ids": [
             "R02"
@@ -8589,14 +8658,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "type": "early_bird",
           "name": "Early-Bird Price",
           "start": {
-            "date": "2026-11-19",
-            "basis": "inferred",
-            "evidence_id": "E416"
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
           },
           "end": {
-            "date": "2026-11-30",
-            "basis": "inferred",
-            "evidence_id": "E416"
+            "date": null,
+            "basis": "unknown",
+            "evidence_id": null
           },
           "product_ids": [
             "R02"
@@ -8609,7 +8678,440 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "C18",
         "C19"
       ],
-      "evidence_id": "E412"
+      "evidence_id": "E412",
+      "observations": [
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Start Small. Scale Big. Power More.” appeared above “Apex 200 Coming Very Soon.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E412",
+            "E432",
+            "E433"
+          ],
+          "placement": "Prime Day and store promotion pages"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "registration",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Stay in the Loop” offered news about launches and exclusive offers. No specific Apex 200 reward was listed.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E412",
+            "E432",
+            "E433"
+          ],
+          "placement": "Newsletter signup"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Start Small. Scale Big. Power More.” remained on the Prime Day page.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E432"
+          ],
+          "placement": "Newsletter signup"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Apex 200 Coming Very Soon” appeared in the store promotion page signup.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E433"
+          ],
+          "placement": "Store promotion page"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "slogan",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Big enough for real backup. Light enough to move. Built to grow with your energy needs.”",
+          "basis": "observed",
+          "evidence_ids": [
+            "E285"
+          ],
+          "placement": "Apex 200 landing page"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "early_pricing_information",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Get Early Access” offered early pricing details. The signup did not specify a locked price.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E285",
+            "E436",
+            "E437"
+          ],
+          "campaign_id": "C15",
+          "audience": "Launch list subscribers"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "launch_notification",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The launch list offered launch alerts, availability updates, bundle details and product news.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E285",
+            "E434"
+          ],
+          "campaign_id": "C15",
+          "audience": "Launch list subscribers"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "giveaway_entry",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "Subscribers had a chance to win prizes. Prize counts and full entry rules were unavailable.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E285",
+            "E436",
+            "E437"
+          ],
+          "campaign_id": "C15",
+          "audience": "Launch list subscribers"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "countdown",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Apex 200 Coming Soon | Unlock Pre-Launch Exclusives” appeared with a countdown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E435",
+            "E436",
+            "E286",
+            "E438"
+          ],
+          "placement": "Store announcement bar"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "registration",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The launch page still offered early pricing details, launch alerts and a prize draw.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E437"
+          ],
+          "campaign_id": "C15",
+          "placement": "Apex 200 landing page"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "official_launch",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "BLUETTI planned to start sales on November 4. The exact checkout opening remains unverified.",
+          "basis": "planned",
+          "evidence_ids": [
+            "E413",
+            "E434"
+          ],
+          "date": "2026-11-04",
+          "placement": "Launch FAQ"
+        },
+        {
+          "phase": "pre_launch",
+          "kind": "countdown",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The pre-launch countdown targeted midnight PST. The prize signup deadline remains unknown.",
+          "basis": "calculated",
+          "evidence_ids": [
+            "E436",
+            "E286",
+            "E438"
+          ],
+          "date": "2026-11-05",
+          "placement": "Store announcement bar"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "super_early_bird",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The Black Friday page showed the standalone Apex 200 at the Super Early-Bird price.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E415",
+            "E439"
+          ],
+          "campaign_id": "C18"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "official_launch",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The homepage said “Available Now.” The product page showed limited stock ready to ship.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E414",
+            "E439"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "pre_order",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The product page changed to “Pre-Order: Ships Nov. 19” while retaining the Super Early-Bird offer.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E440"
+          ],
+          "campaign_id": "C18"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The shipping estimate moved to late January. The Super Early-Bird price was still displayed.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E441"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "super_early_bird",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "“Apex 200 Super Early Bird Price: Ends Nov 18!” was the product-specific deadline.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E441"
+          ],
+          "campaign_id": "C18",
+          "date": "2026-11-18"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The campaign card showed “Early-Bird Price.” The standalone option matched it despite a remaining “Super Early Bird Special” heading.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E442",
+            "E443"
+          ],
+          "campaign_id": "C19"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The Black Friday card still showed the Early-Bird offer.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E416"
+          ],
+          "campaign_id": "C19"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The Early-Bird label remained visible on the last day of the research period.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E444"
+          ],
+          "campaign_id": "C19"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "December 1 is a possible changeover based on the Cyber Monday schedule. The campaign card and product page do not establish when Early Bird ended.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E444",
+            "E445",
+            "E450"
+          ],
+          "date": "2026-12-01",
+          "window": {
+            "from_evidence_id": "E444",
+            "to_evidence_id": "E445"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The standalone option showed a different discount with no early-bird label.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E445",
+            "E446"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The same standalone discount was still visible without an early-bird label.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E446"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The standalone product page showed the regular price and a “Buy Now” button.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E447",
+            "E448",
+            "E449"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "Orders placed from November 24 were due to ship in purchase order starting in mid-February.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E447"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The Christmas sale began December 6. The regular price may have returned that day, between two product page checks.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E446",
+            "E447",
+            "E450",
+            "E451"
+          ],
+          "date": "2026-12-06",
+          "window": {
+            "from_evidence_id": "E446",
+            "to_evidence_id": "E447"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R02"
+          ],
+          "summary": "The U.S. power station collection still listed the standalone unit at the regular price.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E449"
+          ]
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R02"
+          ],
+          "status": "observed",
+          "summary": "A teaser and newsletter signup preceded a launch list with pricing information, alerts and a prize draw. Signup dates remain unknown.",
+          "evidence_ids": [
+            "E412",
+            "E285",
+            "E434",
+            "E436",
+            "E437"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R02"
+          ],
+          "status": "observed",
+          "summary": "Sales were visible by November 5. Super Early Bird ended November 18. The next early-bird offer was still visible on November 30.",
+          "evidence_ids": [
+            "E414",
+            "E439",
+            "E441",
+            "E442",
+            "E444"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R02"
+          ],
+          "status": "inferred",
+          "summary": "The regular price and an order button appeared on December 7. Shipping was deferred. The exact switch date and return to in-stock delivery remain unknown.",
+          "evidence_ids": [
+            "E446",
+            "E447",
+            "E448",
+            "E449"
+          ]
+        }
+      ]
     },
     {
       "id": "N03",
@@ -8652,7 +9154,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       ],
       "campaign_ids": [],
-      "evidence_id": "E417"
+      "evidence_id": "E417",
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R03"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R03"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R03"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     },
     {
       "id": "N04",
@@ -8712,7 +9244,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       ],
       "campaign_ids": [],
-      "evidence_id": "E418"
+      "evidence_id": "E418",
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R04"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R04"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R04"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     },
     {
       "id": "N05",
@@ -8772,7 +9334,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       ],
       "campaign_ids": [],
-      "evidence_id": "E431"
+      "evidence_id": "E431",
+      "observations": [],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R05"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R05"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R05"
+          ],
+          "status": "not_checked",
+          "summary": "This phase has not been reviewed under Q331.",
+          "evidence_ids": []
+        }
+      ]
     }
   ],
   "evidence": [
@@ -12223,6 +12815,166 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "snapshot_url": "https://web.archive.org/web/20261206224758/https://www.bluettipower.com/pages/pioneer-5000-e-generator",
       "captured_at": "2026-12-06T14:47:58-08:00",
       "excerpt": "1. Campaign Launch \u0026 Pre-launch Sign-up The BLUETTI Pioneer 5000 officially launches on Indiegogo in mid-January. Starting Nov 30, you can sign up on the pre-launch page to receive the latest product and campaign updates. 2. Pre-order with a $10 Deposit \u0026 Exclusive VIP Benefits as follow: ▶ VIP Pricing – Deposit customers are guaranteed access to the lowest Super Early Bird price tier for Pioneer 5000 perks throughout the Indiegogo campaign. ▶ Priority Shipping – Be Among the First to Get Your Pioneer 5000! Shipments will be processed in order of Backer Number, with pre-orders receiving priority for faster delivery. Please note that warehouse arrival and regional delivery times may differ. ▶ $200 Value Gift – Receive a gift worth $200+, shipped together with your Pioneer 5000 bundle. ▶ BLUETTI Bucks – Become a pre-order customer, participate activities in the BLUETTI Pioneer 5000 Launch Group community, and complete your order to earn up to 10,000 BLUETTI Bucks. These reservation benefits are only available during the BLUETTI Pioneer 5000 Indiegogo campaign and are not valid on BLUETTI’s website. The $10 deposit is refundable for customers who do not purchase the BLUETTI Pioneer 5000 on Indiegogo when the campaign ends. One deposit per email/account—please use the same email address as your Indiegogo account."
+    },
+    {
+      "id": "E432",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/prime-day",
+      "snapshot_url": "https://web.archive.org/web/20260928095436id_/https://www.bluettipower.com/pages/prime-day",
+      "captured_at": "2026-09-28T02:54:36-07:00",
+      "excerpt": "Start Small. Scale Big. Power More. Apex 200 Coming Very Soon Stay in the Loop Be the first to know our new releases and exclusive offers. Subscribe Now"
+    },
+    {
+      "id": "E433",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/bluetti-discount",
+      "snapshot_url": "https://web.archive.org/web/20261019145956id_/https://www.bluettipower.com/pages/bluetti-discount",
+      "captured_at": "2026-10-19T07:59:56-07:00",
+      "excerpt": "Start Small. Scale Big. Power More. Apex 200 Coming Very Soon Stay in the Loop Be the first to know our new releases and exclusive offers. Back Now"
+    },
+    {
+      "id": "E434",
+      "type": "release_announcement",
+      "url": "https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261022073234id_/https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "captured_at": "2026-10-22T00:32:34-07:00",
+      "excerpt": "Apex 200 is planned to go on sale November 4, 2026. Join the launch list for availability, bundle details, and product updates."
+    },
+    {
+      "id": "E435",
+      "type": "countdown",
+      "url": "https://www.bluettipower.com/collections/power-stations",
+      "snapshot_url": "https://web.archive.org/web/20261026151726id_/https://www.bluettipower.com/collections/power-stations",
+      "captured_at": "2026-10-26T08:17:26-07:00",
+      "excerpt": "Apex 200 Coming Soon | Unlock Pre-Launch Exclusives … data-time=\"1793865600000\""
+    },
+    {
+      "id": "E436",
+      "type": "countdown",
+      "url": "https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261027093520id_/https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "captured_at": "2026-10-27T02:35:20-07:00",
+      "excerpt": "Apex 200 Coming Soon | Unlock Pre-Launch Exclusives … Subscribe for early pricing details, launch alerts, and a chance to win prizes. Get Early Access … data-time=\"1793865600000\""
+    },
+    {
+      "id": "E437",
+      "type": "release_banner",
+      "url": "https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261102020850id_/https://www.bluettipower.com/pages/apex-200-expandable-power-station",
+      "captured_at": "2026-11-01T18:08:50-08:00",
+      "excerpt": "Subscribe for early pricing details, launch alerts, and a chance to win prizes. Get Early Access"
+    },
+    {
+      "id": "E438",
+      "type": "countdown",
+      "url": "https://www.bluettipower.com/pages/bluetti-discount",
+      "snapshot_url": "https://web.archive.org/web/20261102131715id_/https://www.bluettipower.com/pages/bluetti-discount",
+      "captured_at": "2026-11-02T05:17:15-08:00",
+      "excerpt": "Apex 200 Coming Soon | Unlock Pre-Launch Exclusives … data-time=\"1793865600000\""
+    },
+    {
+      "id": "E439",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261105154800id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-11-05T07:48:00-08:00",
+      "excerpt": "Apex 200 in Limited Stock \u0026 Ready to Ship. Super Early-Bird Price In Stock … Super Early-Bird US$300.00 OFF Apex 200 US$1,099.00"
+    },
+    {
+      "id": "E440",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261108194833id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-11-08T11:48:33-08:00",
+      "excerpt": "Pre-Order: Ships Nov. 19 Super Early-Bird Price … Super Early-Bird US$300.00 OFF Apex 200 US$1,099.00"
+    },
+    {
+      "id": "E441",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261116055055id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-11-15T21:50:55-08:00",
+      "excerpt": "The Apex 200 is expected to ship in late January. Super Early-Bird Price … Apex 200 Super Early Bird Price: Ends Nov 18! … Super Early-Bird US$300.00 OFF Apex 200 US$1,099.00"
+    },
+    {
+      "id": "E442",
+      "type": "campaign_module",
+      "url": "https://www.bluettipower.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261119160317id_/https://www.bluettipower.com/pages/black-friday",
+      "captured_at": "2026-11-19T08:03:17-08:00",
+      "excerpt": "$250 Early-Bird Price Apex 200 The Most Versatile 2.5kWh Power Station for Home \u0026 RV Modular Expansion:3.2kW/2.56kWh--6kW/100kWh RV Ready:Shore Power + 12V/30A DC Port Smart Power:4 Independent Smart AC Outlets 4.9(16 reviews) $ 1,149"
+    },
+    {
+      "id": "E443",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261119163915id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-11-19T08:39:15-08:00",
+      "excerpt": "Super Early Bird Special … Basic Advanced US$250.00 OFF Apex 200 US$1,149.00"
+    },
+    {
+      "id": "E444",
+      "type": "campaign_module",
+      "url": "https://www.bluettipower.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261130180747id_/https://www.bluettipower.com/pages/black-friday",
+      "captured_at": "2026-11-30T10:07:47-08:00",
+      "excerpt": "$250 Early-Bird Price Apex 200 The Most Versatile 2.5kWh Power Station for Home \u0026 RV Modular Expansion:3.2kW/2.56kWh--6kW/100kWh RV Ready:Shore Power + 12V/30A DC Port Smart Power:4 Independent Smart AC Outlets 4.8(24 reviews) $ 1,149"
+    },
+    {
+      "id": "E445",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261202183915id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-12-02T10:39:15-08:00",
+      "excerpt": "US$200.00 OFF Apex 200 US$1,199.00"
+    },
+    {
+      "id": "E446",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261205140619id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-12-05T06:06:19-08:00",
+      "excerpt": "US$200.00 OFF Apex 200 US$1,199.00"
+    },
+    {
+      "id": "E447",
+      "type": "product_page",
+      "url": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "snapshot_url": "https://web.archive.org/web/20261207190100id_/https://www.bluettipower.com/products/apex-200-expandable-power-station",
+      "captured_at": "2026-12-07T11:01:00-08:00",
+      "excerpt": "Orders placed on or after Nov. 24 (PST): Ships starting mid-February (in order of purchase). … Basic Advanced Apex 200 US$1,399.00 … Buy Now"
+    },
+    {
+      "id": "E448",
+      "type": "campaign_product_card",
+      "url": "https://www.bluettipower.com/pages/bluetti-discount",
+      "snapshot_url": "https://web.archive.org/web/20261209053120id_/https://www.bluettipower.com/pages/bluetti-discount",
+      "captured_at": "2026-12-08T21:31:20-08:00",
+      "excerpt": "New Apex 200 3.6kW | 2.56kWh 4.9(33 reviews) $ 1,399 Add to cart"
+    },
+    {
+      "id": "E449",
+      "type": "release_page",
+      "url": "https://www.bluettipower.com/collections/power-stations",
+      "snapshot_url": "https://web.archive.org/web/20261228055853id_/https://www.bluettipower.com/collections/power-stations",
+      "captured_at": "2026-12-27T21:58:53-08:00",
+      "excerpt": "Versatile 2.5kWh Power Station Apex 200 2,560 Wh | Up to 3,600W | LiFePO₄ $1,399"
+    },
+    {
+      "id": "E450",
+      "type": "official_announcement",
+      "url": "https://www.bluettipower.com/blogs/buying-guide/portable-power-station-black-friday-buying-guide",
+      "snapshot_url": "https://web.archive.org/web/20261108194856id_/https://www.bluettipower.com/blogs/buying-guide/portable-power-station-black-friday-buying-guide",
+      "captured_at": "2026-11-08T11:48:56-08:00",
+      "excerpt": "BLUETTI's BFCM event runs from November 5–18 for Early Access, November 19–30 for the main Black Friday Sale, and December 1–5 for Cyber Monday."
+    },
+    {
+      "id": "E451",
+      "type": "campaign_terms",
+      "url": "https://www.bluettipower.com/pages/bluetti-discount",
+      "snapshot_url": "https://web.archive.org/web/20261209053120id_/https://www.bluettipower.com/pages/bluetti-discount",
+      "captured_at": "2026-12-08T21:31:20-08:00",
+      "excerpt": "The BLUETTI Christmas Sale runs from 00:00 (local time) on 6 December 2026 to 23:59 (local time) on 19 December 2026"
     }
   ],
   "decisions": [
@@ -12399,10 +13151,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "Q18"
       ],
       "selected_evidence_ids": [
-        "E286"
+        "E286",
+        "E436",
+        "E438"
       ],
       "alternatives": [],
-      "reason": "The pre-launch announcement for Apex 200 counts down to 1793865600000 ms, November 5 at 00:00 PST. The last full pre-launch day is November 4."
+      "reason": "The Apex 200 countdown targets November 5 at 00:00 PST (1793865600000 ms). November 4 is the last full day before that target for the promotional banner. The drawing deadline and the opening of checkout remain unverified."
     },
     {
       "target_id": "C16",
@@ -12524,152 +13278,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ],
       "alternatives": [],
       "reason": "This is when the archived US site explicitly promoted the new arrival. The first-ever announcement date and actual sales start are unverified."
-    },
-    {
-      "target_id": "N02",
-      "field": "start",
-      "rule_ids": [
-        "Q66"
-      ],
-      "selected_evidence_ids": [
-        "E412"
-      ],
-      "alternatives": [],
-      "reason": "The release boundary is the earliest known stage start."
-    },
-    {
-      "target_id": "N02",
-      "field": "end",
-      "rule_ids": [
-        "Q66"
-      ],
-      "selected_evidence_ids": [
-        "E416"
-      ],
-      "alternatives": [],
-      "reason": "The release boundary is the latest known stage end."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[0].start",
-      "rule_ids": [
-        "Q6",
-        "Q7"
-      ],
-      "selected_evidence_ids": [
-        "E412"
-      ],
-      "alternatives": [],
-      "reason": "This is when the archived US site explicitly promoted the teaser. The first-ever announcement date and actual sales start are unverified."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[1].start",
-      "rule_ids": [
-        "Q6",
-        "Q7"
-      ],
-      "selected_evidence_ids": [
-        "E285"
-      ],
-      "alternatives": [],
-      "reason": "This is when the archived US site explicitly promoted the teaser. The first-ever announcement date and actual sales start are unverified."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[3].start",
-      "rule_ids": [
-        "Q6",
-        "Q7"
-      ],
-      "selected_evidence_ids": [
-        "E415"
-      ],
-      "alternatives": [],
-      "reason": "This is when the archived US site explicitly promoted the new arrival. The first-ever announcement date and actual sales start are unverified."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[4].start",
-      "rule_ids": [
-        "Q6",
-        "Q7"
-      ],
-      "selected_evidence_ids": [
-        "E416"
-      ],
-      "alternatives": [],
-      "reason": "This is when the archived US site explicitly promoted the new arrival. The first-ever announcement date and actual sales start are unverified."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[2].start",
-      "rule_ids": [
-        "Q6",
-        "Q7"
-      ],
-      "selected_evidence_ids": [
-        "E413",
-        "E414"
-      ],
-      "alternatives": [],
-      "reason": "The launch FAQ names November 4 as the planned on-sale date. The homepage confirms availability by November 5. The exact opening of checkout was not observed."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[3].start",
-      "rule_ids": [
-        "Q6",
-        "Q9"
-      ],
-      "selected_evidence_ids": [
-        "E415",
-        "E308"
-      ],
-      "alternatives": [],
-      "reason": "The Apex 200 card is labeled as early-bird pricing within this Black Friday phase. The date follows the corresponding phase terms. Separate price boundaries were not stated."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[3].end",
-      "rule_ids": [
-        "Q6",
-        "Q9"
-      ],
-      "selected_evidence_ids": [
-        "E415",
-        "E308"
-      ],
-      "alternatives": [],
-      "reason": "The Apex 200 card is labeled as early-bird pricing within this Black Friday phase. The date follows the corresponding phase terms. Separate price boundaries were not stated."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[4].start",
-      "rule_ids": [
-        "Q6",
-        "Q9"
-      ],
-      "selected_evidence_ids": [
-        "E416",
-        "E360"
-      ],
-      "alternatives": [],
-      "reason": "The Apex 200 card is labeled as early-bird pricing within this Black Friday phase. The date follows the corresponding phase terms. Separate price boundaries were not stated."
-    },
-    {
-      "target_id": "N02",
-      "field": "stages[4].end",
-      "rule_ids": [
-        "Q6",
-        "Q9"
-      ],
-      "selected_evidence_ids": [
-        "E416",
-        "E360"
-      ],
-      "alternatives": [],
-      "reason": "The Apex 200 card is labeled as early-bird pricing within this Black Friday phase. The date follows the corresponding phase terms. Separate price boundaries were not stated."
     },
     {
       "target_id": "N03",
@@ -12852,6 +13460,158 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       ],
       "alternatives": [],
       "reason": "The reservation benefits require an Indiegogo purchase and the terms explicitly exclude BLUETTI website purchases. November 30 is stated for updates only. No standalone US store promotion was inferred."
+    },
+    {
+      "target_id": "N02",
+      "field": "start",
+      "rule_ids": [
+        "Q6",
+        "Q66",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E412",
+        "E285",
+        "E413",
+        "E414",
+        "E439"
+      ],
+      "alternatives": [],
+      "reason": "The first teaser and sale observations are not launch boundaries. The FAQ gives a plan, and the verified countdown targets the pre-launch banner. No stage start is independently dated."
+    },
+    {
+      "target_id": "N02",
+      "field": "end",
+      "rule_ids": [
+        "Q66",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E441"
+      ],
+      "alternatives": [],
+      "reason": "November 18 is the only explicitly dated stage end. This calculated boundary applies to the Super Early-Bird tier and does not establish when all launch offers ended."
+    },
+    {
+      "target_id": "N02",
+      "field": "stages[2].start",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E413",
+        "E436",
+        "E286",
+        "E414",
+        "E439"
+      ],
+      "alternatives": [],
+      "reason": "The FAQ announced November 4 as a plan. The countdown targeted midnight on November 5 and the store showed availability that morning. None of these fixes the actual opening time."
+    },
+    {
+      "target_id": "N02",
+      "field": "stages[3].end",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E441"
+      ],
+      "alternatives": [],
+      "reason": "The product page itself states the November 18 deadline. The sitewide promotion dates are insufficient to establish the opening day."
+    },
+    {
+      "target_id": "N02",
+      "field": "stages[4].start",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E442",
+        "E443"
+      ],
+      "alternatives": [
+        {
+          "value": "Super Early Bird Special",
+          "evidence_id": "E443"
+        }
+      ],
+      "reason": "The November 19 campaign card and standalone option agree on the changed offer. The remaining general heading does not override the item-level label or establish the switch date."
+    },
+    {
+      "target_id": "N02",
+      "field": "stages[4].end",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E444",
+        "E445"
+      ],
+      "alternatives": [],
+      "reason": "The November 30 observation and the December 2 discount narrow the search. The sitewide Black Friday closing date does not prove this item’s deadline."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[11].date",
+      "rule_ids": [
+        "Q18",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E436",
+        "E286",
+        "E438"
+      ],
+      "alternatives": [],
+      "reason": "The pre-launch banner targets 1793865600000 milliseconds after the Unix epoch, or November 5 at 00:00 PST. The October 22 timer was attached to a separate Member’s Day notice."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[20].date",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E444",
+        "E445",
+        "E450"
+      ],
+      "alternatives": [],
+      "reason": "Cyber Monday began December 1. The last Black Friday card with an Early-Bird label and the next standalone product page show different offers on different pages. The campaign change is a candidate only."
+    },
+    {
+      "target_id": "N02",
+      "field": "observations[25].date",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E446",
+        "E447",
+        "E450",
+        "E451",
+        "E448"
+      ],
+      "alternatives": [],
+      "reason": "The December 5 and 7 standalone options differ. December 6 aligns with the storewide transition from Cyber Monday to the Christmas sale. Neither promotion assigns that switch date to Apex 200."
+    },
+    {
+      "target_id": "N02",
+      "field": "phase_reviews[2].status",
+      "rule_ids": [
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E446",
+        "E447",
+        "E448",
+        "E449"
+      ],
+      "alternatives": [],
+      "reason": "The same standalone unit returned to regular pricing between observations and could be ordered. The shipment estimate precludes assuming immediate delivery."
     }
   ],
   "coverage": {
@@ -13035,6 +13795,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "reason": "partial_content",
           "note": "The Banff US landing page confirms online submissions, but not a full eligibility list, the winner-selection process, or opening and closing dates. In-person Canadian festival benefits were excluded.",
           "campaign_id": "C20"
+        },
+        {
+          "start": "2026-09-24",
+          "end": "2026-11-05",
+          "reason": "release_dates_unknown",
+          "note": "Apex 200 teaser and signup opening dates are unknown. No checkout evidence was recovered for the planned November 4 launch. Recheck https://www.bluettipower.com/pages/apex-200-expandable-power-station and the product page."
+        },
+        {
+          "start": "2026-11-05",
+          "end": "2026-11-30",
+          "reason": "release_dates_unknown",
+          "note": "Only the Apex 200 Super Early-Bird deadline is explicit. Other price boundaries remain unknown. December follow-up found regular pricing and deferred shipping, without an exact regular-sales start. Recheck https://www.bluettipower.com/products/apex-200-expandable-power-station around the price transitions."
         }
       ]
     }
@@ -13051,6 +13823,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stageLabels = {
       teaser: 'Teaser', announcement: 'Announcement', pre_order: 'Pre-order',
       early_bird: 'Early bird', official_launch: 'Launch'
+    };
+    const phaseLabels = {pre_launch:'Pre-launch', launch_offers:'Launch Offers', regular_sales:'Regular Sales'};
+    const basisLabels = {explicit:'Official date', calculated:'Calculated', planned:'Planned', observed:'Observed', inferred:'Candidate'};
+    const reviewLabels = {
+      confirmed:'Confirmed', observed:'Observed', inferred:'Inferred', not_observed:'Not observed', confirmed_absent:'Confirmed absent',
+      unknown:'Unknown', not_applicable:'Not applicable', not_yet_reached:'Not yet reached',
+      conflict:'Conflicting evidence', not_checked:'Not checked'
     };
     const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
     const panel = byId('panel');
@@ -13092,6 +13871,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return (a.start.date || a.end.date || 'z').localeCompare(b.start.date || b.end.date || 'z');
     }
 
+    // Only observations use the capture day. Scheduled and official events use their target date.
+    const localTime = new Intl.DateTimeFormat('en-US', {
+      timeZone:data.metadata.timezone, year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23', timeZoneName:'short'
+    });
+    const captures = new Map();
+    function capture(id) {
+      if (captures.has(id)) return captures.get(id);
+      const time = new Date(evidence.get(id)?.captured_at);
+      if (Number.isNaN(time.getTime())) return {};
+      const parts = Object.fromEntries(localTime.formatToParts(time).map(p => [p.type,p.value]));
+      const date = [parts.year,parts.month,parts.day].join('-');
+      const clock = [parts.hour,parts.minute,parts.second].join(':') + ' ' + parts.timeZoneName;
+      const value = {date, text:spanText(date,null,true) + ' · ' + clock};
+      captures.set(id,value);
+      return value;
+    }
+    const eventDate = o => o.basis === 'observed' ? capture(o.evidence_ids[0]).date : o.date;
+    const inPeriod = date => date && date >= period.start && date <= period.end;
+    function markerDate(row) {
+      if (!row.kind) return [row.start.date,row.end.date].find(inPeriod);
+      const date = eventDate(row);
+      return row.basis !== 'inferred' && inPeriod(date) ? date : null;
+    }
+    function entryTitle(row) {
+      if (!row.kind) return label(row);
+      if (row.kind === 'cta') return 'Call to action';
+      return row.kind.replace('pre_order','pre-order').replaceAll('_',' ').replace(/^./,c => c.toUpperCase());
+    }
+    function stageBasis(stage) {
+      const parts = [];
+      for (const [side, point] of [['Start',stage.start],['End',stage.end]]) {
+        if (point.date) parts.push(side + ({explicit:' stated', inferred:' inferred', calculated:' calculated'}[point.basis] || ''));
+        else if (point.basis === 'conflict') parts.push(side + ' disputed');
+      }
+      return parts.join(' · ') || 'Date unknown';
+    }
+    function entryMeta(row) {
+      if (!row.kind) return stageBasis(row);
+      const basis = row.window && !row.date ? 'Transition window' : basisLabels[row.basis];
+      return phaseLabels[row.phase] + ' · ' + basis;
+    }
+    function releasePeriod(r) {
+      if (r.start.date && r.end.date) {
+        return (r.start.basis === 'calculated' || r.end.basis === 'calculated' ? 'Known stage dates · ' : '') + dates(r,true);
+      }
+      if (r.start.date) {
+        return (r.start.basis === 'calculated' ? 'Earliest known stage start' : 'Release start') + ' · ' + dates(r,true);
+      }
+      if (r.end.date) {
+        return (r.end.basis === 'calculated' ? 'Latest known stage end' : 'Release end') + ' · ' + spanText(r.end.date,null,true);
+      }
+      return 'Release dates unknown';
+    }
+
     byId('brand').textContent = brand;
     const logo = byId('brand-logo');
     const showInitial = () => {
@@ -13112,6 +13946,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!data.new_releases.some(r => r.stages.some(s => s.type === type))) continue;
       const key = el('span', byId('legend'));
       el('i', key, 'dot ' + type);
+      key.append(title);
+    }
+    for (const [basis, title] of Object.entries(basisLabels)) {
+      if (!data.new_releases.some(r => r.observations?.some(o => o.basis === basis && markerDate(o)))) continue;
+      const key = el('span', byId('legend'));
+      el('i', key, 'dot ' + basis);
       key.append(title);
     }
 
@@ -13411,16 +14251,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       name.dataset.id = release.id;
       trigger(name,release);
       const groups = new Map();
-      for (const s of stages) {
-        const n = [s.start.date,s.end.date].map(stamp).find(t => t != null && t >= from && t <= to);
+      for (const entry of [...stages,...(release.observations || [])]) {
+        const n = stamp(markerDate(entry));
         if (n == null) continue;
         if (!groups.has(n)) groups.set(n,[]);
-        groups.get(n).push(s);
+        groups.get(n).push(entry);
       }
       const x = n => (columns.get(n).left + columns.get(n).right) / 2;
+      // A single month can have ten-pixel columns on mobile. Stagger adjacent
+      // buttons only where their touch targets would otherwise overlap.
+      const levels = [];
+      const markers = [...groups].sort(([a],[b]) => a-b).map(([when,list]) => {
+        const cell = columns.get(when);
+        const size = Math.min(32,Math.max(24,cell.right-cell.left));
+        const position = Math.max(size/2,Math.min(months.at(-1).right-size/2,x(when)));
+        let level = 0;
+        while (levels[level] > position-size/2 + .01) level++;
+        levels[level] = position + size/2;
+        return {when,list,size,position,level};
+      });
       const left = groups.size ? x(Math.min(...groups.keys())) : 0;
       const right = groups.size ? x(Math.max(...groups.keys())) : 0;
-      const depth = Math.max(1,...Array.from(groups.values(),g => g.length));
       const above = mobile.matches || months.length > 1 || Math.max(left,width-right) < 210;
       if (above) {
         name.style.cssText = 'position:static; width:100%; padding:10px 12px;';
@@ -13428,32 +14279,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       } else {
         positionName(name,left,right,width,false);
       }
-      const step = 27;
       const top = above ? name.offsetHeight : 0;
-      const height = Math.max(above ? 39 : name.offsetHeight+18,depth*step+12);
+      const height = Math.max(above ? 39 : name.offsetHeight+18,levels.length*28+10);
       lane.style.minHeight = Math.max(lane.clientHeight,height+top)+'px';
       const center = top + (lane.clientHeight-top)/2;
       const line = el('div',lane,'connector');
       line.style.top = (center-1)+'px';
       const dots = [];
-      for (const [when,list] of groups) {
-        const cell = columns.get(when);
-        list.forEach((s,i) => {
-          const dot = el('button',lane,'stage-dot '+s.type);
-          dot.dataset.release = release.id;
-          dot.style.top = (center + (i-(list.length-1)/2)*step)+'px';
-          dot.style.width = Math.min(32,cell.right-cell.left)+'px';
-          const info = [label(s) + ' · ' + dates(s),models(release,s)].join('\n');
-          dot.setAttribute('aria-label',info);
-          dot.onpointerenter = ev => { if (ev.pointerType !== 'touch' && !gesture) showTip(dot,info) };
-          dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
-          dot.onblur = dot.onpointerleave = hideTip;
-          trigger(dot,release,s);
-          dots.push({dot,position:x(when)});
-        });
+      for (const {when,list,size,position,level} of markers) {
+        const dot = el('button',lane,'stage-dot');
+        if (list.some(row => row.kind)) dot.classList.add('observation-dot');
+        if (list.length > 1) {
+          dot.classList.add('grouped');
+          dot.dataset.count = list.length;
+        } else dot.classList.add(list[0].type || list[0].basis);
+        dot.dataset.release = release.id;
+        dot.dataset.date = markerDate(list[0]);
+        dot.style.top = (center + (level-(levels.length-1)/2)*28)+'px';
+        dot.style.width = size+'px';
+        const lines = list.map(row => [entryTitle(row),entryMeta(row),row.kind ? '' : dates(row),models(release,row)].filter(Boolean).join(' · '));
+        const title = [release.name,dateLabel(when)].join(' · ');
+        const info = [title,...lines.slice(0,3)].join('\n') + (lines.length > 3 ? '\n+' + (lines.length-3) + ' more' : '');
+        dot.setAttribute('aria-label',[title,...lines].join(', '));
+        dot.onpointerenter = ev => { if (ev.pointerType !== 'touch' && !gesture) showTip(dot,info) };
+        dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
+        dot.onblur = dot.onpointerleave = hideTip;
+        trigger(dot,release,new Set(list));
+        dots.push({dot,position});
       }
       const endpoints = [release,...stages].filter(visible)
-        .flatMap(s => [stamp(s.start.date),stamp(s.end.date)]).filter(t => t != null);
+        .flatMap(s => [stamp(s.start.date),stamp(s.end.date)]).filter(t => t != null).concat([...groups.keys()]);
       const first = endpoints.length ? columns.get(Math.max(from,Math.min(...endpoints))).left : 0;
       const last = endpoints.length ? columns.get(Math.min(to,Math.max(...endpoints))).right : Infinity;
       rows.push(settled => {
@@ -13461,7 +14316,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (settled || inView) lane.hidden = !inView;
         lane.style.visibility = inView ? '' : 'hidden';
         const start = Math.max(0,left-offset), end = Math.min(width,right-offset);
-        line.hidden = start >= end;
+        // Point-in-time evidence gives no continuous interval between two captures.
+        line.hidden = start >= end || levels.length > 1 || !!release.observations?.length;
         line.style.left = start+'px';
         line.style.width = Math.max(0,end-start)+'px';
         for (const {dot,position} of dots) {
@@ -13498,7 +14354,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       active.forEach(c => drawCampaign(ct,c));
       for (const r of data.new_releases.slice().sort(dateOrder)) {
         const stages = r.stages.filter(visible).sort(dateOrder);
-        if (visible(r) || stages.length) drawRelease(rt,r,stages);
+        if (visible(r) || stages.length || r.observations?.some(markerDate)) drawRelease(rt,r,stages);
       }
       for (const track of [ct,rt]) {
         const empty = el('p',track,'no-entries',track === ct ? 'No campaigns' : '—');
@@ -13530,6 +14386,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       subcampaigns: 'M3 5h12v5H3z M9 14h12v5H9z M5 10v6.5h4',
       benefits: 'M3 3h9l10 10-9 9L3 12z M9.6 8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0',
       products: 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+      reviews: 'M4 5h2v2H4z M4 11h2v2H4z M4 17h2v2H4z M10 6h10 M10 12h10 M10 18h10',
       stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
       envelope: 'M2 5h20v14H2z M3 6l9 7 9-7'
     };
@@ -13786,17 +14643,94 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         products(foldout('Products','products',true),c,children);
       }
     }
+    function releaseDetails(parent, r, row) {
+      const body = el('div',parent,'entry-body');
+      if (row.summary) el('p',body,'',row.summary);
+      const names = models(r,row);
+      if (names) detailLine(body,row.product_ids.length > 1 ? 'Models' : 'Model',names);
+      if (row.placement) detailLine(body,'Placement',row.placement);
+      if (row.audience) detailLine(body,'Audience',row.audience);
+      if (row.basis === 'observed') detailLine(body,'Observed',capture(row.evidence_ids[0]).text);
+      if (row.window) {
+        const box = el('div',body,'window');
+        el('strong',box,'','Transition window');
+        for (const [bound,id] of [['After',row.window.from_evidence_id],['By',row.window.to_evidence_id]]) {
+          const line = el('p',box);
+          el('span',line,'',bound);
+          el('time',line,'',capture(id).text);
+        }
+      }
+      const campaign = row.campaign_id && data.campaigns.find(c => c.id === row.campaign_id);
+      if (campaign) {
+        const related = el('p',body);
+        el('strong',related,'','Campaign');
+        link(related,campaign.name,campaign.name_evidence_id,'campaign-link');
+      }
+      const ids = row.evidence_ids || [row.start.evidence_id,row.end.evidence_id].filter(Boolean);
+      if (!ids.length) return;
+      const sources = el('div',body,'entry-sources','Evidence');
+      for (const id of new Set(ids)) {
+        const source = link(sources,id,id,'evidence-link');
+        source.title = capture(id).text || id;
+      }
+    }
+    function phaseReviews(r) {
+      if (!r.phase_reviews?.length) return;
+      if (r.phase_reviews.every(item => item.status === 'not_checked')) {
+        el('p',record,'terms','Phase review · Not checked');
+        return;
+      }
+      const main = block('Phase review','reviews');
+      for (const [phase,title] of Object.entries(phaseLabels)) {
+        for (const review of r.phase_reviews.filter(row => row.phase === phase)) {
+          const body = el('details',main,'mechanic');
+          const head = el('summary',body);
+          const name = el('span',head,'entry-title',title);
+          if (r.products.length > 1) el('span',name,'entry-meta',review.product_ids.length === r.products.length ? 'All models' : models(r,review));
+          el('span',head,'review-status',reviewLabels[review.status]).dataset.status = review.status;
+          releaseDetails(body,r,review);
+        }
+      }
+    }
+    // A candidate day is shown only in the card. A window is bounded by captures,
+    // neither of which is a confirmed date for the transition itself.
+    function entryDates(row) {
+      if (!row.kind) return [row.start.date,row.end.date].filter(Boolean);
+      const dates = [eventDate(row)];
+      if (row.window) dates.push(capture(row.window.from_evidence_id).date,capture(row.window.to_evidence_id).date);
+      return dates.filter(Boolean);
+    }
     function releaseCard(r, selection) {
-      const main = block('Release stages','stages');
-      for (const stage of r.stages.slice().sort(dateOrder)) {
-        const item = el('div',main,'publication');
-        if (stage === selection) item.classList.add('selected');
-        el('i',item,'dot '+stage.type);
+      phaseReviews(r);
+      const main = block(r.observations?.length ? 'Release timeline' : 'Release stages','stages');
+      const rows = [...r.stages,...(r.observations || [])];
+      const sortKey = row => markerDate(row) || entryDates(row)[0] || 'z';
+      for (const row of rows.sort((a,b) => sortKey(a).localeCompare(sortKey(b)))) {
+        const item = el('div',main,'publication' + (row.kind ? ' observation' : ''));
+        if (selection?.has(row)) item.classList.add('selected');
+        el('i',item,'dot '+(row.type || row.basis));
         const body = el('details',item);
-        const head = el('h4',el('summary',body),'stage-meta');
-        el('span',head,'',label(stage));
-        el('time',head,'',dates(stage));
-        el('p',body,'',models(r,stage));
+        const title = el('div',el('summary',body),'entry-title');
+        const head = el('h4',title,'stage-meta');
+        el('span',head,'',entryTitle(row));
+        const date = row.kind ? spanText(eventDate(row)) : dates(row);
+        if (date) el('time',head,'',date);
+        else if (row.window) {
+          const a = capture(row.window.from_evidence_id).date, b = capture(row.window.to_evidence_id).date;
+          el('time',head,'',a === b ? 'On ' + spanText(a) : 'Between ' + spanText(a) + ' and ' + spanText(b));
+        }
+        const meta = el('span',title,'entry-meta',entryMeta(row));
+        const days = entryDates(row);
+        if (days.some(d => !inPeriod(d))) {
+          const overlaps = (!row.date || inPeriod(row.date)) &&
+            (days.some(inPeriod) || (days.some(d => d < period.start) && days.some(d => d > period.end)));
+          meta.append(' ');
+          el('span',meta,'outside-period',overlaps ? '· Extends outside period' : '· Outside period');
+        }
+        if (r.products.length > 1 && row.product_ids.length < r.products.length) {
+          el('span',title,'entry-meta',models(r,row));
+        }
+        releaseDetails(body,r,row);
       }
     }
     function countryCode(value) {
@@ -13838,7 +14772,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const heading = byId('record-name');
       heading.replaceChildren();
       link(heading,item.name,item.name_evidence_id || item.evidence_id);
-      byId('record-period').textContent = dates(item,true);
+      byId('record-period').textContent = item.stages ? releasePeriod(item) : dates(item,true);
       panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
       panelTools.replaceChildren(byId('record-period'));
       record.replaceChildren();
@@ -13848,7 +14782,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       prependIcon(search,'envelope');
       panel.showModal();
       record.scrollTop = 0;
-      record.querySelector('.selected')?.scrollIntoView({block:'nearest'});
+      record.querySelector('.selected')?.scrollIntoView({block:'start'});
     }
     byId('close').onclick = () => panel.close();
     panel.addEventListener('click',e => {

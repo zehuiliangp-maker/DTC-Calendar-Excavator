@@ -77,7 +77,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
   "market": "US",
   "date_range": {"start": "2026-01-04", "end": "2026-01-04"},
   "created_at": "2026-03-01T10:05:00Z",
-  "rules_revision": "Q1-Q330",
+  "rules_revision": "Q1-Q331",
   "source_refs": ["cache/ExamplePower/US/wayback/snapshots/20260104180000-terms.html"],
   "records": [{
     "temp_id": "EVD-B001-001",
@@ -101,7 +101,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
   "market": "US",
   "date_range": {"start": "2026-01-04", "end": "2026-01-04"},
   "created_at": "2026-03-01T10:10:00Z",
-  "rules_revision": "Q1-Q330",
+  "rules_revision": "Q1-Q331",
   "source_refs": ["cache/ExamplePower/US/wayback/snapshots/20260104180000-terms.html"],
   "records": [{
     "temp_id": "CAM-B001-001",
@@ -147,7 +147,11 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
 
 按[权益整理指南 B08–B12](benefit-guide.md)逐场核对所有有效批次。先统一玩法类型，再对照其他场次查漏，最后定稿英文标题及分组。合并、拆分、移出或排除时，在工作底稿注明原候选、去向、事实依据和理由。重排后核对 `decisions[].field` 的路径仍指向正确记录。
 
-在 `0.8.0-draft` 中，玩法、通用券条款和批量起价的 `evidence_ids` 首项放主证据，随后放其余采纳依据，替换为正式编号后去重。日期端点及 `offers[]` 仍逐项使用 `evidence_id`。被否决的冲突值和依据按 Q51 留在 `decisions[]`。
+在 `0.9.0-draft` 中，玩法、通用券条款和批量起价的 `evidence_ids` 首项放主证据，随后放其余采纳依据，替换为正式编号后去重。日期端点及 `offers[]` 仍逐项使用 `evidence_id`。被否决的冲突值和依据按 Q51 留在 `decisions[]`。
+
+### Q331 · 合并新品观察
+
+按[新品指南](new-release-guide.md)核对发布、型号、受众和来源时刻。按型号归并同阶段的复核结论，结论不同则分行。只合并同一观察时点、同一事实的重复取证，保留口号不同版本及页面位置。将 `observations`、`phase_reviews` 的型号、证据和相关活动改为正式编号，保留首条主证据。同步更新推定窗口两端的证据、取舍字段路径及双方促销关系。不要把观察写回阶段起止。
 
 ### Q322
 
@@ -156,6 +160,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
 | 展示范围 | 生成 JSON 时核对的字段 |
 | --- | --- |
 | 页头与双时间轴 | `metadata.brand`、`market`、主促与子促的 `name`、新品名称、型号名和阶段名 |
+| 新品详情 | `phase_reviews[].summary`、`observations[].summary`、`placement` 和 `audience`。表述区分计划、当日所见、推定和缺证。官网原文存入 `evidence[].excerpt` |
 | Benefits | `mechanics[]` 的独立标题 `title`、`reward`、`eligibility`、`scope`、`action`、`conditions[]`、`periods[].label`、各档 `tiers[]` 的奖励与条件。分类用 `type`，排序分组用 `group` |
 | Coupon Terms | `coupon_terms.conditions[]` 和 `coupon_terms.periods[].label`。仅单项权益适用的条款跟随该项 |
 | Products | 主布局和补充布局的商品板块名、商品名（含 `bulk_prices[]` 引用的型号），普通报价、秒杀及每日轮换中的套装组成、轮次标识和报价条件 |
@@ -178,7 +183,7 @@ runs/ExamplePower/US/2026-01-01_2026-01-31/20260301T100000Z/
 | 活动改期、拆分或合并 | 子活动、玩法、报价、新品、相关 ID 和全部引用 |
 | 价格或条件 | 普通最低价、批量起价、秒杀轮次、取价证据和取舍 |
 | 权益或通用用券规则 | 归属和拆合、标题、门槛、对应奖励及时段、多证据引用、受影响的字段路径 |
-| 新品阶段 | 型号归属、整体日期、促销关系 |
+| 新品阶段、观察或结论 | 型号归属、受众、证据时点与切换窗口、阶段起止、整体日期、促销关系及期外展示 |
 | 原始证据 | 使用该证据的所有字段及直接和间接判断 |
 
 按[任务管理指南](task-management.md)回退相关阶段。影响范围不明时重新做全量分析。即便只修一个批次，也须重跑全量结构及跨记录校验。

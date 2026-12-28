@@ -4,7 +4,7 @@
 
 **[查看三品牌报告样本](#报告样本) · [使用 Skill](skills/marketing-calendar/SKILL.md) · [校验与复现报告](#校验与复现报告)**
 
-当前版本为 `0.1.0-alpha.10`，规则为 `Q1-Q330`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
+当前版本为 `0.1.0-alpha.11`，规则为 `Q1-Q331`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
 
 ## 报告样本
 
@@ -13,12 +13,14 @@
 | 品牌 | 离线报告 | 实测数据 | 主促 | 新品 | 推荐查看 |
 | --- | --- | --- | ---: | ---: | --- |
 | Jackery | [HTML](examples/jackery-us-2026-07_11/report.html) | [JSON](examples/jackery-us-2026-07_11/result.json) | 19 | 1 | 打开 11 月 4–18 日的 Jackery Black Friday，查看权益与商品报价 |
-| EcoFlow | [HTML](examples/ecoflow-us-2026-07_11/report.html) | [JSON](examples/ecoflow-us-2026-07_11/result.json) | 27 | 3 | 切换到 11 月，查看 TITAN 5000 系列从早鸟到开售的阶段 |
-| BLUETTI | [HTML](examples/bluetti-us-2026-07_11/report.html) | [JSON](examples/bluetti-us-2026-07_11/result.json) | 17 | 5 | 打开 Apex 200，核对预热、开售和早鸟阶段 |
+| EcoFlow | [HTML](examples/ecoflow-us-2026-07_11/report.html) | [JSON](examples/ecoflow-us-2026-07_11/result.json) | 27 | 3 | 切换到 11 月，打开 RIVER Gen4，对照两款的预售与早鸟变化 |
+| BLUETTI | [HTML](examples/bluetti-us-2026-07_11/report.html) | [JSON](examples/bluetti-us-2026-07_11/result.json) | 17 | 5 | 打开 Apex 200，核对预热口号、登记权益及两档早鸟 |
 
-三份样本均来自真实官网取证，保留 `metadata.is_example: false`。官网覆盖为 `partial`，快照和价格缺口见各自的 `coverage.wayback`。样本已迁移至 `0.8.0-draft`，保留原有官网事实与证据。
+三份样本均来自真实官网取证，保留 `metadata.is_example: false`。官网覆盖为 `partial`，快照和价格缺口见各自的 `coverage.wayback`。样本已迁移至 `0.9.0-draft`，其中 RIVER Gen4、Apex 200 已按 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 补证。其余 7 次发布保留原阶段，三阶段复核标为 Not checked。
 
 在 Campaign Timeline 右上角选择月份，或拖动任一时间轴同步查看两条时间轴。灰色列表示调研期之外的日期。点击活动查看 Benefits 和 Products，点击新品阶段节点可定位对应阶段。每次打开卡片时，各板块默认收起。
+
+新品卡片逐型号列出 Pre-launch、Launch Offers、Regular Sales 的复核结论。点击同日节点可定位当天的阶段和观察，展开后查看口号、权益、适用型号与证据。计划日和观察日分别标记。推定窗口与 12 月的期外追踪只在卡片中显示。未见预热、确认没有预热和存档不足分别处理。
 
 每张主活动和新品卡片底部都有一个 **View Emails on Milled** 按钮。点击后在新标签页查询品牌、市场和完整档期，切月或选择单个新品阶段不会缩短查询区间。第三方页面可能要求登录或重置筛选条件。Skill 不访问该站，查询结果不进入日历或证据。
 
@@ -30,7 +32,7 @@
 
 将品牌、市场、日期范围和调研深度换成你的目标。已提供的信息不必重复确认。常规调研优先看每日首尾和变化快照，深度调研查看相关页面的全部不同版本。
 
-1. 从 [Wayback 官网存档](skills/marketing-calendar/references/wayback-guide.md)查找对应市场的活动和新品证据。按[活动识别](skills/marketing-calendar/references/campaign-rules.md)、[权益整理](skills/marketing-calendar/references/benefit-guide.md)和[证据采纳](skills/marketing-calendar/references/decision-rules.md)规则确定场次、日期、权益及价格。
+1. 从 [Wayback 官网存档](skills/marketing-calendar/references/wayback-guide.md)查找对应市场的活动和新品证据。按[新品指南](skills/marketing-calendar/references/new-release-guide.md)、[活动识别](skills/marketing-calendar/references/campaign-rules.md)、[权益整理](skills/marketing-calendar/references/benefit-guide.md)和[证据采纳](skills/marketing-calendar/references/decision-rules.md)规则确定场次、日期、权益及价格。
 2. 按[结果规范](skills/marketing-calendar/schemas/result.schema.json)合并六个顶层字段，按[校验指南](skills/marketing-calendar/references/validation-rules.md)检查引用、日期、报价与覆盖。可参考[校验案例](tests/validation-cases.md)和[十阶段演练](tests/skill-walkthrough.md)。
 3. 逐个品牌和市场交付 `result.json`、离线 `report.html` 和包含所引截图的 ZIP。渲染受阻时先交付已验收的 JSON 及所引截图，标明 HTML 待补。必要校验未完成时不交付正式结果。
 
@@ -45,7 +47,7 @@ for sample in examples/*/result.json; do
 done
 ```
 
-校验其他文件时，将 `"$sample"` 换为文件路径。两种调研深度使用同一校验命令。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。EcoFlow 保留 3 项会员价轮次警告。因日期缺少端点，EcoFlow 和 BLUETTI 分别跳过 5 项和 18 项日期比较。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
+校验其他文件时，将 `"$sample"` 换为文件路径。两种调研深度使用同一校验命令。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。EcoFlow 保留 3 项会员价轮次警告。因日期缺少端点，EcoFlow 和 BLUETTI 分别跳过 6 项和 21 项日期比较。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
 
 生成 `result.json` 时展示文案按 [Q322](skills/marketing-calendar/references/data-management.md#q322) 写好英文。`validate.py` 对要求英文的字段中的非拉丁文字报错并指出字段路径，Agent 还需复核英文语义。通过验收后，`render.py` 只用 Python 标准库和[正式模板](skills/marketing-calendar/assets/report-template.html)渲染，不翻译或改写内容。子活动名称和档期保留，限购、保价等子活动说明只保存在 JSON 中。
 
@@ -61,14 +63,14 @@ done
 
 ## 迁移旧版结果
 
-校验器和渲染器只接受 `0.8.0-draft`。已有 `0.6.0-draft` 或 `0.7.0-draft` 文件可用 [migrate.py](skills/marketing-calendar/scripts/migrate.py) 另存为官网版。请将示例路径换成实际文件，输出文件须不存在。
+校验器和渲染器只接受 `0.9.0-draft`。已有 `0.6.0-draft`、`0.7.0-draft` 或 `0.8.0-draft` 文件可用 [migrate.py](skills/marketing-calendar/scripts/migrate.py) 另存为官网版。请将示例路径换成实际文件，输出文件须不存在。
 
 ```sh
 python3 skills/marketing-calendar/scripts/migrate.py old.json -o result.json
 python3 skills/marketing-calendar/scripts/validate.py result.json
 ```
 
-原件和旧报告保持不变。新文件不含旧邮件与档案数据。迁移不会补充官网缺失证据，旧版单证据权益会转换为新版结构。遇到无法识别的类型时，按[权益分组规则](skills/marketing-calendar/references/benefit-guide.md)在输入副本补上 `group`。复核标题、条件、分组、截图相对路径和校验结果后，用新文件重新生成 HTML，分享前确认打包目录仅有本次所需文件。
+原件和旧报告保持不变。新文件不含旧邮件与档案数据。新品保留原有阶段与取舍，新增的观察列表为空，三个阶段均标为尚未复核。按 [NR01–NR14](skills/marketing-calendar/references/new-release-guide.md#逐型号验收) 复核后再更新状态。迁移不会补充官网缺失证据，旧版单证据权益会转换为新版结构。遇到无法识别的类型时，按[权益分组规则](skills/marketing-calendar/references/benefit-guide.md)在输入副本补上 `group`。复核标题、条件、分组、截图相对路径和校验结果后，用新文件重新生成 HTML，分享前确认打包目录仅有本次所需文件。
 
 ## 遇到问题时查哪份指南
 
@@ -76,6 +78,7 @@ python3 skills/marketing-calendar/scripts/validate.py result.json
 | --- | --- |
 | 确认输入、拆分任务、从中断处恢复 | [任务管理](skills/marketing-calendar/references/task-management.md) |
 | 还原截断的权益条款、拆合玩法、确定英文标题和分组 | [权益整理](skills/marketing-calendar/references/benefit-guide.md) |
+| 回查新品口号、权益、开售与常销，区分无预热与缺证 | [新品指南](skills/marketing-calendar/references/new-release-guide.md) |
 | 复用缓存、修订批次、合并和编号 | [数据管理](skills/marketing-calendar/references/data-management.md) |
 | 确认环境能力、限流与访问失败 | [工具策略](skills/marketing-calendar/references/tool-strategy.md) |
 | 抽查证据、打包、部分交付和归档 | [验收与交付](skills/marketing-calendar/references/delivery-guide.md) |

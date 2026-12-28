@@ -47,7 +47,7 @@ for sample in examples/*/result.json; do
 done
 ```
 
-校验其他文件时，将 `"$sample"` 换为文件路径。两种调研深度使用同一校验命令。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。EcoFlow 保留 3 项会员价轮次警告。因日期缺少端点，EcoFlow 和 BLUETTI 分别跳过 9 项和 22 项日期比较。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
+校验其他文件时，将 `"$sample"` 换为文件路径。两种调研深度使用同一校验命令。加 `--json` 可取得结构化清单。退出码 0 表示自动检查没有错误，1 表示输入有误，2 表示参数、文件或运行环境问题。EcoFlow 保留 3 项会员价轮次警告。因日期缺少端点，EcoFlow 和 BLUETTI 分别跳过 9 项和 23 项日期比较。详见[校验指南](skills/marketing-calendar/references/validation-rules.md)。
 
 生成 `result.json` 时展示文案按 [Q322](skills/marketing-calendar/references/data-management.md#q322) 写好英文。`validate.py` 对要求英文的字段中的非拉丁文字报错并指出字段路径，Agent 还需复核英文语义。通过验收后，`render.py` 只用 Python 标准库和[正式模板](skills/marketing-calendar/assets/report-template.html)渲染，不翻译或改写内容。子活动名称和档期保留，限购、保价等子活动说明只保存在 JSON 中。
 

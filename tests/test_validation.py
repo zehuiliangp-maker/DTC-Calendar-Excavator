@@ -201,7 +201,7 @@ class ValidationTests(unittest.TestCase):
         self.assertIn((level, rule), [(f.level, f.rule) for f in findings], findings)
 
     def test_real_samples_are_unchanged_and_keep_unknown_rounds(self):
-        for brand, warnings, skips in (("jackery", 0, 0), ("ecoflow", 3, 9), ("bluetti", 0, 22)):
+        for brand, warnings, skips in (("jackery", 0, 0), ("ecoflow", 3, 9), ("bluetti", 0, 23)):
             with self.subTest(brand=brand):
                 source = EXAMPLES / f"{brand}-us-2026-07_11/result.json"
                 original = source.read_bytes()

@@ -4,7 +4,7 @@
 
 **[查看三品牌报告样本](#报告样本) · [使用 Skill](skills/marketing-calendar/SKILL.md) · [校验与复现报告](#校验与复现报告)**
 
-当前版本为 `0.1.0-alpha.11`，规则为 `Q1-Q331`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
+当前版本为 `0.1.0-alpha.12`，规则为 `Q1-Q331`。支持新调研、从断点继续、校验已有 JSON 和生成离线 HTML。自动检查覆盖结构和确定性跨记录规则，活动归属、商品身份和证据含义仍需由 Agent 复核。
 
 ## 报告样本
 
@@ -17,6 +17,8 @@
 | BLUETTI | [HTML](examples/bluetti-us-2026-07_11/report.html) | [JSON](examples/bluetti-us-2026-07_11/result.json) | 17 | 5 | 打开 Apex 200，核对预热口号、登记权益及两档早鸟 |
 
 三份样本均来自真实官网取证，保留 `metadata.is_example: false`。9 场新品共 13 款，均已按 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 复核预热、新品优惠和日常销售。12 月资料仅用于追踪，时间轴仍为 7–11 月。官网覆盖为 `partial`，缺少依据的日期保持未知。逐款结论见新品卡片，存档与价格缺口见各自的 `coverage.wayback`。
+
+如果新品没有完整条款，可按[官网横幅与配置补证](skills/marketing-calendar/references/new-release-guide.md#官网横幅与配置补证)回查。RIVER Gen4 的横幅写明了系列早鸟截止日。Elite 200 mini 的倒计时可以复算到秒，搜索推荐却只能限定配置改价窗口。实际转入常销还要查商品页与履约说明。
 
 在 Campaign Timeline 右上角选择月份，或拖动任一时间轴同步查看两条时间轴。灰色列表示调研期之外的日期。点击活动查看 Benefits 和 Products，点击新品阶段节点可定位对应阶段。每次打开卡片时，各板块默认收起。
 
@@ -70,7 +72,7 @@ python3 skills/marketing-calendar/scripts/migrate.py old.json -o result.json
 python3 skills/marketing-calendar/scripts/validate.py result.json
 ```
 
-原件和旧报告保持不变。新文件不含旧邮件与档案数据。新品保留原有阶段与取舍，新增的观察列表为空，三个阶段均标为尚未复核。按 [NR01–NR14](skills/marketing-calendar/references/new-release-guide.md#逐型号验收) 复核后再更新状态。迁移不会补充官网缺失证据，旧版单证据权益会转换为新版结构。遇到无法识别的类型时，按[权益分组规则](skills/marketing-calendar/references/benefit-guide.md)在输入副本补上 `group`。复核标题、条件、分组、截图相对路径和校验结果后，用新文件重新生成 HTML，分享前确认打包目录仅有本次所需文件。
+原件和旧报告保持不变。新文件不含旧邮件与档案数据。新品保留原有阶段与取舍，新增的观察列表为空，三个阶段均标为尚未复核。按 [NR01–NR17](skills/marketing-calendar/references/new-release-guide.md#逐型号验收) 复核后再更新状态。迁移不会补充官网缺失证据，旧版单证据权益会转换为新版结构。遇到无法识别的类型时，按[权益分组规则](skills/marketing-calendar/references/benefit-guide.md)在输入副本补上 `group`。复核标题、条件、分组、截图相对路径和校验结果后，用新文件重新生成 HTML，分享前确认打包目录仅有本次所需文件。
 
 ## 遇到问题时查哪份指南
 

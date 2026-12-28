@@ -1,14 +1,14 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-28**　当前版本 `0.1.0-alpha.11`（`Q1-Q331`），[结果规范](skills/marketing-calendar/schemas/result.schema.json)为 `0.9.0-draft`。按[十阶段流程](skills/marketing-calendar/SKILL.md)独立还原官网促销与新品。旧文件按[迁移说明](README.md#迁移旧版结果)另存新版。
+**更新于 2026-12-28**　当前版本 `0.1.0-alpha.12`（`Q1-Q331`），[结果规范](skills/marketing-calendar/schemas/result.schema.json)为 `0.9.0-draft`。按[十阶段流程](skills/marketing-calendar/SKILL.md)独立还原官网促销与新品。旧文件按[迁移说明](README.md#迁移旧版结果)另存新版。
 
 ## 下次从这里继续
 
-**P08 第二轮完成四场新品专项补查。** 依据 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 更新 EcoFlow、BLUETTI 各两场和两份报告。确认 RIVER 系列早鸟明示截止为 12/31，Elite 200 mini 单机首发优惠明示截止为 12/15 23:59 PST。Apex 200 及 Elite 200 mini 的价格变化已有更近的观察时刻，正常履约起点仍未知。详见[逐场结论](#p08-第二轮实测记录)及[回归步骤](tests/skill-walkthrough.md#q331--新品补证与报告)。
+**P07 已把 P08 第二轮四场实测的方法写入 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md#官网横幅与配置补证)。** 04–09 已同步原图归属、倒计时换算和搜索推荐的证据边界，新增 [NR15–NR17 复核场景](tests/skill-walkthrough.md#nr15nr17--官网横幅与配置)。沿用 Q331，无需迁移。三品牌数据和报告保持不变，90 项自动测试通过。具体日期和待查项见[第二轮记录](#p08-第二轮实测记录)。
 
 **Q330 继续适用。** 只需确认品牌、市场、日期范围和调研深度。阶段 05、06 后进入 07 合并、08 校验、09 渲染、10 交付。原邮件采集、关联与相关待办已取消，不恢复旧断点。每张活动和新品卡片底部只保留一个 `View Emails on Milled` 外部查询按钮。
 
-**下一步**　优先在 12/31 后验证 RIVER、TITAN 的实际优惠退出和接单状态，回查 DELTA 与 RIVER 的预热表单，以及两款 BLUETTI 的商品页和履约公告。按各样本 `coverage.wayback.gaps` 指定的时间和 URL 查新版本。同款同配置的前后快照只能限定窗口，明示条款、搜索推荐、购物入口和发货分别核实。新增依据须同步数据及离线回归。P08 第三轮按[三轮计划](#p08-的三轮验收)进行跨行业测试。P09 发布事项仍待确认。
+**下一步**　按各样本 `coverage.wayback.gaps` 指定的时间和 URL 回查 DELTA 与 RIVER 的预热表单、Apex 200 与 Elite 200 mini 的同款商品页和履约公告。12/31 后核实 RIVER、TITAN 的实际优惠退出和接单状态。按 [NR01–NR17](skills/marketing-calendar/references/new-release-guide.md#逐型号验收) 验收，预热权益要能追到对应动作和条件，常销要能核实购买与履约。只找到配置变化时保留独立窗口。新增证据须同步数据和报告并做离线回归。P08 第三轮按[三轮计划](#p08-的三轮验收)进行跨行业测试。P09 发布事项仍待确认。
 
 **复现报告**　按 [README](README.md#校验与复现报告) 配置校验依赖。逐份校验 `examples/*/result.json`，按[验收指南](skills/marketing-calendar/references/delivery-guide.md)复核来源及警告，再生成同目录的 `report.html`。运行 `python3 -m unittest discover -s tests -p 'test_*.py'` 复核。仅渲染时只用标准库。
 
@@ -43,7 +43,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 | P04 | [跨记录校验](skills/marketing-calendar/references/validation-rules.md)及[脚本](skills/marketing-calendar/scripts/validate.py) | 已自动检查结构、证据、时间、层级、权益、商品、官网覆盖及[新品复核范围和窗口](skills/marketing-calendar/scripts/check_releases.py)。原文和取舍需人工复核 |
 | P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 双时间轴、详情卡和底部查询按钮已更新。新品按同日分组，支持缺失状态及切换范围。保留分组权益、通用券条款和批量起价 |
 | P06 | [渲染](skills/marketing-calendar/scripts/render.py)与[测试](tests/test_render.py) | 仅嵌入新版结果。相同输入重复渲染一致 |
-| P07 | [Skill 入口](skills/marketing-calendar/SKILL.md)与执行指南 | 已整合新调研、断点恢复、旧版迁移及新版校验与渲染 |
+| P07 | [Skill 入口](skills/marketing-calendar/SKILL.md)与执行指南 | 已整合新调研、断点恢复、旧版迁移、校验与渲染。已同步 Q331 三类官网补证方法及适用边界 |
 | P08 | 真实数据端到端测试 | 首轮已验收。第二轮 9 场新品已复核，其中 4 场进一步补查。三品牌回归通过，仍有存档及履约缺口。第三轮跨行业测试待开展 |
 | P09 | [README](README.md) 与发布 | 已更新使用及迁移说明。仍需完善支持环境、替代工具、文件大小、上下文开销，确认许可、使用统计与隐私边界 |
 
@@ -80,7 +80,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 | BLUETTI N04 · Elite 200 mini | 11/5 通用登记，12/2、12/7 专题的 Get Early Access 邮箱登记和 Unlock Early-Bird Perks 抽奖入口独立，奖品与触发门槛未知 | 12/8 可购，12/10 见现货。单机首发优惠明示 12/15 23:59 截止。12/16 仅是价格切换候选日。12/19 分类已见对照价，12/22 商品页另示较低单价和延迟发货 |
 | BLUETTI N05 · Pioneer 5000 | 11/30 开放通知登记。12/6 已见 “Beyond Fuel. Earn More”、免费提醒及另付 10 美元可退押金的入口。锁定最低超早鸟档、优先发货、赠品及有条件积分限 Indiegogo | 12/28 仍标 Coming Soon。押金不计作官网整机预售。次年 1 月中旬为众筹计划，官网销售与履约日期未定 |
 
-**四场专项补查与验证**
+**四场专项补查与验证（`9917874`）**
 
 - EcoFlow 商店核对 96 份存档，另查品牌站系列页、新闻、博客轮播及原图。RIVER 专题前缀索引已恢复，首次命中的美国站系列正文为 11/24。11/4 公告的发布日期和 12 月复读时间分开记录。DELTA 11/12 的 E1289、E1290 为早鸟宣传，未回填预热日期。
 - RIVER 的[美国站博客页面](https://web.archive.org/web/20261124165707/https://www.ecoflow.com/us/blog/usb-a-vs-usb-c-whats-the-difference)（E1292）于 11/24 08:57:07 链接到系列专题。[横幅原图](https://web.archive.org/web/20261124165708im_/https://ecoflow-service-us-prod.oss-us-west-1.aliyuncs.com/website/user/multimedia/2108454336097284097/1795416194961/blog.webp)（E1293）在一秒后归档，写明 “Early Bird Ends Dec. 31” 和 “Smallest in Its Class. Outsized Performance.”。11/25 的 E1294 与其字节一致。按 Q17 将 C24 的推定结束改为 12/31 明示截止，按 Q2 保留推定开始 11/24。R03 增加系列早鸟阶段并按 Q66 计算最晚已知结束日。未套用到超早鸟、赠品、预订或正常发货。
@@ -88,6 +88,12 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 - Elite 200 mini 的[商品页](https://web.archive.org/web/20261210090744/https://www.bluettipower.com/products/elite-200-mini-portable-power-station)三版 E548–E550 明示 “Ends Dec. 15 at 11:59 PM PST”。时间戳 `1797408000000` 对应 12/16 00:00。单机 `51070774477019` 在成功页面的搜索推荐配置从 799 美元恢复到 899 美元，窗口为 12/14 15:18:17 至 12/17 00:16:08。12/16 21:00:46 的 E552 是其他商品的 404 页模板，仅作为旁证留在取舍。分类页直接对照仍为 12/10–19。12/22 旧倒计时只在页面数据中残留。
 - [数据回归](tests/test_new_releases.py) 新增 58 条证据逐条核对来源、归档或访问时间及原文。原 2,617 条证据、五场其他新品、元数据、促销玩法和报价均未改动，促销字段只更新 EcoFlow C24 的结束日期及依据。
 - [离线回归](tests/test_render.py) 86 项自动测试通过。1440、390 像素分别打开并重开 72 张实测卡片，检查 93 个新品日期按钮和 6 张原型卡片。核对同日高亮、候选窗口、期外节点、证据链接和折叠状态，未见横向溢出、脚本报错或外站请求。三份 HTML 内嵌数据与 JSON 一致，可重复渲染。两份更新的 ZIP 试解压和逐文件比对通过。
+
+**补证方法回归（`0.1.0-alpha.12`）**
+
+- 从本地缓存重查上述 58 条来源记录（EcoFlow 33、BLUETTI 25）。确认两组博客轮播各自的原图、系列去向和归档时刻。E1293、E1294 文件相同，不能确定连续展示。Elite 的 E548–E550 可从毫秒值复算终点，12/22 同页仍留旧值，正文已无对应截止语。E552 的 404 模板留在候选，未缩短配置或分类页窗口。
+- [新品专项](tests/test_new_releases.py) 24 项通过，含两款 Gen4 轮播的阶段归属、系列截止范围、倒计时、三组独立搜索窗口、错误模板及隐藏标签。全量 90 项通过。指南两段 JSON 均符合 `releaseObservation`，新增 12 个存档链接与样本一致。
+- 三份报告重新渲染与仓库文件逐字节相同，内嵌 JSON 与源文件一致。1440 和 390 像素离线检查 72 张实测卡片、93 个新品日期按钮及 6 张原型卡片，未见脚本异常、横向溢出或外站请求。原 2,675 条证据、354 条观察及三品牌报告未改写。校验警告和跳过项见下方清单。
 
 **此前已复核**
 
@@ -105,7 +111,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 - [ ] 补查 Jackery 8/26–27 首页及 9/4–5 黑色单机。
 - [ ] Apex 200 补抽奖细则、11/4 开售及 12/1、12/6 附近单机购物选项。Elite 200 mini 仍缺抽奖细则和 12/11–21 同款商品页，12/15–16 未命中成功的全站 HTML。两款均需确认正常发货起点。继续跟踪 Elite 100、30 mini 的早期权益、预订与库存，Pioneer 的预约及美国站整机开售。
 - [ ] EcoFlow C08M 三组会员价已复核，仍缺轮次，保留 3 项 Q209 警告。BLUETTI C03、C07、C17 闪购边界及 8/27 单独出现的 72 小时闪购入口仍待核实。缺少完整对照清单，官网活动召回率未知。
-- 三品牌校验 0 错误。Q210 因日期端点不足跳过 32 项（EcoFlow 9 项、BLUETTI 23 项）。本轮 RIVER 整体起止可比较，新增的系列早鸟仍缺起点，总数不变。
+- 三品牌校验 0 错误。Q210 因日期端点不足跳过 32 项（EcoFlow 9 项、BLUETTI 23 项）。RIVER 整体起止可比较，系列早鸟仍缺起点，总数不变。
 
 ## 已有工作与验收基线
 
@@ -126,7 +132,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 - [x] Q320–Q322 将校验、人工证据复核及英文展示整合进流程。保留子活动名称和档期，条件留在 JSON。
 - [x] Q324–Q327 将[权益整理](skills/marketing-calendar/references/benefit-guide.md)接入 04、05、07、08、09。复核独立标题、分组、多证据、期限、积分倍率、赠品门槛及排除条件。
 - [x] Q330 取代 Q323、Q328、Q329。废止旧规则中有关邮件调研的部分，旧任务转换见[版本记录](skills/marketing-calendar/references/changelog.md)。完成十阶段流程、样本迁移、模板及回归验证。
-- [x] Q331 将[新品取证](skills/marketing-calendar/references/new-release-guide.md)、三阶段复核、五类日期依据与按型号的前后快照接入 04–09。已用九场真实发布和模拟直接上市、缺证、跨日窗口、旧版迁移等场景验收。
+- [x] Q331 将[新品取证](skills/marketing-calendar/references/new-release-guide.md)、三阶段复核、五类日期依据与按型号的前后快照接入 04–09。已用九场真实发布和模拟直接上市、缺证、跨日窗口、旧版迁移等场景验收。NR15–NR17 补充原图、计时目标和同一变体的推荐字段核查。
 
 **P08 官网取证验收标准**　从实际回放追溯原网址、归档时间和原文。核对主促与券有效期、已结束条款、异日 Banner、跨版本商品布局、秒杀和非秒杀价格。检查不可恢复的页面是否留下明确缺口。
 
@@ -148,6 +154,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 - 同一销售组合跨场次、跨快照复用 `item_id`。`offers` 引用实际板块和证据。非秒杀价按场次取最低，秒杀分轮保留。同一轮同品同条件价格冲突报 Error，无法确认同轮时先报 Warning。起价标记 `is_from`，不记录划线价和售罄状态。
 - 新品整体起止逐端优先采用活动页条款，再取最早阶段开始日或最晚已知结束日。未知端的 `date` 与 `evidence_id` 均为 `null`，`basis` 为 `unknown`。仅知开售日时不补结束日。早鸟阶段通过 `campaign_id` 指向促销，两条时间轴双向关联，价格只在促销侧保存。
 - Q331 按型号逐一复核三个业务阶段，可跳过或重叠。缺少独立预热、没有观察到和无法判断分开说明。允许只有观察的可核实发布，`stages` 和 `observations` 不得同时为空。观察及推定窗口不参与 Q66。
+- 同档截止先看有效条款，再看官网明示（含已核实原图），缺失才用能复算且确属该档的倒计时。搜索推荐只限定配置变化，不补活动报价、实际结账或正常履约。各入口前后快照各自比较。
 - 结构校验、跨记录检查和原始证据复核见[验收指南](skills/marketing-calendar/references/delivery-guide.md)。每项固定交付 JSON 和 HTML，另配所引截图及 ZIP。HTML 未就绪时，先交付合格 JSON 及所引截图，标明欠交项并保留补生成任务。
 
 ## 开发清单（原任务编号）
@@ -156,15 +163,15 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 | --- | --- | --- | --- |
 | 00 | [仓库骨架](README.md) | 已完成 | 20 个初始文件已逐一核对，含目录占位文件 |
 | 01 | [活动识别](skills/marketing-calendar/references/campaign-rules.md) | 规则文档已完成 | Q1–Q16 均有对应判断案例，功能验证另计 |
-| 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 规则文档已完成 | Q17–Q43 均有对应判断案例，功能验证另计 |
+| 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 已明确同档横幅、可复算倒计时与配置旁证的取舍 | Q17–Q43 均有对应判断案例，功能验证另计 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | 当前 `0.9.0-draft`，0.6–0.8 另存迁移 | Draft 2020-12 校验字段、类型、必填项和空值 |
-| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | P08 四场专题、图片和前后状态已复核，仍部分覆盖 | 核对索引、实际回放时刻和同款前后价格，保留未决窗口与检索缺口 |
+| 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 已用四场实测复核三种补证方法，仍部分覆盖 | 分记页面和原图归档，核实同版模块及同款变体，保留各入口的窗口与缺口 |
 | 05 | [校验](skills/marketing-calendar/scripts/validate.py)和[报告](skills/marketing-calendar/scripts/render.py) | 脚本及回归测试完成 | 结构与确定性规则自动检查，来源语义人工复核。核对离线报告与已验收 JSON 一致 |
-| 06 | [Skill 入口](skills/marketing-calendar/SKILL.md)与[验收](tests/skill-walkthrough.md) | 十阶段已整合 | 完成跨行业复测 |
+| 06 | [Skill 入口](skills/marketing-calendar/SKILL.md)与[验收](tests/skill-walkthrough.md) | 十阶段已整合，已同步 NR01–NR17 | 完成跨行业复测 |
 
 ## 待定问题
 
-本轮沿用 Q331，未新增待定业务规则。搜索推荐配置只用于缩小该字段的观察窗口。待核实的促销、价格、履约及存档缺口见[第二轮记录](#p08-第二轮实测记录)。
+本轮沿用 Q331，未新增待定业务规则。原图和配置的适用范围已写入指南。尚缺的预热、改价及正常发货证据见[第二轮记录](#p08-第二轮实测记录)。
 
 | 关联步骤 | 需确认的内容 |
 | --- | --- |
@@ -177,6 +184,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-28 | [Q331](skills/marketing-calendar/references/new-release-guide.md#官网横幅与配置补证) · Skill 升至 `0.1.0-alpha.12`，写入原图、倒计时和搜索推荐取证方法，同步 04–09 及 NR15–NR17 | 离线复查 58 条来源。90 项通过，三品牌 0 错误、3 项原有警告、32 项日期比较跳过。重复渲染和双宽度回归通过，样本未变 | 按缺口补查两款 Gen4 预热及 BLUETTI 购买与履约，12/31 后核实实际优惠退出，再做跨行业复测 |
 | 2026-12-28 | [P08 第二轮](#p08-第二轮实测记录) · 复查 EcoFlow 两场预热、BLUETTI 两场优惠退出。新增 58 条证据、27 条观察，校正 C24 与 R03 系列早鸟截止，更新两品牌 JSON 及 HTML | 86 项测试通过，0 错误、3 项 Q209 警告、32 项 Q210 跳过。双端 72 张卡片、93 个新品日期按钮、6 张原型及两份 ZIP 通过。独立预热权益和实际转常销时刻仍部分缺证 | 复核商品页改价、首发后交付及年末优惠实际退出，跟踪新存档 |
 | 2026-12-28 | [P08 第二轮](#p08-第二轮实测记录) · Wayback 部分恢复。补查 9 场新品，新增 109 条证据、102 条观察。修正 Jackery 黑五转盘两项期限，更新三品牌 JSON、HTML 与回归用例 | 84 项测试通过，0 错误、3 项 Q209 警告、32 项 Q210 跳过。72 张实测卡片、92 个新品日期按钮、6 张原型卡片及三个压缩包复核通过 | 追查独立预热、优惠结束及正常履约，复核会员价和闪购，继续 P08 跨行业测试 |
 | 2026-12-28 | [P08 第二轮](#p08-第二轮实测记录) · 按 Q331 复核剩余 7 场 10 款，新增 107 条证据和 167 条观察。更新三品牌 JSON、HTML 及[回归用例](tests/test_new_releases.py) | 9 场 13 款三阶段均已复核。81 项测试通过，0 错误、3 项 Q209 警告、31 项 Q210 跳过。离线验证及试解压通过。Wayback 两次恢复测试返回 503，部分日期仍未知 | 按缺口重查不可用回放和价格轮次，开展跨行业第三轮 |

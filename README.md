@@ -14,15 +14,17 @@
 | --- | --- | --- | ---: | ---: | --- |
 | Jackery | [HTML](examples/jackery-us-2026-07_11/report.html) | [JSON](examples/jackery-us-2026-07_11/result.json) | 19 | 1 | 打开 11 月 4–18 日的 Jackery Black Friday，查看权益与商品报价 |
 | EcoFlow | [HTML](examples/ecoflow-us-2026-07_11/report.html) | [JSON](examples/ecoflow-us-2026-07_11/result.json) | 27 | 3 | 切换到 11 月，打开 RIVER Gen4，对照两款的预售与早鸟变化 |
-| BLUETTI | [HTML](examples/bluetti-us-2026-07_11/report.html) | [JSON](examples/bluetti-us-2026-07_11/result.json) | 17 | 5 | 打开 Apex 200，核对预热口号、登记权益及两档早鸟 |
+| BLUETTI | [HTML](examples/bluetti-us-2026-07_11/report.html) | [JSON](examples/bluetti-us-2026-07_11/result.json) | 17 | 5 | 打开 11 月 18 日的 Apex 200，查看登记权益和两档早鸟报价 |
 
-三份样本均来自真实官网取证，保留 `metadata.is_example: false`。9 场新品共 13 款，均已按 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 复核预热、新品优惠和日常销售。12 月资料仅用于追踪，时间轴仍为 7–11 月。官网覆盖为 `partial`，缺少依据的日期保持未知。逐款结论见新品卡片，存档与价格缺口见各自的 `coverage.wayback`。
+三份样本均来自真实官网取证，保留 `metadata.is_example: false`。9 场新品共 13 款，均已按 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md) 复核预热、新品优惠和日常销售。12 月资料仅用于追踪，时间轴仍为 7–11 月。官网覆盖为 `partial`，缺少依据的日期保持未知。上表为 JSON 记录数。逐款复核结论见 `new_releases[].phase_reviews`，存档与价格缺口见各自的 `coverage.wayback`。
 
 如果新品没有完整条款，可按[官网横幅与配置补证](skills/marketing-calendar/references/new-release-guide.md#官网横幅与配置补证)回查。RIVER Gen4 的横幅写明了系列早鸟截止日。Elite 200 mini 的倒计时可以复算到秒，搜索推荐却只能限定配置改价窗口。实际转入常销还要查商品页与履约说明。
 
-在 Campaign Timeline 右上角选择月份，或拖动任一时间轴同步查看两条时间轴。灰色列表示调研期之外的日期。点击活动查看 Benefits 和 Products，点击新品阶段节点可定位对应阶段。每次打开卡片时，各板块默认收起。
+在 Campaign Timeline 右上角切月，或抓住任一时间轴横向拖动。两图使用相同的日期列和滚动位置，灰色列表示调研期之外的日期。上图保留常规促销，点击查看 Benefits 和 Products。新品专属活动只在下方的 New Release Timeline 展示。
 
-新品卡片逐型号列出 Pre-launch、Launch Offers、Regular Sales 的复核结论。点击同日节点可定位当天的阶段和观察，展开后查看口号、权益、适用型号与证据。计划日和观察日分别标记。推定窗口与 12 月的期外追踪只在卡片中显示。未见预热、确认没有预热和存档不足分别处理。
+新品按型号排列。Teaser、Early Bird、Pre-order 和 Official Launch 使用与活动相同的色块。只有阶段自身的日期上图，单日占一格。仅有开始日时，若有下一阶段的开始日，色块延伸至该日的起点。点击型号或阶段查看各阶段的日期和权益。无日期但有权益的阶段只在卡片中出现。官宣、观察、复核状态和取证详情保留在原始 JSON 中。
+
+[产品素材目录](skills/marketing-calendar/assets/products/catalog.json)按品牌、市场与型号名称匹配本地透明图、容量和额定输出功率。仅嵌入当前报告使用的素材。没有对应素材时省略图片或参数，报告仍能离线打开。
 
 每张主活动和新品卡片底部都有一个 **View Emails on Milled** 按钮。点击后在新标签页查询品牌、市场和完整档期，切月或选择单个新品阶段不会缩短查询区间。第三方页面可能要求登录或重置筛选条件。Skill 不访问该站，查询结果不进入日历或证据。
 

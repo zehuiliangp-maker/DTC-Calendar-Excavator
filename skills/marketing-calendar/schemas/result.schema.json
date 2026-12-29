@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DTC Calendar Excavator · result.json 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "campaigns", "new_releases", "sources", "decisions", "coverage"],
+  "properties": {
+    "metadata": {"$ref": "#/$defs/metadata"},
+    "campaigns": {"type": "array", "items": {"$ref": "#/$defs/campaign"}},
+    "new_releases": {"type": "array", "items": {"$ref": "#/$defs/series"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
+    "coverage": {"$ref": "#/$defs/coverage"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "date": {"type": "string", "format": "date"},
+    "openDate": {"type": ["string", "null"], "format": "date"},
+    "url": {"type": "string", "format": "uri", "pattern": "^https?://[^/\\s?#]+[^\\s]*$"},
+    "refs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/id"},
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "sources 中的依据 ID"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "brand", "market", "timezone", "currency", "period"],
+      "properties": {
+        "schema_version": {"const": "1.0.0"},
+        "brand": {"$ref": "#/$defs/text"},
+        "market": {"type": "string", "pattern": "^[A-Z]{2}$", "description": "市场国家或地区代码"},
+        "timezone": {"$ref": "#/$defs/text", "description": "IANA 时区"},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {"start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"}}
+        },
+        "compiled": {"$ref": "#/$defs/date"},
+        "scope": {"$ref": "#/$defs/text"}
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "start", "end", "refs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "start": {"$ref": "#/$defs/date"},
+        "end": {"$ref": "#/$defs/openDate"},
+        "refs": {"$ref": "#/$defs/refs"},
+        "discount": {"$ref": "#/$defs/text", "description": "保留 Up to 等折扣口径"},
+        "featured_offer": {"$ref": "#/$defs/text", "description": "无宣传折扣时的核心权益"},
+        "product_offer": {"$ref": "#/$defs/productOffer"},
+        "subcampaigns": {"type": "array", "items": {"$ref": "#/$defs/subcampaign"}},
+        "flash_sales": {"type": "array", "items": {"$ref": "#/$defs/round"}},
+        "benefits": {"type": "array", "items": {"$ref": "#/$defs/benefit"}},
+        "products": {"type": "array", "items": {"$ref": "#/$defs/product"}}
+      },
+      "anyOf": [{"required": ["products"], "properties": {"products": {"minItems": 1}}}, {"required": ["product_offer"]}]
+    },
+    "productOffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "offer", "source_id"],
+      "properties": {
+        "scope": {"$ref": "#/$defs/text", "description": "缺少报价时指明促销商品或适用范围"},
+        "offer": {"$ref": "#/$defs/text", "description": "可核实的购买优惠或条件，不能仅为订阅、抽奖"},
+        "source_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "subcampaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "start", "end", "source_id"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "start": {"$ref": "#/$defs/date"},
+        "end": {"$ref": "#/$defs/openDate"},
+        "source_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "start", "end", "timing", "source_id"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "start": {"$ref": "#/$defs/date"},
+        "end": {"$ref": "#/$defs/openDate"},
+        "timing": {"enum": ["published", "countdown_and_duration", "estimated"]},
+        "observed": {"$ref": "#/$defs/date"},
+        "duration": {"$ref": "#/$defs/text"},
+        "source_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "models"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "models": {"type": "array", "items": {"$ref": "#/$defs/model"}, "minItems": 1}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "phases"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "specs": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "spec_url": {"$ref": "#/$defs/url"},
+        "headline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "source_id"],
+          "properties": {
+            "value": {"$ref": "#/$defs/text", "description": "该型号的核心折扣"},
+            "qualifier": {"$ref": "#/$defs/text", "description": "必要条件，如 on preorder"},
+            "source_id": {"$ref": "#/$defs/id"}
+          }
+        },
+        "phases": {"type": "array", "items": {"$ref": "#/$defs/phase"}, "minItems": 1, "maxItems": 2}
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "start", "end", "refs"],
+      "properties": {
+        "type": {"enum": ["pre_launch", "official_launch"]},
+        "start": {"$ref": "#/$defs/date"},
+        "end": {"$ref": "#/$defs/openDate"},
+        "refs": {"$ref": "#/$defs/refs"},
+        "preorder_start": {"$ref": "#/$defs/date"},
+        "price_deadline": {"$ref": "#/$defs/date"},
+        "benefits": {"type": "array", "items": {"$ref": "#/$defs/benefit"}},
+        "products": {"type": "array", "items": {"$ref": "#/$defs/releaseProduct"}}
+      }
+    },
+    "category": {
+      "enum": ["Subscription", "Discount Code", "Flash Sale", "Giveaway", "Refer", "Gift", "Extra Discount", "Rewards", "Earn Points", "Spend & Get", "Reservation", "Redemption", "Financing", "Price Match", "Price Protection", "Warranty", "Preorder", "Add-on", "Price Drop"]
+    },
+    "benefit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "title", "detail", "source_id"],
+      "properties": {
+        "category": {"$ref": "#/$defs/category"},
+        "title": {"$ref": "#/$defs/text", "description": "英文短标题，直接写收益", "maxLength": 56},
+        "detail": {"$ref": "#/$defs/text", "description": "领取动作、奖励、门槛和期限"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "refs": {"$ref": "#/$defs/refs"},
+        "code": {"$ref": "#/$defs/text"},
+        "subscriber_price_from": {"$ref": "#/$defs/text"},
+        "start": {"$ref": "#/$defs/openDate"},
+        "end": {"$ref": "#/$defs/openDate"},
+        "observed_on": {"$ref": "#/$defs/date"},
+        "redeem_start": {"$ref": "#/$defs/openDate"},
+        "redeem_end": {"$ref": "#/$defs/openDate"},
+        "draw_date": {"$ref": "#/$defs/date"}
+      },
+      "if": {"required": ["code"]},
+      "then": {"properties": {"category": {"const": "Discount Code"}}}
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "price", "source_id"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "price": {"type": "string", "pattern": "[0-9]", "description": "原始报价，含货币符号或代码"},
+        "price_type": {"$ref": "#/$defs/text", "description": "首发、预购、会员等原始口径，仅供追溯"},
+        "condition": {"$ref": "#/$defs/text", "description": "实际购买门槛"},
+        "observed_on": {"$ref": "#/$defs/date"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "sku": {"$ref": "#/$defs/text"},
+        "sku_source_id": {"$ref": "#/$defs/id"},
+        "variant_id": {"$ref": "#/$defs/text"},
+        "label": {"$ref": "#/$defs/text", "description": "普通商品分组，无日期"},
+        "round_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "releaseProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "price", "source_id"],
+      "properties": {
+        "kind": {"enum": ["standalone", "bundle"]},
+        "name": {"$ref": "#/$defs/text"},
+        "price": {"type": "string", "pattern": "[0-9]", "description": "原始报价，含货币符号或代码"},
+        "price_type": {"$ref": "#/$defs/text", "description": "首发、预购、会员等原始口径，仅供追溯"},
+        "condition": {"$ref": "#/$defs/text", "description": "实际购买门槛"},
+        "observed_on": {"$ref": "#/$defs/date"},
+        "source_id": {"$ref": "#/$defs/id"},
+        "sku": {"$ref": "#/$defs/text"},
+        "sku_source_id": {"$ref": "#/$defs/id"},
+        "variant_id": {"$ref": "#/$defs/text"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "url", "excerpt"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"$ref": "#/$defs/text", "description": "如 Wayback Machine、品牌新闻稿、官网商品页"},
+        "title": {"$ref": "#/$defs/text"},
+        "url": {"$ref": "#/$defs/url"},
+        "original_url": {"$ref": "#/$defs/url"},
+        "archived_at": {"type": "string", "format": "date-time"},
+        "published": {"$ref": "#/$defs/date"},
+        "excerpt": {"$ref": "#/$defs/text", "description": "支持结论的原文短摘"}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "reason", "refs"],
+      "properties": {
+        "subject": {"$ref": "#/$defs/text"},
+        "reason": {"$ref": "#/$defs/text"},
+        "refs": {"$ref": "#/$defs/refs"},
+        "round_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "gaps"],
+      "properties": {
+        "status": {"enum": ["complete", "partial", "unavailable"]},
+        "gaps": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      }
+    }
+  }
+}

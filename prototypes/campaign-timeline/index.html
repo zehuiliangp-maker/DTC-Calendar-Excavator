@@ -43,7 +43,7 @@
     .credits a:is(:hover,:focus-visible) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px }
     .credits span { margin: 0 .25em; color: #a2adbb }
     .header, .identity, .heading, .legend, .legend span, .period,
-    .link, .close, .discounts, .publication, .line-item, .offer, .stage-meta {
+    .link, .close, .discounts, .line-item, .offer {
       display: flex;
       align-items: center;
     }
@@ -63,7 +63,6 @@
     .market { border-left: 1px solid #d4dae2; padding-left: 20px; display:flex; align-items:center; gap: 8px; font-weight: 540; color:#465569; font-size: 17px }
     .period { gap: 9px; flex-shrink: 0; font-size: 16px; font-weight: 570 }
     .period > svg { color:var(--muted) }
-    .close { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center }
     .calendar { margin-top: clamp(30px, 4.4vh, 54px) }
     .calendar + .calendar { margin-top: clamp(36px, 5.4vh, 62px) }
     .heading { gap: 14px; margin-bottom: 18px; flex-wrap: wrap }
@@ -152,11 +151,12 @@
     .lane { min-height: clamp(70px, 8.6vh, 92px); border-top: 1px solid rgb(36 64 106 / 10%); display: flex; align-items: center }
     @media (min-width: 741px) {
       .chart.compact .lane { min-height: clamp(58px, 7.15vh, 81px) }
-      .campaign.continues { border-top-right-radius: 0; border-bottom-right-radius: 0 }
-      .campaign.began { border-top-left-radius: 0; border-bottom-left-radius: 0 }
+      :is(.campaign, .nr-node).continues { border-top-right-radius: 0; border-bottom-right-radius: 0 }
+      :is(.campaign, .nr-node).began { border-top-left-radius: 0; border-bottom-left-radius: 0 }
     }
-    .campaign, .release { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
-    .campaign {
+    /* Both timelines share the same bar, label and continuation styles. */
+    :is(.campaign, .nr-node) { text-align: left; font-weight: 580; font-size: 15px; line-height: 1.2; position: absolute; min-height: 44px; border-radius: 8px }
+    :is(.campaign, .nr-node) {
       display:flex;
       align-items: center;
       justify-content: space-between;
@@ -170,262 +170,17 @@
       gap: 8px;
       transition: box-shadow .18s, transform .18s;
     }
-    .campaign:hover, .campaign[aria-expanded="true"] { box-shadow: 0 3px 8px #1823321a, 0 0 0 3px color-mix(in srgb, var(--color) 15%, transparent); transform: translateY(-1px) }
-    .campaign .dates { white-space: nowrap; font-weight: 510; font-size: 13px; margin-left:auto }
-    .campaign.short { justify-content: center; padding: 0 }
-    .campaign.short .dates { margin: 0 }
-    .outside, .release { color: var(--ink); padding: 0 5px; overflow-wrap: anywhere }
+    :is(.campaign, .nr-node):hover, :is(.campaign, .nr-node)[aria-expanded="true"] { box-shadow: 0 3px 8px #1823321a, 0 0 0 3px color-mix(in srgb, var(--color) 15%, transparent); transform: translateY(-1px) }
+    :is(.campaign, .nr-node) .dates { white-space: nowrap; font-weight: 510; font-size: 13px; margin-left:auto }
+    :is(.campaign, .nr-node).short { justify-content: center; padding: 0 }
+    :is(.campaign, .nr-node).short .dates { margin: 0 }
+    .outside { color: var(--ink); padding: 0 5px; overflow-wrap: anywhere }
     .outside { position: absolute; display: block; width: max-content; text-align: inherit }
-    .campaign:hover .outside, .release:hover { color: var(--blue) }
+    :is(.campaign, .nr-node):hover .outside { color: var(--blue) }
     .campaign.undated { position: static; background:none; color:var(--ink); box-shadow:none }
-    .release:focus-visible, .campaign:focus-visible { outline-offset: -2px; outline-color: #182332 }
-    .connector { position:absolute; z-index:-1; height: 2px; background: #b4bfcd; pointer-events:none }
-    .dot, .stage-dot::before { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--stage-color); flex-shrink: 0 }
-    .stage-dot {
-      display:grid;
-      place-items: center;
-      position: absolute;
-      height: 26px;
-      transform: translate(-50%, -50%);
-      border-radius: 12px;
-    }
-    .stage-dot::before { content: ""; width: 13px; height: 13px; box-shadow: 0 0 0 3px white; transition: transform .16s }
-    .stage-dot:is(:hover,:focus-visible)::before { transform: scale(1.24) }
-    .stage-dot:is(:hover,:focus-visible) { z-index: 1 }
-    .observed { --stage-color: #195ea7 }
-    .planned { --stage-color: #7d4ca5 }
-    .explicit { --stage-color: #126551 }
-    .calculated { --stage-color: #586a88 }
-    .inferred { --stage-color: #986122 }
-    .dot.observed, .stage-dot.observed::before { background: white; border: 2px solid var(--stage-color) }
-    .dot.planned, .stage-dot.planned::before { border-radius: 2px; rotate: 45deg }
-    .dot.explicit, .stage-dot.explicit::before { border-radius: 2px }
-    .dot.calculated, .stage-dot.calculated::before { border-radius: 2px; background: white; border: 2px solid var(--stage-color) }
-    .stage-dot.grouped::before {
-      content: attr(data-count); display: grid; place-items: center;
-      width: 21px; height: 21px; color: white; background: #344b6a; font-size: 12px; font-weight: 640;
-    }
-    .dense .stage-dot.grouped::before { font-size: 10px; width: 18px; height: 18px }
-    .release { display: flex; align-items: center; width: max-content }
-    .release[aria-expanded="true"] { color: var(--blue) }
+    :is(.campaign, .nr-node):focus-visible { outline-offset: -2px; outline-color: #182332 }
     #tip { position: fixed; padding: 9px 13px; pointer-events: none; background: #172435; color: #fff; font-size: 13px; line-height: 1.55; max-width: min(310px, 90vw); white-space: pre-line; overflow-wrap: anywhere; border-radius: 8px; z-index: 2 }
     .no-entries { border-top: 1px solid var(--line); padding: 25px; text-align: center; color: var(--muted) }
-    .teaser { --stage-color: #8795a9 }
-    .announcement { --stage-color: #436ce7 }
-    .pre_order { --stage-color: #9862bc }
-    .early_bird { --stage-color: #dc791e }
-    .official_launch { --stage-color: #078267 }
-    html:has(dialog[open]) { overflow:hidden }
-    dialog {
-      margin: 0 0 0 auto;
-      width: min(528px, 100%);
-      height: 100%;
-      max-height: 100%;
-      max-width: none;
-      border: 0;
-      padding: 0;
-      color: inherit;
-      overflow-wrap: anywhere;
-      overscroll-behavior: contain;
-      box-shadow: -12px 0 40px #192a4214;
-      --pad: clamp(22px, 3vw, 30px);
-      --accent: var(--blue);
-    }
-    dialog::backdrop { background: rgb(18 32 56 / 19%) }
-    dialog[open] { display: flex; flex-direction: column; animation: slide .24s cubic-bezier(.2,.72,.25,1) }
-    dialog[open]::backdrop { animation: fade .2s ease-out }
-    @keyframes slide { from { transform: translateX(100%) } }
-    @keyframes fade { from { opacity: 0 } }
-    .panel-head {
-      display: grid;
-      flex: none;
-      grid-template-columns: minmax(0,1fr) auto;
-      gap: 9px 14px;
-      padding: 23px var(--pad) 17px;
-      border-bottom: 1px solid var(--line);
-      box-shadow: inset 0 4px var(--accent);
-    }
-    .panel-head h2 { font-size: 27px; font-weight: 665; letter-spacing: -.035em; line-height: 1.17 }
-    .close { background: #f2f4f7; border-radius: 50% }
-    .close:hover { background: #e7ebf1 }
-    .panel-tools, .panel-tools button, .record h3, .milled-link {
-      display: flex;
-      align-items: center;
-    }
-    .panel-tools { grid-column: 1 / -1; gap: 6px 14px; flex-wrap: wrap; font-size: 14px }
-    #record-period { margin-right: auto; color: #526277; font-weight: 500 }
-    .panel-tools button {
-      gap: 6px; min-height: 32px; color: var(--blue); font-size: 14px; font-weight: 590;
-    }
-    .panel-tools button:hover { text-decoration: underline; text-underline-offset: 4px }
-    .panel-tools button svg { width: 16px; height: 16px }
-    .record {
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      line-height: 1.45;
-      font-size: 15px;
-      padding-bottom: 32px;
-    }
-    .record > section { padding: 20px var(--pad) }
-    .foldout { padding: 11px var(--pad) }
-    .foldout[open] { padding-bottom: 19px }
-    .record > :is(section,details) + .foldout { border-top: 7px solid #f3f5f8 }
-    .record h3 { gap: 9px; font-size: 19px; font-weight: 665; letter-spacing: -.025em; margin-bottom: 12px }
-    .record h3 svg { color: var(--accent) }
-    .record h4 { font-size: 15px; font-weight: 610 }
-    .link, .offer { max-width: 100%; gap: 8px; min-height: 30px }
-    .link { width: fit-content }
-    a.link:hover span, a.offer:hover span { text-decoration: underline; text-underline-offset: 3px }
-    .discounts {
-      margin: 20px var(--pad) 0;
-      padding: 17px 0;
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 7%, white);
-      border-radius: 12px;
-      align-items: stretch;
-    }
-    .saving { min-width: 0; flex: 1; padding: 0 20px; font-size: 14px; font-weight: 535 }
-    .saving + .saving { border-left: 1px solid color-mix(in srgb, var(--accent) 18%, transparent) }
-    .saving strong { display: block; font-size: clamp(23px, 4vw, 30px); line-height: 1.22; letter-spacing: -.035em; font-weight: 675 }
-    .line-item, .stage-meta { gap: 14px; align-items: baseline; justify-content: space-between }
-    .line-item { align-items: center; min-height: 42px; font-weight: 555 }
-    .line-item + .line-item { border-top: 1px solid var(--line) }
-    .line-item time, .stage-meta time { text-align: right; color: #53637a; flex-shrink: 0; max-width: 48%; font-size: 14px }
-    .terms { padding-bottom: 7px; font-size: 14px; color: #53637a }
-    .record > .terms { margin: 12px var(--pad) 0; padding: 0 }
-    .placement { margin-top: 12px }
-    .placement .terms { padding-inline: 12px }
-    .item-count { margin-left: auto; flex: none; font-size: 13px; color: #526277; font-weight: 520 }
-    .products > button { display: block; margin-left: auto; color: var(--blue); font-size: 14px; font-weight: 575; min-height: 34px }
-    .products > button:hover { text-decoration: underline; text-underline-offset: 4px }
-    .record summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #f2f5f9;
-      font-weight: 615;
-    }
-    .record summary::-webkit-details-marker { display: none }
-    .record summary:hover { background: #e9eff7 }
-    .record > .foldout > summary {
-      justify-content: flex-start; gap: 10px; min-height: 44px; padding: 0;
-      background: transparent; font-size: 17px; font-weight: 640;
-    }
-    .foldout > summary svg { color: var(--blue); width: 20px; height: 20px }
-    .foldout > summary:hover { color: var(--blue) }
-    .foldout > summary::after, .placement > summary::after, .publication summary::after {
-      content: "";
-      height: 7px; width: 7px; flex: none;
-      border-right: 1.6px solid #526277; border-bottom: 1.6px solid #526277;
-      margin: 0 5px 3px 0;
-      transform: rotate(45deg);
-    }
-    .foldout > summary::after { margin: 0 4px 4px auto; border-width: 0 2px 2px 0 }
-    .foldout[open] > summary::after,
-    .placement[open] > summary::after, .publication details[open] > summary::after { transform: rotate(225deg); margin-top: 7px }
-    .record .benefit-heading { color: #526277; font-size: 14px; margin: 18px 0 7px }
-    .benefits > summary + :is(.benefit-heading,.mechanic) { margin-top: 4px }
-    .mechanic, .coupon-terms { border: 1px solid #dfe5ed; border-radius: 9px; background: white }
-    p.mechanic { padding: 10px 14px; font-weight: 565 }
-    .mechanic + .mechanic, .subcampaigns .coupon-terms { margin-top: 7px }
-    .record > .coupon-terms { margin: 20px var(--pad) }
-    .record > :is(section,.benefits) + .coupon-terms { margin-top: 0 }
-    .record :is(.mechanic,.coupon-terms) > summary {
-      min-height: 44px;
-      justify-content: space-between;
-      padding: 10px 14px;
-      font-size: 15px;
-      font-weight: 565;
-      background: transparent;
-    }
-    .record .coupon-terms > summary { color: #46586e; background: #f6f8fb }
-    .record :is(.mechanic,.coupon-terms) > summary:hover { background: #f2f5f9 }
-    :is(.mechanic,.coupon-terms) > summary::after {
-      content: "";
-      width: 14px; height: 14px; flex: none;
-      color: #5e7087;
-      background: linear-gradient(currentColor 0 0) center / 12px 1.5px no-repeat,
-                  linear-gradient(currentColor 0 0) center / 1.5px 12px no-repeat;
-    }
-    :is(.mechanic,.coupon-terms)[open] { border-color: color-mix(in srgb, var(--accent) 30%, white) }
-    .record :is(.mechanic,.coupon-terms)[open] > summary { color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, white); border-radius: 8px 8px 0 0 }
-    :is(.mechanic,.coupon-terms)[open] > summary::after { color: inherit; background-size: 12px 1.5px, 0 0 }
-    .benefit-terms { padding: 11px 14px 13px; color: #46586e; text-align: left; font-size: 14px; line-height: 1.55 }
-    .benefit-terms p + p { margin-top: 6px }
-    .benefit-terms strong { font-weight: 600; color: var(--ink); margin-right: 6px }
-    .offer, .product { padding: 10px 12px; width: 100%; align-items: center; font-size: 14.5px }
-    .offer + .offer, .product + .offer, .offer + .product, .bulk-price + .bulk-price { border-top: 1px solid #edf0f4 }
-    .offer strong, .bulk-price strong { margin-left: auto; padding-left: 6px; color: var(--accent); font-size: 15px; font-weight: 650; flex-shrink: 0; max-width: 46%; text-align: right }
-    .offer span, .link span { min-width: 0 }
-    .layout-date { font-weight: 600; margin-top: 20px; color: #536478; font-size: 14px }
-    .round { color: #526277; padding: 10px 12px 0; font-size: 13px; font-weight: 520 }
-    .publication { position: relative; gap: 16px; align-items: flex-start; padding: 5px 0; scroll-margin: 16px }
-    .publication:not(:last-child)::before {
-      content: "";
-      position: absolute; top: 27px; bottom: -27px; left: 5px;
-      border-left: 2px solid #dfe5ee;
-    }
-    .publication .dot { width: 12px; height: 12px; margin-top: 16px; z-index: 1; box-shadow: 0 0 0 4px #fff }
-    .publication details, .publication h4 { min-width: 0; flex: 1 }
-    .publication h4 { font-size: 16px }
-    .publication time { font-weight: 500 }
-    .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
-    .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
-    .record > .reviews + .stages { padding-top: 2px }
-    .reviews details + details { margin-top: 7px }
-    .review-status, .entry-meta { font-size: 13px; line-height: 1.4; font-weight: 510; color: #53637a }
-    .review-status { flex: none; max-width: 42%; overflow-wrap: normal; text-align: right; margin-left: auto }
-    .review-status[data-status="confirmed"] { color: #146751 }
-    .review-status:is([data-status="conflict"],[data-status="unknown"],[data-status="inferred"]) { color: #855219 }
-    .entry-meta { display: block; margin-top: 3px }
-    .publication .entry-title { flex: 1; min-width: 0 }
-    .publication .entry-title time { max-width: none }
-    .publication .entry-title h4 { font-size: 15px }
-    .publication .entry-title .stage-meta { flex-wrap: wrap; gap: 1px 10px }
-    .publication .entry-title .stage-meta span { flex: 1 1 auto }
-    .publication .entry-title .stage-meta time { margin-left: auto }
-    .publication .entry-body p { padding: 0; color: inherit }
-    .entry-body { font-size: 14px; color: #46586e; padding: 10px 12px 5px; line-height: 1.55 }
-    .entry-body > * + * { margin-top: 5px }
-    .entry-body strong { color: var(--ink); font-weight: 600; margin-right: 4px }
-    .entry-body a { color: var(--blue); text-underline-offset: 3px }
-    .entry-body a:hover { text-decoration: underline }
-    .entry-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; font-size: 13px }
-    .entry-sources a { padding-block: 4px }
-    .entry-meta .outside-period { display: inline-block; color: #855219 }
-    .entry-body .window { margin: 9px 0; padding-left: 10px; border-left: 2px solid #dfbb88 }
-    .entry-body .window time { white-space: nowrap; display: inline-block; font-size: 13px }
-    .entry-body .window span { display: inline-block; min-width: 41px }
-    .milled-link {
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      margin: 16px var(--pad) 0;
-      border-radius: 8px;
-      color: var(--blue);
-      background: #edf4ff;
-      font-weight: 600;
-    }
-    .milled-link:is(:hover,:focus-visible) { background: #dfeaff }
-    @media (max-width: 520px) {
-      dialog { --pad: 19px }
-      .panel-head { padding-block: 18px 12px }
-      .panel-head h2 { font-size: 23px }
-      .panel-tools { font-size: 13px; gap: 4px 12px }
-      .panel-tools button { font-size: 13px; min-height: 34px }
-      .record > section { padding-block: 17px }
-      .foldout { padding-block: 5px }
-      .foldout[open] { padding-bottom: 13px }
-      .saving { padding-inline: 14px }
-      .offer, .product { padding-inline: 6px }
-      .offer strong, .bulk-price strong { padding-left: 0 }
-      .publication { gap: 13px }
-    }
     @media (max-width: 900px) {
       .header { padding: 26px 0 22px }
       .legend { gap: 8px 14px }
@@ -447,30 +202,25 @@
       .lane { min-height: 80px }
       .chart { border-radius: 10px }
       .lane { flex-direction: column; align-items: stretch; justify-content: flex-start }
-      .campaign {
+      :is(.campaign, .nr-node) {
         align-items: baseline; text-align: left; width: 100%; min-height: 79px; font-size: 14px; font-weight: 610;
         padding: 9px 11px 51px; overflow-wrap:anywhere; position:relative; left:0; background:none; color:var(--ink); box-shadow:none;
       }
-      .campaign .dates { font-size:12px; color: var(--muted); font-weight: 510; flex-shrink: 0; max-width: 45%; white-space: normal; text-align:right }
-      .campaign:not(.undated)::after {
+      :is(.campaign, .nr-node) .dates { font-size:12px; color: var(--muted); font-weight: 510; flex-shrink: 0; max-width: 45%; white-space: normal; text-align:right }
+      :is(.campaign, .nr-node):not(.undated)::after {
         content:''; position:absolute; bottom:19px; left:var(--start); width:var(--duration);
         height:18px; border-radius:5px; background:var(--color)
       }
-      .campaign.continues::after { border-top-right-radius: 0; border-bottom-right-radius: 0 }
-      .campaign.began::after { border-top-left-radius: 0; border-bottom-left-radius: 0 }
-      .campaign:hover { transform: none; box-shadow:none }
-      .campaign:hover::after { filter: brightness(.96) }
-      .release { display: flex; position: static; padding: 10px 11px; width: 100%; font-size: 14px; min-height: 38px }
-      .stage-dot::before { width: 10px; height: 10px; box-shadow: 0 0 0 1.5px white }
-      .dense .stage-dot { min-width: 9px }
-      .dense .stage-dot::before { width: 8px; height: 8px; box-shadow: 0 0 0 1px white }
+      :is(.campaign, .nr-node).continues::after { border-top-right-radius: 0; border-bottom-right-radius: 0 }
+      :is(.campaign, .nr-node).began::after { border-top-left-radius: 0; border-bottom-left-radius: 0 }
+      :is(.campaign, .nr-node):hover { transform: none; box-shadow:none }
+      :is(.campaign, .nr-node):hover::after { filter: brightness(.96) }
     }
     @media (max-width: 400px) {
       h1 { font-size: clamp(1.375rem, 7vw, 1.7rem) }
       .identity { gap: 10px }
       .market { padding-left: 10px }
       .days > div { font-size: 10px }
-      .stage-meta { flex-wrap: wrap; gap: 2px 10px }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important }
@@ -577,6 +327,246 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
+    :root { --rule:#dce2eb; --soft:#f7f9fc; --ink:#152237; --muted:#586981; --gutter:clamp(28px,4.8vw,88px) }
+    body { -webkit-font-smoothing:antialiased }
+    .header { padding-block:26px 23px }
+    .report-caption { color:var(--muted);font-weight:480; font-size:14px; margin-right:6px }
+    .calendar { margin-top:32px }
+    .calendar + .calendar { margin-top:37px }
+    .heading { margin-bottom:17px }
+    .heading h2 { font-weight:660;letter-spacing:-.032em;font-size:24px }
+    .heading h2>svg { color:#205be6 }
+    /* The date grid is shared with Campaign Timeline. The model name stays still while dates move. */
+    #release-window {font-size:15px;font-weight:550;color:#536279;letter-spacing:-.008em}
+    #releases {--accent:#215cbe;--tint:#f6f9fd}
+    #releases.scrollable :is(.nr-node,.nr-lead) {cursor:grab}
+    #releases.grabbing :is(.nr-node,.nr-lead) {cursor:grabbing}
+    .nr-track {display:block; padding:4px 0 10px; min-height:0}
+    .nr-track[hidden],.nr-stage-lane[hidden] {display:none}
+    .nr-lead,.nr-id {display:flex;align-items:center;text-align:left}
+    .nr-lead {position:relative;min-height:50px;gap:12px;padding:0 14px;max-width:100%;border-radius:3px}
+    .nr-lead .nr-id {gap:16px;min-width:0;flex-wrap:wrap;row-gap:2px;overflow-wrap:anywhere}
+    .nr-series {font-size:17px;font-weight:665;letter-spacing:-.025em;line-height:1.22}
+    .nr-models {font-size:13.5px;line-height:1.35;color:#526379;white-space:nowrap;font-weight:490;font-variant-numeric:tabular-nums}
+    .nr-lead .nr-id {padding-block:5px;background:#fffffff2;box-shadow:0 0 7px 5px #ffffffef}
+    .nr-device {display:block;flex:none;position:relative;overflow:hidden;width:var(--photo,46px);height:var(--photo,46px);pointer-events:none}
+    .nr-device img {position:absolute;width:142%;height:142%;inset:-21%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+    .nr-device.contain img {width:100%;height:100%;inset:0}
+    .nr-stage-list > .milled-link {border-top:var(--divider)}
+    .nr-lead:focus-visible,.nr-node:focus-visible {outline-offset:-2px}
+    .nr-lead:is(:hover,:focus-visible) .nr-series {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .nr-stage-lane {position:relative; display:flex; align-items:center; min-height:52px}
+    .nr-caption:not(.outside) {display:contents}
+    .nr-caption.outside .dates {font:inherit}
+    .nr-caption.outside .dates::before {content:" · "}
+    .nr-empty {background:#ffffffed;line-height:1.5;padding-block:36px;font-size:15px}
+    #tip.nr-tip {color:var(--ink);background:white;box-shadow:0 6px 22px #1a32441c;border:1px solid var(--rule);padding:16px 18px;border-radius:8px;white-space:normal;width:345px;max-width:calc(100vw - 16px);line-height:1.35;z-index:10}
+    .nr-tip-series {font-size:13px;color:var(--muted);margin-bottom:7px}
+    .nr-tip .nr-type {font-size:16px}
+    .nr-tip .nr-when {font-size:13px}
+    .nr-tip .nr-brief {margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+    .nr-brief li+li {margin-top:5px}
+    @media(max-width:900px) {
+      :root {--gutter:clamp(15px,4vw,26px)}
+      .header {padding:20px 0}
+      .report-caption {display:none}
+      .heading h2 {font-size:21px}
+      .calendar,.calendar+.calendar {margin-top:27px}
+      .heading {margin-bottom:13px}
+    }
+    @media(max-width:740px) {
+      .nr-track {padding:4px 0 8px}
+      .nr-lead {width:max-content;max-width:100%;padding:3px 10px;gap:11px;--photo:49px}
+      .nr-lead .nr-id {flex-direction:column;align-items:flex-start;gap:3px}
+      .nr-lead .nr-series {font-size:16px}
+      .nr-lead .nr-models {font-size:12.5px}
+      .nr-stage-lane {min-height:0}
+      #release-window {font-size:13px}
+      #tip.nr-tip {display:none}
+    }
+    @media(max-width:700px) {
+      .header {gap:9px 16px;flex-wrap:wrap;padding-block:19px 16px}
+      .heading {gap:7px}
+      .heading h2 {font-size:18px;gap:7px}
+      .heading h2>svg {width:18px;height:18px}
+      .identity {gap:10px}
+      h1 {font-size:25px}
+      .market {padding-left:10px;gap:4px;font-size:14px}
+      .market svg {width:15px}
+      .period {font-size:14px;gap:6px}
+      .period svg {width:16px}
+    }
+    @media(max-width:425px) {
+      .period {font-size:13px}
+      .period svg {display:none}
+      .heading #release-title {font-size:18px}
+    }
+    @media(max-width:375px) {
+      #release-title svg {display:none}
+      .heading #release-title {font-size:16px}
+      #release-window {font-size:12px}
+      .period {width:100%}
+      .period svg {display:block}
+    }
+
+    /* Shared card layout for campaign and release details */
+    html:has(dialog[open]) {overflow:hidden}
+    dialog {
+      --pad:28px;
+      --head-height:120px;
+      --photo:86px;
+      --title-size:24px;
+      --meta-size:15px;
+      --section-size:18px;
+      --section-space:21px;
+      --date-size:14px;
+      --detail:#526176;
+      --label:#1e314a;
+      --active:#1b51a8;
+      --divider:1px solid #dfe5ed;
+      margin:0 0 0 auto;
+      width:min(528px,100%); max-width:none;
+      height:100%; max-height:100%;
+      padding:0; border:0;
+      color:var(--ink); background:white;
+      font-size:15px; line-height:1.5; overflow-wrap:anywhere;
+      overflow:hidden; overscroll-behavior:contain;
+      box-shadow:-16px 0 56px #192a4014;
+    }
+    dialog::backdrop {background:#10254240}
+    dialog[open] {display:flex; flex-direction:column; animation:slide .24s cubic-bezier(.2,.72,.25,1)}
+    dialog[open]::backdrop {animation:fade .2s ease-out}
+    @keyframes slide {from {transform:translateX(100%)}}
+    @keyframes fade {from {opacity:0}}
+    .record, #drawer-content {min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin}
+    #drawer-content {height:100%}
+    .panel-head, .nr-card-head {
+      position:relative; flex:none; display:flex; background:#fff;
+      min-height:var(--head-height); padding:16px var(--pad);
+      border-bottom:var(--divider);
+    }
+    .panel-head {flex-direction:column; justify-content:center; gap:6px}
+    .nr-card-head {position:sticky; top:0; z-index:1; align-items:center; gap:16px; padding-right:calc(var(--pad) + 32px)}
+    .nr-card-head .nr-id {flex-direction:column; align-items:flex-start; gap:6px; min-width:0}
+    .panel-head h2 {padding-right:38px}
+    .nr-card-head .link {display:inline}
+    .panel-head h2, .nr-card-head h2 {
+      font-size:var(--title-size); line-height:1.22; letter-spacing:-.03em;
+      font-weight:665; text-wrap:balance;
+    }
+    .close {
+      position:absolute; top:15px; right:calc(var(--pad) - 10px);
+      display:grid; place-items:center; width:38px; height:38px;
+      color:#334760; border-radius:8px;
+    }
+    .close svg {width:20px; height:20px; stroke-width:1.75}
+    .close:is(:hover,:focus-visible) {background:#eff3f7; color:var(--ink)}
+    .panel-tools, .panel-tools button, .milled-link {display:flex; align-items:center; gap:7px}
+    .panel-tools {min-height:1.5em; gap:4px 12px; flex-wrap:wrap}
+    #record-period, .nr-card-head .nr-models {
+      font-size:var(--meta-size); line-height:1.5; color:var(--detail); font-weight:500;
+    }
+    #record-period {margin-right:auto}
+    .panel-tools button, .products > button, .milled-link {
+      min-height:36px; color:var(--active); font-size:14px; font-weight:590;
+    }
+    .panel-tools button {margin-block:-6px}
+    .panel-tools svg, .milled-link svg {width:16px; height:16px}
+    :is(.panel-tools button,.products > button,.milled-link,a.link,a.offer):hover {text-decoration:underline; text-underline-offset:3px}
+
+    /* The same text hierarchy and inset rules hold for static and collapsible sections. */
+    .record, .nr-stage-list {padding:0 var(--pad) 28px}
+    .record > * + *, .nr-step + .nr-step {border-top:var(--divider)}
+    .record > section, .nr-step {position:relative; padding-block:var(--section-space)}
+    .nr-stage-head, .line-item {display:flex; align-items:baseline; justify-content:space-between; gap:5px 12px}
+    .nr-stage-head {flex-wrap:wrap}
+    .record h3, .record > details > summary, .nr-type {
+      font-size:var(--section-size); font-weight:650; letter-spacing:-.02em; line-height:1.35; color:var(--ink);
+    }
+    .record h3 > svg, .record > details > summary > svg {display:none}
+    .record h3 {margin-bottom:14px}
+    .nr-when, .line-item time {text-align:right; color:#435670; font-size:var(--date-size); font-weight:530}
+    .nr-when {white-space:nowrap}
+    .line-item time {flex-shrink:0; max-width:48%}
+    .record > details > summary {position:relative; padding-block:var(--section-space)}
+    .record > details[open] > summary, .nr-target .nr-type {color:var(--active)}
+    .record > details[open] > summary::before, .nr-target::before {
+      content:''; position:absolute; top:calc(var(--section-space) + 2px); left:calc(0px - var(--pad));
+      height:1.3rem; width:3px; background:var(--active);
+    }
+    .record > details[open] {padding-bottom:var(--section-space)}
+    .record > details[open] > summary {padding-bottom:10px}
+    .nr-benefits, .benefit-terms, .terms {font-size:14px; line-height:1.5; color:var(--detail)}
+    .nr-benefits, .nr-brief {list-style:none; padding:0; margin:14px 0 0}
+    .nr-benefits li + li {margin-top:14px}
+    .nr-benefits strong, .record summary, p.mechanic, .line-item {
+      font-size:15px; color:var(--label); font-weight:600; line-height:1.45;
+    }
+    .nr-benefits strong {display:block; margin-bottom:3px}
+    .benefit-terms p + p {margin-top:6px}
+    .benefit-terms strong {font-weight:600; color:var(--label); margin-right:5px}
+    .nr-brief {color:#526176; line-height:1.47}
+    .nr-tip .nr-stage-head {align-items:baseline}
+    .nr-tip .nr-when {white-space:nowrap}
+    .nr-tip .nr-type {font-weight:650; letter-spacing:-.02em}
+
+    /* Campaign-specific content */
+    .discounts {align-items:baseline; gap:10px 22px; flex-wrap:wrap; padding-block:var(--section-space)}
+    .saving {font-size:14px; font-weight:500; color:var(--detail)}
+    .saving strong {
+      margin-left:4px; color:var(--ink); font-size:var(--title-size); font-weight:660;
+      line-height:1.2; letter-spacing:-.03em; white-space:nowrap;
+    }
+    .line-item + .discounts {padding:8px 0 12px}
+    .line-item + .discounts strong {font-size:17px}
+    .subcampaigns > * + .line-item {margin-top:12px; border-top:1px solid var(--line); padding-top:14px}
+    .subcampaigns > h3 + .line-item {border:0; padding:0; margin:0}
+    .link, .offer {max-width:100%; gap:8px}
+    .offer span, .link span {min-width:0}
+    .record summary {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      cursor:pointer; list-style:none; padding:11px 0; min-height:44px;
+    }
+    .record summary::-webkit-details-marker {display:none}
+    .record summary:is(:hover,:focus-visible) {color:var(--active)}
+    .record summary:focus-visible {outline-offset:-2px}
+    .record summary::after {
+      content:''; flex:none; margin:0 4px 3px 0; width:7px; height:7px;
+      border-right:1.6px solid; border-bottom:1.6px solid; color:var(--detail); transform:rotate(45deg);
+    }
+    .record details[open] > summary::after {transform:rotate(225deg); margin-block:4px 0; color:inherit}
+    .record :is(.mechanic,.subcampaigns .coupon-terms) > summary::after {
+      border:0; transform:none; width:14px; height:14px; margin:0 1px;
+      background:linear-gradient(currentColor 0 0) center / 12px 1.5px no-repeat,
+                 linear-gradient(currentColor 0 0) center / 1.5px 12px no-repeat;
+    }
+    .record :is(.mechanic,.subcampaigns .coupon-terms)[open] > summary::after {background-size:12px 1.5px,0 0}
+    .record details details[open] > summary {padding-bottom:4px}
+    .record .benefit-heading, .layout-date, .round {font-size:13px; font-weight:540; color:var(--detail); margin-top:13px}
+    .record summary + .benefit-heading {margin-top:4px}
+    .mechanic + .mechanic, .placement + .placement, .subcampaigns .coupon-terms {border-top:1px solid var(--line)}
+    p.mechanic {padding:11px 0}
+    .mechanic[open], .subcampaigns .coupon-terms[open] {padding-bottom:11px}
+    .benefits > .mechanic:last-child {padding-bottom:0}
+    .products > button {display:block; margin-left:auto}
+    .item-count {margin-left:auto; flex:none; font-size:13px; color:var(--detail); font-weight:520}
+    .terms {padding-bottom:7px}
+    .product, .offer {padding:9px 0; width:100%; align-items:baseline; font-size:14px; color:var(--detail)}
+    .offer strong, .bulk-price strong {margin-left:auto; padding-left:6px; color:var(--label); font-size:15px; font-weight:600; flex-shrink:0; max-width:46%; text-align:right}
+    .milled-link {padding:19px 0; gap:9px}
+    @media(max-width:740px) {
+      dialog {
+        --pad:18px; --head-height:104px; --photo:74px; --title-size:21px; --meta-size:14px;
+        --section-size:17px; --section-space:19px; --date-size:13px;
+      }
+      .nr-card-head {gap:12px; padding-block:12px}
+      .close {top:10px; width:40px; height:40px}
+      .panel-tools button {font-size:13px}
+    }
+    @media(max-width:375px) {
+      dialog {--pad:16px; --title-size:18px; --photo:60px; --head-height:96px; --meta-size:13px}
+      .nr-card-head {gap:10px}
+    }
   </style>
 </head>
 <body>
@@ -594,7 +584,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <span id="market"></span>
         </span>
       </div>
-      <div class="period">
+      <div class="period"><span class="report-caption">Report period</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
         <span id="period"></span>
       </div>
@@ -605,7 +595,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h9M8 12h13M5 19h10"/></svg>
           Campaign Timeline
         </h2>
-        <nav id="month-nav" aria-label="Timeline month" data-month-days="31,28" hidden>
+        <nav id="month-nav" aria-label="Month for both timelines" data-month-days="31,28" hidden>
           <button id="prev" aria-label="Previous month">
             <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
           </button>
@@ -621,15 +611,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div id="campaigns" class="chart" role="region" aria-labelledby="campaign-title"></div>
     </section>
-    <section class="calendar" aria-labelledby="release-title">
+    <section class="calendar nr" aria-labelledby="release-title" id="new-releases">
       <div class="heading">
-        <h2 id="release-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16"/><circle cx="4" cy="12" r="2.5" fill="white"/><circle cx="20" cy="12" r="2.5" fill="white"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
-          New Release
-        </h2>
-        <div class="legend" id="legend"></div>
+        <h2 id="release-title"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M2 12h20M5 7V4m14 16v-3"/><circle cx="5" cy="12" r="2.7" fill="white"/><circle cx="19" cy="12" r="2.7" fill="white"/></svg><span>New Release Timeline</span></h2>
+        <span id="release-window"></span>
       </div>
-      <div id="releases" class="chart" role="region" aria-labelledby="release-title"></div>
+      <div id="releases" class="chart" role="region" aria-labelledby="release-title" aria-describedby="release-window"></div>
     </section>
     <footer class="credits">
       Powered by <a href="https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator" target="_blank" rel="noopener noreferrer">DTC Calendar Excavator</a>
@@ -638,6 +625,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </footer>
   </main>
   <div id="tip" role="tooltip" hidden></div>
+  <dialog id="release-dialog" aria-labelledby="drawer-title">
+    <div id="drawer-content"></div>
+  </dialog>
   <dialog id="panel" aria-labelledby="record-name">
     <header class="panel-head">
       <h2 id="record-name"></h2>
@@ -6437,6 +6427,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 }
 </script>
+  <script id="release-view" type="application/json">
+{"campaigns":[],"models":[]}
+</script>
   <script>
     'use strict';
     const data = JSON.parse(document.getElementById('result').textContent);
@@ -6444,17 +6437,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const byId = id => document.getElementById(id);
     const evidence = new Map(data.evidence.map(e => [e.id, e]));
     const campaigns = data.campaigns.filter(c => c.level === 'L1');
-    const stageLabels = {
-      teaser: 'Teaser', announcement: 'Announcement', pre_order: 'Pre-order',
-      early_bird: 'Early bird', official_launch: 'Launch'
-    };
-    const phaseLabels = {pre_launch:'Pre-launch', launch_offers:'Launch Offers', regular_sales:'Regular Sales'};
-    const basisLabels = {explicit:'Official date', calculated:'Calculated', planned:'Planned', observed:'Observed', inferred:'Candidate'};
-    const reviewLabels = {
-      confirmed:'Confirmed', observed:'Observed', inferred:'Inferred', not_observed:'Not observed', confirmed_absent:'Confirmed absent',
-      unknown:'Unknown', not_applicable:'Not applicable', not_yet_reached:'Not yet reached',
-      conflict:'Conflicting evidence', not_checked:'Not checked'
-    };
+    const releaseView = JSON.parse(byId('release-view').textContent);
+    const launchCampaigns = new Set(releaseView.campaigns);
     const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
     const panel = byId('panel');
     const tip = byId('tip');
@@ -6489,65 +6473,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         (year || otherYear ? ', ' + end.slice(0,4) : '');
     }
     const dates = (obj, year = false) => spanText(obj.start.date, obj.end.date, year);
-    const models = (release, stage) => release.products.filter(p => stage.product_ids.includes(p.id)).map(p => p.name).join(', ');
-    const label = stage => stage.name || stageLabels[stage.type];
     function dateOrder(a,b) {
       return (a.start.date || a.end.date || 'z').localeCompare(b.start.date || b.end.date || 'z');
-    }
-
-    // Only observations use the capture day. Scheduled and official events use their target date.
-    const localTime = new Intl.DateTimeFormat('en-US', {
-      timeZone:data.metadata.timezone, year:'numeric', month:'2-digit', day:'2-digit',
-      hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23', timeZoneName:'short'
-    });
-    const captures = new Map();
-    function capture(id) {
-      if (captures.has(id)) return captures.get(id);
-      const time = new Date(evidence.get(id)?.captured_at);
-      if (Number.isNaN(time.getTime())) return {};
-      const parts = Object.fromEntries(localTime.formatToParts(time).map(p => [p.type,p.value]));
-      const date = [parts.year,parts.month,parts.day].join('-');
-      const clock = [parts.hour,parts.minute,parts.second].join(':') + ' ' + parts.timeZoneName;
-      const value = {date, text:spanText(date,null,true) + ' · ' + clock};
-      captures.set(id,value);
-      return value;
-    }
-    const eventDate = o => o.basis === 'observed' ? capture(o.evidence_ids[0]).date : o.date;
-    const inPeriod = date => date && date >= period.start && date <= period.end;
-    function markerDate(row) {
-      if (!row.kind) return [row.start.date,row.end.date].find(inPeriod);
-      const date = eventDate(row);
-      return row.basis !== 'inferred' && inPeriod(date) ? date : null;
-    }
-    function entryTitle(row) {
-      if (!row.kind) return label(row);
-      if (row.kind === 'cta') return 'Call to action';
-      return row.kind.replace('pre_order','pre-order').replaceAll('_',' ').replace(/^./,c => c.toUpperCase());
-    }
-    function stageBasis(stage) {
-      const parts = [];
-      for (const [side, point] of [['Start',stage.start],['End',stage.end]]) {
-        if (point.date) parts.push(side + ({explicit:' stated', inferred:' inferred', calculated:' calculated'}[point.basis] || ''));
-        else if (point.basis === 'conflict') parts.push(side + ' disputed');
-      }
-      return parts.join(' · ') || 'Date unknown';
-    }
-    function entryMeta(row) {
-      if (!row.kind) return stageBasis(row);
-      const basis = row.window && !row.date ? 'Transition window' : basisLabels[row.basis];
-      return phaseLabels[row.phase] + ' · ' + basis;
-    }
-    function releasePeriod(r) {
-      if (r.start.date && r.end.date) {
-        return (r.start.basis === 'calculated' || r.end.basis === 'calculated' ? 'Known stage dates · ' : '') + dates(r,true);
-      }
-      if (r.start.date) {
-        return (r.start.basis === 'calculated' ? 'Earliest known stage start' : 'Release start') + ' · ' + dates(r,true);
-      }
-      if (r.end.date) {
-        return (r.end.basis === 'calculated' ? 'Latest known stage end' : 'Release end') + ' · ' + spanText(r.end.date,null,true);
-      }
-      return 'Release dates unknown';
     }
 
     byId('brand').textContent = brand;
@@ -6566,20 +6493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const range = spanText(period.start,period.end,true);
     byId('period').textContent = range;
     document.title = [brand, market, range].join(' · ');
-    for (const [type, title] of Object.entries(stageLabels)) {
-      if (!data.new_releases.some(r => r.stages.some(s => s.type === type))) continue;
-      const key = el('span', byId('legend'));
-      el('i', key, 'dot ' + type);
-      key.append(title);
-    }
-    for (const [basis, title] of Object.entries(basisLabels)) {
-      if (!data.new_releases.some(r => r.observations?.some(o => o.basis === basis && markerDate(o)))) continue;
-      const key = el('span', byId('legend'));
-      el('i', key, 'dot ' + basis);
-      key.append(title);
-    }
-
-    const charts = [byId('campaigns'), byId('releases')];
+    const charts = [byId('campaigns'),byId('releases')];
     const nav = byId('month-nav'), picker = byId('month'), menu = byId('month-options');
     const prev = byId('prev'), next = byId('next');
     let firstDay = stamp(period.start.slice(0, 7) + '-01');
@@ -6592,7 +6506,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       };
     });
     nav.hidden = months.length < 2;
-    let width, offset = 0, firstVisible = 0, lastVisible = 0;
+    let width, offset = 0, firstVisible = months.length - 1, lastVisible = firstVisible;
     let activeDate, gesture, settle;
     const columns = new Map(), rows = [];
 
@@ -6857,99 +6771,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     }
 
-    function showTip(button, content) {
-      if (panel.open) return;
-      tip.textContent = content;
-      tip.hidden = false;
-      const rect = button.getBoundingClientRect();
-      tip.style.left = Math.max(6, Math.min(rect.left + rect.width/2 - tip.offsetWidth/2, innerWidth - tip.offsetWidth - 6)) + 'px';
-      tip.style.top = (rect.top > tip.offsetHeight+12 ? rect.top - tip.offsetHeight-7 : rect.bottom+7) + 'px';
-    }
     function hideTip() { tip.hidden = true }
     window.addEventListener('scroll', hideTip, {passive: true});
     document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip() });
-
-    function drawRelease(track, release, stages) {
-      const lane = el('div',track,'lane');
-      const name = el('button',lane,'release',release.name);
-      name.dataset.id = release.id;
-      trigger(name,release);
-      const groups = new Map();
-      for (const entry of [...stages,...(release.observations || [])]) {
-        const n = stamp(markerDate(entry));
-        if (n == null) continue;
-        if (!groups.has(n)) groups.set(n,[]);
-        groups.get(n).push(entry);
-      }
-      const x = n => (columns.get(n).left + columns.get(n).right) / 2;
-      // A single month can have ten-pixel columns on mobile. Stagger adjacent
-      // buttons only where their touch targets would otherwise overlap.
-      const levels = [];
-      const markers = [...groups].sort(([a],[b]) => a-b).map(([when,list]) => {
-        const cell = columns.get(when);
-        const size = Math.min(32,Math.max(24,cell.right-cell.left));
-        const position = Math.max(size/2,Math.min(months.at(-1).right-size/2,x(when)));
-        let level = 0;
-        while (levels[level] > position-size/2 + .01) level++;
-        levels[level] = position + size/2;
-        return {when,list,size,position,level};
-      });
-      const left = groups.size ? x(Math.min(...groups.keys())) : 0;
-      const right = groups.size ? x(Math.max(...groups.keys())) : 0;
-      const above = mobile.matches || months.length > 1 || Math.max(left,width-right) < 210;
-      if (above) {
-        name.style.cssText = 'position:static; width:100%; padding:10px 12px;';
-        lane.style.alignItems = 'start';
-      } else {
-        positionName(name,left,right,width,false);
-      }
-      const top = above ? name.offsetHeight : 0;
-      const height = Math.max(above ? 39 : name.offsetHeight+18,levels.length*28+10);
-      lane.style.minHeight = Math.max(lane.clientHeight,height+top)+'px';
-      const center = top + (lane.clientHeight-top)/2;
-      const line = el('div',lane,'connector');
-      line.style.top = (center-1)+'px';
-      const dots = [];
-      for (const {when,list,size,position,level} of markers) {
-        const dot = el('button',lane,'stage-dot');
-        if (list.some(row => row.kind)) dot.classList.add('observation-dot');
-        if (list.length > 1) {
-          dot.classList.add('grouped');
-          dot.dataset.count = list.length;
-        } else dot.classList.add(list[0].type || list[0].basis);
-        dot.dataset.release = release.id;
-        dot.dataset.date = markerDate(list[0]);
-        dot.style.top = (center + (level-(levels.length-1)/2)*28)+'px';
-        dot.style.width = size+'px';
-        const lines = list.map(row => [entryTitle(row),entryMeta(row),row.kind ? '' : dates(row),models(release,row)].filter(Boolean).join(' · '));
-        const title = [release.name,dateLabel(when)].join(' · ');
-        const info = [title,...lines.slice(0,3)].join('\n') + (lines.length > 3 ? '\n+' + (lines.length-3) + ' more' : '');
-        dot.setAttribute('aria-label',[title,...lines].join(', '));
-        dot.onpointerenter = ev => { if (ev.pointerType !== 'touch' && !gesture) showTip(dot,info) };
-        dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
-        dot.onblur = dot.onpointerleave = hideTip;
-        trigger(dot,release,new Set(list));
-        dots.push({dot,position});
-      }
-      const endpoints = [release,...stages].filter(visible)
-        .flatMap(s => [stamp(s.start.date),stamp(s.end.date)]).filter(t => t != null).concat([...groups.keys()]);
-      const first = endpoints.length ? columns.get(Math.max(from,Math.min(...endpoints))).left : 0;
-      const last = endpoints.length ? columns.get(Math.min(to,Math.max(...endpoints))).right : Infinity;
-      rows.push(settled => {
-        const inView = first < offset+width && last > offset;
-        if (settled || inView) lane.hidden = !inView;
-        lane.style.visibility = inView ? '' : 'hidden';
-        const start = Math.max(0,left-offset), end = Math.min(width,right-offset);
-        // Point-in-time evidence gives no continuous interval between two captures.
-        line.hidden = start >= end || levels.length > 1 || !!release.observations?.length;
-        line.style.left = start+'px';
-        line.style.width = Math.max(0,end-start)+'px';
-        for (const {dot,position} of dots) {
-          dot.hidden = position < offset || position >= offset+width;
-          dot.style.left = (position-offset)+'px';
-        }
-      });
-    }
 
     function render() {
       if (charts[0].clientWidth < 2) return;
@@ -6972,19 +6796,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         left = m.right;
       }
-      const [ct,rt] = charts.map(drawAxis);
-      const active = campaigns.filter(visible).sort(dateOrder);
+      const [ct, rt] = charts.map(drawAxis);
+      // Keep standalone promotions, including sales that also feature a new model.
+      const active = campaigns.filter(c => visible(c) && !launchCampaigns.has(c.id)).sort(dateOrder);
       charts[0].classList.toggle('compact',active.length >= 5);
       active.forEach(c => drawCampaign(ct,c));
-      for (const r of data.new_releases.slice().sort(dateOrder)) {
-        const stages = r.stages.filter(visible).sort(dateOrder);
-        if (visible(r) || stages.length || r.observations?.some(markerDate)) drawRelease(rt,r,stages);
-      }
-      for (const track of [ct,rt]) {
-        const empty = el('p',track,'no-entries',track === ct ? 'No campaigns' : '—');
-        if (track === rt) empty.setAttribute('aria-label','No release dates');
-        rows.push(() => { empty.hidden = !!track.querySelector('.lane:not([hidden])') });
-      }
+      const empty = el('p',ct,'no-entries','No campaigns');
+      rows.push(() => { empty.hidden = !!ct.querySelector('.lane:not([hidden])') });
+      drawReleases(rt);
       moveTo(Math.round(anchor.left+anchor.width*fraction),true);
     }
     function link(parent, text, sourceId, className) {
@@ -7267,96 +7086,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         products(foldout('Products','products',true),c,children);
       }
     }
-    function releaseDetails(parent, r, row) {
-      const body = el('div',parent,'entry-body');
-      if (row.summary) el('p',body,'',row.summary);
-      const names = models(r,row);
-      if (names) detailLine(body,row.product_ids.length > 1 ? 'Models' : 'Model',names);
-      if (row.placement) detailLine(body,'Placement',row.placement);
-      if (row.audience) detailLine(body,'Audience',row.audience);
-      if (row.basis === 'observed') detailLine(body,'Observed',capture(row.evidence_ids[0]).text);
-      if (row.window) {
-        const box = el('div',body,'window');
-        el('strong',box,'','Transition window');
-        for (const [bound,id] of [['After',row.window.from_evidence_id],['By',row.window.to_evidence_id]]) {
-          const line = el('p',box);
-          el('span',line,'',bound);
-          el('time',line,'',capture(id).text);
-        }
-      }
-      const campaign = row.campaign_id && data.campaigns.find(c => c.id === row.campaign_id);
-      if (campaign) {
-        const related = el('p',body);
-        el('strong',related,'','Campaign');
-        link(related,campaign.name,campaign.name_evidence_id,'campaign-link');
-      }
-      const ids = row.evidence_ids || [row.start.evidence_id,row.end.evidence_id].filter(Boolean);
-      if (!ids.length) return;
-      const sources = el('div',body,'entry-sources','Evidence');
-      for (const id of new Set(ids)) {
-        const source = link(sources,id,id,'evidence-link');
-        source.title = capture(id).text || id;
-      }
-    }
-    function phaseReviews(r) {
-      if (!r.phase_reviews?.length) return;
-      if (r.phase_reviews.every(item => item.status === 'not_checked')) {
-        el('p',record,'terms','Phase review · Not checked');
-        return;
-      }
-      const main = block('Phase review','reviews');
-      for (const [phase,title] of Object.entries(phaseLabels)) {
-        for (const review of r.phase_reviews.filter(row => row.phase === phase)) {
-          const body = el('details',main,'mechanic');
-          const head = el('summary',body);
-          const name = el('span',head,'entry-title',title);
-          if (r.products.length > 1) el('span',name,'entry-meta',review.product_ids.length === r.products.length ? 'All models' : models(r,review));
-          el('span',head,'review-status',reviewLabels[review.status]).dataset.status = review.status;
-          releaseDetails(body,r,review);
-        }
-      }
-    }
-    // A candidate day is shown only in the card. A window is bounded by captures,
-    // neither of which is a confirmed date for the transition itself.
-    function entryDates(row) {
-      if (!row.kind) return [row.start.date,row.end.date].filter(Boolean);
-      const dates = [eventDate(row)];
-      if (row.window) dates.push(capture(row.window.from_evidence_id).date,capture(row.window.to_evidence_id).date);
-      return dates.filter(Boolean);
-    }
-    function releaseCard(r, selection) {
-      phaseReviews(r);
-      const main = block(r.observations?.length ? 'Release timeline' : 'Release stages','stages');
-      const rows = [...r.stages,...(r.observations || [])];
-      const sortKey = row => markerDate(row) || entryDates(row)[0] || 'z';
-      for (const row of rows.sort((a,b) => sortKey(a).localeCompare(sortKey(b)))) {
-        const item = el('div',main,'publication' + (row.kind ? ' observation' : ''));
-        if (selection?.has(row)) item.classList.add('selected');
-        el('i',item,'dot '+(row.type || row.basis));
-        const body = el('details',item);
-        const title = el('div',el('summary',body),'entry-title');
-        const head = el('h4',title,'stage-meta');
-        el('span',head,'',entryTitle(row));
-        const date = row.kind ? spanText(eventDate(row)) : dates(row);
-        if (date) el('time',head,'',date);
-        else if (row.window) {
-          const a = capture(row.window.from_evidence_id).date, b = capture(row.window.to_evidence_id).date;
-          el('time',head,'',a === b ? 'On ' + spanText(a) : 'Between ' + spanText(a) + ' and ' + spanText(b));
-        }
-        const meta = el('span',title,'entry-meta',entryMeta(row));
-        const days = entryDates(row);
-        if (days.some(d => !inPeriod(d))) {
-          const overlaps = (!row.date || inPeriod(row.date)) &&
-            (days.some(inPeriod) || (days.some(d => d < period.start) && days.some(d => d > period.end)));
-          meta.append(' ');
-          el('span',meta,'outside-period',overlaps ? '· Extends outside period' : '· Outside period');
-        }
-        if (r.products.length > 1 && row.product_ids.length < r.products.length) {
-          el('span',title,'entry-meta',models(r,row));
-        }
-        releaseDetails(body,r,row);
-      }
-    }
     function countryCode(value) {
       const key = value.trim().toLowerCase();
       if (key === 'usa' || key === 'united states of america') return 'us';
@@ -7396,12 +7125,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const heading = byId('record-name');
       heading.replaceChildren();
       link(heading,item.name,item.name_evidence_id || item.evidence_id);
-      byId('record-period').textContent = item.stages ? releasePeriod(item) : dates(item,true);
+      byId('record-period').textContent = dates(item,true);
       panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
       panelTools.replaceChildren(byId('record-period'));
       record.replaceChildren();
-      if (item.stages) releaseCard(item,stage);
-      else campaignCard(item);
+      campaignCard(item);
       const search = external(record,'View Emails on Milled',milledSearchUrl(item),'milled-link');
       prependIcon(search,'envelope');
       panel.showModal();
@@ -7417,8 +7145,247 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       opener?.focus({preventScroll:true});
       hideTip();
     });
+    // The original release supplies the source and full query period, even for a single model.
+    const drawReleases = (() => {
+      const labels = {
+        teaser:'Teaser', early_bird:'Early Bird',
+        pre_order:'Pre-order', official_launch:'Official Launch'
+      };
+      const fmt = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
+      const view = releaseView.models.map(model => {
+        const stages = model.stages.map(s => {
+          const perks = [...s.perks];
+          if (s.price) {
+            const price = (s.price.is_from ? 'From ' : '') + cash(s.price.sale_price);
+            perks.unshift([price, (s.price.conditions || []).join(' ')]);
+          }
+          return {...s, name:labels[s.type], perks};
+        });
+        const ordered = stages.filter(s => s.start || s.end)
+          .sort((a,b) => (a.start || a.end).localeCompare(b.start || b.end));
+        const spec = model.capacity_wh && model.output_w
+          ? fmt.format(model.capacity_wh) + 'Wh | ' + fmt.format(model.output_w) + 'W' : '';
+        return {...model, spec, stages, ordered};
+      });
+      const dialog = byId('release-dialog'), drawer = byId('drawer-content');
+      const dateText = s=>spanText(s.start,s.end);
+      function device(parent,r) {
+        const box=el('span',parent,'nr-device');
+        const img=el('img',box);
+        img.alt='';
+        img.src=r.image;
+        if(r.fit==='contain')box.classList.add('contain');
+        img.decoding='async';
+      }
+      function identity(parent,r,heading='span') {
+        if(r.image)device(parent,r);
+        const name=el('span',parent,'nr-id');
+        const h=el(heading,name,'nr-series',r.name);
+        if(heading==='h2') {
+          h.replaceChildren();
+          link(h,r.name,data.new_releases[r.releaseIndex].evidence_id);
+        }
+        if(r.spec)el('span',name,'nr-models',r.spec);
+        return h;
+      }
+      function perkList(parent,s) {
+        if (!s.perks.length) return;
+        const ul=el('ul',parent,'nr-benefits');
+        ul.setAttribute('aria-label',s.name+' benefits');
+        for (const [label,detail] of s.perks) {
+          const li=el('li',ul);
+          el('strong',li,'',label);
+          if(detail)el('span',li,'',detail);
+        }
+      }
+      function perkSummary(parent,s) {
+        if (!s.perks.length) return;
+        const perks=el('ul',parent,'nr-brief');
+        perks.setAttribute('aria-label',s.name+' benefits');
+        for (const [label] of s.perks) el('li',perks,'',label);
+      }
+      function stageHead(parent,s) {
+        const top=el('div',parent,'nr-stage-head');
+        el('h3',top,'nr-type',s.name);
+        if(s.start || s.end) {
+          const time=el('time',top,'nr-when',dateText(s));
+          time.dateTime=s.start || s.end;
+        }
+      }
+      function card(parent,r,focus) {
+        const a=el('article',parent,'nr-card');
+        a.dataset.release=r.id;
+        const header=el('header',a,'nr-card-head');
+        identity(header,r,'h2').id='drawer-title';
+        const close=el('button',header,'close');
+        close.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg>';
+        close.setAttribute('aria-label','Close release card');
+        close.autofocus=true;
+        close.onclick=()=>dialog.close();
+        const list=el('div',a,'nr-stage-list');
+        for(const s of r.stages) {
+          const part=el('section',list,'nr-step '+s.type+(focus===s?' nr-target':''));
+          part.dataset.stage=s.type;
+          stageHead(part,s);
+          perkList(part,s);
+        }
+        const release = data.new_releases[r.releaseIndex];
+        const search = external(list,'View Emails on Milled',milledSearchUrl(release),'milled-link');
+        prependIcon(search,'envelope');
+        return a;
+      }
+      let opener;
+      function openCard(button,r,stage) {
+        hideTip();
+        opener=button;
+        button.setAttribute('aria-expanded','true');
+        drawer.replaceChildren();
+        card(drawer,r,stage);
+        dialog.showModal();
+        drawer.scrollTop=0;
+        const active=drawer.querySelector('.nr-target');
+        if(active && active.getBoundingClientRect().bottom>innerHeight-12) {
+          const hh=drawer.querySelector('header').offsetHeight;
+          drawer.scrollTop=active.getBoundingClientRect().top - hh - 10;
+        }
+      }
+      dialog.addEventListener('click',e=>{
+        if(e.target===dialog && e.clientX<dialog.getBoundingClientRect().left) dialog.close();
+      });
+      dialog.addEventListener('close',()=>{
+        opener?.setAttribute('aria-expanded','false');
+        opener?.focus({preventScroll:true});
+        hideTip();
+      });
+      function showBenefits(button,r,s) {
+        if(gesture || dialog.open || panel.open || !s.perks.length || mobile.matches) return;
+        tip.replaceChildren();
+        tip.className='nr-tip '+s.type;
+        el('div',tip,'nr-tip-series',r.name);
+        stageHead(tip,s);
+        perkSummary(tip,s);
+        tip.hidden=false;
+        const b=button.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+        if(h>innerHeight-20){ hideTip(); return }
+        let x=b.left+(b.width-w)*.5, y=b.bottom+9;
+        if(y+h>innerHeight-10) {
+          if(b.top>h+12) y=b.top-h-9;
+          else {
+            if(b.left>w+18) x=b.left-w-9;
+            else if(b.right+w+18<innerWidth) x=b.right+9;
+            else {hideTip();return}
+            y=Math.max(8,Math.min(b.top,innerHeight-h-8));
+          }
+        }
+        tip.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';
+        tip.style.top=y+'px';
+      }
+      function bind(button,r,s) {
+        button.type='button';
+        button.dataset.release=r.id;
+        button.setAttribute('aria-haspopup','dialog');
+        button.setAttribute('aria-controls',dialog.id);
+        button.setAttribute('aria-expanded','false');
+        button.onclick=()=>openCard(button,r,s);
+        if (!s) {
+          button.setAttribute('aria-label','Open '+r.name+' release card');
+          return;
+        }
+        button.dataset.stage=s.type;
+        button.setAttribute('aria-label',[r.name,s.name,dateText(s),...s.perks.map(([label])=>label)].filter(Boolean).join(', '));
+        button.onpointerenter=e=>{ if(e.pointerType!=='touch') showBenefits(button,r,s) };
+        button.onpointerleave=button.onblur=hideTip;
+        button.onfocus=()=>{if(button.matches(':focus-visible'))showBenefits(button,r,s)};
+      }
+
+      // Both schedules use the same columns, scroll offset, hover day and month control.
+      // Use the campaign palette consistently for a given stage across all models.
+      const stageColors = {
+        teaser:palette[2], early_bird:palette[0], pre_order:palette[5], official_launch:palette[1]
+      };
+      function stageNode(lane,r,s) {
+        const a=stamp(s.start||s.end), b=stamp(s.end||s.start);
+        if(a>to || b<from)return null;
+        const first=columns.get(Math.max(a,from)).left;
+        const end=columns.get(Math.min(b,to));
+        // A single-day stage fills its date cell. Inferred boundaries meet at the next start.
+        const last=s.sharedBoundary && a<b && b<=to ? end.left : end.right;
+        const row=el('div',lane,'nr-stage-lane');
+        const btn=el('button',row,'nr-node '+s.type);
+        if(s.start)btn.dataset.start=s.start;
+        if(s.end)btn.dataset.end=s.end;
+        bind(btn,r,s);
+        btn.style.setProperty('--color',stageColors[s.type]);
+        btn.style.setProperty('--duration',width+'px');
+        const caption=el('span',btn,'nr-caption');
+        const title=el('span',caption,'nr-label',s.name);
+        const date=el('time',caption,'nr-date dates',dateText(s));
+        date.dateTime=s.start||s.end;
+        const dateWidth=date.offsetWidth;
+        const required=title.scrollWidth+dateWidth+44;
+        return function position() {
+          const x1=Math.max(0,first-offset), x2=Math.min(width,last-offset);
+          const size=x2-x1;
+          row.hidden=size<=1;
+          if(row.hidden)return false;
+          btn.style.setProperty('--start',(x1+1)+'px');
+          btn.style.setProperty('--duration',Math.max(1,size-2)+'px');
+          btn.classList.toggle('began',first<offset || a<from);
+          btn.classList.toggle('continues',last>offset+width || b>to);
+          if(mobile.matches)return true;
+          // Keep the date inside short bars when it fits, otherwise move both labels together.
+          const outside=size<required, tiny=outside && size<dateWidth+16;
+          btn.classList.toggle('short',outside);
+          caption.classList.toggle('outside',tiny);
+          title.classList.toggle('outside',outside && !tiny);
+          caption.removeAttribute('style');
+          title.removeAttribute('style');
+          if(outside)positionName(tiny?caption:title,x1,x2,width,true);
+          return true;
+        };
+      }
+      function drawModel(track,r) {
+        const lane=el('div',track,'lane nr-track');
+        lane.dataset.model=r.id;
+        const lead=el('button',lane,'nr-lead');
+        identity(lead,r);
+        bind(lead,r);
+        const stages=r.ordered.map(s=>stageNode(lane,r,s)).filter(Boolean);
+        rows.push(()=>{
+          let shown=0;
+          for (const position of stages) if(position())shown++;
+          lane.hidden=shown===0;
+          lane.classList.toggle('single-stage',shown===1);
+        });
+        return lane;
+      }
+      function draw(track) {
+        const lanes=view.filter(r=>r.ordered.length).map(r=>drawModel(track,r));
+        const empty=el('p',track,'no-entries nr-empty');
+        const caption=byId('release-window');
+        const days=[...columns];
+        let previous='';
+        rows.push(()=>{
+          const vacant=lanes.every(lane=>lane.hidden);
+          empty.hidden=!vacant;
+          const left=days.find(([,c])=>c.right>offset+1)?.[0];
+          const right=days.findLast(([,c])=>c.left<offset+width-1)?.[0];
+          const key=[left,right,vacant].join('/');
+          if(key===previous)return;
+          previous=key;
+          const iso=n=>new Date(n).toISOString().slice(0,10);
+          if(left!=null && right!=null) {
+            const whole=months.find(m=>m.first===left && m.first+(m.count-1)*day===right);
+            caption.textContent=whole?whole.title:spanText(iso(left),iso(right));
+          }
+          if(vacant)empty.textContent='No releases in this date range';
+        });
+      }
+      window.addEventListener('resize',hideTip);
+      return draw;
+    })();
     render();
-    document.fonts.ready.then(() => { if (!panel.open) render() });
+    document.fonts.ready.then(() => { if (!panel.open && !byId('release-dialog').open) render() });
     let frame;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(frame);

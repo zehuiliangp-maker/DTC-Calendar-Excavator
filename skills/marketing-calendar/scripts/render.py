@@ -13,6 +13,8 @@ from typing import Optional
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "report-template.html"
 LOGOS = TEMPLATE.parent / "logos"
+PRODUCTS = TEMPLATE.parent / "products"
+RELEASE_MARKER = "{{RELEASE_VIEW}}"
 IMAGE_TYPES = {
     ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg", ".webp": "image/webp",
@@ -92,10 +94,14 @@ def _logo_uri(brand: str, logo: Optional[Path]) -> str:
                 break
         else:
             return ""
-    mime = IMAGE_TYPES.get(logo.suffix.lower())
+    return _image_uri(logo)
+
+
+def _image_uri(path: Path) -> str:
+    mime = IMAGE_TYPES.get(path.suffix.lower())
     if not mime:
         raise ValueError("Logo 仅支持 PNG、SVG、JPEG 或 WebP 图片")
-    image = logo.read_bytes()
+    image = path.read_bytes()
     if not image:
         raise ValueError("Logo 文件为空")
     if mime == "image/svg+xml":
@@ -111,23 +117,178 @@ def _month_days(period: dict) -> str:
     return ",".join(str(monthrange(i // 12, i % 12 + 1)[1]) for i in range(first, last + 1))
 
 
+# Stage labels are part of the report, not the research schema. A dated observation
+# never creates a stage. Keep the model and campaign scope of each benefit.
+STAGES = ("teaser", "early_bird", "pre_order", "official_launch")
+BENEFITS = {
+    "launch_notification": "Launch updates", "early_pricing_information": "Early pricing",
+    "early_access": "Early access", "reservation": "Reservation",
+    "exclusive_discount": "Exclusive discount", "reservation_discount": "Reservation discount",
+    "deposit_credit": "Deposit credit", "price_lock": "Price lock",
+    "giveaway_entry": "Prize draw", "free_gift": "Free gift", "bonus_points": "Bonus points",
+    "extended_warranty": "Extended warranty", "price_protection": "Price protection",
+    "launch_benefit": "Launch benefit", "launch_exclusive": "Launch exclusive",
+    "launch_gift": "Launch gift", "early_bird": "Early bird offer",
+    "super_early_bird": "Super early bird offer",
+}
+
+
+def _product_profiles(meta):
+    """Match trusted local assets by market and model, never by report-local IDs."""
+    catalog = json.loads((PRODUCTS / "catalog.json").read_text(encoding="utf-8"))
+    return {
+        row["name"].casefold(): row for row in catalog
+        if all(row[k].casefold() == meta[k].strip().casefold() for k in ("brand", "market"))
+    }
+
+
+def _benefit_target(stages, obs):
+    """Use existing stage rows only. Prefer the matching campaign over a shared series."""
+    kind, cid = obs["kind"], obs.get("campaign_id")
+    if kind not in BENEFITS or obs["basis"] in ("inferred", "planned") or obs["phase"] == "regular_sales":
+        return None
+    if not cid and (kind == "giveaway_entry" or
+                    (kind == "exclusive_discount" and obs["phase"] == "pre_launch")):
+        return None
+    candidates = [s for s in stages if not cid or s["campaign_id"] == cid]
+    if kind in ("launch_notification", "early_pricing_information", "early_access", "giveaway_entry"):
+        order = ("teaser",)
+    elif kind in ("super_early_bird", "early_bird", "price_protection"):
+        order = ("early_bird", "official_launch")
+    elif obs["phase"] == "pre_launch":
+        order = ("early_bird", "teaser", "pre_order")
+    elif kind in ("launch_gift", "extended_warranty"):
+        order = ("official_launch", "pre_order", "early_bird")
+    else:
+        order = ("official_launch", "early_bird", "pre_order")
+    # A pre-order with no known dates must not absorb the adjacent dated offer.
+    eligible = [s for t in order for s in candidates if s["type"] == t]
+    return next((s for s in eligible if s["start"] or s["end"]), eligible[0] if eligible else None)
+
+
+def _stage_benefits(stages, observations, campaigns):
+    """Use only product-scoped summaries. Repeated snapshots are not extra perks."""
+    linked = {o["kind"] for o in observations if o.get("campaign_id")}
+    confirmed = {(o["kind"], o.get("campaign_id")) for o in observations if o["basis"] == "explicit"}
+    for obs in sorted(observations, key=lambda row: row["basis"] != "explicit"):
+        kind, cid = obs["kind"], obs.get("campaign_id")
+        if not cid and kind in linked:
+            continue
+        target = _benefit_target(stages, obs)
+        if not target:
+            continue
+        campaign = campaigns.get(cid, {})
+        # Tier names and deadlines alone aren't benefits. Prefer an exact model quote.
+        if kind in ("early_bird", "super_early_bird") and (
+                target.get("price") or not campaign.get("max_discount")):
+            continue
+        mechanics = campaign.get("mechanics", [])
+        matches = [m for m in mechanics if m["evidence_ids"][0] == obs["evidence_ids"][0]]
+        title = BENEFITS[kind]
+        if len(matches) == 1 and kind not in ("launch_notification", "early_pricing_information",
+                                               "giveaway_entry", "reservation_discount"):
+            title = matches[0]["title"]
+        perks = target["perks"]
+        if any(label == title or detail == obs["summary"] for label, detail in perks):
+            continue
+        if obs["basis"] == "observed" and (kind, cid) in confirmed:
+            continue
+        perks.append([title, obs["summary"]])
+
+
+def _model_price(campaign, product):
+    """No bundle, flash, inferred or cross-model prices on the release card."""
+    quotes = [o for o in campaign.get("offers", [])
+              if o["product"] == product["name"] and not o["bundle_items"]
+              and o["price_type"] == "regular_min"]
+    if len(quotes) == 1:
+        offer = quotes[0]
+        return {key: offer[key] for key in ("sale_price", "is_from", "conditions") if key in offer}
+    return None
+
+
+def _model_stages(release, product, campaigns):
+    stages = []
+    for row in release["stages"]:
+        if row["type"] not in STAGES or product["id"] not in row["product_ids"]:
+            continue
+        stages.append(dict(type=row["type"], start=row["start"]["date"], end=row["end"]["date"],
+                           campaign_id=row.get("campaign_id"), perks=[]))
+    # Prefer a dated entry for common benefits when a tier also has undated observations.
+    stages.sort(key=lambda s: (STAGES.index(s["type"]), not (s["start"] or s["end"])))
+    priced = set()
+    for stage in stages:
+        cid = stage["campaign_id"]
+        if stage["type"] == "early_bird" and cid and cid not in priced:
+            price = _model_price(campaigns.get(cid, {}), product)
+            if price:
+                stage["price"] = price
+                priced.add(cid)
+    observations = [o for o in release.get("observations", []) if product["id"] in o["product_ids"]]
+    _stage_benefits(stages, observations, campaigns)
+    starts = sorted({s["start"] for s in stages if s["start"]})
+    for stage in stages:
+        if stage["start"] and not stage["end"]:
+            following = next((d for d in starts if d > stage["start"]), None)
+            if following:
+                stage.update(end=following, sharedBoundary=True)
+        del stage["campaign_id"]
+    return [s for s in stages if s["start"] or s["end"] or s["perks"] or s.get("price")]
+
+
+def _release_view(data):
+    """Build a display-only projection. Leave the full result and its dates unchanged."""
+    campaigns = {c["id"]: c for c in data["campaigns"]}
+    profiles = _product_profiles(data["metadata"]) if data["new_releases"] else {}
+    models, dedicated = [], set()
+    for index, release in enumerate(data["new_releases"]):
+        names = [p["name"].casefold() for p in release["products"]]
+        series = (release.get("series") or "").casefold()
+        for s in release["stages"]:
+            campaign = campaigns.get(s.get("campaign_id"))
+            if not campaign:
+                continue
+            # A mixed sale can carry a single launch price alongside unrelated products.
+            mixed = any(not any(name in o["product"].casefold() for name in names)
+                        for o in campaign.get("offers", []))
+            if not mixed or (series and series in campaign["name"].casefold()):
+                dedicated.add(campaign["id"])
+        for product in release["products"]:
+            stages = _model_stages(release, product, campaigns)
+            if not any(s["start"] or s["end"] for s in stages):
+                continue
+            model = dict(id=product["id"], name=product["name"], releaseIndex=index, stages=stages)
+            profile = profiles.get(product["name"].casefold())
+            if profile:
+                model.update(capacity_wh=profile["capacity_wh"], output_w=profile["output_w"])
+                if profile.get("image"):
+                    model["image"] = _image_uri(PRODUCTS / profile["image"])
+                    model["fit"] = profile.get("fit")
+            models.append(model)
+    return {"campaigns": sorted(dedicated), "models": models}
+
+
+def _safe_script(value):
+    return value.translate(str.maketrans({"<": r"\u003c", ">": r"\u003e", "&": r"\u0026"}))
+
+
 def render_html(result_json: str, template: str, logo: Optional[Path] = None) -> str:
     """只替换一次数据占位符，保留原始 JSON 中的数值精度和字段顺序。"""
-    for marker in (MARKER, LOGO_MARKER, MONTH_MARKER, *FOOTER_LINKS):
+    for marker in (MARKER, LOGO_MARKER, MONTH_MARKER, RELEASE_MARKER, *FOOTER_LINKS):
         if template.count(marker) != 1:
             raise ValueError(f"模板中必须恰好有一个 {marker}")
     data = json.loads(result_json, object_pairs_hook=_object, parse_constant=_invalid_number)
     _check_input(data)
     # HTML 解析器也会识别 application/json 内的结束标签。用 JSON 转义保留原文。
-    safe = result_json.strip().translate(str.maketrans({
-        "<": r"\u003c", ">": r"\u003e", "&": r"\u0026",
-    }))
-    uri = _logo_uri(data["metadata"]["brand"], logo)
-    # 最后嵌入 JSON，避免改写原始字段中出现的同名占位符。
-    template = template.replace(MONTH_MARKER, _month_days(data["metadata"]["period"]))
-    for marker, url in FOOTER_LINKS.items():
-        template = template.replace(marker, url)
-    return template.replace(LOGO_MARKER, uri).replace(MARKER, safe)
+    slots = {
+        MARKER: _safe_script(result_json.strip()),
+        LOGO_MARKER: _logo_uri(data["metadata"]["brand"], logo),
+        MONTH_MARKER: _month_days(data["metadata"]["period"]),
+        RELEASE_MARKER: _safe_script(json.dumps(_release_view(data), ensure_ascii=False, separators=(",", ":"))),
+        **FOOTER_LINKS,
+    }
+    # Single pass: a marker inside either JSON block is literal user content.
+    return re.sub("|".join(map(re.escape, slots)), lambda m: slots[m[0]], template)
 
 
 def render_file(source: Path, output: Optional[Path] = None, logo: Optional[Path] = None) -> Path:
@@ -139,6 +300,8 @@ def render_file(source: Path, output: Optional[Path] = None, logo: Optional[Path
         raise ValueError("输出路径不能覆盖输入 JSON 或报告模板")
     if (logo and target == logo.resolve()) or (target.parent == LOGOS.resolve() and target.exists()):
         raise ValueError("输出路径不能覆盖 Logo 素材")
+    if target.parent == PRODUCTS.resolve() and target.exists():
+        raise ValueError("输出路径不能覆盖新品素材")
     html = render_html(
         source.read_text(encoding="utf-8-sig"), TEMPLATE.read_text(encoding="utf-8"), logo
     )

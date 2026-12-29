@@ -1,0 +1,92 @@
+[
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "TITAN 5000 Plus",
+    "capacity_wh": 5000,
+    "output_w": 7200,
+    "image": "ecoflow-titan-5000-plus.png",
+    "source": "https://us.ecoflow.com/products/ecoflow-titan-5000-plus"
+  },
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "TITAN 5000 Classic",
+    "capacity_wh": 5000,
+    "output_w": 4000,
+    "image": "ecoflow-titan-5000-classic.png",
+    "source": "https://us.ecoflow.com/products/ecoflow-titan-5000-classic"
+  },
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "TITAN 5000",
+    "capacity_wh": 5000,
+    "output_w": 7200,
+    "image": "ecoflow-titan-5000.png",
+    "source": "https://us.ecoflow.com/products/ecoflow-titan-5000"
+  },
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "DELTA 3800 Gen4",
+    "capacity_wh": 3763,
+    "output_w": 3600,
+    "image": "ecoflow-delta-3800-gen4.png",
+    "source": "https://us.ecoflow.com/products/delta-3800-gen4"
+  },
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "DELTA 3000 Gen4",
+    "capacity_wh": 3072,
+    "output_w": 3600,
+    "image": "ecoflow-delta-3000-gen4.png",
+    "source": "https://us.ecoflow.com/products/delta-3000-gen4"
+  },
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "RIVER 260 Gen4",
+    "capacity_wh": 256,
+    "output_w": 300,
+    "image": "ecoflow-river-260-gen4.png",
+    "source": "https://us.ecoflow.com/products/river-260-gen-4"
+  },
+  {
+    "brand": "EcoFlow",
+    "market": "US",
+    "name": "RIVER 520 Gen4",
+    "capacity_wh": 512,
+    "output_w": 500,
+    "image": "ecoflow-river-520-gen4.png",
+    "source": "https://us.ecoflow.com/products/river-520-gen-4"
+  },
+  {
+    "brand": "Jackery",
+    "market": "US",
+    "name": "HomePower 1000 Plus V2",
+    "capacity_wh": 1024,
+    "output_w": 1800,
+    "source": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+    "image": "jackery-homepower-1000-plus-v2.png"
+  },
+  {
+    "brand": "BLUETTI",
+    "market": "US",
+    "name": "Apex 200",
+    "capacity_wh": 2560,
+    "output_w": 3200,
+    "source": "https://www.bluettipower.com/products/apex-200-expandable-power-station",
+    "image": "bluetti-apex-200.png",
+    "fit": "contain"
+  },
+  {
+    "brand": "BLUETTI",
+    "market": "US",
+    "name": "Pioneer 5000 E-Generator",
+    "capacity_wh": 5120,
+    "output_w": 5000,
+    "source": "https://www.bluettipower.com/blogs/buying-guide/bluetti-pioneer-5000-review"
+  }
+]

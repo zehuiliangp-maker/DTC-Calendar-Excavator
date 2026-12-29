@@ -1,14 +1,16 @@
 # DTC Calendar Excavator · 开发进度
 
-**更新于 2026-12-28**　当前版本 `0.1.0-alpha.12`（`Q1-Q331`），[结果规范](skills/marketing-calendar/schemas/result.schema.json)为 `0.9.0-draft`。按[十阶段流程](skills/marketing-calendar/SKILL.md)独立还原官网促销与新品。旧文件按[迁移说明](README.md#迁移旧版结果)另存新版。
+**更新于 2026-12-29**　当前版本 `0.1.0-alpha.12`（`Q1-Q331`），[结果规范](skills/marketing-calendar/schemas/result.schema.json)为 `0.9.0-draft`。按[十阶段流程](skills/marketing-calendar/SKILL.md)独立还原官网促销与新品。旧文件按[迁移说明](README.md#迁移旧版结果)另存新版。
 
 ## 下次从这里继续
+
+**P05、P06 双时间轴样式已同步至[正式模板](skills/marketing-calendar/assets/report-template.html)和[渲染脚本](skills/marketing-calendar/scripts/render.py)。** 三品牌示例与跨月原型已重新生成。常规促销在上，新品按型号和阶段在下，两图共享月份、日期网格和拖动位置。完整测试 98 项通过。本次只调整报告展示，三份结果 JSON、Q331 及校验规则均未改变。
 
 **P08 第二轮 9 场新品已全部按最新 [New Release Guide](skills/marketing-calendar/references/new-release-guide.md#官网横幅与配置补证) 定向复查。** 继上轮 4 场后，本轮完成余下 5 场 7 款的 21 项阶段复核，更新三品牌 JSON、HTML 和[回归用例](tests/skill-walkthrough.md#nr15nr17--官网横幅与配置)。95 项测试通过。独立预热、实际改价与履约时间仍有缺口，详见[第二轮记录](#p08-第二轮实测记录)。沿用 Q331，无需迁移。
 
 **Q330 继续适用。** 只需确认品牌、市场、日期范围和调研深度。阶段 05、06 后进入 07 合并、08 校验、09 渲染、10 交付。原邮件采集、关联与相关待办已取消，不恢复旧断点。每张活动和新品卡片底部只保留一个 `View Emails on Milled` 外部查询按钮。
 
-**下一步**　沿各样本 `coverage.wayback.gaps` 中的日期与 URL 查独立预热表单、同一选项的下单和发货状态。优先查 Jackery 9/4–5、Elite 100 mini 9/2–3、Elite 30 mini 12/1–7 的商品页。12/31 后核实 TITAN 和 RIVER 的实际优惠退出，次年 1 月中旬分开查 Pioneer 的众筹和官网整机。按 [NR01–NR17](skills/marketing-calendar/references/new-release-guide.md#逐型号验收) 复核权益动作、适用型号和履约。只有配置证据时保留独立窗口。P08 第三轮按[三轮计划](#p08-的三轮验收)进行跨行业测试，P09 发布事项仍待确认。
+**下一步**　取得可核实的 Pioneer 5000 透明图后，补入[产品素材目录](skills/marketing-calendar/assets/products/catalog.json)，重渲染 BLUETTI 并复核。沿各样本 `coverage.wayback.gaps` 中的日期与 URL 查独立预热表单、同一选项的下单和发货状态。优先查 Jackery 9/4–5、Elite 100 mini 9/2–3、Elite 30 mini 12/1–7 的商品页。12/31 后核实 TITAN 和 RIVER 的实际优惠退出，次年 1 月中旬分开查 Pioneer 的众筹和官网整机。按 [NR01–NR17](skills/marketing-calendar/references/new-release-guide.md#逐型号验收) 复核权益动作、适用型号和履约。只有配置证据时保留独立窗口。P08 第三轮按[三轮计划](#p08-的三轮验收)进行跨行业测试，P09 发布事项仍待确认。
 
 **复现报告**　按 [README](README.md#校验与复现报告) 配置校验依赖。逐份校验 `examples/*/result.json`，按[验收指南](skills/marketing-calendar/references/delivery-guide.md)复核来源及警告，再生成同目录的 `report.html`。运行 `python3 -m unittest discover -s tests -p 'test_*.py'` 复核。仅渲染时只用标准库。
 
@@ -17,17 +19,17 @@
 | 位置 | 来源 | 展示要求 |
 | --- | --- | --- |
 | 页头 | `metadata.brand`、`market`、`period`、本地 Logo 素材 | 品牌名左侧放 Logo，保留市场和采集起止日期。两条时间轴共用调研期及滚动位置。跨月时在 Campaign Timeline 右上角选择月份。调研期外的日期整列置灰。 |
-| Campaign Timeline | `campaigns[].name`、`start.date`、`end.date` | 活动条只绘制调研期内的部分，保留原始档期与活动名。拖动可横向滚动，点击打开右侧活动卡片。 |
+| Campaign Timeline | `campaigns[].name`、`start.date`、`end.date`、新品阶段关联 | 只绘制调研期内的部分，保留原档期与活动名。剔除新品专属活动，保留覆盖其他商品的综合促销。点击色块打开活动卡片 |
 | 活动卡片 | `parent_id`、`max_discount`、`mechanics[]`、`coupon_terms` | 列出子活动名称链接和起止日期，隐藏子活动条件段。Benefits 按组展示独立标题，展开查看奖励、资格、动作、范围、门槛、时段和限制。通用券条款单列。 |
 | 商品板块 | `sections[].products[]`、`supplemental_layouts[]`、场次及每日轮换的 `offers[]`、`bulk_prices[]` | 按板块列商品名称和价格，附超链接。额外批量起价单列。补充快照只提供数据，界面不展示快照入口及抓取时间。Flash Sale 隐藏日期、时长与报价截止时间，子活动保留原名和档期。保留起价、套装、轮次及限购等条件。 |
-| New Release | `new_releases[].name`、`stages[]`、`observations[]` | 原调研期内以点标出阶段、观察、计划及明示或计算事件。同日多项合并为带数量的按钮，点击高亮当日记录。 |
-| 新品卡片 | `phase_reviews[]`、`stages[]`、`observations[]` | 逐型号展示三阶段结论。展开查看文案、权益、位置、受众、适用型号、时刻和依据。观察按市场时区换日，候选日、推定窗口和期外追踪仅在卡片内展示。 |
+| New Release | `new_releases[].products[]`、`stages[]` | 逐型号用与上图相同的色块展示 Teaser、Early Bird、Pre-order、Official Launch。仅展示有阶段日期且与调研期相交的部分。切月、抓握与触摸滚动均与上图同步 |
+| 新品卡片 | 型号、本地产品素材、阶段日期及适用该型号的权益和报价 | 顶部展示透明产品图、型号、容量及额定输出功率。逐阶段列日期与权益，缺少权益时留空，日期与权益都缺少的阶段不显示。缺失图片或规格不猜填 |
 | 页脚 | `render.py` 中的 GitHub 链接 | 在 New Release 下方居中显示 Powered by DTC Calendar Excavator \| Zehui Liang。项目名链接到代码仓库，作者名链接到 GitHub 个人主页。 |
 | 外部查询（Q330） | 品牌、市场、主活动或新品完整档期 | 在每张卡片底部直接显示 `View Emails on Milled`。没有折叠列表、计数或查询状态。只有用户点击后才打开外站。 |
 
-预览及交付的 HTML 使用英文。按 [Q322](skills/marketing-calendar/references/data-management.md#q322) 在阶段 07 合并数据时写好展示文字，08 校验并复核，09 仅填充模板占位符。主活动及子活动的 `conditions[]`、取舍与覆盖缺口只保存在 JSON 中。促销的每项折扣只显示一次，不添加备注、推定说明或候选值。新品按 Q331 标明日期性质。保留活动、子活动、新品及商品链接，去掉外链箭头。
+预览及交付的 HTML 使用英文。按 [Q322](skills/marketing-calendar/references/data-management.md#q322) 在阶段 07 合并数据时写好展示文字，08 校验并复核，09 生成按型号分组的展示数据并填充模板占位符。主活动及子活动的 `conditions[]`、取舍与覆盖缺口只保存在 JSON 中。促销的每项折扣只显示一次，不添加备注、推定说明或候选值。新品官宣、观察、Q331 复核状态和推定窗口保留在 JSON 中。保留活动、子活动、新品及商品链接，去掉外链箭头。
 
-**当前模板行为**　主活动上图，子活动在卡片中展示。新品阶段使用区间内的开始日或已知结束日标点。观察另行定位，不把两个观察点连成连续有效期。Benefits、Products 和新品阶段每次打开卡片时均默认收起。多个商品板块可一键展开或收起全部。补充布局只在同名板块唯一时合并。无本板块报价时仅复用同场次同组合的最低非秒杀价。商品卡有 `url` 时直达官网详情页，缺失时使用报价证据，无价商品使用布局来源。
+**当前模板行为**　子活动在主活动卡片中展示。新品阶段优先使用原始日期，缺少结束日时以该型号下一阶段的开始日为显示边界。只有一个已知日期且无可用边界时只画当天。活动的 Benefits 和 Products 默认收起，新品阶段及权益直接可见。多个商品板块可一键展开或收起全部。补充布局只在同名板块唯一时合并。无本板块报价时仅复用同场次同组合的最低非秒杀价。商品卡有 `url` 时直达官网详情页，缺失时使用报价证据，无价商品使用布局来源。
 
 **查询范围**　`q` 使用品牌关键词，`countries[]` 使用可确认的小写国家码，`dt_mode=range`，`dt_start` 和 `dt_end` 使用整场市场当地日期。跨月不截断，新品不按单个节点缩短区间。缺端点时取已知阶段或记录的日期范围，观察及计划不参与推算，仅知一天查当天，完全缺失才用原调研期。查询结果不进入报告或证据，官网订阅奖励仍按 [Q43](skills/marketing-calendar/references/decision-rules.md) 核对官网条款。
 
@@ -41,8 +43,8 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 | P02 | 原邮件关联及证据采纳 | Q330 取消关联，保留官网独立取证边界 |
 | P03 | [结果规范](skills/marketing-calendar/schemas/result.schema.json)及[样本](examples/) | 六个顶层字段，覆盖仅保留官网。已迁移三组实测样本，新增观察和三阶段复核 |
 | P04 | [跨记录校验](skills/marketing-calendar/references/validation-rules.md)及[脚本](skills/marketing-calendar/scripts/validate.py) | 已自动检查结构、证据、时间、层级、权益、商品、官网覆盖及[新品复核范围和窗口](skills/marketing-calendar/scripts/check_releases.py)。原文和取舍需人工复核 |
-| P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 双时间轴、详情卡和底部查询按钮已更新。新品按同日分组，支持缺失状态及切换范围。保留分组权益、通用券条款和批量起价 |
-| P06 | [渲染](skills/marketing-calendar/scripts/render.py)与[测试](tests/test_render.py) | 仅嵌入新版结果。相同输入重复渲染一致 |
+| P05 | [正式模板](skills/marketing-calendar/assets/report-template.html) | 双时间轴共用色块、日期和滚动位置。活动和新品卡片样式统一，保留分组权益、通用券条款、批量起价和底部查询按钮 |
+| P06 | [渲染](skills/marketing-calendar/scripts/render.py)与[测试](tests/test_render.py) | 原样嵌入结果，另行生成逐型号阶段、权益和本地素材。相同输入重复渲染一致 |
 | P07 | [Skill 入口](skills/marketing-calendar/SKILL.md)与执行指南 | 已整合新调研、断点恢复、旧版迁移、校验与渲染。已同步 Q331 三类官网补证方法及适用边界 |
 | P08 | 真实数据端到端测试 | 首轮已验收。第二轮 9 场新品均完成定向复核，三品牌数据与报告通过回归。仍有存档及履约缺口。第三轮跨行业测试待开展 |
 | P09 | [README](README.md) 与发布 | 已更新使用及迁移说明。仍需完善支持环境、替代工具、文件大小、上下文开销，确认许可、使用统计与隐私边界 |
@@ -178,12 +180,12 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 | 02 | [证据采纳](skills/marketing-calendar/references/decision-rules.md) | 已明确同档横幅、可复算倒计时与配置旁证的取舍 | Q17–Q43 均有对应判断案例，功能验证另计 |
 | 03 | [JSON Schema](skills/marketing-calendar/schemas/result.schema.json) | 当前 `0.9.0-draft`，0.6–0.8 另存迁移 | Draft 2020-12 校验字段、类型、必填项和空值 |
 | 04 | [官网快照](skills/marketing-calendar/references/wayback-guide.md) | 已用两批共九场复核三种补证方法，仍部分覆盖 | 分记页面和原图归档，核实同版模块及同款变体，保留各入口的窗口与缺口 |
-| 05 | [校验](skills/marketing-calendar/scripts/validate.py)和[报告](skills/marketing-calendar/scripts/render.py) | 全量 95 项通过，含新品 29 项，三品牌报告已同步 | 结构与确定性规则自动检查，来源语义人工复核。核对离线报告与已验收 JSON 一致 |
+| 05 | [校验](skills/marketing-calendar/scripts/validate.py)和[报告](skills/marketing-calendar/scripts/render.py) | 全量 98 项通过，三品牌报告和跨月原型已同步 | 结构与确定性规则自动检查，来源语义人工复核。核对离线报告与已验收 JSON 一致 |
 | 06 | [Skill 入口](skills/marketing-calendar/SKILL.md)与[验收](tests/skill-walkthrough.md) | 十阶段已整合，已同步 NR01–NR17 | 完成跨行业复测 |
 
 ## 待定问题
 
-本轮沿用 Q331，未新增待定业务规则。仍缺的独立预热、同款实际改价和正常发货时间均为证据缺口，见[第二轮记录](#p08-第二轮实测记录)。
+本轮沿用 Q331，未新增待定业务规则。Pioneer 5000 暂无经核实的透明图，卡片保留名称和规格。仍缺的独立预热、同款实际改价和正常发货时间均为证据缺口，见[第二轮记录](#p08-第二轮实测记录)。
 
 | 关联步骤 | 需确认的内容 |
 | --- | --- |
@@ -196,6 +198,7 @@ P01–P09 为开发计划的稳定编号，与 Skill 的执行阶段分开管理
 
 | 日期 | 完成内容与依据 | 验证结果或未完成项 | 下一步 |
 | --- | --- | --- | --- |
+| 2026-12-29 | P05、P06 · 将确认的双时间轴和型号卡片同步至模板与渲染脚本，加入本地产品图与规格，重生成三品牌报告和跨月原型。原始 JSON 未变 | 98 项测试通过，三品牌校验合计 0 错误、3 项 Q209 警告、32 项 Q210 跳过。Pioneer 5000 缺少已核实的透明图 | 补齐该图后重渲染并核对 BLUETTI，继续 P08 跨行业复测 |
 | 2026-12-28 | [P08 第二轮](#p08-第二轮实测记录) · 复核剩余 5 场 7 款新品，新增 101 条证据、54 条观察和 35 条取舍。更新三品牌 JSON、HTML 与五个回归用例 | 95 项测试通过，0 错误、3 项 Q209 警告、32 项 Q210 跳过。双宽度 72 张卡片、101 个新品日期按钮、6 张原型和三份 ZIP 均通过。部分全站索引、独立预热与实际转常销时刻仍缺证 | 重查同款商品页及正常履约，12/31 后跟踪 TITAN 和 RIVER，次年 1 月核对 Pioneer 后续，继续跨行业复测 |
 | 2026-12-28 | [Q331](skills/marketing-calendar/references/new-release-guide.md#官网横幅与配置补证) · Skill 升至 `0.1.0-alpha.12`，写入原图、倒计时和搜索推荐取证方法，同步 04–09 及 NR15–NR17 | 离线复查 58 条来源。90 项通过，三品牌 0 错误、3 项原有警告、32 项日期比较跳过。重复渲染和双宽度回归通过，样本未变 | 按缺口补查两款 Gen4 预热及 BLUETTI 购买与履约，12/31 后核实实际优惠退出，再做跨行业复测 |
 | 2026-12-28 | [P08 第二轮](#p08-第二轮实测记录) · 复查 EcoFlow 两场预热、BLUETTI 两场优惠退出。新增 58 条证据、27 条观察，校正 C24 与 R03 系列早鸟截止，更新两品牌 JSON 及 HTML | 86 项测试通过，0 错误、3 项 Q209 警告、32 项 Q210 跳过。双端 72 张卡片、93 个新品日期按钮、6 张原型及两份 ZIP 通过。独立预热权益和实际转常销时刻仍部分缺证 | 复核商品页改价、首发后交付及年末优惠实际退出，跟踪新存档 |

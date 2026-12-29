@@ -3,7 +3,6 @@
 from base64 import b64encode
 from collections import Counter
 from contextlib import contextmanager
-from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -33,9 +32,9 @@ browser_test = unittest.skipUnless(
 )
 
 
-def embedded_result(html):
+def embedded_result(html, script_id="result"):
     (payload,) = re.findall(
-        r'<script id="result" type="application/json">(.*?)</script>', html, re.DOTALL
+        rf'<script id="{script_id}" type="application/json">(.*?)</script>', html, re.DOTALL
     )
     return json.loads(payload)
 
@@ -57,14 +56,17 @@ class RenderTests(unittest.TestCase):
 
     def test_offline_examples_are_reproducible(self):
         self.assertEqual(self.template.count(render.MARKER), 1)
+        self.assertEqual(self.template.count(render.RELEASE_MARKER), 1)
         for brand, path in EXAMPLES.items():
             with self.subTest(brand=brand):
                 source = path.read_text(encoding="utf-8")
                 report = path.with_name("report.html").read_text(encoding="utf-8")
                 self.assertNotIn(brand, self.template)
                 self.assertNotIn(render.MARKER, report)
+                self.assertNotIn(render.RELEASE_MARKER, report)
                 self.assertEqual(render.render_html(source, self.template), report)
                 self.assertEqual(embedded_result(report), json.loads(source))
+                self.assertTrue(embedded_result(report, "release-view")["models"])
                 self.assertNotRegex(report, r'(?i)<(?:script|img|link)\b[^>]*\b(?:src|href)\s*=')
                 self.assertNotRegex(report, r'(?i)url\(\s*["\x27]?(?:https?:)?//')
 
@@ -80,14 +82,16 @@ class RenderTests(unittest.TestCase):
         ])
 
     def test_examples_only_fill_the_english_template(self):
-        # Removing the payload, calendar columns, logo and URLs must recover the exact template.
+        # Strip both JSON blocks, calendar columns, logo and URLs to recover the exact template.
         self.assertNotRegex(self.template, r"[\u3400-\u9fff]")
         for brand, path in EXAMPLES.items():
             with self.subTest(brand=brand):
-                report = path.with_name("report.html").read_text(encoding="utf-8")
-                payload = re.search(r'<script id="result" type="application/json">\n(.*?)\n</script>', report, re.S)
-                self.assertIsNotNone(payload)
-                restored = report[:payload.start(1)] + render.MARKER + report[payload.end(1):]
+                restored = path.with_name("report.html").read_text(encoding="utf-8")
+                for name, marker in [("result", render.MARKER), ("release-view", render.RELEASE_MARKER)]:
+                    payload = re.search(rf'<script id="{name}" type="application/json">\n(.*?)\n</script>',
+                                        restored, re.S)
+                    self.assertIsNotNone(payload)
+                    restored = restored[:payload.start(1)] + marker + restored[payload.end(1):]
                 logo = b64encode((render.LOGOS / f"{brand}.png").read_bytes()).decode("ascii")
                 restored = restored.replace(f"data:image/png;base64,{logo}", render.LOGO_MARKER)
                 restored = restored.replace("31,31,30,31,30", render.MONTH_MARKER)
@@ -117,11 +121,12 @@ class RenderTests(unittest.TestCase):
             browser = runner.chromium.launch(executable_path=shutil.which("chromium"))
             page = browser.new_page(reduced_motion="reduce", offline=True,
                                     viewport={"width": width, "height": 800})
-            page.set_default_timeout(4000)
             requests, errors = [], []
             page.on("request", lambda request: requests.append(request.url))
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.set_content(render.render_html(json.dumps(self.data), self.template))
+            page.evaluate("document.fonts.ready")
+            page.set_default_timeout(4000)
             try:
                 yield page
             finally:
@@ -140,9 +145,24 @@ class RenderTests(unittest.TestCase):
         )
         return campaign
 
+    def sample_release(self, rid, model, *stages):
+        def point(day):
+            return dict(date=day, basis="explicit" if day else "unknown",
+                        evidence_id="E1" if day else None)
+
+        rows = [dict(type=kind, name=None, start=point(start), end=point(end), product_ids=[model])
+                for kind, start, end in stages]
+        release = dict(id=rid, name=rid, products=[dict(id=model, name="Model " + model)],
+                       start=point(None), end=point(None), stages=rows, observations=[],
+                       phase_reviews=[], campaign_ids=[])
+        self.data["new_releases"].append(release)
+        return release
+
     @browser_test
     def test_independent_card_sections_and_shortcuts_reset_on_reopen(self):
         with self.offline_page(width=375) as page:
+            page.locator("#month").click()
+            page.locator('#month-options [role="option"]').first.click()
             campaign = page.locator('.campaign[data-id="C01"]')
             campaign.click()
             sections = page.locator("#record > details.foldout")
@@ -273,33 +293,27 @@ class RenderTests(unittest.TestCase):
         campaign.update(start={"date": "2026-01-04"}, end={"date": "2026-01-15"})
         self.data["campaigns"].append(dict(campaign, id="C2", start={"date": "2026-01-09"},
                                            end={"date": "2026-02-15"}))
+        self.data["campaigns"].append(dict(campaign, id="C3", start={"date": None}, end={"date": None}))
         brand = "A&B + Café #1"
         self.data["metadata"].update(brand=brand, market="Germany")
-        stage = dict(type="official_launch", start={"date": "2026-01-10"},
-                     end={"date": None}, product_ids=[])
-        self.data["new_releases"] = [
-            dict(id="R1", name="Winter", start={"date": "2025-12-30"}, end={"date": "2026-02-02"},
-                 stages=[stage], products=[]),
-            dict(id="R2", name="Launch", start=stage["start"], end=stage["end"],
-                 stages=[stage], products=[]),
-            dict(id="R3", name="Undated", start={"date": None}, end={"date": None},
-                 stages=[], products=[]),
-        ]
+        stage = ("official_launch", "2026-01-10", None)
+        winter = self.sample_release("R1", "M1", stage)
+        winter.update(start={"date": "2025-12-30"}, end={"date": "2026-02-02"})
+        self.sample_release("R2", "M2", stage)
         with self.offline_page() as page:
             for selector, start, end in [
                 ('.campaign[data-id="C1"]', "2026-01-04", "2026-01-15"),
                 ('.campaign[data-id="C2"]', "2026-01-09", "2026-02-15"),
-                ('.stage-dot[data-release="R1"]', "2025-12-30", "2026-02-02"),
-                ('.release[data-id="R2"]', "2026-01-10", "2026-01-10"),
-                ('.release[data-id="R3"]', "2026-01-01", "2026-01-31"),
+                ('.campaign[data-id="C3"]', "2026-01-01", "2026-01-31"),
+                ('.nr-node[data-release="M1"]', "2025-12-30", "2026-02-02"),
+                ('.nr-lead[data-release="M2"]', "2026-01-10", "2026-01-10"),
             ]:
                 with self.subTest(selector=selector):
                     page.locator(selector).click()
-                    self.assertEqual(page.locator("#record details[open]").count(), 0)
-                    self.assertEqual(page.locator("#panel-tools button").count(), 0)
-                    self.assertEqual(page.locator("#record a[href^='https://milled.com/']").count(), 1)
-                    self.assertEqual(page.locator("#record > details").count(), 0)
-                    link = page.locator("#record > a.milled-link:last-child")
+                    dialog = page.locator("dialog[open]")
+                    self.assertEqual(dialog.locator("details, #panel-tools button").count(), 0)
+                    self.assertEqual(dialog.locator("a[href^='https://milled.com/']").count(), 1)
+                    link = dialog.locator("a.milled-link:last-child")
                     self.assertTrue(link.is_visible())
                     self.assertEqual(link.inner_text(), "View Emails on Milled")
                     self.assertEqual(link.get_attribute("target"), "_blank")
@@ -310,115 +324,182 @@ class RenderTests(unittest.TestCase):
                         "q": [brand], "countries[]": ["de"], "dt_mode": ["range"],
                         "dt_start": [start], "dt_end": [end],
                     })
-                    page.locator("#close").click()
+                    dialog.locator("button.close").click()
 
     @browser_test
-    def test_all_us_release_cards_show_the_reviewed_facts_offline(self):
-        for brand, source in EXAMPLES.items():
-            self.data = json.loads(source.read_text(encoding="utf-8"))
-            with self.offline_page(width=390) as page:
-                first_day = date.fromisoformat(self.data["metadata"]["period"]["start"]).replace(day=1)
-                for release in self.data["new_releases"]:
-                    rid = release["id"]
-                    with self.subTest(brand=brand, release=rid):
-                        dot = page.locator(f'.stage-dot[data-release="{rid}"]').first
-                        day = date.fromisoformat(dot.get_attribute("data-date"))
-                        # Only the visible part of a month has interactive release rows on mobile.
-                        page.locator("#releases .days > div").nth((day - first_day).days).scroll_into_view_if_needed()
-                        dot.wait_for(state="visible")
-                        page.locator(f'.release[data-id="{rid}"]').click()
-                        statuses = page.locator(".reviews .review-status").evaluate_all(
-                            "nodes => nodes.map(node => node.dataset.status)")
-                        self.assertCountEqual(statuses, [r["status"] for r in release["phase_reviews"]])
-                        self.assertNotIn("not_checked", statuses)
-                        self.assertEqual(page.locator(".publication.observation").count(),
-                                         len(release["observations"]))
-                        text = page.locator("#record").text_content()
-                        for row in release["phase_reviews"] + release["observations"]:
-                            self.assertIn(row["summary"], text)
-                        page.locator("#close").click()
+    def test_only_dedicated_launch_campaigns_move_off_the_upper_axis(self):
+        for brand, hidden, models in [
+            ("Jackery", {"C14"}, {"R001"}),
+            ("EcoFlow", {"C11", "C16", "C17", "C24"},
+             {"R01P1", "R01P2", "R01P3", "R02P1", "R02P2", "R03P1", "R03P2"}),
+            ("BLUETTI", {"C15"}, {"R02", "R05"}),
+        ]:
+            self.data = json.loads(EXAMPLES[brand].read_text(encoding="utf-8"))
+            main = {c["id"] for c in self.data["campaigns"] if c["level"] == "L1"}
+            with self.subTest(brand=brand), self.offline_page(width=1440) as page:
+                # This includes offscreen months. Both BLUETTI Black Friday sales remain.
+                campaigns = page.locator("#campaigns .campaign").evaluate_all("a => a.map(e => e.dataset.id)")
+                self.assertCountEqual(campaigns, main - hidden)
+                leads = page.locator("#releases .nr-lead").evaluate_all("a => a.map(e => e.dataset.release)")
+                self.assertCountEqual(leads, models)
+                self.assertEqual(page.locator(".stage-dot, .nr-node[data-stage=announcement]").count(), 0)
+                if brand == "Jackery":
+                    page.locator("#month").click()
+                    page.locator('#month-options [role="option"]').nth(1).click()
+                    node = page.locator(".nr-node")
+                    self.assertEqual(node.get_attribute("data-start"), "2026-08-27")
+                    self.assertEqual(node.get_attribute("data-end"), "2026-09-03")
+                    node.click()
+                    self.assertIn("18%", page.locator("#release-dialog .nr-step").inner_text())
 
     @browser_test
-    def test_apex_groups_observations_but_keeps_plan_and_cutoff_separate(self):
+    def test_month_picker_and_drag_keep_both_calendars_aligned(self):
+        with self.offline_page(width=1440) as page:
+            def offsets():
+                campaign, release = page.locator("#campaigns, #releases").evaluate_all(
+                    "charts => charts.map(c => c.scrollLeft)")
+                self.assertEqual(campaign, release)
+                return campaign
+
+            page.locator("#month").click()
+            page.locator('#month-options [role="option"]').first.click()
+            self.assertEqual(offsets(), 0)
+            self.assertTrue(page.locator("#releases .no-entries").is_visible())
+            page.locator("#month").click()
+            page.locator('#month-options [role="option"]').nth(3).click()
+            october = offsets()
+            self.assertGreater(october, 0)
+            self.assertEqual(page.locator(".nr-lead:visible").count(), 3)
+            page.locator("#next").click()
+            november = offsets()
+            self.assertGreater(november, october)
+            self.assertEqual(page.locator(".nr-lead:visible").count(), 7)
+            page.locator("#prev").click()
+            self.assertEqual(offsets(), october)
+
+            # Drag from a real button in each direction. Neither gesture may open a card.
+            for selector, delta in [('.nr-node[data-release="R01P1"][data-stage=early_bird]', -120),
+                                    ('.campaign[data-id="C20"]', 120)]:
+                button = page.locator(selector)
+                button.hover()
+                box = button.bounding_box()
+                before = offsets()
+                page.mouse.down()
+                page.mouse.move(box["x"] + box["width"] / 2 + delta,
+                                box["y"] + box["height"] / 2, steps=6)
+                page.mouse.up()
+                self.assertAlmostEqual(offsets(), before - delta, delta=2)
+                self.assertEqual(page.locator("dialog[open]").count(), 0)
+
+    @browser_test
+    def test_model_card_and_tooltip_use_the_selected_stage(self):
+        with self.offline_page(width=1440) as page:
+            page.locator("#month").click()
+            page.locator('#month-options [role="option"]').last.click()
+            dialog = page.locator("#release-dialog")
+            for model, capacity, price, other in [
+                ("R02P1", "3,763Wh", "$1,614", "$1,234"),
+                ("R02P2", "3,072Wh", "$1,234", "$1,614"),
+            ]:
+                with self.subTest(model=model):
+                    node = page.locator(f'.nr-node[data-release="{model}"]')
+                    # A page scroll dismisses the tooltip. Finish positioning before hovering.
+                    node.evaluate("e => e.scrollIntoView({block:'center', inline:'nearest'})")
+                    node.hover()
+                    tip = page.locator("#tip")
+                    self.assertTrue(tip.is_visible())
+                    self.assertIn("5%", tip.inner_text())
+                    node.click()
+                    self.assertFalse(tip.is_visible())
+                    self.assertEqual(dialog.locator(".nr-target").get_attribute("data-stage"), "early_bird")
+                    self.assertEqual(dialog.locator(".nr-step").count(), 1)
+                    self.assertIn(capacity, dialog.locator(".nr-models").inner_text())
+                    self.assertIn("3,600W", dialog.locator(".nr-models").inner_text())
+                    self.assertIn(price, dialog.inner_text())
+                    self.assertNotIn(other, dialog.inner_text())
+                    self.assertEqual(dialog.locator(".nr-benefits li").filter(has_text="500").count(), 1)
+                    page.keyboard.press("Escape")
+                    dialog.wait_for(state="hidden")
+                    self.assertTrue(node.evaluate("e => e === document.activeElement"))
+
+            page.locator('.nr-lead[data-release="R01P1"]').click()
+            self.assertEqual(dialog.locator(".nr-step").evaluate_all("a => a.map(e => e.dataset.stage)"),
+                             ["teaser", "early_bird", "official_launch"])
+            self.assertIn("$50", dialog.locator(".nr-step.early_bird").inner_text())
+            self.assertIn("$300", dialog.locator(".nr-step.official_launch").inner_text())
+            self.assertNotIn("$50", dialog.locator(".nr-step.teaser").inner_text())
+            self.assertEqual(dialog.locator(".nr-target, .reviews, .observation").count(), 0)
+
+    @browser_test
+    def test_river_mobile_separates_series_deadline_and_model_gifts(self):
+        with self.offline_page(width=390) as page:
+            page.locator("#releases").evaluate("e => e.scrollLeft = e.scrollWidth")
+            dialog = page.locator("#release-dialog")
+            for model, has_charger in [("R03P1", False), ("R03P2", True)]:
+                with self.subTest(model=model):
+                    node = page.locator(f'.nr-node[data-release="{model}"]')
+                    node.wait_for(state="visible")
+                    self.assertEqual(node.get_attribute("data-stage"), "pre_order")
+                    self.assertEqual(node.get_attribute("data-start"), "2026-11-24")
+                    self.assertIsNone(node.get_attribute("data-end"))
+                    node.click()
+                    early = dialog.locator(".nr-step[data-stage=early_bird]")
+                    order = dialog.locator(".nr-step[data-stage=pre_order]")
+                    self.assertEqual(dialog.locator(".nr-step").count(), 2)
+                    self.assertIn("Dec 31", early.locator("time").inner_text())
+                    self.assertEqual(early.locator("li").filter(has_text=re.compile(r"\b60\b")).count(), 1)
+                    self.assertNotIn("Dec 31", order.locator("time").inner_text())
+                    charger = re.compile(r"\b20\s*W\b")
+                    self.assertEqual(order.locator("li").filter(has_text=charger).count(), int(has_charger))
+                    self.assertNotRegex(early.inner_text(), charger)
+                    self.assertIn("12V", order.inner_text().replace(" ", ""))
+                    self.assertEqual(dialog.locator("a.milled-link:last-child").count(), 1)
+                    query = parse_qs(urlsplit(dialog.locator("a.milled-link").get_attribute("href")).query)
+                    self.assertEqual((query["dt_start"], query["dt_end"]), (["2026-11-04"], ["2026-12-31"]))
+                    self.assertTrue(page.locator("#drawer-content").evaluate("e => e.scrollWidth <= e.clientWidth"))
+                    dialog.locator(".close").click()
+
+    @browser_test
+    def test_apex_keeps_undated_signup_off_axis_and_promotion_terms_out_of_card(self):
         self.data = json.loads(EXAMPLES["BLUETTI"].read_text(encoding="utf-8"))
         with self.offline_page(width=1440) as page:
             page.locator("#month").click()
             page.locator('#month-options [role="option"]').last.click()
-            dots = page.locator('.stage-dot[data-release="N02"]')
-            days = dots.evaluate_all("nodes => nodes.map(n => n.dataset.date)")
-            self.assertEqual(len(days), len(set(days)))
-            self.assertIn("2026-11-18", days)
-            self.assertEqual(max(days), "2026-11-30")
-            page.locator('.planned[data-release="N02"][data-date="2026-11-04"]').click()
-            self.assertIn("Planned", page.locator(".publication.selected").inner_text())
-            page.locator("#close").click()
-            dot = page.locator('.grouped[data-release="N02"][data-date="2026-11-05"]')
-            dot.click()
-            self.assertEqual(page.locator(".publication.selected").count(), int(dot.get_attribute("data-count")))
-            self.assertIn("Observed", page.locator(".publication.selected").all_inner_texts()[-1])
-            self.assertIn("Latest known stage end", page.locator("#record-period").inner_text())
-            self.assertEqual(page.locator(".reviews details").count(), 3)
-            self.assertEqual(page.locator("#record details[open]").count(), 0)
-            prize = page.locator(".observation").filter(has_text="Giveaway entry")
-            prize.locator("summary").click()
-            self.assertIn("chance to win", prize.inner_text().lower())
-            self.assertIn("20261022073234", prize.locator(".evidence-link").first.get_attribute("href"))
-            switch = page.locator(".observation").filter(has_text="December 1 is a candidate")
-            switch.locator("summary").click()
-            self.assertIn("Candidate", switch.inner_text())
-            self.assertIn("Nov 30", switch.inner_text())
-            self.assertIn("Dec 2", switch.inner_text())
-            search = page.locator(".observation").filter(has_text="6:10:29 a.m.").filter(has_text="Transition window")
-            search.locator("summary").click()
-            self.assertIn("Dec 6", search.inner_text())
-            self.assertNotIn("Candidate", search.inner_text())
-            self.assertTrue(page.locator("#record > a.milled-link:last-child").is_visible())
+            node = page.locator('.nr-node[data-release="R02"]')
+            self.assertIsNone(node.get_attribute("data-start"))
+            self.assertEqual(node.get_attribute("data-end"), "2026-11-18")
+            node.click()
+            dialog = page.locator("#release-dialog")
+            self.assertEqual(dialog.locator(".nr-step.teaser time").count(), 0)
+            self.assertIn("alert", dialog.locator(".nr-step.teaser").inner_text().lower())
+            self.assertNotIn("Nov 4", dialog.inner_text())
+            self.assertNotIn("Apex 300", dialog.inner_text())
+            self.assertNotIn("Lucky Wheel", dialog.inner_text())
 
     @browser_test
-    def test_river_mobile_preserves_model_scope_and_outside_period_details(self):
-        with self.offline_page(width=390) as page:
-            page.locator("#month").click()
-            page.locator('#month-options [role="option"]').last.click()
-            dots = page.locator('.stage-dot[data-release="R03"]')
-            self.assertEqual(dots.evaluate_all("els => els.map(e => e.dataset.date)"),
-                             ["2026-11-04", "2026-11-24"])
-            page.locator('.release[data-id="R03"]').click()
-            self.assertEqual(page.locator('.reviews [data-status="unknown"]').count(), 2)
-            cutoff = page.locator(".observation").filter(has_text="advertised series deadline")
-            cutoff.locator("summary").click()
-            self.assertIn("Dec 31", cutoff.inner_text())
-            self.assertIn("20261124165708im_/", cutoff.locator(".evidence-link").first.get_attribute("href"))
-            sold = page.locator(".observation").filter(has_text="Sold out").last
-            self.assertIn("520 Gen4", sold.inner_text())
-            self.assertNotIn("260 Gen4", sold.inner_text())
-            self.assertIn("Outside period", sold.inner_text())
-            self.assertIn("Dec 27", sold.inner_text())
-            windows = page.locator(".observation").filter(has_text="Transition window")
-            self.assertEqual(windows.count(), 3)
-            self.assertIn("520 Gen4", windows.filter(has_text="Sold out").inner_text())
-            page.locator("#record details").evaluate_all("els => els.forEach(e => e.open = true)")
-            self.assertTrue(page.locator("#record").evaluate("r => r.scrollWidth <= r.clientWidth"))
-            page.locator("#close").click()
-            page.locator('.release[data-id="R03"]').click()
-            self.assertEqual(page.locator("#record details[open]").count(), 0)
-
-    @browser_test
-    def test_observation_only_release_uses_market_day_without_inferred_dot(self):
+    def test_missing_stages_and_observations_cannot_create_timeline_dates(self):
         self.card_fixture()
         self.data["evidence"] = [dict(id="E1", url="https://example.org/", captured_at="2026-01-11T01:00:00Z")]
-        fact = dict(kind="regular_sales", phase="regular_sales", product_ids=["M"], evidence_ids=["E1"],
+        release = self.sample_release("R1", "M1")
+        fact = dict(kind="regular_sales", phase="regular_sales", product_ids=["M1"], evidence_ids=["E1"],
                     basis="observed", summary="Ordinary orders observed.")
-        self.data["new_releases"] = [dict(id="R", name="Direct launch", products=[dict(id="M", name="Unit")],
-                                          start={"date": None}, end={"date": None}, stages=[],
-                                          observations=[fact, dict(fact, basis="inferred", date="2026-01-09")])]
+        release["observations"] = [fact, dict(fact, basis="inferred", date="2026-01-09")]
+        self.sample_release("R2", "M2", ("announcement", "2026-01-02", None), ("pre_order", None, None))
+        self.sample_release("R3", "M3", ("teaser", "2026-01-03", None),
+                            ("official_launch", "2026-01-10", None))
         with self.offline_page() as page:
-            dot = page.locator('.stage-dot[data-release="R"]')
-            self.assertEqual(dot.count(), 1)
-            self.assertEqual(dot.get_attribute("data-date"), "2026-01-10")
-            dot.click()
-            self.assertEqual(page.locator(".publication.selected").count(), 1)
-            self.assertIn("Observed", page.locator(".publication.selected").inner_text())
-            self.assertIn("Candidate", page.locator("#record").inner_text())
+            self.assertEqual(page.locator(".nr-lead").get_attribute("data-release"), "M3")
+            self.assertEqual(page.locator(".nr-node").count(), 2)
+            teaser = page.locator(".nr-node.teaser")
+            launch = page.locator(".nr-node.official_launch")
+            self.assertEqual(teaser.get_attribute("data-end"), launch.get_attribute("data-start"))
+            self.assertIsNone(launch.get_attribute("data-end"))
+            self.assertAlmostEqual(teaser.bounding_box()["x"] + teaser.bounding_box()["width"],
+                                   launch.bounding_box()["x"], delta=3)
+            launch.click()
+            dialog = page.locator("#release-dialog")
+            self.assertEqual(dialog.locator(".nr-step").count(), 2)
+            self.assertNotIn(fact["summary"], dialog.inner_text())
 
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation
@@ -442,15 +523,18 @@ class RenderTests(unittest.TestCase):
 
     def test_special_characters_cannot_close_data_script(self):
         title = 'Café 😀 & "Q4" <b>5% OFF</b> <!-- </ScRiPt><script>bad()</script>'
+        markers = render.MARKER + render.RELEASE_MARKER + render.LOGO_MARKER + render.MONTH_MARKER
         self.data["metadata"]["brand"] = title
         self.data["evidence"][0]["excerpt"] = "原文 " + title
-        self.data["campaigns"][0]["name"] = title + render.MARKER + render.LOGO_MARKER + render.MONTH_MARKER + "".join(render.FOOTER_LINKS)
+        self.data["campaigns"][0]["name"] = title + markers + "".join(render.FOOTER_LINKS)
+        self.data["new_releases"][0]["products"][0]["name"] = title + markers
         self.data["evidence"][0]["url"] += "?a=1&b=2"
         raw = json.dumps(self.data, ensure_ascii=False)
         html = render.render_html(raw, self.template)
         self.assertEqual(html.lower().count("</script>"), self.template.lower().count("</script>"))
         self.assertNotIn("<script>bad()", html)
         self.assertEqual(embedded_result(html), self.data)
+        self.assertIn(title + markers, [m["name"] for m in embedded_result(html, "release-view")["models"]])
 
     def test_single_day_without_records(self):
         self.data["metadata"]["period"]["end"] = self.data["metadata"]["period"]["start"]
@@ -461,14 +545,36 @@ class RenderTests(unittest.TestCase):
         }
         html = render.render_html(json.dumps(self.data), self.template)
         self.assertEqual(embedded_result(html), self.data)
+        self.assertEqual(embedded_result(html, "release-view"), {"models": [], "campaigns": []})
 
     def test_template_requires_a_single_slot(self):
         for broken in ("<html></html>", self.template * 2):
             with self.assertRaisesRegex(ValueError, "RESULT_JSON"):
                 render.render_html(self.source, broken)
-        for marker in (render.LOGO_MARKER, render.MONTH_MARKER, *render.FOOTER_LINKS):
-            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, re.escape(marker)):
-                render.render_html(self.source, self.template.replace(marker, ""))
+        for marker in (render.LOGO_MARKER, render.MONTH_MARKER, render.RELEASE_MARKER, *render.FOOTER_LINKS):
+            for replacement in ("", marker * 2):
+                with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, re.escape(marker)):
+                    render.render_html(self.source, self.template.replace(marker, replacement))
+
+    def test_profile_requires_matching_brand_market_and_model_not_local_ids(self):
+        self.card_fixture()
+        release = self.sample_release("R01", "R01P1", ("official_launch", "2026-01-10", None))
+        for brand, market, model, matched in [
+            ("Other", "US", "TITAN 5000 Plus", False),
+            ("EcoFlow", "DE", "TITAN 5000 Plus", False),
+            ("EcoFlow", "US", "Unlisted", False),
+            ("EcoFlow", "US", "TITAN 5000 Classic", True),
+        ]:
+            with self.subTest(brand=brand, market=market, model=model):
+                self.data["metadata"].update(brand=brand, market=market)
+                release["products"][0]["name"] = model
+                report = render.render_html(json.dumps(self.data), self.template)
+                row, = embedded_result(report, "release-view")["models"]
+                if matched:
+                    self.assertEqual((row["capacity_wh"], row["output_w"]), (5000, 4000))
+                    self.assertTrue(row["image"].startswith("data:image/"))
+                else:
+                    self.assertFalse({"image", "capacity_wh", "output_w"} & row.keys())
 
     def test_brand_logo_embedded_by_name(self):
         self.data["metadata"]["brand"] = "ecoflow"

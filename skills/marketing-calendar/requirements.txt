@@ -1,4 +1,4 @@
-# Validation and migration use these dependencies. Rendering uses the standard library.
+# Both commands validate the same JSON Schema before using the data.
 jsonschema>=4.18,<5
 rfc3339-validator>=0.1.4
 rfc3986-validator>=0.1.1

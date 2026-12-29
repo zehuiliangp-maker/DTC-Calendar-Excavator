@@ -239,7 +239,6 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
-
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
@@ -511,14 +510,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .nr-tip .nr-type {font-weight:650; letter-spacing:-.02em}
 
     /* Campaign-specific content */
-    .discounts {align-items:baseline; gap:10px 22px; flex-wrap:wrap; padding-block:var(--section-space)}
-    .saving {font-size:14px; font-weight:500; color:var(--detail)}
-    .saving strong {
-      margin-left:4px; color:var(--ink); font-size:var(--title-size); font-weight:660;
-      line-height:1.2; letter-spacing:-.03em; white-space:nowrap;
-    }
-    .line-item + .discounts {padding:8px 0 12px}
-    .line-item + .discounts strong {font-size:17px}
     .subcampaigns > * + .line-item {margin-top:12px; border-top:1px solid var(--line); padding-top:14px}
     .subcampaigns > h3 + .line-item {border:0; padding:0; margin:0}
     .link, .offer {max-width:100%; gap:8px}
@@ -535,18 +526,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border-right:1.6px solid; border-bottom:1.6px solid; color:var(--detail); transform:rotate(45deg);
     }
     .record details[open] > summary::after {transform:rotate(225deg); margin-block:4px 0; color:inherit}
-    .record :is(.mechanic,.subcampaigns .coupon-terms) > summary::after {
+    .record :is(.mechanic,details.xtra) > summary::after {
       border:0; transform:none; width:14px; height:14px; margin:0 1px;
       background:linear-gradient(currentColor 0 0) center / 12px 1.5px no-repeat,
                  linear-gradient(currentColor 0 0) center / 1.5px 12px no-repeat;
     }
-    .record :is(.mechanic,.subcampaigns .coupon-terms)[open] > summary::after {background-size:12px 1.5px,0 0}
+    .record :is(.mechanic,details.xtra)[open] > summary::after {background-size:12px 1.5px,0 0}
     .record details details[open] > summary {padding-bottom:4px}
     .record .benefit-heading, .layout-date, .round {font-size:13px; font-weight:540; color:var(--detail); margin-top:13px}
     .record summary + .benefit-heading {margin-top:4px}
-    .mechanic + .mechanic, .placement + .placement, .subcampaigns .coupon-terms {border-top:1px solid var(--line)}
+    .mechanic + .mechanic, .placement + .placement, details.xtra {border-top:1px solid var(--line)}
     p.mechanic {padding:11px 0}
-    .mechanic[open], .subcampaigns .coupon-terms[open] {padding-bottom:11px}
+    .mechanic[open], details.xtra[open] {padding-bottom:11px}
     .benefits > .mechanic:last-child {padding-bottom:0}
     .products > button {display:block; margin-left:auto}
     .item-count {margin-left:auto; flex:none; font-size:13px; color:var(--detail); font-weight:520}
@@ -567,7 +558,105 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       dialog {--pad:16px; --title-size:18px; --photo:60px; --head-height:96px; --meta-size:13px}
       .nr-card-head {gap:10px}
     }
-  </style>
+      .panel-head.has-photo{padding-left:calc(var(--pad) + var(--photo) + 12px)}
+    .has-photo .nr-device{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%)}
+    .panel-head.has-photo h2{padding-right:28px}
+    .summary-date{font-weight:520;color:var(--detail);margin-left:auto;white-space:nowrap;font-size:var(--date-size);letter-spacing:0}
+
+    .offer+.offer {border-top:1px solid var(--line)}
+    .record details.mechanic>summary{font-size:15px;letter-spacing:-.012em}
+    .record .benefit-terms{padding-right:18px}
+    .record .line-item{padding:9px 0}
+    .record details.placement summary{font-size:15px}
+    .record .placement .summary-date{font-size:13px}
+    .record .placement[open]{padding-bottom:8px}
+    .record .offer{display:flex;gap:12px;line-height:1.45}
+    .record .offer strong{white-space:nowrap}
+    .record .toggle-all{font-size:13px}
+    .record .benefits .mechanic:last-of-type,.record .phase .mechanic:last-child{padding-bottom:0}
+    .record .phase details:last-child:not([open])>summary{padding-bottom:1px;min-height:35px}
+    .record details.phase>summary{gap:12px}
+    .record>*+a.milled-link{margin-top:0}
+    @media(max-width:420px){.record details.phase>summary{gap:8px}.summary-date{font-size:12.5px}.record .benefit-terms{padding-right:4px}.panel-head.has-photo{--photo:60px}.panel-head.has-photo h2{font-size:19px}.record .offer strong{font-size:14px}.has-photo #record-period{font-size:13px}}
+    #panel{--head-height:100px;--photo:64px;--section-space:19px}
+    .panel-head.has-photo {padding-left:calc(var(--pad) + var(--photo) + 14px)}
+    #record-name {display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:6px;padding-right:38px;letter-spacing:-.032em;font-weight:665}
+    .item-title{min-width:0}
+    .period-chip,.record .phase>summary .summary-date{display:inline-flex;align-items:center;color:#465a73;background:#eff3f8;line-height:1.2;font-size:12.5px;letter-spacing:0;font-weight:565;white-space:nowrap;padding:5px 10px;border-radius:999px}
+    .panel-tools[hidden]{display:none}
+    #record-period,.panel-head.has-photo #record-period{font-size:15px;line-height:1.42;font-weight:400;letter-spacing:0;color:#425873}
+    .panel-head{gap:6px;padding-block:16px}
+    .record .mechanic>summary{display:grid;grid-template-columns:max-content minmax(0,1fr) 16px;gap:10px;align-items:center;padding:12px 0;line-height:1.38}
+    .record .mechanic>summary::after{justify-self:end}
+    .perk-tag{display:inline-flex;justify-content:center;align-items:center;white-space:nowrap;letter-spacing:.003em;min-height:23px;padding:4px 10px;border-radius:999px;font-size:12px;line-height:1.25;font-weight:600;background:#eef2f7;color:#475872}
+    .perk-tag[data-kind="Subscription"]{color:#2157af;background:#e5efff}
+    .perk-tag[data-kind="Giveaway"]{color:#a12762;background:#ffe7f2}
+    .perk-tag[data-kind="Refer"]{color:#00675e;background:#d8f5ef}
+    .perk-tag[data-kind="Gift"]{color:#6d3eb0;background:#f0e7ff}
+    .perk-tag[data-kind="Extra Discount"]{color:#27702e;background:#e1f6e4}
+    .perk-tag[data-kind="Rewards"]{color:#875608;background:#fff1c9}
+    .perk-tag[data-kind="Earn Points"]{color:#1a5392;background:#ddecff}
+    .perk-tag[data-kind="Spend & Get"]{color:#0b6372;background:#dcf6fb}
+    .perk-tag[data-kind="Flash Sale"]{color:#a14105;background:#ffebd8}
+    .perk-tag[data-kind="Discount Code"]{color:#066474;background:#d7f5fa}
+    .perk-tag[data-kind="Reservation"]{color:#955116;background:#ffeed6}
+    .perk-tag[data-kind="Redemption"]{color:#7942b3;background:#f3e9ff}
+    .perk-tag[data-kind="Financing"]{color:#475a78;background:#eaf0f6}
+    .perk-tag[data-kind="Price Match"]{color:#296a37;background:#e5f6df}
+    .perk-tag[data-kind="Price Protection"]{color:#795011;background:#fff1d4}
+    .perk-tag[data-kind="Warranty"]{color:#21653d;background:#def5e5}
+    .perk-tag[data-kind="Preorder"]{color:#00685d;background:#d5f4ed}
+    .perk-tag[data-kind="Add-on"]{color:#a03740;background:#ffe8e8}
+    .perk-tag[data-kind="Price Drop"]{color:#61471c;background:#f5ead5}
+    .flash-caption,.flash-dates{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+    .flash-caption{gap:9px}
+    .flash-window{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#ffe7e8;color:#b42331;letter-spacing:0;font-size:12px;line-height:1.25;font-weight:600;min-height:23px;border-radius:99px;padding:4px 10px;font-variant-numeric:tabular-nums}
+    .record .perk-title{font-size:15px;font-weight:600;letter-spacing:-.01em}
+    .record .benefit-terms{padding:3px 18px 1px 0;line-height:1.52}
+    .record summary:first-child+.mechanic{margin-top:1px}
+    .record .phase>summary{gap:9px}
+    .record .phase>summary .summary-date{font-size:12px;padding:4px 9px}
+    .record .phase>summary .summary-date:only-child{margin-left:auto}
+
+    .record .products>.toggle-all {color:var(--active);font-weight:570;font-size:13px;padding:2px 0 2px 10px;min-height:28px}
+    .record .products[open]:has(>.toggle-all)>summary{padding-bottom:1px}
+    .toggle-all:hover{text-decoration:underline}
+    .record .qualifier{display:block;font-size:12.5px;margin-top:3px;line-height:1.4;color:#566b85}
+    .record .placement>summary .summary-date{color:var(--detail);font-weight:500}
+    @media (max-width:528px){
+      #panel{--head-height:99px;--section-space:17px;--photo:55px}
+      .panel-head {padding-block:16px;gap:8px}
+      #record-name {font-size:21px;column-gap:9px;padding-right:29px}
+      .has-photo #record-name{font-size:19px;column-gap:7px}
+      .panel-head.has-photo {padding-left:calc(var(--pad) + var(--photo) + 9px)}
+      .period-chip {font-size:11.5px;padding:4px 8px}
+      #record-period,.panel-head.has-photo #record-period{font-size:14px}
+      .flash-window{font-size:11.5px;padding-inline:8px}
+      .record .mechanic>summary{gap:8px}
+      .perk-tag {font-size:11.5px;padding-inline:8px}
+      .record .perk-title {font-size:14.5px}
+      .record .benefit-terms{padding-right:4px}
+    }
+    @media(max-width:375px){
+      #panel{--photo:46px}
+      #record-name{font-size:19px}
+      .has-photo #record-name{font-size:18px}
+      .perk-tag{font-size:11px;padding-inline:7px}
+      .record .perk-title{font-size:14px}
+      .flash-window{font-size:11px;padding-inline:7px}
+      .flash-dates{gap:4px}
+    }
+
+    .record .standalone .offer-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 11px;color:var(--label);font-weight:575}
+    .record .offer .sku{color:#576d88;font-size:12px;font-weight:480;line-height:1.45;letter-spacing:.015em;white-space:nowrap}
+    .record .offer .several{max-width:none;flex:none}
+    @media(max-width:420px){
+      .record .offer .sku{width:100%;font-size:11.5px}
+      .record .offer:has(.several){flex-wrap:wrap;row-gap:4px}
+      .record .offer:has(.several) .offer-name{width:100%}
+    }
+    @media(max-width:420px){.record .perk-title{text-wrap:balance}}
+</style>
 </head>
 <body>
   <main>
@@ -619,15 +708,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div id="releases" class="chart" role="region" aria-labelledby="release-title" aria-describedby="release-window"></div>
     </section>
     <footer class="credits">
-      Powered by <a href="{{REPOSITORY_URL}}" target="_blank" rel="noopener noreferrer">DTC Calendar Excavator</a>
+      Powered by <a href="https://github.com/zehuiliangp-maker/DTC-Calendar-Excavator" target="_blank" rel="noopener noreferrer">DTC Calendar Excavator</a>
       <span aria-hidden="true">|</span>
-      <a href="{{PROFILE_URL}}" target="_blank" rel="noopener noreferrer">Zehui Liang</a>
+      <a href="https://github.com/zehuiliangp-maker" target="_blank" rel="noopener noreferrer">Zehui Liang</a>
     </footer>
   </main>
   <div id="tip" role="tooltip" hidden></div>
-  <dialog id="release-dialog" aria-labelledby="drawer-title">
-    <div id="drawer-content"></div>
-  </dialog>
+{{TRANSCRIPT}}
   <dialog id="panel" aria-labelledby="record-name">
     <header class="panel-head">
       <h2 id="record-name"></h2>
@@ -638,21 +725,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </header>
     <div class="record" id="record"></div>
   </dialog>
-  <script id="result" type="application/json">
-{{RESULT_JSON}}
-</script>
-  <script id="release-view" type="application/json">
-{{RELEASE_VIEW}}
-</script>
+  <script id="result" type="application/json">{{RESULT_JSON}}</script>
+  <script id="release-view" type="application/json">{{RELEASE_VIEW}}</script>
   <script>
     'use strict';
     const data = JSON.parse(document.getElementById('result').textContent);
-    const {brand, market, period, currency} = data.metadata;
+    const {brand, market, period, timezone} = data.metadata;
     const byId = id => document.getElementById(id);
-    const evidence = new Map(data.evidence.map(e => [e.id, e]));
-    const campaigns = data.campaigns.filter(c => c.level === 'L1');
-    const releaseView = JSON.parse(byId('release-view').textContent);
-    const launchCampaigns = new Set(releaseView.campaigns);
+    const campaigns = data.campaigns;
+    const releaseView=JSON.parse(byId('release-view').textContent);
     const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
     const panel = byId('panel');
     const tip = byId('tip');
@@ -663,10 +744,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const to = stamp(period.end);
     const format = (n, options) => new Date(n).toLocaleDateString('en-US', {timeZone:'UTC', ...options});
     const dateLabel = n => format(n, {month:'short', day:'numeric'});
-    const cash = new Intl.NumberFormat('en-US', {
-      style:'currency', currency, minimumFractionDigits:0, maximumFractionDigits: 8
-    }).format;
-
     function el(tag, parent, cls, text) {
       const item = document.createElement(tag);
       if (cls) item.className = cls;
@@ -676,20 +753,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function spanText(start, end, withYear = false) {
-      if (!start && !end) return '';
-      if (!start) return 'Until ' + spanText(end, end, withYear);
-      const otherYear = end && end.slice(0,4) !== start.slice(0,4);
       const label = dateLabel(stamp(start));
-      const year = withYear || start.slice(0,4) !== period.start.slice(0,4);
-      if (!end || end === start) return label + (year ? ', ' + start.slice(0,4) : '');
-      const to = start.slice(0,7) === end.slice(0,7) ? Number(end.slice(-2)) : dateLabel(stamp(end));
-      return label + (otherYear ? ', ' + start.slice(0,4) : '') + ' – ' + to +
-        (year || otherYear ? ', ' + end.slice(0,4) : '');
+      const firstYear = withYear && end && end.slice(0,4) !== start.slice(0,4);
+      if (!end) return 'From ' + label;
+      const suffix = withYear ? ', ' + end.slice(0,4) : '';
+      if (start === end) return label + suffix;
+      const last = start.slice(0,7) === end.slice(0,7) ? Number(end.slice(-2)) : dateLabel(stamp(end));
+      return label + (firstYear ? ', ' + start.slice(0,4) : '') + ' – ' + last + suffix;
     }
-    const dates = (obj, year = false) => spanText(obj.start.date, obj.end.date, year);
-    function dateOrder(a,b) {
-      return (a.start.date || a.end.date || 'z').localeCompare(b.start.date || b.end.date || 'z');
-    }
+    const dateText = item => spanText(item.start, item.end);
+    const dateOrder = (a, b) => a.start.localeCompare(b.start);
 
     byId('brand').textContent = brand;
     const logo = byId('brand-logo');
@@ -916,10 +989,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     window.addEventListener('pointercancel', finishDrag);
     window.addEventListener('blur', finishDrag);
 
+    function extent(record) {
+      if (record.end) return stamp(record.end);
+      const days = [record.start,record.preorder_start,record.price_deadline,
+                    ...(record.products || []).map(p=>p.observed_on)];
+      return Math.max(...days.filter(Boolean).map(stamp));
+    }
     function visible(record) {
-      const a = stamp(record.start.date), b = stamp(record.end.date);
-      if (a == null && b == null) return true;
-      return (a ?? b) <= to && (b ?? a) >= from;
+      return stamp(record.start) <= to && extent(record) >= from;
     }
     function trigger(button, record, stage) {
       button.setAttribute('aria-haspopup', 'dialog');
@@ -937,21 +1014,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function drawCampaign(track, c) {
       const lane = el('div',track,'lane');
-      const start = stamp(c.start.date), end = stamp(c.end.date);
+      const start = stamp(c.start), end = extent(c);
       const bar = el('button',lane,'campaign');
       bar.dataset.id = c.id;
       bar.style.setProperty('--color', palette[campaigns.indexOf(c) % palette.length]);
-      bar.setAttribute('aria-label',[c.name,dates(c)].filter(Boolean).join(', '));
+      bar.setAttribute('aria-label',[c.name,dateText(c)].filter(Boolean).join(', '));
       trigger(bar,c);
       const title = el('span',bar,'',c.name);
-      const dateText = dates(c);
-      const range = el('span',bar,'dates',dateText);
-      if (start == null && end == null) {
-        bar.classList.add('undated');
-        return;
-      }
-      const first = columns.get(Math.max(from,start ?? end)).left;
-      const last = columns.get(Math.min(to,end ?? start)).right;
+      const label = dateText(c);
+      const range = el('span',bar,'dates',label);
+      const first = columns.get(Math.max(from,start)).left;
+      const last = columns.get(Math.min(to,end)).right;
       bar.style.setProperty('--duration',width+'px');
       title.style.whiteSpace = 'nowrap';
       const dateWidth = range.offsetWidth;
@@ -967,7 +1040,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         bar.style.setProperty('--start',(x1+1)+'px');
         bar.style.setProperty('--duration',Math.max(1,size-2)+'px');
         bar.classList.toggle('continues',last > offset+width || end > to);
-        bar.classList.toggle('began',first < offset || (start != null && start < from));
+        bar.classList.toggle('began',first < offset || start < from);
         if (mobile.matches) return;
         const outside = size < required && Math.max(x1,width-x2) > 160;
         bar.classList.toggle('short',outside);
@@ -975,7 +1048,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const tiny = outside && dateWidth + 16 > size;
         if (range.hidden !== tiny) {
           range.hidden = tiny;
-          title.textContent = tiny ? c.name + ' · ' + dateText : c.name;
+          title.textContent = tiny ? c.name + ' · ' + label : c.name;
         }
         if (outside) {
           title.removeAttribute('style');
@@ -1012,7 +1085,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       const [ct, rt] = charts.map(drawAxis);
       // Keep standalone promotions, including sales that also feature a new model.
-      const active = campaigns.filter(c => visible(c) && !launchCampaigns.has(c.id)).sort(dateOrder);
+      const active = campaigns.filter(c => visible(c)).sort(dateOrder);
       charts[0].classList.toggle('compact',active.length >= 5);
       active.forEach(c => drawCampaign(ct,c));
       const empty = el('p',ct,'no-entries','No campaigns');
@@ -1020,459 +1093,205 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       drawReleases(rt);
       moveTo(Math.round(anchor.left+anchor.width*fraction),true);
     }
-    function link(parent, text, sourceId, className) {
-      const source = evidence.get(sourceId);
-      return external(parent,text,source?.snapshot_url || source?.url,className);
-    }
-    function external(parent, text, url, className = 'link') {
-      if (!/^https?:\/\//i.test(url)) {
-        const plain = el('span',parent,className);
-        el('span',plain,'',text);
-        return plain;
-      }
-      const anchor = el('a',parent,className);
-      anchor.href = url;
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      el('span',anchor,'',text);
-      return anchor;
-    }
     const record = byId('record');
     const panelTools = byId('panel-tools');
-    const paths = {
-      subcampaigns: 'M3 5h12v5H3z M9 14h12v5H9z M5 10v6.5h4',
-      benefits: 'M3 3h9l10 10-9 9L3 12z M9.6 8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0',
-      products: 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
-      reviews: 'M4 5h2v2H4z M4 11h2v2H4z M4 17h2v2H4z M10 6h10 M10 12h10 M10 18h10',
-      stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
-      envelope: 'M2 5h20v14H2z M3 6l9 7 9-7'
-    };
-    function prependIcon(node, kind) {
-      node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="' + paths[kind] + '"/></svg>');
+    function prependEnvelope(node) {
+      const ns='http://www.w3.org/2000/svg';
+      const icon=document.createElementNS(ns,'svg');
+      const attrs={'aria-hidden':'true',width:19,height:19,viewBox:'0 0 24 24',fill:'none',
+        stroke:'currentColor','stroke-linecap':'round','stroke-linejoin':'round','stroke-width':1.8};
+      for(const [key,value] of Object.entries(attrs)) icon.setAttribute(key,value);
+      const path=document.createElementNS(ns,'path');
+      path.setAttribute('d','M2 5h20v14H2z M3 6l9 7 9-7');
+      icon.append(path);
+      node.prepend(icon);
     }
-    function block(title, kind) {
-      const section = el('section',record,kind);
-      prependIcon(el('h3',section,'',title),kind);
-      return section;
+    function group(parent,title,subtitle,expanded=true,cls='') {
+      const box=el('details',parent,cls);
+      box.open=expanded;
+      const summary=el('summary',box,'',title);
+      if(subtitle)el('span',summary,'summary-date',subtitle);
+      return box;
     }
-    function foldout(title, kind, withShortcut = false) {
-      const section = el('details',record,kind + ' foldout');
-      const summary = el('summary',section,'',title);
-      prependIcon(summary,kind);
-      if (!withShortcut) return section;
-      const button = el('button',panelTools,'',title);
-      button.type = 'button';
-      prependIcon(button,kind);
-      button.onclick = () => {
-        section.open = true;
-        summary.focus({preventScroll:true});
-        section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-      };
-      return section;
-    }
-    function conditions(parent, lines) {
-      for (const text of lines || []) el('p',parent,'terms',text);
-    }
-    function discounts(parent, discount) {
-      if (!discount?.percent && !discount?.amount) return;
-      const row = el('div',parent,'discounts');
-      function saving(title, value) {
-        const cell = el('div',row,'saving',title);
-        el('strong',cell,'',' ' + value);
-      }
-      if (discount.percent) saving('Up to', discount.percent.value + '% off');
-      if (discount.amount) saving('Save up to', cash(discount.amount.value));
-    }
-    const benefitGroups = [
-      ['highlights','Campaign Highlights'], ['purchase','Purchase Benefits'],
-      ['membership','Member Benefits'], ['referral_subscription','Referral & Subscription'],
-      ['services','Service Benefits']
-    ];
-    function detailLine(body, label, value) {
-      const line = el('p',body);
-      if (label) el('strong',line,'',label);
-      line.append((label ? ' ' : '') + value);
-    }
-    function datesAndConditions(body, item) {
-      const purposes = {participation:'Participation', redemption:'Redeem', claim:'Claim', unknown:'Dates'};
-      const intervals = new Map();
-      for (const interval of item.periods) {
-        // Two prizes can have the same purpose but different redemption windows.
-        const key = [interval.label,purposes[interval.period_type]].filter(Boolean).join(' · ');
-        if (!intervals.has(key)) intervals.set(key,[]);
-        intervals.get(key).push(dates(interval));
-      }
-      for (const [label,ranges] of intervals) detailLine(body,label,ranges.join(', '));
-      for (const condition of item.conditions || []) el('p',body,'',condition);
-    }
-    function benefit(parent, m) {
-      const title = m.title;
-      const box = el('details',parent,'mechanic');
-      el('summary',box,'',title);
-      const body = el('div',box,'benefit-terms');
-      if (m.reward && m.reward !== title) el('p',body,'',m.reward);
-      if (m.eligibility) detailLine(body,'Eligibility',m.eligibility);
-      if (m.scope && m.scope !== title) detailLine(body,'Applies to',m.scope);
-      if (m.action) detailLine(body,'How it works',m.action);
-      for (const tier of m.tiers || []) {
-        detailLine(body,(tier.op === 'gt' ? '> ' : '≥ ') + cash(tier.threshold),tier.reward);
-        for (const condition of tier.conditions || []) el('p',body,'',condition);
-      }
-      datesAndConditions(body,m);
-      if (!body.childElementCount) box.replaceWith(el('p',null,'mechanic',title));
-    }
-    function benefits(parent, c) {
-      const groups = benefitGroups.filter(([key]) => c.mechanics.some(m => m.group === key));
-      if (groups.length < 2) {
-        for (const m of c.mechanics) benefit(parent,m);
-        return;
-      }
-      for (const [key,heading] of groups) {
-        el('h4',parent,'benefit-heading',heading);
-        for (const m of c.mechanics) if (m.group === key) benefit(parent,m);
+    function flashChips(parent,windows) {
+      const dates=el('span',parent,'flash-dates');
+      for(const w of windows){
+        const estimated=w.timing==='estimated', range=spanText(w.start,w.end);
+        const chip=el('span',dates,'flash-window',(estimated?'≈ ':'')+range);
+        chip.dataset.round=w.id;
+        chip.title=(estimated?'Estimated dates · ':'')+range+' '+timezone;
+        chip.setAttribute('aria-label',chip.title);
       }
     }
-    function couponTerms(parent, terms) {
-      if (!terms) return;
-      const box = el('details',parent,'coupon-terms');
-      el('summary',box,'','Coupon Terms');
-      datesAndConditions(el('div',box,'benefit-terms'),terms);
+    function terms(parent,items,release=false,windows=[]){
+      const flash = x => Number(x.category==='Flash Sale');
+      [...items].sort((a,b)=>flash(b)-flash(a)).forEach(({title,detail,category},i)=>{
+        const m=group(parent,'','',i===0 || !release && items.length===2,'mechanic');
+        const summary=m.querySelector('summary');
+        const tag=el('span',summary,'perk-tag',category);
+        tag.dataset.kind=category;
+        if(category==='Flash Sale' && windows.length) {
+          flashChips(summary,windows);
+        } else el('span',summary,'perk-title',title);
+        if(detail)el('p',m,'benefit-terms',detail);
+      });
     }
-
-    // Some source pages include a standalone deadline in the offer conditions.
-    // Keep purchase restrictions and price qualifiers such as "Starts at $99".
-    function isFlashSchedule(line) {
-      const when = line.trim().replace(/^(?:(?:offer|flash sale|sale|deal|price)\s+)?(?:starts?|ends?|expires?|valid|until|through|from)\b\s*:?\s*(?:(?:on|at|from|until|through)\s+)?/i,'');
-      return /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b/i.test(when) ||
-        /^(?:\d{4}-\d{1,2}-\d{1,2}\b|\d{1,2}:\d{2}\b|\d{1,2}\s*(?:am|pm)\b)/i.test(when) ||
-        /^\d{1,2}\/\d{1,2}(?:\/\d{2,4})?(?=\s*(?:$|[–-]|\())/.test(when);
-    }
-    function bulkPrices(parent, prices, cards, parentCards) {
-      const box = el('details',parent,'placement bulk-prices');
-      const summary = el('summary',box,'','Bulk prices');
-      el('span',summary,'item-count',prices.length);
-      for (const price of prices) {
-        const card = cards.get(price.item_id) || parentCards.get(price.item_id);
-        const cls = 'link product bulk-price';
-        const row = card.url ? external(box,card.name,card.url,cls) :
-          link(box,card.name,price.evidence_ids[0],cls);
-        el('strong',row,'',' from ' + cash(price.price));
-      }
-    }
-    function products(parent, campaign, children) {
-      const placements = new Map();
-      const add = (owner, offer, date, mechanic) => {
-        const entry = {owner,offer,date,mechanic};
-        if (!placements.has(offer.section_id)) placements.set(offer.section_id,[]);
-        placements.get(offer.section_id).push(entry);
-      };
-      for (const owner of [campaign,...children]) {
-        for (const offer of owner.offers) add(owner,offer);
-        for (const [index,m] of owner.mechanics.entries()) {
-          for (const daily of m.daily_offers || []) {
-            for (const offer of daily.offers) add(owner,offer,daily.date,index);
-          }
+    function prices(parent,items){
+      for(const x of items){
+        const row=el('div',parent,'offer');
+        const item=el('span',row,'offer-name',x.name);
+        if(x.kind==='standalone'){
+          row.classList.add('standalone');
+          if(x.sku)el('small',item,'sku','SKU '+x.sku);
+        }
+        if(x.condition)el('small',item,'qualifier',x.condition);
+        const amount=el('strong',row,'offer-price',x.price);
+        if(x.prices?.length>1){
+          amount.classList.add('several');
+          amount.setAttribute('aria-label','Advertised prices '+x.prices.join(' and '));
         }
       }
-      function quote(container, product, o, terms = o.conditions) {
-        const {name, url} = product;
-        const amount = (o.is_from ? 'from ' : '') + cash(o.sale_price);
-        // A card may already describe the bundle using shorter or different wording.
-        const label = name === o.product ? [name,...o.bundle_items].join(' + ') : name;
-        const a = url ? external(container,label,url,'offer') : link(container,label,o.evidence_id,'offer');
-        el('strong',a,'',' ' + amount);
-        a.dataset.offer = o.evidence_id;
-        conditions(container, terms);
-      }
-      // A subcampaign may refer to its parent's cards, never to a sibling's.
-      const parentCards = new Map();
-      // Combine placements by section and item, keeping each dated offer and its own link.
-      for (const owner of [campaign,...children]) {
-        const cards = owner === campaign ? parentCards : new Map();
-        const regular = new Map(owner.offers.filter(o => o.price_type === 'regular_min').map(o => [o.item_id,o]));
-        const groups = [];
-        for (const source of [owner,...(owner.supplemental_layouts || [])]) {
-          for (const section of source.sections) {
-            if (!section.products.length) continue;
-            // Preserve the main layout even if two distinct sections share a title.
-            const matches = source !== owner && section.name
-              ? groups.filter(g => g.section.name === section.name) : [];
-            let group = matches.length === 1 ? matches[0] : null;
-            if (!group) {
-              group = {section, products:new Map()};
-              groups.push(group);
-            }
-            const entries = placements.get(section.section_id) || [];
-            for (const product of section.products) {
-              const id = product.item_id || product;
-              if (product.item_id && !cards.has(id)) cards.set(id,product);
-              if (!group.products.has(id)) group.products.set(id,{
-                product, sourceId:source.layout_evidence_id, offers:new Map()
-              });
-              const item = group.products.get(id);
-              for (const entry of entries) {
-                // Retain the matching card (including its URL) when combining snapshots.
-                if (entry.offer.item_id === product.item_id && !item.offers.has(entry)) {
-                  item.offers.set(entry,product);
-                }
-              }
-            }
-          }
-        }
-        if (owner !== campaign && (groups.length || owner.bulk_prices?.length)) {
-          el('p',parent,'layout-date',owner.name);
-        }
-        for (const group of groups) {
-          const box = el('details',parent,'placement');
-          const entries = [...group.products.values()];
-          const flashOnly = entries.every(item => item.offers.size &&
-            [...item.offers.keys()].every(entry => entry.offer.price_type === 'flash'));
-          const name = group.section.name || (flashOnly ? 'Flash Sale' : 'Section ' + group.section.position);
-          const title = flashOnly ? name.replace(/^\d+\s*[-–]?\s*(?:hrs?|hours?)\s+(?=flash sale\b)/i,'') : name;
-          const summary = el('summary',box,'',title);
-          el('span',summary,'item-count',entries.length);
-          const rounds = new Map();
-          for (const {product,sourceId,offers} of entries) {
-            if (!offers.size) {
-              const minimum = regular.get(product.item_id);
-              if (minimum) quote(box,product,minimum);
-              else link(box,product.name,sourceId,'link product');
-            }
-            for (const [{owner:origin,offer,date,mechanic},card] of offers) {
-              if (offer.price_type !== 'flash') {
-                quote(box,card,offer);
-                continue;
-              }
-              // Distinct days and rounds remain separate even when the date is hidden.
-              const key = JSON.stringify([origin.id,mechanic,date,offer.round_id]);
-              const heading = origin === campaign || /flash sale/i.test(origin.name) ? 'Flash Sale' : origin.name;
-              const caption = [flashOnly ? '' : heading,offer.round_id].filter(Boolean).join(' · ');
-              if (!rounds.has(key)) rounds.set(key,{caption,items:[]});
-              const terms = (offer.conditions || []).filter(term => !isFlashSchedule(term));
-              rounds.get(key).items.push({product:card,offer,terms});
-            }
-          }
-          for (const {caption,items} of rounds.values()) {
-            if (caption) el('p',box,'round',caption);
-            const shared = items[0].terms.filter(term => items.every(item => item.terms.includes(term)));
-            conditions(box,shared);
-            for (const {product,offer,terms} of items) {
-              quote(box,product,offer,terms.filter(term => !shared.includes(term)));
-            }
-          }
-        }
-        if (owner.bulk_prices?.length) bulkPrices(parent,owner.bulk_prices,cards,parentCards);
-      }
-      const boxes = [...parent.querySelectorAll('details.placement')];
-      if (boxes.length < 2) return;
-      const all = el('button');
-      parent.querySelector('summary').after(all);
-      const update = () => {
-        all.textContent = boxes.every(box => box.open) ? 'Collapse all' : 'Expand all';
-      };
-      for (const box of boxes) box.ontoggle = update;
-      all.onclick = () => {
-        const open = boxes.some(box => !box.open);
-        for (const box of boxes) box.open = open;
-        update();
-      };
-      update();
     }
-
-    function campaignCard(c) {
-      const children = data.campaigns.filter(child => child.parent_id === c.id).sort(dateOrder);
-      discounts(record,c.max_discount);
-      if (children.length) {
-        const main = block('Subcampaigns','subcampaigns');
-        for (const child of children) {
-          const row = el('div',main,'line-item');
-          link(row,child.name,child.name_evidence_id);
-          if (child.start.date || child.end.date) el('time',row,'',dates(child));
-          discounts(main,child.max_discount);
-          benefits(main,child);
-          couponTerms(main,child.coupon_terms);
+    function groupedOffers(items){
+      const unique=new Map();
+      for(const x of items){
+        const id=JSON.stringify([x.sku||x.name,x.condition||'',x.price_type||'']);
+        if(!unique.has(id))unique.set(id,{...x,prices:[]});
+        const entry=unique.get(id);
+        if(!entry.prices.includes(x.price))entry.prices.push(x.price);
+        entry.price=entry.prices.join(' / ');
+      }
+      return Array.from(unique.values());
+    }
+    function listing(parent,items,windows=[]){
+      const sections=new Map();
+      for(const x of items){
+        const key=JSON.stringify([x.round_id,x.label]);
+        if(!sections.has(key))sections.set(key,[]);
+        sections.get(key).push(x);
+      }
+      const box=group(parent,'Products','',false,'products');
+      if(sections.size===1 && !items[0].label && !items[0].round_id){ prices(box,groupedOffers(items));return }
+      const toggle=el('button',box,'toggle-all','Expand all');
+      let n=0;
+      for(const entries of sections.values()){
+        const batch=groupedOffers(entries);
+        const slot=windows.find(w=>w.id===entries[0].round_id);
+        const section=group(box,slot?'':entries[0].label||'Featured offers','',!n++,'placement');
+        const heading=section.querySelector('summary');
+        if(slot){
+          const caption=el('span',heading,'flash-caption','Flash Sale');
+          flashChips(caption,[slot]);
+        }
+        el('span',heading,'summary-date',String(batch.length));
+        prices(section,batch);
+      }
+      const children=[...box.querySelectorAll('details')];
+      const label=()=>toggle.textContent=children.every(b=>b.open)?'Collapse all':'Expand all';
+      toggle.onclick=()=>{ const expanded=children.every(b=>b.open); children.forEach(b=>b.open=!expanded); label() };
+      children.forEach(b=>b.ontoggle=label);
+      label()
+    }
+    function campaignCard(c){
+      if(c.subcampaigns?.length){
+        const box=group(record,'Subcampaigns','',true,'subcampaigns');
+        for(const r of c.subcampaigns){
+          const row=el('div',box,'line-item');
+          el('span',row,'',r.name);
+          el('time',row,'',spanText(r.start,r.end));
         }
       }
-      if (c.mechanics.length) benefits(foldout('Benefits','benefits'),c);
-      couponTerms(record,c.coupon_terms);
-      if ([c,...children].some(owner => [owner,...(owner.supplemental_layouts || [])]
-        .some(source => source.sections.some(s => s.products.length)))) {
-        products(foldout('Products','products',true),c,children);
-      }
+      if(c.benefits?.length)terms(group(record,'Benefits','',true,'benefits'),c.benefits,false,c.flash_sales);
+      if(c.products?.length)listing(record,c.products,c.flash_sales);
     }
-    function countryCode(value) {
-      const key = value.trim().toLowerCase();
-      if (key === 'usa' || key === 'united states of america') return 'us';
-      // Canonicalize aliases such as UK → GB and DD → DE before linking.
-      const canonical = code => new Intl.Locale('und-' + code).region.toLowerCase();
-      if (/^[a-z]{2}$/.test(key)) return canonical(key);
-      // Older reports can use an English country name instead of a two-letter code.
-      const regions = new Intl.DisplayNames('en', {type:'region',fallback:'none'});
-      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      for (const a of letters) {
-        for (const b of letters) {
-          if (regions.of(a+b)?.toLowerCase() === key) return canonical(a+b);
-        }
+    function releaseCard(r,focus){
+      for(const s of r.stages){
+        const box=group(record,s.name,r.stages.length>1?dateText(s):'',true,'phase');
+        box.dataset.stage=s.type;
+        if(focus===s)box.classList.add('chosen');
+        terms(box,s.benefits,true);
       }
-      return null;
-    }
-    const country = countryCode(market);
-    function milledSearchUrl(item) {
-      // Use the full record across months, even when opened from a single release stage.
-      const known = [item,...(item.stages || [])]
-        .flatMap(row => [row.start.date,row.end.date]).filter(Boolean).sort();
-      const start = item.start.date || known[0] || period.start;
-      const end = item.end.date || known.at(-1) || period.end;
-      const params = new URLSearchParams({q:brand.trim()});
-      if (country) params.set('countries[]',country);
-      params.set('dt_mode','range');
-      params.set('dt_start',start);
-      params.set('dt_end',end);
-      return 'https://milled.com/search?' + params;
+      const offers=r.stages.flatMap(s=>s.products).sort((a,b)=>Number(b.kind==='standalone')-Number(a.kind==='standalone'));
+      if(offers.length)prices(group(record,'Bundles','',true,'bundles'),offers);
     }
     let opener;
-    function openPanel(button, item, stage) {
-      hideTip();
-      highlight(-1);
-      opener = button;
-      opener.setAttribute('aria-expanded','true');
-      const heading = byId('record-name');
+    function openPanel(button,item,stage){
+      hideTip();highlight(-1);opener=button;
+      button.setAttribute('aria-expanded','true');
+      const isRelease=!!item.phases, heading=byId('record-name'), header=heading.parentElement;
+      header.querySelector('.nr-device')?.remove();
+      header.classList.toggle('has-photo',isRelease && !!item.image);
+      if(isRelease && item.image){
+        const pic=el('span',header,'nr-device');
+        if(item.fit==='contain')pic.classList.add('contain');
+        const img=el('img',pic); img.src=item.image;img.alt='';
+        header.prepend(pic);
+      }
       heading.replaceChildren();
-      link(heading,item.name,item.name_evidence_id || item.evidence_id);
-      byId('record-period').textContent = dates(item,true);
-      panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
-      panelTools.replaceChildren(byId('record-period'));
+      el('span',heading,'item-title',item.name);
+      el('span',heading,'period-chip',dateText(item));
+      const highlightLine=byId('record-period');
+      highlightLine.replaceChildren();
+      const benefit=isRelease?item.headline?.value:item.discount||item.featured_offer;
+      if(benefit)highlightLine.textContent=benefit;
+      if(isRelease && item.headline?.qualifier)
+        highlightLine.append(document.createTextNode(' '+item.headline.qualifier));
+      panelTools.hidden=!benefit;
       record.replaceChildren();
-      campaignCard(item);
-      const search = external(record,'View Emails on Milled',milledSearchUrl(item),'milled-link');
-      prependIcon(search,'envelope');
+      if(isRelease)releaseCard(item,stage);else campaignCard(item);
+      const q=new URLSearchParams({q:brand,'countries[]':market.toLowerCase(),dt_mode:'range',dt_start:item.start,dt_end:item.end||period.end});
+      const a=el('a',record,'milled-link','View Emails on Milled');
+      a.href='https://milled.com/search?'+q;a.target='_blank';a.rel='noopener noreferrer';
+      prependEnvelope(a);
       panel.showModal();
-      record.scrollTop = 0;
-      record.querySelector('.selected')?.scrollIntoView({block:'start'});
+      record.scrollTop=0;
+      const sel=record.querySelector('.chosen');
+      if(sel && sel.offsetTop+sel.offsetHeight>record.clientHeight+record.offsetTop && sel.getBoundingClientRect().top>innerHeight-100)
+        record.scrollTop=sel.offsetTop-record.offsetTop;
     }
-    byId('close').onclick = () => panel.close();
-    panel.addEventListener('click',e => {
-      if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) panel.close();
-    });
-    panel.addEventListener('close',() => {
-      opener?.setAttribute('aria-expanded','false');
-      opener?.focus({preventScroll:true});
-      hideTip();
-    });
-    // The original release supplies the source and full query period, even for a single model.
-    const drawReleases = (() => {
-      const labels = {
-        teaser:'Teaser', early_bird:'Early Bird',
-        pre_order:'Pre-order', official_launch:'Official Launch'
-      };
-      const fmt = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
-      const view = releaseView.models.map(model => {
-        const stages = model.stages.map(s => {
-          const perks = [...s.perks];
-          if (s.price) {
-            const price = (s.price.is_from ? 'From ' : '') + cash(s.price.sale_price);
-            perks.unshift([price, (s.price.conditions || []).join(' ')]);
-          }
-          return {...s, name:labels[s.type], perks};
-        });
-        const ordered = stages.filter(s => s.start || s.end)
-          .sort((a,b) => (a.start || a.end).localeCompare(b.start || b.end));
-        const spec = model.capacity_wh && model.output_w
-          ? fmt.format(model.capacity_wh) + 'Wh | ' + fmt.format(model.output_w) + 'W' : '';
-        return {...model, spec, stages, ordered};
+    byId('close').onclick=()=>panel.close();
+    panel.addEventListener('click',e=>{if(e.target===panel && e.clientX<panel.getBoundingClientRect().left)panel.close()});
+    panel.addEventListener('close',()=>{opener?.setAttribute('aria-expanded','false');opener?.focus({preventScroll:true});hideTip()});
+    const drawReleases=(()=>{
+      const view=data.new_releases.flatMap(group=>group.models).map(model=>{
+        const stages=model.phases.map((phase,index)=>({
+          benefits:[],products:[],...phase,
+          name:phase.type==='pre_launch'?'Pre-Launch':'Official Launch',
+          next: model.phases[index+1]?.start
+        }));
+        const asset=Object.hasOwn(releaseView,model.id)?releaseView[model.id]:{};
+        return {...model,...asset,stages,spec:model.specs?.join('  |  '),
+                start:stages[0].start,end:stages.at(-1).end};
       });
-      const dialog = byId('release-dialog'), drawer = byId('drawer-content');
-      const dateText = s=>spanText(s.start,s.end);
       function device(parent,r) {
         const box=el('span',parent,'nr-device');
         const img=el('img',box);
         img.alt='';
         img.src=r.image;
         if(r.fit==='contain')box.classList.add('contain');
-        img.decoding='async';
+        img.decoding='sync';
       }
       function identity(parent,r,heading='span') {
         if(r.image)device(parent,r);
         const name=el('span',parent,'nr-id');
         const h=el(heading,name,'nr-series',r.name);
-        if(heading==='h2') {
-          h.replaceChildren();
-          link(h,r.name,data.new_releases[r.releaseIndex].evidence_id);
-        }
         if(r.spec)el('span',name,'nr-models',r.spec);
         return h;
       }
-      function perkList(parent,s) {
-        if (!s.perks.length) return;
-        const ul=el('ul',parent,'nr-benefits');
-        ul.setAttribute('aria-label',s.name+' benefits');
-        for (const [label,detail] of s.perks) {
-          const li=el('li',ul);
-          el('strong',li,'',label);
-          if(detail)el('span',li,'',detail);
-        }
-      }
       function perkSummary(parent,s) {
-        if (!s.perks.length) return;
+        if (!s.benefits.length) return;
         const perks=el('ul',parent,'nr-brief');
         perks.setAttribute('aria-label',s.name+' benefits');
-        for (const [label] of s.perks) el('li',perks,'',label);
+        for (const benefit of s.benefits) el('li',perks,'',benefit.title);
       }
       function stageHead(parent,s) {
         const top=el('div',parent,'nr-stage-head');
         el('h3',top,'nr-type',s.name);
-        if(s.start || s.end) {
-          const time=el('time',top,'nr-when',dateText(s));
-          time.dateTime=s.start || s.end;
-        }
+        const time=el('time',top,'nr-when',dateText(s));
+        time.dateTime=s.start;
       }
-      function card(parent,r,focus) {
-        const a=el('article',parent,'nr-card');
-        a.dataset.release=r.id;
-        const header=el('header',a,'nr-card-head');
-        identity(header,r,'h2').id='drawer-title';
-        const close=el('button',header,'close');
-        close.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg>';
-        close.setAttribute('aria-label','Close release card');
-        close.autofocus=true;
-        close.onclick=()=>dialog.close();
-        const list=el('div',a,'nr-stage-list');
-        for(const s of r.stages) {
-          const part=el('section',list,'nr-step '+s.type+(focus===s?' nr-target':''));
-          part.dataset.stage=s.type;
-          stageHead(part,s);
-          perkList(part,s);
-        }
-        const release = data.new_releases[r.releaseIndex];
-        const search = external(list,'View Emails on Milled',milledSearchUrl(release),'milled-link');
-        prependIcon(search,'envelope');
-        return a;
-      }
-      let opener;
-      function openCard(button,r,stage) {
-        hideTip();
-        opener=button;
-        button.setAttribute('aria-expanded','true');
-        drawer.replaceChildren();
-        card(drawer,r,stage);
-        dialog.showModal();
-        drawer.scrollTop=0;
-        const active=drawer.querySelector('.nr-target');
-        if(active && active.getBoundingClientRect().bottom>innerHeight-12) {
-          const hh=drawer.querySelector('header').offsetHeight;
-          drawer.scrollTop=active.getBoundingClientRect().top - hh - 10;
-        }
-      }
-      dialog.addEventListener('click',e=>{
-        if(e.target===dialog && e.clientX<dialog.getBoundingClientRect().left) dialog.close();
-      });
-      dialog.addEventListener('close',()=>{
-        opener?.setAttribute('aria-expanded','false');
-        opener?.focus({preventScroll:true});
-        hideTip();
-      });
       function showBenefits(button,r,s) {
-        if(gesture || dialog.open || panel.open || !s.perks.length || mobile.matches) return;
+        if(gesture || panel.open || !s.benefits.length || mobile.matches) return;
         tip.replaceChildren();
         tip.className='nr-tip '+s.type;
         el('div',tip,'nr-tip-series',r.name);
@@ -1498,15 +1317,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         button.type='button';
         button.dataset.release=r.id;
         button.setAttribute('aria-haspopup','dialog');
-        button.setAttribute('aria-controls',dialog.id);
+        button.setAttribute('aria-controls',panel.id);
         button.setAttribute('aria-expanded','false');
-        button.onclick=()=>openCard(button,r,s);
+        button.onclick=()=>openPanel(button,r,s);
         if (!s) {
           button.setAttribute('aria-label','Open '+r.name+' release card');
           return;
         }
         button.dataset.stage=s.type;
-        button.setAttribute('aria-label',[r.name,s.name,dateText(s),...s.perks.map(([label])=>label)].filter(Boolean).join(', '));
+        button.setAttribute('aria-label',[r.name,s.name,dateText(s),...s.benefits.map(b=>b.title)].filter(Boolean).join(', '));
         button.onpointerenter=e=>{ if(e.pointerType!=='touch') showBenefits(button,r,s) };
         button.onpointerleave=button.onblur=hideTip;
         button.onfocus=()=>{if(button.matches(':focus-visible'))showBenefits(button,r,s)};
@@ -1515,18 +1334,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       // Both schedules use the same columns, scroll offset, hover day and month control.
       // Use the campaign palette consistently for a given stage across all models.
       const stageColors = {
-        teaser:palette[2], early_bird:palette[0], pre_order:palette[5], official_launch:palette[1]
+        pre_launch:palette[0], official_launch:palette[1]
       };
       function stageNode(lane,r,s) {
-        const a=stamp(s.start||s.end), b=stamp(s.end||s.start);
+        const a=stamp(s.start);
+        const b=!s.end && s.next ? Math.max(a,stamp(s.next)-day) : extent(s);
         if(a>to || b<from)return null;
         const first=columns.get(Math.max(a,from)).left;
-        const end=columns.get(Math.min(b,to));
-        // A single-day stage fills its date cell. Inferred boundaries meet at the next start.
-        const last=s.sharedBoundary && a<b && b<=to ? end.left : end.right;
+        const last=columns.get(Math.min(b,to)).right;
         const row=el('div',lane,'nr-stage-lane');
         const btn=el('button',row,'nr-node '+s.type);
-        if(s.start)btn.dataset.start=s.start;
+        btn.dataset.start=s.start;
         if(s.end)btn.dataset.end=s.end;
         bind(btn,r,s);
         btn.style.setProperty('--color',stageColors[s.type]);
@@ -1534,7 +1352,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const caption=el('span',btn,'nr-caption');
         const title=el('span',caption,'nr-label',s.name);
         const date=el('time',caption,'nr-date dates',dateText(s));
-        date.dateTime=s.start||s.end;
+        date.dateTime=s.start;
         const dateWidth=date.offsetWidth;
         const required=title.scrollWidth+dateWidth+44;
         return function position() {
@@ -1545,7 +1363,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           btn.style.setProperty('--start',(x1+1)+'px');
           btn.style.setProperty('--duration',Math.max(1,size-2)+'px');
           btn.classList.toggle('began',first<offset || a<from);
-          btn.classList.toggle('continues',last>offset+width || b>to);
+          btn.classList.toggle('continues',last>offset+width || b>to || !s.end);
           if(mobile.matches)return true;
           // Keep the date inside short bars when it fits, otherwise move both labels together.
           const outside=size<required, tiny=outside && size<dateWidth+16;
@@ -1564,7 +1382,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const lead=el('button',lane,'nr-lead');
         identity(lead,r);
         bind(lead,r);
-        const stages=r.ordered.map(s=>stageNode(lane,r,s)).filter(Boolean);
+        const stages=r.stages.map(s=>stageNode(lane,r,s)).filter(Boolean);
         rows.push(()=>{
           let shown=0;
           for (const position of stages) if(position())shown++;
@@ -1574,7 +1392,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         return lane;
       }
       function draw(track) {
-        const lanes=view.filter(r=>r.ordered.length).map(r=>drawModel(track,r));
+        const lanes=view.map(r=>drawModel(track,r));
         const empty=el('p',track,'no-entries nr-empty');
         const caption=byId('release-window');
         const days=[...columns];
@@ -1599,7 +1417,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return draw;
     })();
     render();
-    document.fonts.ready.then(() => { if (!panel.open && !byId('release-dialog').open) render() });
+    document.fonts.ready.then(() => { if (!panel.open) render() });
     let frame;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(frame);

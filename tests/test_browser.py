@@ -129,9 +129,13 @@ class BrowserTests(unittest.TestCase):
         self.check_card(page)
         products = page.locator(".products").inner_text()
         self.assertNotRegex(products, r"\bNov\s+\d+|2026")
-        self.assertEqual(products.count("TITAN 5000 Classic"), 1)
-        self.assertIn("$599 / $689", products)
-        self.assertIn("$699 / $809", products)
+        # These observations have no verified SKU, even when the names match.
+        self.assertEqual(products.count("TITAN 5000 Classic"), 2)
+        for name, prices in [("Smart Generator 3000 (Dual Fuel)", ["$599", "$689"]),
+                             ("GLACIER Classic 55L + 2 × Plug-in Battery", ["$699", "$809"])]:
+            offers = page.locator(".products .offer").filter(has=page.get_by_text(name, exact=True))
+            self.assertEqual(offers.locator(".offer-price").all_inner_texts(), prices)
+        self.assertNotIn(" / $", products)
         self.assertTrue(page.locator("#record").evaluate("el => el.scrollWidth <= el.clientWidth + 1"))
 
     def test_new_brand_across_years(self):
@@ -150,6 +154,13 @@ class BrowserTests(unittest.TestCase):
                                  timing='published', source_id='S')]
         for product in c['products']:
             product.update(round_id='F1', observed_on='2028-01-01')
+        c['products'][0].update(sku='A1', price='£89.50', condition='With a case')
+        c['products'].insert(0, dict(name='Mini', sku='A1', price='£1,099', label='Featured',
+                                     observed_on='2027-12-29', source_id='S'))
+        phases = data['new_releases'][0]['models'][0]['phases']
+        phases.insert(0, dict(type='pre_launch', start='2027-12-27', end='2027-12-28', refs=['S'],
+                              products=[dict(kind='standalone', name='Mini', sku='A1', price='£109',
+                                             observed_on='2027-12-27', source_id='S')]))
         with TemporaryDirectory() as tmp:
             source = Path(tmp) / 'result.json'
             source.write_text(json.dumps(data), encoding='utf-8')
@@ -167,6 +178,14 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(page.locator('.benefits .perk-tag').first.inner_text(), 'Flash Sale')
             self.open_products(page)
             self.assertEqual(page.locator('.products .flash-window').inner_text(), 'Jan 1 – 2')
+            self.assertEqual(page.locator('.products .offer-price').all_inner_texts(), ['£89.50', '£12'])
+            self.assertEqual(page.locator('.products .qualifier').inner_text(), 'With a case')
+            self.assertEqual(page.locator('.products .placement').count(), 1)
+            self.assertEqual(page.evaluate("JSON.parse(document.querySelector('#result').textContent)"), data)
+            transcript = page.locator('#report-transcript[hidden]').text_content()
+            self.assertIn('Mini · £1,099', transcript)
+            self.assertIn('Observed 2027-12-29', transcript)
+            self.assertIn('Mini · £109', transcript)
             link = page.locator('.milled-link').get_attribute('href')
             self.assertEqual(parse_qs(urlsplit(link).query)['countries[]'], ['gb'])
             page.locator('#close').click()

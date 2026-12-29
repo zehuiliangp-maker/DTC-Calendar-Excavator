@@ -1835,25 +1835,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if(x.sku)el('small',item,'sku','SKU '+x.sku);
         }
         if(x.condition)el('small',item,'qualifier',x.condition);
-        const amount=el('strong',row,'offer-price',x.price);
-        if(x.prices?.length>1){
-          amount.classList.add('several');
-          amount.setAttribute('aria-label','Advertised prices '+x.prices.join(' and '));
+        el('strong',row,'offer-price',x.price);
+      }
+    }
+    function lowestOffers(items){
+      const winners=new Map();
+      for(const offer of items){
+        if(!offer.sku)continue;
+        const value=offer.price.match(/\d(?:[\d.,\s'’]*\d)?/)[0];
+        const amount=Number(value.replace(/[\s'’]|[.,](?=\d{3}\b)/g,'').replace(',','.'));
+        const current=winners.get(offer.sku);
+        if(!current || amount<current.amount ||
+           (amount===current.amount && current.offer.condition && !offer.condition)){
+          winners.set(offer.sku,{offer,amount});
         }
       }
+      return items.filter(x=>!x.sku || winners.get(x.sku).offer===x);
     }
-    function groupedOffers(items){
-      const unique=new Map();
-      for(const x of items){
-        const id=JSON.stringify([x.sku||x.name,x.condition||'',x.price_type||'']);
-        if(!unique.has(id))unique.set(id,{...x,prices:[]});
-        const entry=unique.get(id);
-        if(!entry.prices.includes(x.price))entry.prices.push(x.price);
-        entry.price=entry.prices.join(' / ');
-      }
-      return Array.from(unique.values());
-    }
-    function listing(parent,items,windows=[]){
+    function listing(parent,offers,windows=[]){
+      const items=lowestOffers(offers);
       const sections=new Map();
       for(const x of items){
         const key=JSON.stringify([x.round_id,x.label]);
@@ -1861,11 +1861,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         sections.get(key).push(x);
       }
       const box=group(parent,'Products','',false,'products');
-      if(sections.size===1 && !items[0].label && !items[0].round_id){ prices(box,groupedOffers(items));return }
+      if(sections.size===1 && !items[0].label && !items[0].round_id){ prices(box,items);return }
       const toggle=el('button',box,'toggle-all','Expand all');
       let n=0;
       for(const entries of sections.values()){
-        const batch=groupedOffers(entries);
         const slot=windows.find(w=>w.id===entries[0].round_id);
         const section=group(box,slot?'':entries[0].label||'Featured offers','',!n++,'placement');
         const heading=section.querySelector('summary');
@@ -1873,8 +1872,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const caption=el('span',heading,'flash-caption','Flash Sale');
           flashChips(caption,[slot]);
         }
-        el('span',heading,'summary-date',String(batch.length));
-        prices(section,batch);
+        el('span',heading,'summary-date',String(entries.length));
+        prices(section,entries);
       }
       const children=[...box.querySelectorAll('details')];
       const label=()=>toggle.textContent=children.every(b=>b.open)?'Collapse all':'Expand all';
@@ -1901,7 +1900,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if(focus===s)box.classList.add('chosen');
         terms(box,s.benefits,true);
       }
-      const offers=r.stages.flatMap(s=>s.products).sort((a,b)=>Number(b.kind==='standalone')-Number(a.kind==='standalone'));
+      const offers=lowestOffers(r.stages.flatMap(s=>s.products)).sort((a,b)=>Number(b.kind==='standalone')-Number(a.kind==='standalone'));
       if(offers.length)prices(group(record,'Bundles','',true,'bundles'),offers);
     }
     let opener;

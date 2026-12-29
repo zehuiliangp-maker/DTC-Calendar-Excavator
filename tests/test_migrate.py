@@ -43,7 +43,7 @@ class MigrationTests(unittest.TestCase):
         converted = self.convert()
         self.data.pop("emails")
         self.data["coverage"].pop("milled")
-        self.data["metadata"].update(schema_version="0.8.0-draft", rules_revision="Q1-Q330")
+        self.data["metadata"].update(schema_version="0.9.0-draft", rules_revision="Q1-Q331")
         self.assertEqual(converted, self.data)
 
     def test_legacy_benefit_preserves_citation_and_decision(self):
@@ -62,6 +62,35 @@ class MigrationTests(unittest.TestCase):
             dict(type="coupon", group="purchase", title="Coupon", evidence_ids=["E1"],
                  periods=[], reward="Free gift")])
         self.assertEqual(converted["decisions"][0]["field"], "mechanics[0].evidence_ids[0]")
+
+    def test_08_release_migration_preserves_endpoints_without_inventing_review(self):
+        old = json.loads((ROOT / "examples/jackery-us-2026-07_11/result.json").read_text(encoding="utf-8"))
+        old["metadata"].update(schema_version="0.8.0-draft", rules_revision="Q1-Q330")
+        for release in old["new_releases"]:
+            del release["observations"], release["phase_reviews"]
+        # Remove decisions about fields that did not exist in 0.8. Keep the original date rules.
+        old["decisions"] = [d for d in old["decisions"]
+                            if not d["field"].startswith(("observations", "phase_reviews"))]
+        for decision in old["decisions"]:
+            if "Q331" in decision["rule_ids"]:
+                decision["rule_ids"].remove("Q331")
+        self.data = old
+        result = self.convert()
+        for release in result["new_releases"]:
+            self.assertEqual(release.pop("observations"), [])
+            reviews = release.pop("phase_reviews")
+            self.assertCountEqual([r["phase"] for r in reviews], ["pre_launch", "launch_offers", "regular_sales"])
+            for item in reviews:
+                self.assertEqual((item["status"], item["evidence_ids"]), ("not_checked", []))
+                self.assertEqual(item["product_ids"], [p["id"] for p in release["products"]])
+        result["metadata"] = old["metadata"]
+        self.assertEqual(old, result)
+
+    def test_mixed_version_does_not_overwrite_release_research(self):
+        self.data["new_releases"] = [dict(observations=[{"summary": "Do not erase"}])]
+        with self.assertRaisesRegex(ValueError, "旧版新品"):
+            self.convert()
+        self.assertFalse(self.output.exists())
 
     def test_rejects_existing_target_including_source(self):
         self.source.write_text(json.dumps(self.data), encoding="utf-8")

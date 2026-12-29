@@ -25,7 +25,7 @@ FOOTER_LINKS = {
     "{{REPOSITORY_URL}}": f"{GITHUB_PROFILE}/DTC-Calendar-Excavator",
     "{{PROFILE_URL}}": GITHUB_PROFILE,
 }
-SCHEMA_VERSION = "0.8.0-draft"
+SCHEMA_VERSION = "0.9.0-draft"
 
 
 def _object(pairs):

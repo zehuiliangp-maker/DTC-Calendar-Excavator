@@ -198,7 +198,7 @@
 
 ## 7. 生成与复核 result.json
 
-适用 [Schema](../schemas/result.schema.json) 的 `0.8.0-draft`。按[数据管理](data-management.md)合并，所有可见字段在阶段 07 定稿为英文。校验器检查确定性规则，阶段 08 仍须完成 B13–B14。旧文件处理见[版本迁移](changelog.md)。
+适用 [Schema](../schemas/result.schema.json) 的 `0.9.0-draft`。按[数据管理](data-management.md)合并，所有可见字段在阶段 07 定稿为英文。校验器检查确定性规则，阶段 08 仍须完成 B13–B14。旧文件处理见[版本迁移](changelog.md)。
 
 ### Q324 · 归属和去重（B01–B07）
 

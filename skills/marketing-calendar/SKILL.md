@@ -7,9 +7,11 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | skill_version | schema_version | rules_revision |
 | --- | --- | --- |
-| `0.1.0-alpha.10` | `0.8.0-draft` | `Q1-Q330` |
+| `0.1.0-alpha.12` | `0.9.0-draft` | `Q1-Q331` |
 
 **Q324–Q327 · 权益整理。** 按[Benefit Guide](references/benefit-guide.md)从完整证据还原每套可独立解释的玩法。同场去重，跨场对照但不借用条件。先确定奖励和限制，再写英文标题。通用用券条款和单纯批量起价另列。
+
+**Q331 · 新品发布。** 按 [New Release Guide](references/new-release-guide.md) 逐型号核查预热、新品优惠和日常销售。阶段可跳过、重叠，购买与履约可回退。将阶段日期、计划、当日观察及缺口分开，禁止用快照首末日补齐发布区间。
 
 **Q330 · 官网调研。** 按下表的 10 个阶段执行。仅用官网证据还原活动与新品。Milled 只作为报告中供用户点击的外部查询入口，调研、恢复、校验及渲染均不访问该站。
 
@@ -39,9 +41,9 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
 | --- | --- | --- | --- |
-| 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)、[工具策略](references/tool-strategy.md)和[权益 B01–B02](references/benefit-guide.md) | 查询扩展窗口，筛选、回放快照，保存完整规则、残片和逐项证据 | 规定范围已查或缺口已定位。失败与无存档分开记 |
+| 04 官网取证 | 03，读[Wayback](references/wayback-guide.md)、[工具策略](references/tool-strategy.md)、[权益 B01–B02](references/benefit-guide.md)和[新品取证](references/new-release-guide.md#八步取证) | 查询扩展窗口，筛选、回放快照，保存完整规则、残片和逐项证据。按缺项[追查横幅原图、倒计时和搜索推荐](references/new-release-guide.md#官网横幅与配置补证) | 规定范围已查或缺口已定位。失败与无存档分开记 |
 | 05 促销分析 | 04 已核实的批次可先处理，读[活动识别](references/campaign-rules.md)、[证据采纳](references/decision-rules.md)和[权益 B03–B07](references/benefit-guide.md) | 识别 L1、L2、L3，逐场拆合玩法，整理档期、布局、报价及取舍 | 04 收尾且各场依据可追溯。冲突保留候选 |
-| 06 新品分析 | 同样依赖 04，可与 05 并行，读[活动识别](references/campaign-rules.md)和[结果规范](schemas/result.schema.json) | 按系列、型号和阶段整理发布，核对配套促销 | 官网分析结束，双向关联已核对。查无新品也记录空结果 |
+| 06 新品分析 | 同样依赖 04，可与 05 并行，读[新品指南](references/new-release-guide.md)、[活动识别](references/campaign-rules.md)和[结果规范](schemas/result.schema.json) | 按型号记录阶段、口号、权益、购买和履约。分开优惠截止、计时归零、配置与页面改价。缺证携字段与窗口回到 04，向 05 核对促销 | 完成三阶段复核，已保留观察及缺口。查无新品也记录空结果 |
 
 ### 组装、验收与交付
 
@@ -49,16 +51,16 @@ description: 调研或还原 DTC 品牌独立站的历史营销日历、促销�
 
 | 阶段与目标 | 前置与必读指南 | 动作与输出 | 完成条件及异常处理 |
 | --- | --- | --- | --- |
-| 07 数据合并 | 05、06 完成，读[数据管理](references/data-management.md)、[结果规范](schemas/result.schema.json)和[权益 B08–B12](references/benefit-guide.md) | 只读有效批次，查重、拆分、编号，按类型跨场查漏，定稿标题和分组，更新映射和引用 | 六个顶层字段齐备，展示文字已按 Q322 定稿，临时 ID 只留在工作文件。冲突回查来源 |
-| 08 校验与复核 | 07 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)、[权益 B13–B14](references/benefit-guide.md)及[验收要求](references/delivery-guide.md) | 逐项双向核对权益与证据，核对截图，运行 [validate.py](scripts/validate.py)，复查展示文字、来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
-| 09 报告生成 | 08 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML，禁止自行增加页面元素 | 按 Q321、Q322、Q327、Q330 离线核对英文、分组、券条款、商品起价和查询链接。Subcampaigns 保留子活动名称、链接和档期，不展示子活动条件段。生成失败时按 Q290 处理 |
+| 07 数据合并 | 05、06 完成，读[数据管理](references/data-management.md)、[结果规范](schemas/result.schema.json)、[权益 B08–B12](references/benefit-guide.md)和[新品记录](references/new-release-guide.md#记录观察与结论) | 只读有效批次，查重、拆分、编号，按类型跨场查漏，定稿标题和分组，更新映射和引用 | 六个顶层字段齐备，展示文字已按 Q322 定稿，临时 ID 只留在工作文件。冲突回查来源 |
+| 08 校验与复核 | 07 或已有 JSON，读[结果规范](schemas/result.schema.json)、[跨记录校验](references/validation-rules.md)、[权益 B13–B14](references/benefit-guide.md)、[新品 NR01–NR17](references/new-release-guide.md#逐型号验收)及[验收要求](references/delivery-guide.md) | 逐项双向核对权益与证据，核对截图，运行 [validate.py](scripts/validate.py)，复查展示文字、来源、商品身份及取舍并保存清单 | 有 Error 或必要检查未完成时暂停正式交付。Warning 复核后可交付 |
+| 09 报告生成 | 08 通过，读[交付指南](references/delivery-guide.md) | 仅用 [render.py](scripts/render.py) 和[正式模板](assets/report-template.html)从同版 JSON 生成离线 HTML，禁止自行增加页面元素 | 按 Q321、Q322、Q327、Q330、Q331 离线核对英文、分组、券条款、商品起价、新品观察、复核结论和查询链接。Subcampaigns 保留子活动名称、链接和档期，不展示子活动条件段。生成失败时按 Q290 处理 |
 | 10 交付归档 | 08 通过，09 有结果，读[交付指南](references/delivery-guide.md) | 核对资源及入口，按任务打包、汇报、归档 | 两份正式文件和配套资源验收完成才结案。HTML 失败时只交合格 JSON 及配套证据，继续记录未交项 |
 
 **Q330 · 卡片底部查询按钮。** 活动卡片的 Benefits、Products 和新品卡片的各阶段默认收起。每张活动和新品卡片底部都直接显示一个 `View Emails on Milled` 按钮。按[交付指南](references/delivery-guide.md)离线检查品牌、市场和完整档期参数。查询链接不写入 JSON，不作为证据。
 
 ### 本地执行
 
-在本 Skill 目录运行。以下命令中的路径替换为本次文件的实际路径。`0.6.0-draft` 和 `0.7.0-draft` 须先按[变更记录](references/changelog.md)迁移到新文件，再校验并复核。当前版本直接校验。
+在本 Skill 目录运行。以下命令中的路径替换为本次文件的实际路径。`0.6.0-draft`、`0.7.0-draft` 和 `0.8.0-draft` 须先按[变更记录](references/changelog.md)迁移到新文件，再校验并复核。当前版本直接校验。
 
 ```sh
 python3 scripts/validate.py /path/to/result.json

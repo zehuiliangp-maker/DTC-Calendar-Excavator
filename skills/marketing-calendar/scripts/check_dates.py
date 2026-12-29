@@ -90,7 +90,7 @@ def _mechanic(mechanic, campaign, path, report):
 
 def _release(release, campaigns, path, report):
     products = {model["id"] for model in release["products"]}
-    used = set()
+    used = {mid for item in release["observations"] for mid in item["product_ids"]}
     for i, stage in enumerate(release["stages"]):
         here = f"{path}.stages[{i}]"
         _ordered(stage, here, report)
@@ -111,7 +111,7 @@ def _release(release, campaigns, path, report):
                 report("warning", "Q187", here, f"发布阶段与促销 {cid} 无交集")
 
     for model in sorted(products - used):
-        report("warning", "Q181", path, f"型号 {model} 未关联任何阶段，请复核官网缺口")
+        report("warning", "Q181", path, f"型号 {model} 未关联任何阶段或观察，请复核官网缺口")
 
     for key, extreme in (("start", min), ("end", max)):
         point = release[key]

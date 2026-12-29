@@ -146,7 +146,7 @@
     .dense .track { padding-top: 38px }
     .dense .days > div { position: relative; padding-top: 0 }
     .dense .days > div:not(.weekend, .off) { border-color: transparent }
-    .dense .days b { font-size: 12px; position: absolute; top: 10px; margin: 0; left: 50%; transform: translateX(-50%); white-space: nowrap }
+    .dense .days b { font-size: 12px; position: absolute; top: 10px; margin: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 1 }
     .dense .days div:first-child b { left: 5px; transform: none }
     .dense .days div:last-child b { left: auto; right: 5px; transform: none }
     .lane { min-height: clamp(70px, 8.6vh, 92px); border-top: 1px solid rgb(36 64 106 / 10%); display: flex; align-items: center }
@@ -192,6 +192,20 @@
     .stage-dot::before { content: ""; width: 13px; height: 13px; box-shadow: 0 0 0 3px white; transition: transform .16s }
     .stage-dot:is(:hover,:focus-visible)::before { transform: scale(1.24) }
     .stage-dot:is(:hover,:focus-visible) { z-index: 1 }
+    .observed { --stage-color: #195ea7 }
+    .planned { --stage-color: #7d4ca5 }
+    .explicit { --stage-color: #126551 }
+    .calculated { --stage-color: #586a88 }
+    .inferred { --stage-color: #986122 }
+    .dot.observed, .stage-dot.observed::before { background: white; border: 2px solid var(--stage-color) }
+    .dot.planned, .stage-dot.planned::before { border-radius: 2px; rotate: 45deg }
+    .dot.explicit, .stage-dot.explicit::before { border-radius: 2px }
+    .dot.calculated, .stage-dot.calculated::before { border-radius: 2px; background: white; border: 2px solid var(--stage-color) }
+    .stage-dot.grouped::before {
+      content: attr(data-count); display: grid; place-items: center;
+      width: 21px; height: 21px; color: white; background: #344b6a; font-size: 12px; font-weight: 640;
+    }
+    .dense .stage-dot.grouped::before { font-size: 10px; width: 18px; height: 18px }
     .release { display: flex; align-items: center; width: max-content }
     .release[aria-expanded="true"] { color: var(--blue) }
     #tip { position: fixed; padding: 9px 13px; pointer-events: none; background: #172435; color: #fff; font-size: 13px; line-height: 1.55; max-width: min(310px, 90vw); white-space: pre-line; overflow-wrap: anywhere; border-radius: 8px; z-index: 2 }
@@ -362,6 +376,31 @@
     .publication time { font-weight: 500 }
     .publication p { color: #53637a; font-size: 14px; padding: 10px 12px }
     .publication.selected summary { color: #1b51bc; background: #edf4ff; box-shadow: inset 0 0 0 1px #b6d0fa }
+    .record > .reviews + .stages { padding-top: 2px }
+    .reviews details + details { margin-top: 7px }
+    .review-status, .entry-meta { font-size: 13px; line-height: 1.4; font-weight: 510; color: #53637a }
+    .review-status { flex: none; max-width: 42%; overflow-wrap: normal; text-align: right; margin-left: auto }
+    .review-status[data-status="confirmed"] { color: #146751 }
+    .review-status:is([data-status="conflict"],[data-status="unknown"],[data-status="inferred"]) { color: #855219 }
+    .entry-meta { display: block; margin-top: 3px }
+    .publication .entry-title { flex: 1; min-width: 0 }
+    .publication .entry-title time { max-width: none }
+    .publication .entry-title h4 { font-size: 15px }
+    .publication .entry-title .stage-meta { flex-wrap: wrap; gap: 1px 10px }
+    .publication .entry-title .stage-meta span { flex: 1 1 auto }
+    .publication .entry-title .stage-meta time { margin-left: auto }
+    .publication .entry-body p { padding: 0; color: inherit }
+    .entry-body { font-size: 14px; color: #46586e; padding: 10px 12px 5px; line-height: 1.55 }
+    .entry-body > * + * { margin-top: 5px }
+    .entry-body strong { color: var(--ink); font-weight: 600; margin-right: 4px }
+    .entry-body a { color: var(--blue); text-underline-offset: 3px }
+    .entry-body a:hover { text-decoration: underline }
+    .entry-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; font-size: 13px }
+    .entry-sources a { padding-block: 4px }
+    .entry-meta .outside-period { display: inline-block; color: #855219 }
+    .entry-body .window { margin: 9px 0; padding-left: 10px; border-left: 2px solid #dfbb88 }
+    .entry-body .window time { white-space: nowrap; display: inline-block; font-size: 13px }
+    .entry-body .window span { display: inline-block; min-width: 41px }
     .milled-link {
       justify-content: center;
       gap: 8px;
@@ -612,8 +651,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <script id="result" type="application/json">
 {
   "metadata": {
-    "schema_version": "0.8.0-draft",
-    "rules_revision": "Q1-Q330",
+    "schema_version": "0.9.0-draft",
+    "rules_revision": "Q1-Q331",
     "is_example": false,
     "brand": "Jackery",
     "market": "US",
@@ -12888,7 +12927,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "group": "highlights",
           "title": "Spin to Win up to $2,000 Off",
           "evidence_ids": [
-            "E730"
+            "E807",
+            "E808",
+            "E809"
           ],
           "reward": "Subscribers can win a coupon for 100% off their next order, capped at $2,000, or a $2,000 Jackery gift card.",
           "periods": [
@@ -12896,12 +12937,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               "period_type": "redemption",
               "start": {
                 "date": "2026-11-04",
-                "evidence_id": "E730",
+                "evidence_id": "E807",
                 "basis": "explicit"
               },
               "end": {
-                "date": "2026-12-06",
-                "evidence_id": "E730",
+                "date": "2026-11-16",
+                "evidence_id": "E807",
                 "basis": "explicit"
               }
             },
@@ -12909,18 +12950,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               "period_type": "participation",
               "start": {
                 "date": "2026-11-04",
-                "evidence_id": "E687",
-                "basis": "calculated"
+                "evidence_id": "E807",
+                "basis": "explicit"
               },
               "end": {
-                "date": "2026-11-18",
-                "evidence_id": "E687",
-                "basis": "calculated"
+                "date": "2026-11-16",
+                "evidence_id": "E807",
+                "basis": "explicit"
               }
             }
           ],
           "conditions": [
-            "Enter Nov 4–Dec 6, 2026. Apply the prize code at checkout. For orders over $2,000, pay the balance.",
+            "Enter and use the free-order coupon November 4–16, 2026. Apply the code at checkout and pay any balance over $2,000.",
             "Complimentary gift packs carry no warranty. Fraud or incorrect identity details may void the award."
           ]
         },
@@ -13799,7 +13840,913 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "date": "2026-09-03",
         "evidence_id": "E332",
         "basis": "calculated"
-      }
+      },
+      "observations": [
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Power from One to Everything” appeared with a Learn More link in the New Release menu.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E792"
+          ],
+          "placement": "Member event navigation"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The New Arrivals section offered Add to Cart for the AC extension cable bundle and two 3 kWh kits. These buttons did not cover the standalone unit.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E793",
+            "E792",
+            "E841"
+          ],
+          "placement": "Member event · New Arrivals"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Power from One to Everything” appeared on the launch banner.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Modular from 1024Wh to 11kWh” described the expandable system.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery advertised up to 18% off. The banner did not promise that discount on every configuration.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E332"
+          ],
+          "placement": "New Launch banner",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "cta",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The “Buy Now” button opened the HomePower product page. No color or bundle was selected in the link.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E823",
+            "E332",
+            "E844"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The member event listed a unit with an AC extension cable and two 3 kWh kits. These were separate configurations.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E283",
+            "E284",
+            "E285",
+            "E325"
+          ],
+          "placement": "Member event · New Arrivals"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Both desktop and mobile versions of the homepage still advertised up to 18% off through September 3.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E824",
+            "E823",
+            "E845"
+          ],
+          "placement": "US homepage carousel",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The product page repeated the August 27 to September 3 Early Bird dates.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E333",
+            "E332"
+          ],
+          "placement": "Product page",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "available_now",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black standalone unit had active Add to cart and Buy it now buttons during Early Bird. The first day orders opened is unknown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E794",
+            "E333"
+          ],
+          "placement": "US product page · Black",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery advertised free shipping in 2–5 business days. The delivery estimate could change during major promotions.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E794"
+          ],
+          "placement": "US product page · Black",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The Labor Day card linked the 200W solar kit to Add To Cart. The capacity and output printed on the card conflict with the kit page.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E834",
+            "E349",
+            "E835"
+          ],
+          "placement": "Labor Day sale · 200W solar kit"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The Early Bird label and ordering options remained visible for the black standalone unit.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E795"
+          ],
+          "placement": "US product page · Black",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The Labor Day sale listed the AC extension cable bundle under New Arrivals.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E352",
+            "E353"
+          ],
+          "placement": "Labor Day sale · New Arrivals"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer_ended",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "September 3 was the stated Early Bird deadline. No later launch tier was verified.",
+          "basis": "explicit",
+          "evidence_ids": [
+            "E333",
+            "E332"
+          ],
+          "placement": "Product page and homepage",
+          "date": "2026-09-03",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "early_bird",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black standalone unit was still orderable at the Early Bird discount on the stated final day.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E796"
+          ],
+          "placement": "US product page · Black",
+          "campaign_id": "C14"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "launch_offer",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The Shop menu advertised 17% off the power station and 13% off the solar generator. Neither link selected a color or kit.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E830",
+            "E796"
+          ],
+          "placement": "Shop menu · Expandable Series"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The color selector included White. Its product data showed a discount and marked it available. The page opened with Black selected.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E837",
+            "E813",
+            "E796"
+          ],
+          "placement": "Product options · White standalone"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The Shop menu showed 10% off the power station and 8% off the solar generator. Both still carried the New label.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E831",
+            "E832",
+            "E833"
+          ],
+          "placement": "Shop menu · Expandable Series"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The advertised discounts fell from 17% to 10% for the power station and from 13% to 8% for the solar generator. This window applies only to the menu.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E830",
+            "E831",
+            "E832",
+            "E833"
+          ],
+          "placement": "Shop menu · Expandable Series",
+          "window": {
+            "from_evidence_id": "E830",
+            "to_evidence_id": "E831"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "available_now",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit bundled with a SolarSaga 200W panel had active Add to cart and Buy it now buttons at a discount. The page did not show Early Bird.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E835",
+            "E836"
+          ],
+          "placement": "US solar generator page · 200W kit"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery advertised free shipping in 2–5 business days for the selected 200W kit. No dispatch was verified.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E835",
+            "E836"
+          ],
+          "placement": "US solar generator page · 200W kit"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_sales",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black standalone unit could be ordered with a smaller discount and free shipping in 2–5 business days. The Early Bird offer was no longer shown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E797",
+            "E798"
+          ],
+          "placement": "US product page · Black"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_sales",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black standalone unit switched from Early Bird to a standard discount between the two product page captures. The exact changeover was not recorded.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E796",
+            "E797"
+          ],
+          "placement": "US product page · Black",
+          "window": {
+            "from_evidence_id": "E796",
+            "to_evidence_id": "E797"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white option still showed a discount in the product data. Black was selected, so the purchase buttons did not verify checkout for White.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E838",
+            "E797"
+          ],
+          "placement": "Product options · White standalone"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white standalone discount became smaller in the product data. The selected color stayed black in both captures.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E837",
+            "E838",
+            "E813"
+          ],
+          "placement": "Product options · White standalone",
+          "window": {
+            "from_evidence_id": "E837",
+            "to_evidence_id": "E838"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The product page listed smaller discounts for all four black bundles with an AC cable, a 200W panel, an expansion battery, or a battery and two panels.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E842",
+            "E843",
+            "E796",
+            "E797"
+          ],
+          "placement": "Product options · Black bundles",
+          "window": {
+            "from_evidence_id": "E842",
+            "to_evidence_id": "E843"
+          }
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "key_selling_points",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The homepage retained “Power from One to Everything” and the Buy Now button. The Early Bird dates and discount had disappeared from the slide.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E825",
+            "E335",
+            "E824",
+            "E844",
+            "E845"
+          ],
+          "placement": "US homepage carousel"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black 200W kit still carried the same discount with both purchase buttons enabled and free shipping in 2–5 business days.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E846",
+            "E835"
+          ],
+          "placement": "US solar generator page · 200W kit"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The collection metadata listed the white unit at its earlier reference price. It did not show whether a customer could order that option.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E839",
+            "E840",
+            "E838",
+            "E799"
+          ],
+          "placement": "Portable Power Stations · Shopify Analytics"
+        },
+        {
+          "phase": "launch_offers",
+          "kind": "slogan",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "“Power from One to Everything” remained on the homepage. The slogan alone does not establish an offer extension.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E373"
+          ],
+          "placement": "US homepage carousel"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "A second check found the same ordinary discount and active ordering controls for the black unit.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E798",
+            "E797"
+          ],
+          "placement": "US product page · Black"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit still accepted orders at a discount while the white unit was sold out.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E800",
+            "E799"
+          ],
+          "placement": "Standalone color options"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white unit showed its previous reference price, but both purchase buttons were disabled. The page offered a stock alert.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E799",
+            "E813"
+          ],
+          "placement": "White standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "A member sale featured the solar generator with a 200W panel. Standalone stock was not specified.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E380",
+            "E374",
+            "E411"
+          ],
+          "placement": "Member sale · Protect Critical Loads"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit matched its earlier reference price and could be ordered with standard shipping. Later promotions changed the price again.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E820",
+            "E794",
+            "E812"
+          ],
+          "placement": "Black standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit moved from a standard discount to its reference price between the two checks. The exact date is unknown.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E800",
+            "E820"
+          ],
+          "placement": "Black standalone option",
+          "window": {
+            "from_evidence_id": "E800",
+            "to_evidence_id": "E820"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The power station collection listed the black unit with a discount, free shipping and Add to Cart.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E812",
+            "E797"
+          ],
+          "placement": "Portable Power Stations"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The AC extension cable bundle was listed again during Prime Big Deal Days Early Access.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E469",
+            "E470",
+            "E419"
+          ],
+          "placement": "Prime Big Deal Days Early Access"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "available_now",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery offered the white unit at its earlier reference price with both purchase buttons enabled. The SKU had changed.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E801",
+            "E799"
+          ],
+          "placement": "White standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit was still discounted and available to order.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E802",
+            "E801"
+          ],
+          "placement": "Black standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_promotion",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black standalone unit still carried a standard discount.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E818"
+          ],
+          "placement": "Black standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit’s listed price appears to have changed between these captures. The earlier page defaulted to a bundle but listed the standalone variant separately.",
+          "basis": "inferred",
+          "evidence_ids": [
+            "E816",
+            "E817",
+            "E814",
+            "E818"
+          ],
+          "placement": "Product page · Black standalone option",
+          "window": {
+            "from_evidence_id": "E816",
+            "to_evidence_id": "E817"
+          }
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit again matched its earlier reference price. The page still accepted orders. White was discounted at the same time.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E814",
+            "E815",
+            "E794"
+          ],
+          "placement": "Standalone color options"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_price",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit matched the reference price shown during Early Bird and could be ordered. The date the price changed is unknown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E803",
+            "E794"
+          ],
+          "placement": "Black standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "available_for_pre_order",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white unit was offered for pre-order with shipping expected by November 30.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E819"
+          ],
+          "placement": "White standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "available_for_pre_order",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "With white selected, Jackery listed pre-orders shipping by November 30. The 200W and 100W Air bundles had later targets of December 5 and 20.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E804"
+          ],
+          "placement": "White standalone option and bundles"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "available_for_pre_order",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery listed both colors for pre-order after earlier regular sales. These shipping notices came well after launch.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E805",
+            "E804"
+          ],
+          "placement": "Standalone color options"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The revised pre-order notice listed December 5 for white and December 29 for black. Actual dispatch was not verified.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E805",
+            "E804"
+          ],
+          "placement": "Standalone color options"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "availability",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white unit could be ordered without the earlier pre-order notice. The page did not confirm shipment of earlier orders.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E806",
+            "E805"
+          ],
+          "placement": "White standalone option"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "regular_sales",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The standalone white unit could be ordered with standard shipping. No launch condition was shown. The date regular sales began is unknown.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E782",
+            "E783",
+            "E784",
+            "E785",
+            "E787"
+          ],
+          "placement": "US store and power station collection"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "estimated_shipping",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "Jackery estimated up to one business day to process orders, then 1–2 business days to dispatch and 1–5 in transit. These are general estimates. Delivery times may vary.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E785",
+            "E782"
+          ],
+          "placement": "US service policy",
+          "audience": "Contiguous United States"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "sold_out",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit with an AC extension cable was sold out. The signup offered notification when pre-orders become available.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E788"
+          ],
+          "placement": "AC extension cable bundle"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "sold_out",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The black unit bundled with a Battery Pack 2000 Plus v2 was sold out. The standalone unit remained available.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E789",
+            "E790"
+          ],
+          "placement": "Expansion battery bundle"
+        },
+        {
+          "phase": "regular_sales",
+          "kind": "in_stock",
+          "product_ids": [
+            "R001"
+          ],
+          "summary": "The white and black standalone units showed “In stock” with active purchase buttons.",
+          "basis": "observed",
+          "evidence_ids": [
+            "E790",
+            "E787",
+            "E786"
+          ],
+          "placement": "Standalone color options"
+        }
+      ],
+      "phase_reviews": [
+        {
+          "phase": "pre_launch",
+          "product_ids": [
+            "R001"
+          ],
+          "status": "not_observed",
+          "summary": "No teaser, registration offer or advance benefit was found. The August 25 homepage did not mention this model. Gaps before August 28 leave any announcement date unknown.",
+          "evidence_ids": [
+            "E791",
+            "E792",
+            "E251",
+            "E779",
+            "E780",
+            "E781",
+            "E821",
+            "E822"
+          ]
+        },
+        {
+          "phase": "launch_offers",
+          "product_ids": [
+            "R001"
+          ],
+          "status": "confirmed",
+          "summary": "Early Bird ran August 27 through September 3. Bundles had cart links by August 28. The black standalone unit could be ordered by September 1. The first order date and any launch gift are unknown.",
+          "evidence_ids": [
+            "E332",
+            "E333",
+            "E792",
+            "E793",
+            "E794",
+            "E795",
+            "E796",
+            "E823",
+            "E824",
+            "E830",
+            "E834",
+            "E837",
+            "E841"
+          ]
+        },
+        {
+          "phase": "regular_sales",
+          "product_ids": [
+            "R001"
+          ],
+          "status": "observed",
+          "summary": "The 200W solar kit was orderable at a discount by September 5 and the black unit by September 6, both without Early Bird. Black matched its reference price by September 19. Both colors later showed pre-orders and were in stock on December 28. Exact changes and dispatch dates remain unknown.",
+          "evidence_ids": [
+            "E797",
+            "E798",
+            "E799",
+            "E800",
+            "E801",
+            "E802",
+            "E803",
+            "E804",
+            "E805",
+            "E806",
+            "E787",
+            "E790",
+            "E820",
+            "E814",
+            "E815",
+            "E819",
+            "E825",
+            "E831",
+            "E832",
+            "E833",
+            "E835",
+            "E836",
+            "E838",
+            "E839",
+            "E840",
+            "E842",
+            "E843",
+            "E846"
+          ]
+        }
+      ]
     }
   ],
   "evidence": [
@@ -20026,6 +20973,550 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "snapshot_url": "https://web.archive.org/web/20261001233032id_/https://www.jackery.com/pages/prime-big-deal-days?cjdata=MXxZfDB8WXww\u0026cjevent=2a370c76bcbc11f182ad004b0a18b8f6\u0026nmid=c.101881762",
       "captured_at": "2026-10-01T23:30:32Z",
       "excerpt": "Flash Sale | Flash Sale | Buy any 3 bundles below and get a bonus gift card, emailed by Oct. 8 for your next purchase | Buy any 3 bundles below and get a bonus gift card, emailed by Oct. 8 for your next purchase"
+    },
+    {
+      "id": "E779",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:24:59Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 … \"published_at\":\"2026-08-27T03:56:00-07:00\",\"created_at\":\"2026-08-12T19:46:30-07:00\""
+    },
+    {
+      "id": "E780",
+      "type": "release_page",
+      "url": "https://www.jackery.com/blogs/product-guides/how-long-can-the-jackery-homepower-1000-plus-v2-run-a-refrigerator",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:28Z",
+      "excerpt": "How Long Can the Jackery HomePower 1000 Plus v2 Run a Refrigerator? … \"datePublished\": \"2026-08-28T04:20:13-0700\" … Updated December 23, 2026"
+    },
+    {
+      "id": "E781",
+      "type": "release_page",
+      "url": "https://www.jackery.com/blogs/jackery-faqs/what-are-the-differences-between-the-homepower-1000-v2-and-homepower-1000-plus-v2",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:32Z",
+      "excerpt": "What are the differences between the HomePower 1000 v2 and HomePower 1000 Plus v2? … The HomePower 1000 Plus v2 offers higher output power, more AC outlets, and supports expansion batteries, while the HomePower 1000 v2 is slightly lighter and does not support expansion batteries."
+    },
+    {
+      "id": "E782",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:24:59Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 Choose options $749.00 … 1024Wh Capacity 1800W Output 16-Year Battery Lifespan In stock … Select Option $749.00 HomePower 1000 Plus v2 What's in the Box: 1 ×HomePower 1000 Plus v2 (White) 1 ×AC Charging Cable … Add to cart Buy it now 5 Years Warranty at Jackery.com Free Shipping For All Orders"
+    },
+    {
+      "id": "E783",
+      "type": "release_page",
+      "url": "https://www.jackery.com/collections/portable-power-stations",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:37Z",
+      "excerpt": "Portable Power Stations … HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output $749.00 SHOP NOW"
+    },
+    {
+      "id": "E784",
+      "type": "campaign_product_card",
+      "url": "https://www.jackery.com/pages/deals",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:25:43Z",
+      "excerpt": "Christmas Celebration 2026 | Dec 1-28 … White / HomePower 1000 Plus v2 5 Years Warranty丨1024Wh丨1800W丨10+ Years Lifespan $749 Shop Now Add To Cart"
+    },
+    {
+      "id": "E785",
+      "type": "official_announcement",
+      "url": "https://www.jackery.com/pages/policy",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:17Z",
+      "excerpt": "Free shipping to the contiguous US states! Please allow up to 1 business day for us to process your order. Once processed, orders typically depart from our facilities within 1-2 business days and take 1-5 business days in transit. Please note that the processing and shipping periods are estimates provided for your reference only, and we do not guarantee the processing or delivery time."
+    },
+    {
+      "id": "E786",
+      "type": "homepage",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:23Z",
+      "excerpt": "White / HomePower 1000 Plus v2 $749.00 Shop Now … Black / HomePower 1000 Plus v2 $749.00 Shop Now"
+    },
+    {
+      "id": "E787",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:50Z",
+      "excerpt": "White / HomePower 1000 Plus v2 … In stock … 1 ×HomePower 1000 Plus v2 (White) 1 ×AC Charging Cable … Add to cart Buy it now"
+    },
+    {
+      "id": "E788",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158065279063",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:51Z",
+      "excerpt": "Black / HomePower 1000 Plus v2 +AC Extension Cable … HomePower 1000 Plus v2 +AC Extension Cable Sold Out … Notify Me When Available for Pre-order"
+    },
+    {
+      "id": "E789",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44190781833303",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:26:52Z",
+      "excerpt": "Black / HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2 … HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2 Sold Out … Notify Me When Available for Pre-order"
+    },
+    {
+      "id": "E790",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "snapshot_url": null,
+      "captured_at": "2026-12-28T08:27:59Z",
+      "excerpt": "Black / HomePower 1000 Plus v2 … In stock … Select Option $749.00 HomePower 1000 Plus v2 What's in the Box: 1 ×HomePower 1000 Plus v2 1 ×AC Charging Cable … Add to cart Buy it now"
+    },
+    {
+      "id": "E791",
+      "type": "homepage",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": "https://web.archive.org/web/20260826012202/https://www.jackery.com/",
+      "captured_at": "2026-08-26T01:22:02Z",
+      "excerpt": "Up to $1500 Off | August 12-26 … Power Outage Ready … All-new Jackery HomePower 3600 Plus … Jackery Solar Generator 2000 Plus … Jackery Explorer 5000 Plus"
+    },
+    {
+      "id": "E792",
+      "type": "campaign_page",
+      "url": "https://www.jackery.com/pages/member-sale",
+      "snapshot_url": "https://web.archive.org/web/20260829034944/https://www.jackery.com/pages/member-sale",
+      "captured_at": "2026-08-29T03:49:44Z",
+      "excerpt": "NEW 17% OFF HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output … New Release HomePower 1000 Plus V2 — Modular from 1024Wh to 11kWh Power from One to Everything Learn More"
+    },
+    {
+      "id": "E793",
+      "type": "campaign_product_card",
+      "url": "https://www.jackery.com/pages/member-sale",
+      "snapshot_url": "https://web.archive.org/web/20260829034944/https://www.jackery.com/pages/member-sale",
+      "captured_at": "2026-08-29T03:49:44Z",
+      "excerpt": "Jackery Member Event | August 27 - 31 … New Arrivals HomePower 1000 Plus v2 | AC Extension Cable … ADD TO CART SHOP NOW HomePower 1000 Plus v2 - 3kWh … ADD TO CART SHOP NOW Solar Generator HomePower 1000 Plus v2 - 3kWh | 200W × 2 Panels … ADD TO CART SHOP NOW 3 Exclusive Deals"
+    },
+    {
+      "id": "E794",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260902050841/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-02T05:08:41Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 $619.00 $749.00 $130 OFF … New Launch｜Early Bird Price: Aug 27- Sep 3 … data-sku-title=\"Black / HomePower 1000 Plus v2\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping 30-Day Money Back Return … Delivery times are estimates … Delivery estimates may not apply during major promotional events, holiday seasons, or other high-demand periods."
+    },
+    {
+      "id": "E795",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260902080240/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-02T08:02:40Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 $619.00 $749.00 $130 OFF … New Launch｜Early Bird Price: Aug 27- Sep 3 … data-sku-title=\"Black / HomePower 1000 Plus v2\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping 30-Day Money Back Return … Delivery times are estimates"
+    },
+    {
+      "id": "E796",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260903135341/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-03T13:53:41Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 $619.00 $749.00 $130 OFF … New Launch｜Early Bird Price: Aug 27- Sep 3 … data-sku-title=\"Black / HomePower 1000 Plus v2\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping 30-Day Money Back Return … Delivery times are estimates"
+    },
+    {
+      "id": "E797",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260906070334/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-06T07:03:34Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 $669.00 $749.00 $80 OFF … Beyond Home Backup: Power for Bigger, More Demanding Needs … data-sku-title=\"Black / HomePower 1000 Plus v2\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping 30-Day Money Back Return … Delivery times are estimates"
+    },
+    {
+      "id": "E798",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260914030608/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-14T03:06:08Z",
+      "excerpt": "Jackery HomePower 1000 Plus v2 $669.00 $749.00 $80 OFF … Beyond Home Backup: Power for Bigger, More Demanding Needs … data-sku-title=\"Black / HomePower 1000 Plus v2\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping 30-Day Money Back Return … Delivery times are estimates"
+    },
+    {
+      "id": "E799",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": "https://web.archive.org/web/20260914030622/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "captured_at": "2026-09-14T03:06:22Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000620\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $779.00 … White / HomePower 1000 Plus v2 $779.00 $779.00 $0 OFF Sold Out Notify Me … type=\"submit\" name=\"add\" hide-price=\"true\" disabled\u003e … type=\"button\" name=\"buy-it-now\" disabled\u003e"
+    },
+    {
+      "id": "E800",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "snapshot_url": "https://web.archive.org/web/20260914030620/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "captured_at": "2026-09-14T03:06:20Z",
+      "excerpt": "name=\"id\" value=\"44158064361559\" data-sku=\"21-0001-000449\" data-sku-title=\"Black / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $669.00 $749.00 $80 OFF … Add to cart Buy it now"
+    },
+    {
+      "id": "E801",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": "https://web.archive.org/web/20261018023648/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "captured_at": "2026-10-18T02:36:48Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000450\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $779.00 … 2-5 Business Days Free Shipping … Add to cart Buy it now"
+    },
+    {
+      "id": "E802",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "snapshot_url": "https://web.archive.org/web/20261018023648/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "captured_at": "2026-10-18T02:36:48Z",
+      "excerpt": "name=\"id\" value=\"44158064361559\" data-sku=\"21-0001-000449\" data-sku-title=\"Black / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $669.00 $749.00 $80 OFF … Add to cart Buy it now"
+    },
+    {
+      "id": "E803",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20261105135522/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-11-05T13:55:22Z",
+      "excerpt": "name=\"id\" value=\"44158064361559\" data-sku=\"21-0001-000449\" data-sku-title=\"Black / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $749.00 … Free Shipping For All Orders … Add to cart Buy it now"
+    },
+    {
+      "id": "E804",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20261123045753/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-11-23T04:57:53Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000620\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Pre-order · Ships by Nov. 30 Bundles with 200W: Pre-order · Ships by Dec. 5 Bundles with 100Wair: Pre-order · Ships by Dec. 20 … Add to cart Buy it now"
+    },
+    {
+      "id": "E805",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": "https://web.archive.org/web/20261124124413/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "captured_at": "2026-11-24T12:44:13Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000620\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Black: Pre-order · Ships by Dec. 29 White: Pre-order · Ships by Dec. 5 … Add to cart Buy it now"
+    },
+    {
+      "id": "E806",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": "https://web.archive.org/web/20261207160254/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "captured_at": "2026-12-07T16:02:54Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000620\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $779.00 … Free Shipping For All Orders … Add to cart Buy it now"
+    },
+    {
+      "id": "E807",
+      "type": "campaign_terms",
+      "url": "https://www.jackery.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261118024031/https://www.jackery.com/pages/black-friday",
+      "captured_at": "2026-11-18T02:40:31Z",
+      "excerpt": "Jackery Black Friday | Nov 4-18 … I. Subscribe. Spin. Win! Try your luck for win your order free (for orders under $2K) 1.Campaign Duration: Nov 4 – 16, 2026 2.Eligibility: All subscribers 3.Free Order Winners: For users who win the free order prize, we will issue a 100% off coupon for you to use on your next purchase during Nov 4 – 16 2026 . Please note: this giftcard is valid only for orders totaling 2,000USD or less during the campaign ! If your next order is $2,000 or less. If your next order is over $2,000: we will apply a $2000 discount to your order. You only pay the remaining balance. 4.Free Gift Winners: For users who win the free gift prize, we will issue a $2000 Jackery giftcard. Please apply the discount code at checkout to have the full amount waived. 5.Important Notes: Gift packs provided in this event are complimentary and do not include a warranty. 6.Support: For any inquiries, please contact us at hello@jackery.com. 7.Terms and Conditions: Jackery reserves the right to make the final interpretation of this event. In cases of malicious activities such as subscription fraud, order fraud, or identity inaccuracies, Jackery reserves the right to modify or revoke the terms, cancel transactions, and recover any associated losses."
+    },
+    {
+      "id": "E808",
+      "type": "campaign_terms",
+      "url": "https://www.jackery.com/pages/black-friday",
+      "snapshot_url": "https://web.archive.org/web/20261118024034/https://www.jackery.com/pages/black-friday",
+      "captured_at": "2026-11-18T02:40:34Z",
+      "excerpt": "Jackery Black Friday | Nov 4-18 … I. Subscribe. Spin. Win! Try your luck for win your order free (for orders under $2K) 1.Campaign Duration: Nov 4 – 16, 2026 2.Eligibility: All subscribers 3.Free Order Winners: For users who win the free order prize, we will issue a 100% off coupon for you to use on your next purchase during Nov 4 – 16 2026 . Please note: this giftcard is valid only for orders totaling 2,000USD or less during the campaign ! If your next order is $2,000 or less. If your next order is over $2,000: we will apply a $2000 discount to your order. You only pay the remaining balance. 4.Free Gift Winners: For users who win the free gift prize, we will issue a $2000 Jackery giftcard. Please apply the discount code at checkout to have the full amount waived. 5.Important Notes: Gift packs provided in this event are complimentary and do not include a warranty. 6.Support: For any inquiries, please contact us at hello@jackery.com. 7.Terms and Conditions: Jackery reserves the right to make the final interpretation of this event. In cases of malicious activities such as subscription fraud, order fraud, or identity inaccuracies, Jackery reserves the right to modify or revoke the terms, cancel transactions, and recover any associated losses."
+    },
+    {
+      "id": "E809",
+      "type": "campaign_terms",
+      "url": "https://www.jackery.com/pages/deals",
+      "snapshot_url": "https://web.archive.org/web/20261118073531/https://www.jackery.com/pages/deals",
+      "captured_at": "2026-11-18T07:35:31Z",
+      "excerpt": "Jackery Black Friday | Nov 4-18 … I. Subscribe. Spin. Win! Try your luck for win your order free (for orders under $2K) 1.Campaign Duration: Nov 4 – 16, 2026 2.Eligibility: All subscribers 3.Free Order Winners: For users who win the free order prize, we will issue a 100% off coupon for you to use on your next purchase during Nov 4 – 16 2026 . Please note: this giftcard is valid only for orders totaling 2,000USD or less during the campaign ! If your next order is $2,000 or less. If your next order is over $2,000: we will apply a $2000 discount to your order. You only pay the remaining balance. 4.Free Gift Winners: For users who win the free gift prize, we will issue a $2000 Jackery giftcard. Please apply the discount code at checkout to have the full amount waived. 5.Important Notes: Gift packs provided in this event are complimentary and do not include a warranty. 6.Support: For any inquiries, please contact us at hello@jackery.com. 7.Terms and Conditions: Jackery reserves the right to make the final interpretation of this event. In cases of malicious activities such as subscription fraud, order fraud, or identity inaccuracies, Jackery reserves the right to modify or revoke the terms, cancel transactions, and recover any associated losses."
+    },
+    {
+      "id": "E810",
+      "type": "campaign_module",
+      "url": "https://www.jackery.com/pages/deals",
+      "snapshot_url": "https://web.archive.org/web/20261130144138/https://www.jackery.com/pages/deals",
+      "captured_at": "2026-11-30T14:41:38Z",
+      "excerpt": "Black Friday | Nov 19 – 30 … Subscribe to get stackable coupons … Click to Know Free Order Winners list … 2026/11/4-2026/11/18"
+    },
+    {
+      "id": "E811",
+      "type": "campaign_page",
+      "url": "https://www.jackery.com/pages/deals",
+      "snapshot_url": "https://web.archive.org/web/20261207061404/https://www.jackery.com/pages/deals",
+      "captured_at": "2026-12-07T06:14:04Z",
+      "excerpt": "Christmas Celebration 2026 | Dec 1- 28 … Subscribe to get stackable coupons"
+    },
+    {
+      "id": "E812",
+      "type": "campaign_product_card",
+      "url": "https://www.jackery.com/collections/portable-power-stations",
+      "snapshot_url": "https://web.archive.org/web/20260921102507/https://www.jackery.com/collections/portable-power-stations",
+      "captured_at": "2026-09-21T10:25:07Z",
+      "excerpt": "HomePower 1000 Plus v2 LiFePO4 Battery | 1280Wh Capacity | 1800W Output | 32.6lb | 1.7 hours via AC Free shipping $669 $749 Shop Now Add to Cart … jackery-homepower-1000-plus-v2?variant=44158064361559"
+    },
+    {
+      "id": "E813",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260902050841/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-02T05:08:41Z",
+      "excerpt": "\"id\": 44158064427095 … \"option1\": \"White\", \"option2\": \"HomePower 1000 Plus v2\" … \"sku\": \"21-0001-000620\", \"available\": true, \"price\": 63900, \"shopify_price\": 63900, \"compare_at_price\": 77900"
+    },
+    {
+      "id": "E814",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "snapshot_url": "https://web.archive.org/web/20261028122024/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "captured_at": "2026-10-28T12:20:24Z",
+      "excerpt": "name=\"id\" value=\"44158064361559\" data-sku=\"21-0001-000449\" data-sku-title=\"Black / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $749.00 … Add to cart Buy it now"
+    },
+    {
+      "id": "E815",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "snapshot_url": "https://web.archive.org/web/20261028122025/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064427095",
+      "captured_at": "2026-10-28T12:20:25Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000450\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $699.00 $779.00 $80 OFF … Add to cart Buy it now"
+    },
+    {
+      "id": "E816",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20261027202815/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-10-27T20:28:15Z",
+      "excerpt": "data-sku-title=\"Black / HomePower 1000 Plus v2 +AC Extension Cable\" … \"id\": 44158064361559 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2\" … \"sku\": \"21-0001-000449\", \"available\": true, \"price\": 66900, \"shopify_price\": 66900, \"compare_at_price\": 74900"
+    },
+    {
+      "id": "E817",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20261028122024/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-10-28T12:20:24Z",
+      "excerpt": "data-sku-title=\"Black / HomePower 1000 Plus v2 +AC Extension Cable\" … \"id\": 44158064361559 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2\" … \"sku\": \"21-0001-000449\", \"available\": true, \"price\": 74900, \"shopify_price\": 74900, \"compare_at_price\": 74900"
+    },
+    {
+      "id": "E818",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "snapshot_url": "https://web.archive.org/web/20261021103821/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?variant=44158064361559",
+      "captured_at": "2026-10-21T10:38:21Z",
+      "excerpt": "name=\"id\" value=\"44158064361559\" data-sku=\"21-0001-000449\" data-sku-title=\"Black / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $669.00 $749.00 $80 OFF … Add to cart Buy it now"
+    },
+    {
+      "id": "E819",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?srsltid=AU7gw4XfMUzWYVwa9x5MaJKaWqQMuMGQLl8SIcFgowsF0tCPzKuwH8fk",
+      "snapshot_url": "https://web.archive.org/web/20261120202342/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?srsltid=AU7gw4XfMUzWYVwa9x5MaJKaWqQMuMGQLl8SIcFgowsF0tCPzKuwH8fk",
+      "captured_at": "2026-11-20T20:23:42Z",
+      "excerpt": "name=\"id\" value=\"44158064427095\" data-sku=\"21-0001-000620\" data-sku-title=\"White / HomePower 1000 Plus v2\" … Pre-order · Ships by Nov. 30 Bundles with 200W: Pre-order · Ships by Dec. 5 Bundles with 100Wair: Pre-order · Ships by Dec. 20 … Add to cart Buy it now"
+    },
+    {
+      "id": "E820",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2?srsltid=AU7gw4X1rtGT0Z9KKPSJIWUIqe99W9CFzPmWwOACNkG4m_xq9ZwwDeuf",
+      "snapshot_url": "https://web.archive.org/web/20260920021542/https://www.jackery.com/products/jackery-homepower-1000-plus-v2?srsltid=AU7gw4X1rtGT0Z9KKPSJIWUIqe99W9CFzPmWwOACNkG4m_xq9ZwwDeuf",
+      "captured_at": "2026-09-20T02:15:42Z",
+      "excerpt": "name=\"id\" value=\"44158064361559\" data-sku=\"21-0001-000449\" data-sku-title=\"Black / HomePower 1000 Plus v2\" … Jackery HomePower 1000 Plus v2 $749.00 … 2-5 Business Days Free Shipping … Add to cart Buy it now"
+    },
+    {
+      "id": "E821",
+      "type": "homepage",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": "https://web.archive.org/web/20260826012202/https://www.jackery.com/",
+      "captured_at": "2026-08-26T01:22:02Z",
+      "excerpt": "id=\"v5-recommend-search-data\" … \"title\": \"POPULAR PRODUCTS\" … { \"title\": \"2000 v2\" } , { \"title\": \"1000 v2\" } , { \"title\": \"Solar Panel\" }"
+    },
+    {
+      "id": "E822",
+      "type": "campaign_page",
+      "url": "https://www.jackery.com/pages/member-sale",
+      "snapshot_url": "https://web.archive.org/web/20260829034944/https://www.jackery.com/pages/member-sale",
+      "captured_at": "2026-08-29T03:49:44Z",
+      "excerpt": "id=\"v5-recommend-search-data\" … \"title\": \"POPULAR PRODUCTS\" … { \"title\": \"2000 v2\" } , { \"title\": \"1000 Plus v2:::New\" } , { \"title\": \"Solar Panel\" }"
+    },
+    {
+      "id": "E823",
+      "type": "homepage_banner",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": "https://web.archive.org/web/20260830181103/https://www.jackery.com/",
+      "captured_at": "2026-08-30T18:11:03Z",
+      "excerpt": "class=\"swiper-slide slide-img\" … source media=\"(max-width: 1023.98px)\" … m_58d0ceff-78cb-4615-b3e8-5ce56d7463f0.webp?v=1787821699\u0026amp;width=750 … PC_363b2e43-89ef-4a1f-82c6-e6897450f100.webp?v=1787821698\u0026amp;width=1920 … New Launch｜Up to 18% Off Early Bird: Aug 27- Sep 3 … HomePower 1000 Plus V2 — Modular from 1024Wh to 11kWh … Power from One to Everything … label=\"Buy Now\" href=\"https://www.jackery.com/products/jackery-homepower-1000-plus-v2\""
+    },
+    {
+      "id": "E824",
+      "type": "homepage_banner",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": "https://web.archive.org/web/20260831133943/https://www.jackery.com/",
+      "captured_at": "2026-08-31T13:39:43Z",
+      "excerpt": "class=\"swiper-slide slide-img\" … source media=\"(max-width: 1023.98px)\" … m_58d0ceff-78cb-4615-b3e8-5ce56d7463f0.webp?v=1787821699\u0026amp;width=750 … PC_363b2e43-89ef-4a1f-82c6-e6897450f100.webp?v=1787821698\u0026amp;width=1920 … New Launch｜Up to 18% Off Early Bird: Aug 27- Sep 3 … HomePower 1000 Plus V2 — Modular from 1024Wh to 11kWh … Power from One to Everything … label=\"Buy Now\" href=\"https://www.jackery.com/products/jackery-homepower-1000-plus-v2\""
+    },
+    {
+      "id": "E825",
+      "type": "homepage_banner",
+      "url": "https://www.jackery.com/",
+      "snapshot_url": "https://web.archive.org/web/20260909013132/https://www.jackery.com/",
+      "captured_at": "2026-09-09T01:31:32Z",
+      "excerpt": "class=\"swiper-slide slide-img\" … source media=\"(max-width: 1023.98px)\" … m_58d0ceff-78cb-4615-b3e8-5ce56d7463f0.webp?v=1787821699\u0026amp;width=750 … PC_363b2e43-89ef-4a1f-82c6-e6897450f100.webp?v=1787821698\u0026amp;width=1920 … HomePower 1000 Plus V2 — Modular from 1024Wh to 11kWh … Power from One to Everything … label=\"Buy Now\" href=\"https://www.jackery.com/products/jackery-homepower-1000-plus-v2\""
+    },
+    {
+      "id": "E826",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260903135341/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-03T13:53:41Z",
+      "excerpt": "window.essentialCountdownTimerConfigs = [{\"id\":\"cmt6uz9i4000tjrzy7557vurf\",\"name\":\"8月备灾活动\" … \"endDate\":\"2026-08-27T07:00:00.000Z\",\"startDate\":\"2026-08-24T06:33:00.000Z\" … \"timerType\":\"toDate\",\"type\":\"product-page\",\"published\":true,\"timerPlacement\":\"on-products\",\"showOnProducts\" … \"onceItEnds\":\"hide\" … window.essentialCountdownTimerMeta = { productData: {\"id\":7735704387671,\"title\":\"Jackery HomePower 1000 Plus v2\""
+    },
+    {
+      "id": "E827",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260902050841/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-02T05:08:41Z",
+      "excerpt": "New Launch｜Early Bird Price: Aug 27- Sep 3 … ?variant=44158064361559\", \"sku\": \"21-0001-000449\", \"price\": 619.0, \"priceCurrency\": \"USD\", \"priceValidUntil\": \"2026-09-08\""
+    },
+    {
+      "id": "E828",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260902080240/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-02T08:02:40Z",
+      "excerpt": "New Launch｜Early Bird Price: Aug 27- Sep 3 … ?variant=44158064361559\", \"sku\": \"21-0001-000449\", \"price\": 619.0, \"priceCurrency\": \"USD\", \"priceValidUntil\": \"2026-09-09\""
+    },
+    {
+      "id": "E829",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260903135341/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-03T13:53:41Z",
+      "excerpt": "New Launch｜Early Bird Price: Aug 27- Sep 3 … ?variant=44158064361559\", \"sku\": \"21-0001-000449\", \"price\": 619.0, \"priceCurrency\": \"USD\", \"priceValidUntil\": \"2026-09-10\""
+    },
+    {
+      "id": "E830",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260903135341/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-03T13:53:41Z",
+      "excerpt": "data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Solar Generators\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-solar-generator-homepower-1000-plus-v2\" … NEW 13% OFF HomePower 1000 Plus v2 Solar Generator 1024Wh Capacity | 1800W Output … data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Portable Power Station\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-homepower-1000-plus-v2\" … NEW 17% OFF HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output … id=\"v5-recommend-search-data\" … { \"title\": \"1000 Plus v2:::New\" }"
+    },
+    {
+      "id": "E831",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260905093721/https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "captured_at": "2026-09-05T09:37:21Z",
+      "excerpt": "data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Solar Generators\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-solar-generator-homepower-1000-plus-v2\" … NEW 8% OFF HomePower 1000 Plus v2 Solar Generator 1024Wh Capacity | 1800W Output … data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Portable Power Station\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-homepower-1000-plus-v2\" … NEW 10% OFF HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output … id=\"v5-recommend-search-data\" … { \"title\": \"1000 Plus v2:::New\" }"
+    },
+    {
+      "id": "E832",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260905093754/https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "captured_at": "2026-09-05T09:37:54Z",
+      "excerpt": "data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Solar Generators\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-solar-generator-homepower-1000-plus-v2\" … NEW 8% OFF HomePower 1000 Plus v2 Solar Generator 1024Wh Capacity | 1800W Output … data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Portable Power Station\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-homepower-1000-plus-v2\" … NEW 10% OFF HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output … id=\"v5-recommend-search-data\" … { \"title\": \"1000 Plus v2:::New\" }"
+    },
+    {
+      "id": "E833",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260906070334/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-06T07:03:34Z",
+      "excerpt": "data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Solar Generators\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-solar-generator-homepower-1000-plus-v2\" … NEW 8% OFF HomePower 1000 Plus v2 Solar Generator 1024Wh Capacity | 1800W Output … data-ga-params-module=\"Shop Menu\" data-ga-params-position=\"Portable Power Station\" data-ga-params-title=\"Expandable Series\" data-ga-params-link=\"/products/jackery-homepower-1000-plus-v2\" … NEW 10% OFF HomePower 1000 Plus v2 1024Wh Capacity | 1800W Output … id=\"v5-recommend-search-data\" … { \"title\": \"1000 Plus v2:::New\" }"
+    },
+    {
+      "id": "E834",
+      "type": "campaign_product_card",
+      "url": "https://www.jackery.com/pages/labor-day-sale",
+      "snapshot_url": "https://web.archive.org/web/20260902071636/https://www.jackery.com/pages/labor-day-sale",
+      "captured_at": "2026-09-02T07:16:36Z",
+      "excerpt": "jackery-solar-generator-homepower-1000-plus-v2?variant=44179538247767 … NEW Solar Generator HomePower 1000 Plus v2 | 200W Panel 2042Wh | 3000W | 10+ Years Lifespan $819 $949 Shop Now Add To Cart … data-sku-id=\"44179538247767\" data-sku-warranty-info=\"\" data-add-to-cart-btn"
+    },
+    {
+      "id": "E835",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260905093721/https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "captured_at": "2026-09-05T09:37:21Z",
+      "excerpt": "Jackery Solar Generator HomePower 1000 Plus v2 $869.00 $949.00 $80 OFF 1024Wh Capacity 1800W Output … name=\"id\" value=\"44179538247767\" data-sku=\"60-100020-US00652\" data-sku-title=\"Black / HomePower 1000 Plus v2 +SolarSaga 200W\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping … \"sku\": \"60-100020-US00652\", \"available\": true, \"price\": 86900, \"shopify_price\": 86900, \"compare_at_price\": 94900"
+    },
+    {
+      "id": "E836",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260905093754/https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "captured_at": "2026-09-05T09:37:54Z",
+      "excerpt": "Jackery Solar Generator HomePower 1000 Plus v2 $869.00 $949.00 $80 OFF 1024Wh Capacity 1800W Output … name=\"id\" value=\"44179538247767\" data-sku=\"60-100020-US00652\" data-sku-title=\"Black / HomePower 1000 Plus v2 +SolarSaga 200W\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping … \"sku\": \"60-100020-US00652\", \"available\": true, \"price\": 86900, \"shopify_price\": 86900, \"compare_at_price\": 94900"
+    },
+    {
+      "id": "E837",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260903135341/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-03T13:53:41Z",
+      "excerpt": "data-id=\"44158064427095\" name=\"Color\" value=\"White\" … \"id\": 44158064427095 … \"option1\": \"White\", \"option2\": \"HomePower 1000 Plus v2\" … \"sku\": \"21-0001-000620\", \"available\": true, \"price\": 63900, \"shopify_price\": 63900, \"compare_at_price\": 77900"
+    },
+    {
+      "id": "E838",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260906070334/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-06T07:03:34Z",
+      "excerpt": "data-id=\"44158064427095\" name=\"Color\" value=\"White\" … \"id\": 44158064427095 … \"option1\": \"White\", \"option2\": \"HomePower 1000 Plus v2\" … \"sku\": \"21-0001-000620\", \"available\": true, \"price\": 69900, \"shopify_price\": 69900, \"compare_at_price\": 77900"
+    },
+    {
+      "id": "E839",
+      "type": "campaign_page",
+      "url": "https://www.jackery.com/collections/portable-power-stations",
+      "snapshot_url": "https://web.archive.org/web/20260911090223/https://www.jackery.com/collections/portable-power-stations",
+      "captured_at": "2026-09-11T09:02:23Z",
+      "excerpt": "window.ShopifyAnalytics.meta.currency = 'USD' … \"handle\":\"jackery-homepower-1000-plus-v2\" … {\"id\":44158064427095,\"price\":77900,\"name\":\"Jackery HomePower 1000 Plus v2 - White \\/ HomePower 1000 Plus v2\",\"public_title\":\"White \\/ HomePower 1000 Plus v2\",\"sku\":\"21-0001-000620\"}"
+    },
+    {
+      "id": "E840",
+      "type": "campaign_page",
+      "url": "https://www.jackery.com/collections/portable-power-stations",
+      "snapshot_url": "https://web.archive.org/web/20260911090247/https://www.jackery.com/collections/portable-power-stations",
+      "captured_at": "2026-09-11T09:02:47Z",
+      "excerpt": "window.ShopifyAnalytics.meta.currency = 'USD' … \"handle\":\"jackery-homepower-1000-plus-v2\" … {\"id\":44158064427095,\"price\":77900,\"name\":\"Jackery HomePower 1000 Plus v2 - White \\/ HomePower 1000 Plus v2\",\"public_title\":\"White \\/ HomePower 1000 Plus v2\",\"sku\":\"21-0001-000620\"}"
+    },
+    {
+      "id": "E841",
+      "type": "campaign_product_card",
+      "url": "https://www.jackery.com/pages/member-sale",
+      "snapshot_url": "https://web.archive.org/web/20260829034944/https://www.jackery.com/pages/member-sale",
+      "captured_at": "2026-08-29T03:49:44Z",
+      "excerpt": "jackery-homepower-1000-plus-v2?variant=44158065279063 … data-ga-params-position=\"60-100000-US00654\" data-ga-params-button_name=\"ADD TO CART\" … jackery-homepower-1000-plus-v2?variant=44190781833303 … data-ga-params-position=\"60-102000-US00656\" data-ga-params-button_name=\"ADD TO CART\" … jackery-solar-generator-homepower-1000-plus-v2?variant=44179538313303 … data-ga-params-position=\"60-102020-US00663\" data-ga-params-button_name=\"ADD TO CART\""
+    },
+    {
+      "id": "E842",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260903135341/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-03T13:53:41Z",
+      "excerpt": "\"id\": 44158065279063 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +AC Extension Cable\" … \"sku\": \"60-100000-US00654\", \"available\": true, \"price\": 62900, \"shopify_price\": 62900, \"compare_at_price\": 75900 … \"id\": 44158064394327 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +SolarSaga 200W\" … \"sku\": \"60-100020-US00652\", \"available\": true, \"price\": 81900, \"shopify_price\": 81900, \"compare_at_price\": 94900 … \"id\": 44190781833303 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2\" … \"sku\": \"60-102000-US00656\", \"available\": true, \"price\": 126900, \"shopify_price\": 126900, \"compare_at_price\": 149900 … \"id\": 44158065344599 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2+SolarSaga 200W x2\" … \"sku\": \"60-102020-US00663\", \"available\": true, \"price\": 180900, \"shopify_price\": 180900, \"compare_at_price\": 213900"
+    },
+    {
+      "id": "E843",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260906070334/https://www.jackery.com/products/jackery-homepower-1000-plus-v2",
+      "captured_at": "2026-09-06T07:03:34Z",
+      "excerpt": "\"id\": 44158065279063 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +AC Extension Cable\" … \"sku\": \"60-100000-US00654\", \"available\": true, \"price\": 67900, \"shopify_price\": 67900, \"compare_at_price\": 75900 … \"id\": 44158064394327 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +SolarSaga 200W\" … \"sku\": \"60-100020-US00652\", \"available\": true, \"price\": 86900, \"shopify_price\": 86900, \"compare_at_price\": 94900 … \"id\": 44190781833303 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2\" … \"sku\": \"60-102000-US00656\", \"available\": true, \"price\": 139900, \"shopify_price\": 139900, \"compare_at_price\": 149900 … \"id\": 44158065344599 … \"option1\": \"Black\", \"option2\": \"HomePower 1000 Plus v2 +Battery Pack 2000 Plus v2+SolarSaga 200W x2\" … \"sku\": \"60-102020-US00663\", \"available\": true, \"price\": 192900, \"shopify_price\": 192900, \"compare_at_price\": 213900"
+    },
+    {
+      "id": "E844",
+      "type": "release_banner",
+      "url": "https://www.jackery.com/cdn/shop/files/PC_363b2e43-89ef-4a1f-82c6-e6897450f100.webp?v=1787821698\u0026width=1920",
+      "snapshot_url": "https://web.archive.org/web/20260831030706im_/https://www.jackery.com/cdn/shop/files/PC_363b2e43-89ef-4a1f-82c6-e6897450f100.webp?v=1787821698\u0026width=1920",
+      "captured_at": "2026-08-31T03:07:06Z",
+      "excerpt": "Jackery … HomePower 1000 Plus"
+    },
+    {
+      "id": "E845",
+      "type": "release_banner",
+      "url": "https://www.jackery.com/cdn/shop/files/m_58d0ceff-78cb-4615-b3e8-5ce56d7463f0.webp?v=1787821699\u0026width=750",
+      "snapshot_url": "https://web.archive.org/web/20260831144159im_/https://www.jackery.com/cdn/shop/files/m_58d0ceff-78cb-4615-b3e8-5ce56d7463f0.webp?v=1787821699\u0026width=750",
+      "captured_at": "2026-08-31T14:41:59Z",
+      "excerpt": "Jackery … HomePower 1000 Plus"
+    },
+    {
+      "id": "E846",
+      "type": "product_page",
+      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "snapshot_url": "https://web.archive.org/web/20260909020617/https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2",
+      "captured_at": "2026-09-09T02:06:17Z",
+      "excerpt": "Jackery Solar Generator HomePower 1000 Plus v2 $869.00 $949.00 $80 OFF 1024Wh Capacity 1800W Output … name=\"id\" value=\"44179538247767\" data-sku=\"60-100020-US00652\" data-sku-title=\"Black / HomePower 1000 Plus v2 +SolarSaga 200W\" … Add to cart Buy it now 3+2 Years Warranty ONLY at Jackery.com 2-5 Business Days Free Shipping … \"sku\": \"60-100020-US00652\", \"available\": true, \"price\": 86900, \"shopify_price\": 86900, \"compare_at_price\": 94900"
     }
   ],
   "decisions": [
@@ -20205,25 +21696,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "target_id": "N01",
       "field": "start.date",
       "rule_ids": [
-        "Q66"
+        "Q66",
+        "Q331"
       ],
       "selected_evidence_ids": [
-        "E332"
+        "E332",
+        "E333"
       ],
       "alternatives": [],
-      "reason": "Only the early bird window was dated. Its start gives the corresponding release boundary. No general on-sale date was inferred."
+      "reason": "August 27 is the first dated stage start, taken from the Early Bird window. Neither the product publication timestamp nor the later Buy Now banner establishes when orders opened."
     },
     {
       "target_id": "N01",
       "field": "end.date",
       "rule_ids": [
-        "Q66"
+        "Q66",
+        "Q331"
       ],
       "selected_evidence_ids": [
-        "E332"
+        "E332",
+        "E333"
       ],
       "alternatives": [],
-      "reason": "Only the early bird window was dated. Its end gives the corresponding release boundary. No general on-sale date was inferred."
+      "reason": "September 3 is the only dated stage end. It applies to Early Bird, not to fulfillment or the start of regular sales."
     },
     {
       "target_id": "C16",
@@ -20365,16 +21860,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "target_id": "C26",
       "field": "mechanics[1].periods",
       "rule_ids": [
-        "Q192",
-        "Q193",
-        "Q324"
+        "Q24",
+        "Q38",
+        "Q51"
       ],
       "selected_evidence_ids": [
-        "E730",
-        "E687"
+        "E807",
+        "E808",
+        "E809"
       ],
-      "alternatives": [],
-      "reason": "The benefit runs from 2026-11-04 through 2026-12-06 across sale windows. The participation dates here show its intersection with this sale. The full benefit window remains in the description."
+      "alternatives": [
+        {
+          "value": "2026-12-06",
+          "evidence_id": "E730"
+        },
+        {
+          "value": "2026-11-18",
+          "evidence_id": "E810"
+        }
+      ],
+      "reason": "The November 16 and 17 Black Friday pages cover the same November 4–18 event. The subscriber draw terms are identical except that both the campaign deadline and coupon use deadline changed from December 6 to November 16. Two November 17 captures of the same page and a later Deals capture agree. Original response times match the archive dates. The entry prompt was removed while triple points retained December 6. November 18 labels the winners list, not the entry or coupon deadline."
     },
     {
       "target_id": "C26",
@@ -20469,8 +21974,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "Q41"
       ],
       "selected_evidence_ids": [
+        "E807",
+        "E809",
+        "E810",
         "E766",
-        "E737"
+        "E811"
       ],
       "alternatives": [
         {
@@ -20478,7 +21986,260 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "evidence_id": "E730"
         }
       ],
-      "reason": "The later Black Friday terms omit the subscriber draw. Keep the original published dates with the first phase and leave availability in this phase unverified. The omission does not prove the earlier terms were revoked."
+      "reason": "The updated subscriber draw terms ended entries and coupon use on November 16. November 30 offered subscription coupons and a prior winners list dated November 4–18, without a new draw. The December 6 Deals page had a Christmas campaign. Do not carry the earlier draw into November 19–30."
+    },
+    {
+      "target_id": "N01",
+      "field": "phase_reviews[0].status",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E791",
+        "E792",
+        "E793",
+        "E780",
+        "E781",
+        "E821",
+        "E822"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-08-12",
+          "evidence_id": "E779"
+        },
+        {
+          "value": "2026-08-27",
+          "evidence_id": "E779"
+        }
+      ],
+      "reason": "The August 25 US homepage contained no reference to the Plus model. By August 28 the menu already promoted it as a New Release. Missing intervening captures prevent ruling out a separate teaser. Product creation and publication timestamps, a usage guide and the non-Plus model do not establish an announcement. The fourth Popular Products search suggestion changed from “1000 v2” to “1000 Plus v2:::New”. These are titles only, with no variant, price or registration terms."
+    },
+    {
+      "target_id": "N01",
+      "field": "campaign_ids",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E332",
+        "E333",
+        "E283",
+        "E284",
+        "E285",
+        "E352",
+        "E380",
+        "E469"
+      ],
+      "alternatives": [],
+      "reason": "C14 is the only verified launch-specific promotion. New Arrivals sections and later listings document separate bundles, without assigning their campaign dates, prices or benefits to the standalone launch."
+    },
+    {
+      "target_id": "N01",
+      "field": "phase_reviews[2].status",
+      "rule_ids": [
+        "Q7",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E796",
+        "E797",
+        "E798",
+        "E799",
+        "E800",
+        "E820",
+        "E801",
+        "E802",
+        "E812",
+        "E814",
+        "E815",
+        "E803",
+        "E819",
+        "E804",
+        "E805",
+        "E806",
+        "E787",
+        "E788",
+        "E789",
+        "E790",
+        "E835",
+        "E836",
+        "E838",
+        "E839",
+        "E840",
+        "E846"
+      ],
+      "alternatives": [],
+      "reason": "On September 6 and 13 the black unit had a smaller discount, active order buttons, standard delivery estimates and no Early Bird offer. The New Release navigation persisted. The September 21 collection linked the same variant but listed inconsistent capacity, so it only corroborates ordering. The September 13 white option had disabled buttons. Its October 17 listing used a different SKU under the same color option. November pre-orders concerned later fulfillment. December stock is a separate observation. On September 5 the active buttons belonged only to 200W kit 44179538247767. The same kit still accepted orders on September 8. Two September 11 collection captures show the reference value for white SKU 21-0001-000620 only in Shopify Analytics. They cannot date the change in the visible white offer or its stock status."
+    },
+    {
+      "target_id": "N01",
+      "field": "phase_reviews[1].status",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E792",
+        "E793",
+        "E332",
+        "E794",
+        "E795",
+        "E796",
+        "E823",
+        "E824",
+        "E830",
+        "E834",
+        "E837",
+        "E841"
+      ],
+      "alternatives": [],
+      "reason": "The August 28 cart actions apply to three bundles. The August 30 homepage Buy Now link is not a standalone checkout. September 1 is the earliest recovered standalone page with both purchase controls enabled. Sold Out labels were visually hidden. No dedicated pre-order period before launch was verified. The member cards identify separate cable and expansion SKUs. The September 2 Labor Day button targets solar kit 44179538247767. Its inconsistent capacity and output cannot be used as product specifications."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[23].window",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E796",
+        "E797"
+      ],
+      "alternatives": [],
+      "reason": "The same black standalone variant still had Early Bird on September 3. By September 6, the offer was gone and standard discounted ordering and shipping were available. The deadline does not establish the exact changeover."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[36].window",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E800",
+        "E820"
+      ],
+      "alternatives": [],
+      "reason": "The same black standalone SKU was discounted on September 13 and matched its earlier reference price on September 19. The indexed URL on September 19 includes a search parameter, but its selected variant, enabled controls and US price match the product data. Later discounts do not date the initial return."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[42].window",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E816",
+        "E817",
+        "E814",
+        "E818"
+      ],
+      "alternatives": [],
+      "reason": "The October 21 and 28 selected black variant pages show a discount and then the earlier reference price. The October 27 and 28 page data for the same SKU narrow this window. Their default cable bundle price does not apply. No exact switch time is established."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[19].window",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E830",
+        "E831",
+        "E832",
+        "E833"
+      ],
+      "alternatives": [],
+      "reason": "Both desktop and mobile Shop cards point to the same two US product URLs on September 3 and 5. A second capture on September 5 and the September 6 page confirm both new percentages. The links lack variant IDs. The change dates only the menu labels and leaves the standalone product page window unchanged."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[25].window",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E837",
+        "E838",
+        "E813"
+      ],
+      "alternatives": [],
+      "reason": "Variant 44158064427095, SKU 21-0001-000620, had the same reference price and a higher listed price in the September 6 product data. Both versions had an enabled color option. The default order controls apply only to Black."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[26].window",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E842",
+        "E843",
+        "E796",
+        "E797"
+      ],
+      "alternatives": [],
+      "reason": "The same four option IDs and SKUs in the US product data had higher listed prices and unchanged reference prices by September 6. All four were marked available. The page defaulted to the black unit alone. The solar generator page uses a different variant ID for the 200W kit, so its September 5 capture cannot narrow this comparison."
+    },
+    {
+      "target_id": "N01",
+      "field": "stages[0].end.date",
+      "rule_ids": [
+        "Q51",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E332",
+        "E333",
+        "E796",
+        "E823",
+        "E824"
+      ],
+      "alternatives": [
+        {
+          "value": "2026-08-27T07:00:00.000Z",
+          "evidence_id": "E826"
+        },
+        {
+          "value": "2026-09-08",
+          "evidence_id": "E827"
+        },
+        {
+          "value": "2026-09-09",
+          "evidence_id": "E828"
+        },
+        {
+          "value": "2026-09-10",
+          "evidence_id": "E829"
+        }
+      ],
+      "reason": "The dated launch copy specifies September 3. The only Essential timer is an August preparedness sale ending August 27 at 07:00 UTC, midnight PDT. Its 46-product list excludes both HomePower products. It hides after expiry. The black unit’s structured price validity date moved forward daily while Early Bird stayed unchanged. Neither field dates this offer."
+    },
+    {
+      "target_id": "N01",
+      "field": "observations[5].summary",
+      "rule_ids": [
+        "Q51",
+        "Q72",
+        "Q331"
+      ],
+      "selected_evidence_ids": [
+        "E823",
+        "E824",
+        "E825",
+        "E844",
+        "E845"
+      ],
+      "alternatives": [],
+      "reason": "The desktop and mobile images show a power station beside a worker, with no offer text. The slide itself supplies the model, slogan, dates and Buy Now destination. The August 30 desktop and August 31 mobile image captures match the respective homepage references. The September 8 slide retained the asset paths and product link without the Early Bird text. Image reuse cannot extend the offer."
     }
   ],
   "coverage": {
@@ -20503,7 +22264,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "start": "2026-08-27",
           "end": "2026-09-03",
           "reason": "partial_content",
-          "note": "The homepage and product detail page confirm the early bird window. Product-detail prices are excluded from campaign-page offers. No general launch date was verified.",
+          "note": "The early bird dates are explicit. The standalone unit accepted orders by September 1. Its first order date is unverified. Product page prices are excluded from campaign offers.",
           "campaign_id": "C14"
         },
         {
@@ -20676,11 +22437,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           "note": "Archived HTML was reviewed without live requests to product APIs. Missing banner images, account-only widgets and unverified interactive pricing can hide other offers."
         },
         {
-          "campaign_id": "C27",
-          "start": "2026-11-19",
-          "end": "2026-11-30",
-          "reason": "partial_content",
-          "note": "The November 16 rules (E730) specify November 4 through December 6 for the subscriber prize draw and redemption. The November 30 page (E766) still lists triple points but omits the draw. Continued access to the wheel after November 18 could not be verified."
+          "start": "2026-06-24",
+          "end": "2026-09-01",
+          "reason": "release_dates_unknown",
+          "note": "N01. The August 25 homepage at https://www.jackery.com/ had no teaser. August 26–29 homepage coverage is missing. The August 28 member page had bundle links, and the first recovered standalone page at https://www.jackery.com/products/jackery-homepower-1000-plus-v2 on September 1 accepted orders. Any earlier announcement, registration benefits, pre-orders, launch gifts and the first day of sales remain unverified."
+        },
+        {
+          "start": "2026-09-03",
+          "end": "2026-09-06",
+          "reason": "release_dates_unknown",
+          "note": "N01. The black unit at https://www.jackery.com/products/jackery-homepower-1000-plus-v2 had Early Bird on September 3 and a smaller discount by September 6. The September 5 Shop menu gave no color or variant. The order buttons at https://www.jackery.com/products/jackery-solar-generator-homepower-1000-plus-v2 covered the 200W kit. No September 4–5 standalone product page was recovered. The exact switch and dispatch remain unverified."
+        },
+        {
+          "start": "2026-09-06",
+          "end": "2026-12-28",
+          "reason": "release_dates_unknown",
+          "note": "N01. Check https://www.jackery.com/products/jackery-homepower-1000-plus-v2 by color. The first return to the previous reference price for black falls between September 13 and 19. The exact date is unknown. White was sold out on September 13 and had a different SKU on October 17. Later pre-order notices give shipping targets only. No dispatch dates were verified. The September 6 product data listed White at a discount. September 11 collection metadata showed its reference price. Neither capture verifies checkout for White or when it sold out."
+        },
+        {
+          "start": "2026-08-26",
+          "end": "2026-08-27",
+          "reason": "index_error",
+          "note": "N01. The supplementary sitewide HTML index query for https://www.jackery.com/ stopped after two HTTP 503 responses and two timeouts. The recovered pages cannot confirm an earlier teaser, registration benefit or ordering link. Other US pages may have captures in this period."
+        },
+        {
+          "start": "2026-09-04",
+          "end": "2026-09-05",
+          "reason": "index_error",
+          "note": "N01. The supplementary sitewide HTML index query for https://www.jackery.com/ stopped after two HTTP 503 responses and two timeouts. The recovered pages cannot confirm the exact transition for the black standalone unit. Other US pages may have captures in this period."
         }
       ]
     }
@@ -20697,6 +22481,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stageLabels = {
       teaser: 'Teaser', announcement: 'Announcement', pre_order: 'Pre-order',
       early_bird: 'Early bird', official_launch: 'Launch'
+    };
+    const phaseLabels = {pre_launch:'Pre-launch', launch_offers:'Launch Offers', regular_sales:'Regular Sales'};
+    const basisLabels = {explicit:'Official date', calculated:'Calculated', planned:'Planned', observed:'Observed', inferred:'Candidate'};
+    const reviewLabels = {
+      confirmed:'Confirmed', observed:'Observed', inferred:'Inferred', not_observed:'Not observed', confirmed_absent:'Confirmed absent',
+      unknown:'Unknown', not_applicable:'Not applicable', not_yet_reached:'Not yet reached',
+      conflict:'Conflicting evidence', not_checked:'Not checked'
     };
     const palette = ['#245bd5', '#08796b', '#596ba2', '#ad5126', '#285eaa', '#6d559c'];
     const panel = byId('panel');
@@ -20738,6 +22529,61 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return (a.start.date || a.end.date || 'z').localeCompare(b.start.date || b.end.date || 'z');
     }
 
+    // Only observations use the capture day. Scheduled and official events use their target date.
+    const localTime = new Intl.DateTimeFormat('en-US', {
+      timeZone:data.metadata.timezone, year:'numeric', month:'2-digit', day:'2-digit',
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23', timeZoneName:'short'
+    });
+    const captures = new Map();
+    function capture(id) {
+      if (captures.has(id)) return captures.get(id);
+      const time = new Date(evidence.get(id)?.captured_at);
+      if (Number.isNaN(time.getTime())) return {};
+      const parts = Object.fromEntries(localTime.formatToParts(time).map(p => [p.type,p.value]));
+      const date = [parts.year,parts.month,parts.day].join('-');
+      const clock = [parts.hour,parts.minute,parts.second].join(':') + ' ' + parts.timeZoneName;
+      const value = {date, text:spanText(date,null,true) + ' · ' + clock};
+      captures.set(id,value);
+      return value;
+    }
+    const eventDate = o => o.basis === 'observed' ? capture(o.evidence_ids[0]).date : o.date;
+    const inPeriod = date => date && date >= period.start && date <= period.end;
+    function markerDate(row) {
+      if (!row.kind) return [row.start.date,row.end.date].find(inPeriod);
+      const date = eventDate(row);
+      return row.basis !== 'inferred' && inPeriod(date) ? date : null;
+    }
+    function entryTitle(row) {
+      if (!row.kind) return label(row);
+      if (row.kind === 'cta') return 'Call to action';
+      return row.kind.replace('pre_order','pre-order').replaceAll('_',' ').replace(/^./,c => c.toUpperCase());
+    }
+    function stageBasis(stage) {
+      const parts = [];
+      for (const [side, point] of [['Start',stage.start],['End',stage.end]]) {
+        if (point.date) parts.push(side + ({explicit:' stated', inferred:' inferred', calculated:' calculated'}[point.basis] || ''));
+        else if (point.basis === 'conflict') parts.push(side + ' disputed');
+      }
+      return parts.join(' · ') || 'Date unknown';
+    }
+    function entryMeta(row) {
+      if (!row.kind) return stageBasis(row);
+      const basis = row.window && !row.date ? 'Transition window' : basisLabels[row.basis];
+      return phaseLabels[row.phase] + ' · ' + basis;
+    }
+    function releasePeriod(r) {
+      if (r.start.date && r.end.date) {
+        return (r.start.basis === 'calculated' || r.end.basis === 'calculated' ? 'Known stage dates · ' : '') + dates(r,true);
+      }
+      if (r.start.date) {
+        return (r.start.basis === 'calculated' ? 'Earliest known stage start' : 'Release start') + ' · ' + dates(r,true);
+      }
+      if (r.end.date) {
+        return (r.end.basis === 'calculated' ? 'Latest known stage end' : 'Release end') + ' · ' + spanText(r.end.date,null,true);
+      }
+      return 'Release dates unknown';
+    }
+
     byId('brand').textContent = brand;
     const logo = byId('brand-logo');
     const showInitial = () => {
@@ -20758,6 +22604,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!data.new_releases.some(r => r.stages.some(s => s.type === type))) continue;
       const key = el('span', byId('legend'));
       el('i', key, 'dot ' + type);
+      key.append(title);
+    }
+    for (const [basis, title] of Object.entries(basisLabels)) {
+      if (!data.new_releases.some(r => r.observations?.some(o => o.basis === basis && markerDate(o)))) continue;
+      const key = el('span', byId('legend'));
+      el('i', key, 'dot ' + basis);
       key.append(title);
     }
 
@@ -21057,16 +22909,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       name.dataset.id = release.id;
       trigger(name,release);
       const groups = new Map();
-      for (const s of stages) {
-        const n = [s.start.date,s.end.date].map(stamp).find(t => t != null && t >= from && t <= to);
+      for (const entry of [...stages,...(release.observations || [])]) {
+        const n = stamp(markerDate(entry));
         if (n == null) continue;
         if (!groups.has(n)) groups.set(n,[]);
-        groups.get(n).push(s);
+        groups.get(n).push(entry);
       }
       const x = n => (columns.get(n).left + columns.get(n).right) / 2;
+      // A single month can have ten-pixel columns on mobile. Stagger adjacent
+      // buttons only where their touch targets would otherwise overlap.
+      const levels = [];
+      const markers = [...groups].sort(([a],[b]) => a-b).map(([when,list]) => {
+        const cell = columns.get(when);
+        const size = Math.min(32,Math.max(24,cell.right-cell.left));
+        const position = Math.max(size/2,Math.min(months.at(-1).right-size/2,x(when)));
+        let level = 0;
+        while (levels[level] > position-size/2 + .01) level++;
+        levels[level] = position + size/2;
+        return {when,list,size,position,level};
+      });
       const left = groups.size ? x(Math.min(...groups.keys())) : 0;
       const right = groups.size ? x(Math.max(...groups.keys())) : 0;
-      const depth = Math.max(1,...Array.from(groups.values(),g => g.length));
       const above = mobile.matches || months.length > 1 || Math.max(left,width-right) < 210;
       if (above) {
         name.style.cssText = 'position:static; width:100%; padding:10px 12px;';
@@ -21074,32 +22937,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       } else {
         positionName(name,left,right,width,false);
       }
-      const step = 27;
       const top = above ? name.offsetHeight : 0;
-      const height = Math.max(above ? 39 : name.offsetHeight+18,depth*step+12);
+      const height = Math.max(above ? 39 : name.offsetHeight+18,levels.length*28+10);
       lane.style.minHeight = Math.max(lane.clientHeight,height+top)+'px';
       const center = top + (lane.clientHeight-top)/2;
       const line = el('div',lane,'connector');
       line.style.top = (center-1)+'px';
       const dots = [];
-      for (const [when,list] of groups) {
-        const cell = columns.get(when);
-        list.forEach((s,i) => {
-          const dot = el('button',lane,'stage-dot '+s.type);
-          dot.dataset.release = release.id;
-          dot.style.top = (center + (i-(list.length-1)/2)*step)+'px';
-          dot.style.width = Math.min(32,cell.right-cell.left)+'px';
-          const info = [label(s) + ' · ' + dates(s),models(release,s)].join('\n');
-          dot.setAttribute('aria-label',info);
-          dot.onpointerenter = ev => { if (ev.pointerType !== 'touch' && !gesture) showTip(dot,info) };
-          dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
-          dot.onblur = dot.onpointerleave = hideTip;
-          trigger(dot,release,s);
-          dots.push({dot,position:x(when)});
-        });
+      for (const {when,list,size,position,level} of markers) {
+        const dot = el('button',lane,'stage-dot');
+        if (list.some(row => row.kind)) dot.classList.add('observation-dot');
+        if (list.length > 1) {
+          dot.classList.add('grouped');
+          dot.dataset.count = list.length;
+        } else dot.classList.add(list[0].type || list[0].basis);
+        dot.dataset.release = release.id;
+        dot.dataset.date = markerDate(list[0]);
+        dot.style.top = (center + (level-(levels.length-1)/2)*28)+'px';
+        dot.style.width = size+'px';
+        const lines = list.map(row => [entryTitle(row),entryMeta(row),row.kind ? '' : dates(row),models(release,row)].filter(Boolean).join(' · '));
+        const title = [release.name,dateLabel(when)].join(' · ');
+        const info = [title,...lines.slice(0,3)].join('\n') + (lines.length > 3 ? '\n+' + (lines.length-3) + ' more' : '');
+        dot.setAttribute('aria-label',[title,...lines].join(', '));
+        dot.onpointerenter = ev => { if (ev.pointerType !== 'touch' && !gesture) showTip(dot,info) };
+        dot.onfocus = () => { if (dot.matches(':focus-visible')) showTip(dot,info) };
+        dot.onblur = dot.onpointerleave = hideTip;
+        trigger(dot,release,new Set(list));
+        dots.push({dot,position});
       }
       const endpoints = [release,...stages].filter(visible)
-        .flatMap(s => [stamp(s.start.date),stamp(s.end.date)]).filter(t => t != null);
+        .flatMap(s => [stamp(s.start.date),stamp(s.end.date)]).filter(t => t != null).concat([...groups.keys()]);
       const first = endpoints.length ? columns.get(Math.max(from,Math.min(...endpoints))).left : 0;
       const last = endpoints.length ? columns.get(Math.min(to,Math.max(...endpoints))).right : Infinity;
       rows.push(settled => {
@@ -21107,7 +22974,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (settled || inView) lane.hidden = !inView;
         lane.style.visibility = inView ? '' : 'hidden';
         const start = Math.max(0,left-offset), end = Math.min(width,right-offset);
-        line.hidden = start >= end;
+        // Point-in-time evidence gives no continuous interval between two captures.
+        line.hidden = start >= end || levels.length > 1 || !!release.observations?.length;
         line.style.left = start+'px';
         line.style.width = Math.max(0,end-start)+'px';
         for (const {dot,position} of dots) {
@@ -21144,7 +23012,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       active.forEach(c => drawCampaign(ct,c));
       for (const r of data.new_releases.slice().sort(dateOrder)) {
         const stages = r.stages.filter(visible).sort(dateOrder);
-        if (visible(r) || stages.length) drawRelease(rt,r,stages);
+        if (visible(r) || stages.length || r.observations?.some(markerDate)) drawRelease(rt,r,stages);
       }
       for (const track of [ct,rt]) {
         const empty = el('p',track,'no-entries',track === ct ? 'No campaigns' : '—');
@@ -21176,6 +23044,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       subcampaigns: 'M3 5h12v5H3z M9 14h12v5H9z M5 10v6.5h4',
       benefits: 'M3 3h9l10 10-9 9L3 12z M9.6 8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0',
       products: 'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+      reviews: 'M4 5h2v2H4z M4 11h2v2H4z M4 17h2v2H4z M10 6h10 M10 12h10 M10 18h10',
       stages: 'M5 3h4v4H5z M5 17h4v4H5z M7 7v10 M14 5h7 M14 19h7',
       envelope: 'M2 5h20v14H2z M3 6l9 7 9-7'
     };
@@ -21432,17 +23301,94 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         products(foldout('Products','products',true),c,children);
       }
     }
+    function releaseDetails(parent, r, row) {
+      const body = el('div',parent,'entry-body');
+      if (row.summary) el('p',body,'',row.summary);
+      const names = models(r,row);
+      if (names) detailLine(body,row.product_ids.length > 1 ? 'Models' : 'Model',names);
+      if (row.placement) detailLine(body,'Placement',row.placement);
+      if (row.audience) detailLine(body,'Audience',row.audience);
+      if (row.basis === 'observed') detailLine(body,'Observed',capture(row.evidence_ids[0]).text);
+      if (row.window) {
+        const box = el('div',body,'window');
+        el('strong',box,'','Transition window');
+        for (const [bound,id] of [['After',row.window.from_evidence_id],['By',row.window.to_evidence_id]]) {
+          const line = el('p',box);
+          el('span',line,'',bound);
+          el('time',line,'',capture(id).text);
+        }
+      }
+      const campaign = row.campaign_id && data.campaigns.find(c => c.id === row.campaign_id);
+      if (campaign) {
+        const related = el('p',body);
+        el('strong',related,'','Campaign');
+        link(related,campaign.name,campaign.name_evidence_id,'campaign-link');
+      }
+      const ids = row.evidence_ids || [row.start.evidence_id,row.end.evidence_id].filter(Boolean);
+      if (!ids.length) return;
+      const sources = el('div',body,'entry-sources','Evidence');
+      for (const id of new Set(ids)) {
+        const source = link(sources,id,id,'evidence-link');
+        source.title = capture(id).text || id;
+      }
+    }
+    function phaseReviews(r) {
+      if (!r.phase_reviews?.length) return;
+      if (r.phase_reviews.every(item => item.status === 'not_checked')) {
+        el('p',record,'terms','Phase review · Not checked');
+        return;
+      }
+      const main = block('Phase review','reviews');
+      for (const [phase,title] of Object.entries(phaseLabels)) {
+        for (const review of r.phase_reviews.filter(row => row.phase === phase)) {
+          const body = el('details',main,'mechanic');
+          const head = el('summary',body);
+          const name = el('span',head,'entry-title',title);
+          if (r.products.length > 1) el('span',name,'entry-meta',review.product_ids.length === r.products.length ? 'All models' : models(r,review));
+          el('span',head,'review-status',reviewLabels[review.status]).dataset.status = review.status;
+          releaseDetails(body,r,review);
+        }
+      }
+    }
+    // A candidate day is shown only in the card. A window is bounded by captures,
+    // neither of which is a confirmed date for the transition itself.
+    function entryDates(row) {
+      if (!row.kind) return [row.start.date,row.end.date].filter(Boolean);
+      const dates = [eventDate(row)];
+      if (row.window) dates.push(capture(row.window.from_evidence_id).date,capture(row.window.to_evidence_id).date);
+      return dates.filter(Boolean);
+    }
     function releaseCard(r, selection) {
-      const main = block('Release stages','stages');
-      for (const stage of r.stages.slice().sort(dateOrder)) {
-        const item = el('div',main,'publication');
-        if (stage === selection) item.classList.add('selected');
-        el('i',item,'dot '+stage.type);
+      phaseReviews(r);
+      const main = block(r.observations?.length ? 'Release timeline' : 'Release stages','stages');
+      const rows = [...r.stages,...(r.observations || [])];
+      const sortKey = row => markerDate(row) || entryDates(row)[0] || 'z';
+      for (const row of rows.sort((a,b) => sortKey(a).localeCompare(sortKey(b)))) {
+        const item = el('div',main,'publication' + (row.kind ? ' observation' : ''));
+        if (selection?.has(row)) item.classList.add('selected');
+        el('i',item,'dot '+(row.type || row.basis));
         const body = el('details',item);
-        const head = el('h4',el('summary',body),'stage-meta');
-        el('span',head,'',label(stage));
-        el('time',head,'',dates(stage));
-        el('p',body,'',models(r,stage));
+        const title = el('div',el('summary',body),'entry-title');
+        const head = el('h4',title,'stage-meta');
+        el('span',head,'',entryTitle(row));
+        const date = row.kind ? spanText(eventDate(row)) : dates(row);
+        if (date) el('time',head,'',date);
+        else if (row.window) {
+          const a = capture(row.window.from_evidence_id).date, b = capture(row.window.to_evidence_id).date;
+          el('time',head,'',a === b ? 'On ' + spanText(a) : 'Between ' + spanText(a) + ' and ' + spanText(b));
+        }
+        const meta = el('span',title,'entry-meta',entryMeta(row));
+        const days = entryDates(row);
+        if (days.some(d => !inPeriod(d))) {
+          const overlaps = (!row.date || inPeriod(row.date)) &&
+            (days.some(inPeriod) || (days.some(d => d < period.start) && days.some(d => d > period.end)));
+          meta.append(' ');
+          el('span',meta,'outside-period',overlaps ? '· Extends outside period' : '· Outside period');
+        }
+        if (r.products.length > 1 && row.product_ids.length < r.products.length) {
+          el('span',title,'entry-meta',models(r,row));
+        }
+        releaseDetails(body,r,row);
       }
     }
     function countryCode(value) {
@@ -21484,7 +23430,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const heading = byId('record-name');
       heading.replaceChildren();
       link(heading,item.name,item.name_evidence_id || item.evidence_id);
-      byId('record-period').textContent = dates(item,true);
+      byId('record-period').textContent = item.stages ? releasePeriod(item) : dates(item,true);
       panel.style.setProperty('--accent',button.style.getPropertyValue('--color') || 'var(--blue)');
       panelTools.replaceChildren(byId('record-period'));
       record.replaceChildren();
@@ -21494,7 +23440,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       prependIcon(search,'envelope');
       panel.showModal();
       record.scrollTop = 0;
-      record.querySelector('.selected')?.scrollIntoView({block:'nearest'});
+      record.querySelector('.selected')?.scrollIntoView({block:'start'});
     }
     byId('close').onclick = () => panel.close();
     panel.addEventListener('click',e => {

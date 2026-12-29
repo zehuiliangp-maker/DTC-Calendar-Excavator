@@ -3,6 +3,7 @@
 from base64 import b64encode
 from collections import Counter
 from contextlib import contextmanager
+from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -132,7 +133,7 @@ class RenderTests(unittest.TestCase):
         campaign = dict(id="C1", name="January", level="L1", start={"date": "2026-01-01"},
                         end={"date": "2026-01-31"}, mechanics=[], sections=[], offers=[])
         self.data = dict(
-            metadata=dict(schema_version="0.8.0-draft", brand="Sample", market="US", currency="USD",
+            metadata=dict(schema_version="0.9.0-draft", brand="Sample", market="US", currency="USD",
                           timezone="America/New_York", period=dict(start="2026-01-01", end="2026-01-31")),
             campaigns=[campaign], new_releases=[], decisions=[], evidence=[],
             coverage=dict(wayback={}),
@@ -311,6 +312,114 @@ class RenderTests(unittest.TestCase):
                     })
                     page.locator("#close").click()
 
+    @browser_test
+    def test_all_us_release_cards_show_the_reviewed_facts_offline(self):
+        for brand, source in EXAMPLES.items():
+            self.data = json.loads(source.read_text(encoding="utf-8"))
+            with self.offline_page(width=390) as page:
+                first_day = date.fromisoformat(self.data["metadata"]["period"]["start"]).replace(day=1)
+                for release in self.data["new_releases"]:
+                    rid = release["id"]
+                    with self.subTest(brand=brand, release=rid):
+                        dot = page.locator(f'.stage-dot[data-release="{rid}"]').first
+                        day = date.fromisoformat(dot.get_attribute("data-date"))
+                        # Only the visible part of a month has interactive release rows on mobile.
+                        page.locator("#releases .days > div").nth((day - first_day).days).scroll_into_view_if_needed()
+                        dot.wait_for(state="visible")
+                        page.locator(f'.release[data-id="{rid}"]').click()
+                        statuses = page.locator(".reviews .review-status").evaluate_all(
+                            "nodes => nodes.map(node => node.dataset.status)")
+                        self.assertCountEqual(statuses, [r["status"] for r in release["phase_reviews"]])
+                        self.assertNotIn("not_checked", statuses)
+                        self.assertEqual(page.locator(".publication.observation").count(),
+                                         len(release["observations"]))
+                        text = page.locator("#record").text_content()
+                        for row in release["phase_reviews"] + release["observations"]:
+                            self.assertIn(row["summary"], text)
+                        page.locator("#close").click()
+
+    @browser_test
+    def test_apex_groups_observations_but_keeps_plan_and_cutoff_separate(self):
+        self.data = json.loads(EXAMPLES["BLUETTI"].read_text(encoding="utf-8"))
+        with self.offline_page(width=1440) as page:
+            page.locator("#month").click()
+            page.locator('#month-options [role="option"]').last.click()
+            dots = page.locator('.stage-dot[data-release="N02"]')
+            days = dots.evaluate_all("nodes => nodes.map(n => n.dataset.date)")
+            self.assertEqual(len(days), len(set(days)))
+            self.assertIn("2026-11-18", days)
+            self.assertEqual(max(days), "2026-11-30")
+            page.locator('.planned[data-release="N02"][data-date="2026-11-04"]').click()
+            self.assertIn("Planned", page.locator(".publication.selected").inner_text())
+            page.locator("#close").click()
+            dot = page.locator('.grouped[data-release="N02"][data-date="2026-11-05"]')
+            dot.click()
+            self.assertEqual(page.locator(".publication.selected").count(), int(dot.get_attribute("data-count")))
+            self.assertIn("Observed", page.locator(".publication.selected").all_inner_texts()[-1])
+            self.assertIn("Latest known stage end", page.locator("#record-period").inner_text())
+            self.assertEqual(page.locator(".reviews details").count(), 3)
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
+            prize = page.locator(".observation").filter(has_text="Giveaway entry")
+            prize.locator("summary").click()
+            self.assertIn("chance to win", prize.inner_text().lower())
+            self.assertIn("20261022073234", prize.locator(".evidence-link").first.get_attribute("href"))
+            switch = page.locator(".observation").filter(has_text="December 1 is a candidate")
+            switch.locator("summary").click()
+            self.assertIn("Candidate", switch.inner_text())
+            self.assertIn("Nov 30", switch.inner_text())
+            self.assertIn("Dec 2", switch.inner_text())
+            search = page.locator(".observation").filter(has_text="6:10:29 a.m.").filter(has_text="Transition window")
+            search.locator("summary").click()
+            self.assertIn("Dec 6", search.inner_text())
+            self.assertNotIn("Candidate", search.inner_text())
+            self.assertTrue(page.locator("#record > a.milled-link:last-child").is_visible())
+
+    @browser_test
+    def test_river_mobile_preserves_model_scope_and_outside_period_details(self):
+        with self.offline_page(width=390) as page:
+            page.locator("#month").click()
+            page.locator('#month-options [role="option"]').last.click()
+            dots = page.locator('.stage-dot[data-release="R03"]')
+            self.assertEqual(dots.evaluate_all("els => els.map(e => e.dataset.date)"),
+                             ["2026-11-04", "2026-11-24"])
+            page.locator('.release[data-id="R03"]').click()
+            self.assertEqual(page.locator('.reviews [data-status="unknown"]').count(), 2)
+            cutoff = page.locator(".observation").filter(has_text="advertised series deadline")
+            cutoff.locator("summary").click()
+            self.assertIn("Dec 31", cutoff.inner_text())
+            self.assertIn("20261124165708im_/", cutoff.locator(".evidence-link").first.get_attribute("href"))
+            sold = page.locator(".observation").filter(has_text="Sold out").last
+            self.assertIn("520 Gen4", sold.inner_text())
+            self.assertNotIn("260 Gen4", sold.inner_text())
+            self.assertIn("Outside period", sold.inner_text())
+            self.assertIn("Dec 27", sold.inner_text())
+            windows = page.locator(".observation").filter(has_text="Transition window")
+            self.assertEqual(windows.count(), 3)
+            self.assertIn("520 Gen4", windows.filter(has_text="Sold out").inner_text())
+            page.locator("#record details").evaluate_all("els => els.forEach(e => e.open = true)")
+            self.assertTrue(page.locator("#record").evaluate("r => r.scrollWidth <= r.clientWidth"))
+            page.locator("#close").click()
+            page.locator('.release[data-id="R03"]').click()
+            self.assertEqual(page.locator("#record details[open]").count(), 0)
+
+    @browser_test
+    def test_observation_only_release_uses_market_day_without_inferred_dot(self):
+        self.card_fixture()
+        self.data["evidence"] = [dict(id="E1", url="https://example.org/", captured_at="2026-01-11T01:00:00Z")]
+        fact = dict(kind="regular_sales", phase="regular_sales", product_ids=["M"], evidence_ids=["E1"],
+                    basis="observed", summary="Ordinary orders observed.")
+        self.data["new_releases"] = [dict(id="R", name="Direct launch", products=[dict(id="M", name="Unit")],
+                                          start={"date": None}, end={"date": None}, stages=[],
+                                          observations=[fact, dict(fact, basis="inferred", date="2026-01-09")])]
+        with self.offline_page() as page:
+            dot = page.locator('.stage-dot[data-release="R"]')
+            self.assertEqual(dot.count(), 1)
+            self.assertEqual(dot.get_attribute("data-date"), "2026-01-10")
+            dot.click()
+            self.assertEqual(page.locator(".publication.selected").count(), 1)
+            self.assertIn("Observed", page.locator(".publication.selected").inner_text())
+            self.assertIn("Candidate", page.locator("#record").inner_text())
+
     def test_render_only_embeds_supplied_copy(self):
         # Bypass validation deliberately. Only the JSON production and validation
         # stages handle language.
@@ -383,7 +492,7 @@ class RenderTests(unittest.TestCase):
                 self.assertFalse(meta["is_example"])
                 self.assertIn(page, {urlsplit(e["url"]).path for e in data["evidence"]})
                 self.assertEqual(data["coverage"]["wayback"]["status"], "partial")
-                self.assertEqual(meta["schema_version"], "0.8.0-draft")
+                self.assertEqual(meta["schema_version"], "0.9.0-draft")
                 self.assertEqual(set(data["coverage"]), {"wayback"})
                 self.assertNotIn("emails", data)
                 self.assertNotIn("milled.com", json.dumps(data).lower())
@@ -456,7 +565,7 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(output.read_text(encoding="utf-8"), report)
 
     def test_legacy_payloads_are_never_embedded(self):
-        for version in ("0.6.0-draft", "0.7.0-draft"):
+        for version in ("0.6.0-draft", "0.7.0-draft", "0.8.0-draft"):
             with self.subTest(version=version), self.assertRaisesRegex(ValueError, "schema_version"):
                 self.data["metadata"]["schema_version"] = version
                 render.render_html(json.dumps(self.data), self.template)

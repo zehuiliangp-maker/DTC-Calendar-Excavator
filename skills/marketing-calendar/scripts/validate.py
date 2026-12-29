@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from check_dates import check_dates
 from check_products import check_products
+from check_releases import check_releases
 from render import _invalid_number, _object
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "result.schema.json"
@@ -25,7 +26,8 @@ REPORT_FIELDS = {
     "supplemental_layouts", "sections", "products", "new_releases", "stages",
     "brand", "market", "name", "scope", "reward",
     "title", "eligibility", "action", "coupon_terms", "periods", "label",
-    "conditions", "bundle_items", "round_id",
+    "conditions", "bundle_items", "round_id", "observations", "phase_reviews",
+    "summary", "placement", "audience",
 }
 
 
@@ -73,12 +75,6 @@ def _check_report_text(value, report, path=""):
                 continue
             if key == "conditions" and "level" in value:
                 continue  # Campaign-wide conditions stay in the JSON for both L1 and L2.
-            if key == "products" and "stages" in value:
-                models = {mid for stage in value["stages"] for mid in stage["product_ids"]}
-                for i, model in enumerate(item):
-                    if model["id"] in models:
-                        _check_report_text(model, report, f"{path}.products[{i}]")
-                continue
             _check_report_text(item, report, f"{path}.{key}" if path else key)
     elif isinstance(value, list):
         for i, item in enumerate(value):
@@ -260,9 +256,11 @@ def validate(data, *, root=None):
     check_products(data, evidence, root, report)
     _coverage(data, campaigns, report)
     try:
-        ZoneInfo(data["metadata"]["timezone"])
+        zone = ZoneInfo(data["metadata"]["timezone"])
     except (ValueError, ZoneInfoNotFoundError):
         report("error", "Q44", "metadata.timezone", "无法识别市场时区，请核对 IANA 名称与时区数据库")
+        zone = None
+    check_releases(data["new_releases"], evidence, zone, report)
     return findings
 
 

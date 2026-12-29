@@ -1,4 +1,4 @@
-"""从 0.6 或 0.7 结果生成独立的官网版 JSON，保留原文件。"""
+"""将 0.6、0.7 或 0.8 结果另存为新版官网 JSON，保留原文件。"""
 
 import argparse
 import json
@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from render import SCHEMA_VERSION, _invalid_number, _object
+from check_releases import PHASES
 from validate import validate
 
 
@@ -52,8 +53,8 @@ def migrate(source: Path, output: Path):
         raise ValueError("缺少 metadata 对象")
     meta = data["metadata"]
     version = meta.get("schema_version")
-    if version not in ("0.6.0-draft", "0.7.0-draft"):
-        raise ValueError("仅支持迁移 0.6.0-draft 或 0.7.0-draft")
+    if version not in ("0.6.0-draft", "0.7.0-draft", "0.8.0-draft"):
+        raise ValueError("仅支持迁移 0.6.0-draft、0.7.0-draft 或 0.8.0-draft")
     data.pop("emails", None)
     if isinstance(data.get("coverage"), dict):
         data["coverage"].pop("milled", None)
@@ -65,7 +66,18 @@ def migrate(source: Path, output: Path):
             decision["field"] = re.sub(
                 r"^(mechanics(?:\.\d+|\[\d+\]))\.evidence_id$", r"\1.evidence_ids[0]",
                 decision["field"])
-    meta.update(schema_version=SCHEMA_VERSION, rules_revision="Q1-Q330")
+    for release in data["new_releases"]:
+        if "observations" in release or "phase_reviews" in release:
+            raise ValueError("旧版新品已有观察或阶段复核字段，请先核对输入版本")
+        # 旧阶段可能含计划或首末快照推定。迁移不擅自改判，也不伪造观察。
+        release["observations"] = []
+        release["phase_reviews"] = [
+            dict(phase=phase, product_ids=[p["id"] for p in release["products"]],
+                 status="not_checked", summary="This phase has not been reviewed under Q331.",
+                 evidence_ids=[])
+            for phase in PHASES
+        ]
+    meta.update(schema_version=SCHEMA_VERSION, rules_revision="Q1-Q331")
     errors = [f for f in validate(data) if f.level == "error"]
     if errors:
         first = errors[0]
@@ -84,7 +96,7 @@ def main():
         migrate(args.input, args.output)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
         cli.error(str(exc))
-    print(f"已生成 {args.output}。请按新版规则复核权益标题、分组、证据及相对路径后再交付。")
+    print(f"已生成 {args.output}。请复核新品阶段、权益、证据及相对路径。迁移未自动补充新品观察。")
 
 
 if __name__ == "__main__":
